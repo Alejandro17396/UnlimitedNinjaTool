@@ -1,0 +1,259 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:guren",
+  "name": "Guren",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:guren_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 64000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:guren_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 64000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:guren_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 64000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:guren_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 64000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:guren_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 64000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:guren_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 64000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:guren_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 64000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:guren_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 640000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Agility +10000, Decrease enemy CC success rate +20%, Damage Rate +20%",
+      "display_text": "Agility +10000, CC Resistance +20%, Damage Rate +20%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_guren:61d6ff716a1a5968:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 10000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +10000, Decrease enemy CC success rate +20%, Damage Rate +20%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +22000, Attack+20%, Damage Rate +20%, Avoid-Injury Rate +20%, Immune Weaken State +99% > Only affects skill weakening, not on hit passive weakening",
+      "display_text": "Agility +22000, Attack+20%, Damage Rate +20%, Avoid Injury Rate +20%, Immune Weaken State +99% > Only affects skill weakening, not on hit passive weakening",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_guren:3a69f691c05af126:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 22000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +22000, Attack+20%, Damage Rate +20%, Avoid-Injury Rate +20%, Immune Weaken State +99% > Only affects skill weakening, not on hit passive weakening"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"STATUS_APPLICATION_RESISTANCE\", \"raw_text\": \"Agility +22000, Attack+20%, Damage Rate +20%, Avoid-Injury Rate +20%, Immune Weaken State +99% > Only affects skill weakening, not on hit passive weakening\", \"raw_text_origin\": \"IMAGE_ONLY\", \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"trigger\": \"ALWAYS\", \"timing\": \"ALWAYS\", \"target\": {\"side\": \"SELF\", \"selection\": \"ALL\", \"include_wearer\": true}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": null, \"raw_mechanic_name\": \"Immune Weaken State\", \"raw_percent\": 99, \"value_meaning\": \"RESISTANCE_PROBABILITY\", \"scope\": {\"applies_to\": \"SKILL_APPLIED_WEAKENED_ONLY\", \"excludes\": [\"PASSIVE_WEAKENED\", \"ON_HIT_REACTIVE_WEAKENED\", \"OTHER_NON_SKILL_SOURCES\"]}, \"status_id\": \"status:weakened_state\", \"resistance_percent\": 99, \"total_immunity_within_scope\": false, \"universal_immunity\": false, \"normalization_provenance\": [{\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-013\", \"evidence_file\": \"../../reconciliations/batch-02-user-clarifications/user-clarifications.json\", \"fields\": [\"type\", \"status_id\", \"value_meaning\", \"resistance_percent\", \"scope\", \"total_immunity_within_scope\", \"universal_immunity\"]}], \"resolved_review_ids\": [\"EQ-RQ-013\"], \"review_ids\": []}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +22000, Attack+20%, Damage Rate +20%, Avoid-Injury Rate +20%, Immune Weaken State +99% > Only affects skill weakening, not on hit passive weakening"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +25000, HP +30%, Weaken enemy ATK +30%\nAfter being attacked make ally Water Chakra ninjas enter Shatter Storm State for 2 rounds",
+      "display_text": "Agility +25000, HP +30%, Weaken Enemy Attack +30%\nAfter being attacked make ally Water Chakra ninjas enter Shatter Storm State for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_guren:45c4df4a6a83867b:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +25000, HP +30%, Weaken enemy ATK +30%\nAfter being attacked make ally Water Chakra ninjas enter Shatter Storm State for 2 rounds"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"APPLY_STATUS\", \"raw_text\": \"After being attacked make ally Water Chakra ninjas enter Shatter Storm State for 2 rounds\", \"raw_text_origin\": \"IMAGE_ONLY\", \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"trigger\": \"AFTER_ATTACKED\", \"timing\": \"AFTER_ATTACKED\", \"target\": {\"side\": \"ALLY\", \"selection\": \"ALL\", \"include_wearer\": true, \"chakra_natures\": [\"WATER\"], \"wearer_eligibility\": \"Same role/nature filters; includes self unless except self\"}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": 2, \"timing_detail\": \"AFTER_ATTACKED raw reaction; no new reaction ordering inferred\", \"normalization_provenance\": [{\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-007\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target.include_wearer\", \"target.selection when named plural group\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-016\", \"evidence_file\": \"../../reconciliations/batch-02-user-clarifications/user-clarifications.json\", \"fields\": [\"magnitude_percent\", \"magnitude_origin\", \"removal_policy\", \"status_definition_context\"]}], \"status_id\": \"status:shatter_storm\", \"magnitude_percent\": 15, \"explicit_magnitude_percent\": null, \"registry_context\": {\"default_magnitude_percent\": 15, \"authority\": \"READ_ONLY_REGISTRY_CONTEXT_NOT_SOURCE_VALUE\"}, \"magnitude_origin\": \"USER_CONFIRMED_GUIDE_DEFAULT\", \"removal_policy\": \"UNCLEANSABLE\", \"status_definition_context\": {\"purpose\": \"Definition of applied status, not extra standalone stat applications\", \"apply_once_via_status\": true, \"mechanics\": [{\"stat_id\": \"stat:attack\", \"value\": 15, \"unit\": \"PERCENT_POINTS\"}, {\"stat_id\": \"stat:physical_defense\", \"value\": 15, \"unit\": \"PERCENT_POINTS\"}, {\"stat_id\": \"stat:strategy_defense\", \"value\": 15, \"unit\": \"PERCENT_POINTS\"}]}, \"resolved_review_ids\": [\"EQ-RQ-016\"], \"review_ids\": []}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +25000, HP +30%, Weaken enemy ATK +30%\nAfter being attacked make ally Water Chakra ninjas enter Shatter Storm State for 2 rounds"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

@@ -1,0 +1,573 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:summoning",
+  "name": "Summoning",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:summoning_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 78000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:summoning_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 78000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:summoning_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 78000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:summoning_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 78000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:summoning_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 78000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:summoning_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 78000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:summoning_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 78000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:summoning_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 780000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Agility +25000, Chakra +25000, HP +25%, Avoid injury rate +20%",
+      "display_text": "Agility +25000, Chakra +25000, HP +25%, Avoid Injury Rate +20%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_summoning:e7e860d265fc5c1d:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:chakra",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +25000, Chakra +25000, HP +25%, Avoid injury rate +20%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +35000, Chakra +35000, Decrease CC Rate +15%, Avoid injury rate +20%\nAfter a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)",
+      "display_text": "Agility +35000, Chakra +35000, CC Resistance +15%, Avoid Injury Rate +20%\nAfter a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_summoning:76051d3431d6a034:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:chakra",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +35000, Chakra +35000, Decrease CC Rate +15%, Avoid injury rate +20%\nAfter a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)"
+        },
+        {
+          "id": "effect:intake:equipment_set_summoning:8efd20337bdc6126:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "roles": [
+              "ASSAULTER"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": -25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"After a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\\n(cannot be dispelled)\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"MODIFY_STAT\", \"target\": {\"side\": \"ENEMY\", \"role\": \"ASSAULTER\", \"selection\": \"ALL\"}, \"stat_id\": \"stat:damage_rate\", \"value\": -25, \"unit\": \"PERCENT_POINTS\", \"duration_rounds\": 2, \"cannot_be_dispelled\": true, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}, {\"review_id\": \"EQ-RQ-007\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target.selection: named plural Assaulter group without another selector\"]}], \"raw_text_origin\": \"IMAGE_ONLY\", \"source_reinspection\": {\"review_id\": \"EQ-RQ-001\", \"status\": \"CONFIRMED_AGAINST_ORIGINAL_IMAGE\", \"stage\": \"BASE\", \"bonus_piece_count\": 4, \"source_id\": \"equipment-base\", \"source_image\": \"assets/originals/1522190519940415509-1522190519675916288-image.png\", \"sha256\": \"afec1c1ba533d1870abcbdf51a969bee3997278e80f2c6d49cd4a497d0c40fdf\", \"observed_value\": -25, \"duration_rounds\": 2, \"value_origin\": \"IMAGE_ONLY\", \"note\": \"Original Batch 01 extraction already matched images. Corrected review context, not a fabricated numeric before/after change.\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +35000, Chakra +35000, Decrease CC Rate +15%, Avoid injury rate +20%\nAfter a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Power +80000, Weaken enemy’s ATK +30%, Decrease CC Rate +20%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)",
+      "display_text": "Power +80000, Weaken Enemy Attack +30%, CC Resistance +20%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_summoning:21a6d3be18429230:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 80000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Power +80000, Weaken enemy’s ATK +30%, Decrease CC Rate +20%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"After a skill, makes all allies enter Wind Release state(10%) for 2 rounds\\n(cannot be dispelled)\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"APPLY_STATUS\", \"target\": {\"side\": \"ALLY\", \"selection\": \"ALL\", \"include_wearer\": true, \"wearer_eligibility\": \"Subject to the same role/nature filters as every other ally\"}, \"status_id\": \"status:wind_release\", \"magnitude_percent\": 10, \"duration_rounds\": 2, \"cannot_be_dispelled\": true, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}, {\"review_id\": \"EQ-RQ-007\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target.include_wearer\", \"target.selection\", \"target.wearer_eligibility\"]}], \"raw_text_origin\": \"IMAGE_ONLY\", \"source_reinspection\": {\"review_id\": \"EQ-RQ-001\", \"status\": \"CONFIRMED_AGAINST_ORIGINAL_IMAGE\", \"stage\": \"BASE\", \"bonus_piece_count\": 6, \"source_id\": \"equipment-base\", \"source_image\": \"assets/originals/1522190519940415509-1522190519675916288-image.png\", \"sha256\": \"afec1c1ba533d1870abcbdf51a969bee3997278e80f2c6d49cd4a497d0c40fdf\", \"observed_value\": 10, \"duration_rounds\": 2, \"value_origin\": \"IMAGE_ONLY\", \"note\": \"Original Batch 01 extraction already matched images. Corrected review context, not a fabricated numeric before/after change.\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Power +80000, Weaken enemy’s ATK +30%, Decrease CC Rate +20%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "stage": "R2",
+      "piece_stats": [
+        {
+          "piece_id": "equipment_piece:summoning_kunai",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 86000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:summoning_shuriken",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 86000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:summoning_headband",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 86000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:summoning_armor",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 86000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:summoning_scroll",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_attack",
+              "value": 86000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:summoning_cloak",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_defense",
+              "value": 86000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:summoning_boots",
+          "stats": [
+            {
+              "stat_id": "stat:speed",
+              "value": 86000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:summoning_belt",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 860000
+            }
+          ]
+        }
+      ],
+      "set_bonuses": [
+        {
+          "stage": "R2",
+          "source_text": "Agility +25000, Chakra +25000, HP +35%, Avoid injury rate +20%",
+          "display_text": "Agility +25000, Chakra +25000, HP +35%, Avoid Injury Rate +20%",
+          "effects": [
+            {
+              "id": "effect:intake:equipment_set_summoning:cff66296ec4f9d25:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 25000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:chakra",
+                  "operation": "ADD_FLAT",
+                  "value": 25000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:hp",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Agility +25000, Chakra +25000, HP +35%, Avoid injury rate +20%"
+            }
+          ],
+          "required_pieces": 2,
+          "documented_mechanics_json": "{\"effects\": []}"
+        },
+        {
+          "stage": "R2",
+          "source_text": "Agility +35000, Chakra +35000, Decrease CC Rate +20%, Avoid injury rate +20%\nAfter a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)",
+          "display_text": "Agility +35000, Chakra +35000, CC Resistance +20%, Avoid Injury Rate +20%\nAfter a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)",
+          "effects": [
+            {
+              "id": "effect:intake:equipment_set_summoning:36f6db19ac58ae4d:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 35000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:chakra",
+                  "operation": "ADD_FLAT",
+                  "value": 35000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Agility +35000, Chakra +35000, Decrease CC Rate +20%, Avoid injury rate +20%\nAfter a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)"
+            },
+            {
+              "id": "effect:intake:equipment_set_summoning:8efd20337bdc6126:2",
+              "trigger": "ON_SKILL",
+              "resolution_timing": "AFTER_SKILL",
+              "lifetime": {
+                "type": "TIMED",
+                "duration_rounds": 2
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL",
+                "roles": [
+                  "ASSAULTER"
+                ]
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -25,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "NONE",
+              "source_text": "After a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)"
+            }
+          ],
+          "required_pieces": 4,
+          "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"After a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\\n(cannot be dispelled)\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"MODIFY_STAT\", \"target\": {\"side\": \"ENEMY\", \"role\": \"ASSAULTER\", \"selection\": \"ALL\"}, \"stat_id\": \"stat:damage_rate\", \"value\": -25, \"unit\": \"PERCENT_POINTS\", \"duration_rounds\": 2, \"cannot_be_dispelled\": true, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}, {\"review_id\": \"EQ-RQ-007\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target.selection: named plural Assaulter group without another selector\"]}], \"raw_text_origin\": \"IMAGE_ONLY\", \"source_reinspection\": {\"review_id\": \"EQ-RQ-001\", \"status\": \"CONFIRMED_AGAINST_ORIGINAL_IMAGE\", \"stage\": \"R2\", \"bonus_piece_count\": 4, \"source_id\": \"equipment-r2\", \"source_image\": \"assets/originals/1522190561635733636-1522190561447248033-image.png\", \"sha256\": \"0512efe507d59223967ee5986ca3068e416ce4b2563ef8e299f1d8c8e3b61248\", \"observed_value\": -25, \"duration_rounds\": 2, \"value_origin\": \"IMAGE_ONLY\", \"note\": \"Original Batch 01 extraction already matched images. Corrected review context, not a fabricated numeric before/after change.\"}}]}",
+          "editorial_notes": [
+            {
+              "field": "effects",
+              "source": "Intake + user import policy, 2026-10-03",
+              "validation": "Source retained; pending mechanics excluded from static totals",
+              "note": "Pending combat mechanics: Agility +35000, Chakra +35000, Decrease CC Rate +20%, Avoid injury rate +20%\nAfter a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)"
+            }
+          ]
+        },
+        {
+          "stage": "R2",
+          "source_text": "Power +80000, Weaken enemy’s ATK +30%, Decrease CC Rate +25%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)",
+          "display_text": "Power +80000, Weaken Enemy Attack +30%, CC Resistance +25%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)",
+          "effects": [
+            {
+              "id": "effect:intake:equipment_set_summoning:b13637affbedb69d:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:power",
+                  "operation": "ADD_FLAT",
+                  "value": 80000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:weaken_enemy_attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Power +80000, Weaken enemy’s ATK +30%, Decrease CC Rate +25%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)"
+            }
+          ],
+          "required_pieces": 6,
+          "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"After a skill, makes all allies enter Wind Release state(10%) for 2 rounds\\n(cannot be dispelled)\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"APPLY_STATUS\", \"target\": {\"side\": \"ALLY\", \"selection\": \"ALL\", \"include_wearer\": true, \"wearer_eligibility\": \"Subject to the same role/nature filters as every other ally\"}, \"status_id\": \"status:wind_release\", \"magnitude_percent\": 10, \"duration_rounds\": 2, \"cannot_be_dispelled\": true, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}, {\"review_id\": \"EQ-RQ-007\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target.include_wearer\", \"target.selection\", \"target.wearer_eligibility\"]}], \"raw_text_origin\": \"IMAGE_ONLY\", \"source_reinspection\": {\"review_id\": \"EQ-RQ-001\", \"status\": \"CONFIRMED_AGAINST_ORIGINAL_IMAGE\", \"stage\": \"R2\", \"bonus_piece_count\": 6, \"source_id\": \"equipment-r2\", \"source_image\": \"assets/originals/1522190561635733636-1522190561447248033-image.png\", \"sha256\": \"0512efe507d59223967ee5986ca3068e416ce4b2563ef8e299f1d8c8e3b61248\", \"observed_value\": 10, \"duration_rounds\": 2, \"value_origin\": \"IMAGE_ONLY\", \"note\": \"Original Batch 01 extraction already matched images. Corrected review context, not a fabricated numeric before/after change.\"}}]}",
+          "editorial_notes": [
+            {
+              "field": "effects",
+              "source": "Intake + user import policy, 2026-10-03",
+              "validation": "Source retained; pending mechanics excluded from static totals",
+              "note": "Pending combat mechanics: Power +80000, Weaken enemy’s ATK +30%, Decrease CC Rate +25%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351947773494296671",
+  "name": "Hyūga Neji",
+  "role": "SUPPORT",
+  "combat_type": "GENJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 24000,
+      "growth": 24
+    },
+    "chakra": {
+      "value": 39000,
+      "growth": 39
+    },
+    "agility": {
+      "value": 41000,
+      "growth": 41
+    },
+    "power": {
+      "value": 410000,
+      "growth": 41
+    }
+  },
+  "talent": {
+    "name": "TALENT",
+    "original_text": {
+      "text": "Art of Becoming Invisible\nIncreases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 116%, hp by 35%, and avoid injury by 40%.\nDecreases enemies' control rate by 30% and attack by 30%.\nAfter being attacked, 40% chance to make a random ally enter immune control state.\nImmune to chaos, charm, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351947773494296671:8286c5acae29dbb3:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947773494296671:238a93300a18c55c:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 92.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947773494296671:2238469928ed0734:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947773494296671:fd419a15c2cf1298:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947773494296671:528aaeb9fba3980a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 35%, and avoid injury by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947773494296671:4d37daa37c425c9a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 35%, and avoid injury by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947773494296671:dc2389ea2885d5e1:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 35%, and avoid injury by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947773494296671:2264317e59a8e33c:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' control rate by 30% and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947773494296671:6cc70b4c0127b93b:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' control rate by 30% and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947773494296671:ecc72013e5166b6b:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:chaos"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:charm"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to chaos, charm, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "SPECIAL_SKILL",
+      "original_text": {
+        "text": "Dharma Power Sealing Technique\nAttacks enemies with 300% growth rate.\n90% rate to chaos enemies for 2 rounds, and 90% rate to seal 2 random enemies for 2 rounds.\nDispels all allies' debuffs.\nAlly vanguard enters bond state for 2 rounds,\nally assaulters enter pyroblast state for 2 rounds,\n1 random ally enters superarmor state for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980"
+      },
+      "effects": [
+        {
+          "id": "effect:cc:6611cf5cabd22a2eefef:chaos:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:chaos",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to chaos enemies for 2 rounds, and 90% rate to seal 2 random enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "SPECIAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351947773494296671.json",
+                "locator": "skill=skill:ninja_source_1351947773494296671:1;text_offset=70",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351947773494296671.json",
+                "locator": "/structured_extraction/10",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        },
+        {
+          "id": "effect:cc:6611cf5cabd22a2eefef:seal:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 2
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:seal",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to chaos enemies for 2 rounds, and 90% rate to seal 2 random enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "SPECIAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351947773494296671.json",
+                "locator": "skill=skill:ninja_source_1351947773494296671:1;text_offset=70",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351947773494296671.json",
+                "locator": "/structured_extraction/10",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        }
+      ],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351947773494296671:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1: Light of a Firefly",
+      "original_text": {
+        "text": "Talent Awakening 1: Light of a Firefly\nImmune to seal.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351947773494296671:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351947773494296671:c1d17ce7ff94cfd3:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:seal"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Immune to seal."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gender": "MALE",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351947773494296671"
+  },
+  "release_year": 2023,
+  "release_month": 3,
+  "rating": "SR"
+}

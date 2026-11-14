@@ -1,0 +1,586 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1450502498853851228",
+  "name": "Xmas Temari",
+  "role": "SUPPORT",
+  "combat_type": "GENJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 22500,
+      "growth": 22.5
+    },
+    "chakra": {
+      "value": 44000,
+      "growth": 44
+    },
+    "agility": {
+      "value": 44500,
+      "growth": 44.5
+    },
+    "power": {
+      "value": 440000,
+      "growth": 44
+    }
+  },
+  "talent": {
+    "name": "Wind Slash",
+    "original_text": {
+      "text": "Wind Slash\nIncreases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\nIncreases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 30%, and attack by 35%.\nIncreases earth, fire, and thunder chakra allies' defenses by 40% and control resistance by 25%.\nIncreases ally assaulters' avoid injury by 50%.\nDecreases enemy vanguard and assaulters' attack by 30%, and enemy supporters' attack by 35%.\nDecreases all enemies' punch rate by 45%.\nAfter being attacked, ally assaulters enter (15%) pyroblast state for 2 rounds.\n30% chance to dispel 2 random enemies' buffs.\nImmune to fury reduction, charm, death seed, weakened state, and poisonous wind.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:6e5b071af757aa60:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:7a0ab091dbd0f24a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 93.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:2ed8ace16e449e30:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:84dc9ebb875242ff:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:ff6fcba31f76ba8e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 118.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 30%, and attack by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:8787089decaf0129:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 30%, and attack by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:80b5382c0e79339a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 30%, and attack by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:6954389c6e3f219f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:resistance_to_ignore_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 30%, and attack by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:d358fb63b499411f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 30%, and attack by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:22e7295928db1bcb:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "FIRE",
+            "EARTH",
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases earth, fire, and thunder chakra allies' defenses by 40% and control resistance by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:dd05f9200a4183e5:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "FIRE",
+            "EARTH",
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases earth, fire, and thunder chakra allies' defenses by 40% and control resistance by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:ca8700cff185d576:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "roles": [
+            "ASSAULTER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases ally assaulters' avoid injury by 50%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:65fe0654c12b399d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "roles": [
+            "ASSAULTER",
+            "VANGUARD"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemy vanguard and assaulters' attack by 30%, and enemy supporters' attack by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:bacd8bc03a10b747:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "roles": [
+            "SUPPORT"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemy vanguard and assaulters' attack by 30%, and enemy supporters' attack by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:e58930edc9784af5:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -45.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases all enemies' punch rate by 45%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1450502498853851228:d0d3723765a8743c:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:charm"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:weakened_state"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:poisonous_wind"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to fury reduction, charm, death seed, weakened state, and poisonous wind."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown.",
+    "documented_mechanics_json": "[{\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 2, \"raw_English\": \"Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"avoid injury\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"damage rate\", \"canonical_concept\": \"Damage Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:damage_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"agility\", \"canonical_concept\": \"Agility\", \"category\": \"STAT\", \"current_application_identity\": \"stat:agility\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"chakra\", \"canonical_concept\": \"Chakra\", \"category\": \"STAT\", \"current_application_identity\": \"stat:chakra\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [60.0, 93.0, 75.0, 75.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Agility\", \"Chakra\", \"HP\"], \"source_percent\": 60, \"operation\": \"INCREASE\", \"unit\": \"SOURCE_PERCENT\", \"source_group_parentheses\": true}, {\"concepts\": [\"Speed\"], \"source_percent\": 93, \"operation\": \"INCREASE\", \"raw_segment\": \"93% speed\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Damage Rate\"], \"source_percent\": 75, \"operation\": \"INCREASE\", \"raw_segment\": \"75% damage rate\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 75, \"operation\": \"INCREASE\", \"raw_segment\": \"75% avoid injury\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}], \"targets\": {\"raw_wording\": \"Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 3, \"raw_English\": \"Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 30%, and attack by 35%.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"resistance to ignore defense\", \"canonical_concept\": \"Resistance to Ignore Defense\", \"category\": \"STAT\", \"current_application_identity\": \"stat:resistance_to_ignore_defense\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"final damage reduction\", \"canonical_concept\": \"Final Damage Reduction\", \"category\": \"STAT\", \"current_application_identity\": \"stat:final_damage_reduction\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 30%, and attack by 35%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [118.0, 40.0, 40.0, 30.0, 35.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Speed\"], \"source_percent\": 118, \"operation\": \"INCREASE\", \"raw_segment\": \" all allies' speed by 118%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"HP\"], \"source_percent\": 40, \"operation\": \"INCREASE\", \"raw_segment\": \", hp by 40%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Final Damage Reduction\"], \"source_percent\": 40, \"operation\": \"INCREASE\", \"raw_segment\": \", final damage reduction by 40%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Resistance to Ignore Defense\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", resistance to ignore defense by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Attack\"], \"source_percent\": 35, \"operation\": \"INCREASE\", \"raw_segment\": \", and attack by 35%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 30%, and attack by 35%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-01\"]}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 4, \"raw_English\": \"Increases earth, fire, and thunder chakra allies' defenses by 40% and control resistance by 25%.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"control resistance\", \"canonical_concept\": \"CC Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"defenses\", \"canonical_concept\": \"Defense\", \"category\": \"STAT_MODIFIER\", \"current_application_identity\": null, \"classification\": \"KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL\", \"semantics\": \"Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.\", \"evidence\": \"USER_CONFIRMED_CURRENT, prior batch rules\"}], \"targets\": {\"raw_wording\": \"Increases earth, fire, and thunder chakra allies' defenses by 40% and control resistance by 25%.\", \"roles\": [], \"nature_union\": [\"Earth\", \"Thunder\", \"Fire\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [40.0, 25.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Defense\"], \"source_percent\": 40, \"operation\": \"INCREASE\", \"raw_segment\": \" earth, fire, and thunder chakra allies' defenses by 40%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"CC Resistance\"], \"source_percent\": 25, \"operation\": \"INCREASE\", \"raw_segment\": \" and control resistance by 25%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases earth, fire, and thunder chakra allies' defenses by 40% and control resistance by 25%.\", \"roles\": [], \"nature_union\": [\"Earth\", \"Thunder\", \"Fire\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-02\"]}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 5, \"raw_English\": \"Increases ally assaulters' avoid injury by 50%.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"avoid injury\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases ally assaulters' avoid injury by 50%.\", \"roles\": [\"Assaulter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [50.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 50, \"operation\": \"INCREASE\", \"raw_segment\": \" ally assaulters' avoid injury by 50%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases ally assaulters' avoid injury by 50%.\", \"roles\": [\"Assaulter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 6, \"raw_English\": \"Decreases enemy vanguard and assaulters' attack by 30%, and enemy supporters' attack by 35%.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemy vanguard and assaulters' attack by 30%, and enemy supporters' attack by 35%.\", \"roles\": [\"Vanguard\", \"Assaulter\", \"Supporter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0, 35.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Attack\"], \"source_percent\": 30, \"operation\": \"DECREASE\", \"raw_segment\": \" enemy vanguard and assaulters' attack by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Attack\"], \"source_percent\": 35, \"operation\": \"DECREASE\", \"raw_segment\": \", and enemy supporters' attack by 35%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemy vanguard and assaulters' attack by 30%, and enemy supporters' attack by 35%.\", \"roles\": [\"Vanguard\", \"Assaulter\", \"Supporter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-01\"]}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 7, \"raw_English\": \"Decreases all enemies' punch rate by 45%.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"punch rate\", \"canonical_concept\": \"Punch Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:punch_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Decreases all enemies' punch rate by 45%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [45.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Punch Rate\"], \"source_percent\": 45, \"operation\": \"DECREASE\", \"raw_segment\": \" all enemies' punch rate by 45%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Decreases all enemies' punch rate by 45%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 8, \"raw_English\": \"After being attacked, ally assaulters enter (15%) pyroblast state for 2 rounds.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"pyroblast\", \"source_span\": [50, 59], \"canonical_concept\": \"Pyroblast State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:pyroblast\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"After being attacked, ally assaulters enter (15%) pyroblast state for 2 rounds.\", \"roles\": [\"Assaulter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [15.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"AFTER_SOURCE_IS_ATTACKED\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Pyroblast State\", \"application_identity\": \"status:pyroblast\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"After being attacked, ally assaulters enter (15%) pyroblast state for 2 rounds.\", \"roles\": [\"Assaulter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"duration_rounds\": 2, \"source_configured_parameter_percent\": 15, \"parameter_not_probability\": true, \"configured_magnitude_percent\": 15, \"evidence\": \"SOURCE_EXPLICIT parameter; Guide configurable-state/reapplication knowledge\", \"independent_of_buff_dispel_result\": true}], \"domain_gaps\": [], \"reconciliation_provenance\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2025 RECONCILIATION\", \"date\": \"2026-10-03\", \"message_id\": null, \"message_id_note\": \"No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.\", \"evidence_file\": \"batches/2025/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.\", \"application_changes_authorized\": false}, \"paired_effect_relation\": \"INDEPENDENT_EFFECTS\", \"related_source_lines\": [8, 9], \"probability_policy\": \"NO_CHANCE_PARAMETER_ADDED\"}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 9, \"raw_English\": \"30% chance to dispel 2 random enemies' buffs.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"30% chance to dispel 2 random enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"AFTER_SOURCE_IS_ATTACKED\", \"probabilities\": [{\"base_chance_percent\": 30.0, \"chance_scope\": \"SHARED_ACTIVATION\", \"origin\": \"SOURCE_EXPLICIT\", \"action\": \"DISPEL_BUFFS\", \"target_selector\": \"TWO_RANDOM_ENEMIES\", \"scope_evidence\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2025 RECONCILIATION\", \"date\": \"2026-10-03\", \"message_id\": null, \"message_id_note\": \"No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.\", \"evidence_file\": \"batches/2025/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.\", \"application_changes_authorized\": false}, \"selection_timing\": \"AFTER_SUCCESSFUL_ROLL\"}], \"normalized_mechanics\": [{\"kind\": \"DISPEL_BUFFS\", \"targets\": {\"raw_wording\": \"30% chance to dispel 2 random enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"chance_scope\": \"SHARED_ACTIVATION\", \"not_Expel_CC\": true, \"base_chance_percent\": 30, \"target_selector\": \"TWO_RANDOM_ENEMIES\", \"provenance\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2025 RECONCILIATION\", \"date\": \"2026-10-03\", \"message_id\": null, \"message_id_note\": \"No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.\", \"evidence_file\": \"batches/2025/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.\", \"application_changes_authorized\": false}, \"selection_timing\": \"AFTER_SUCCESSFUL_ROLL\", \"sequence\": [\"ROLL_ONCE\", \"IF_SUCCESS_SELECT_TWO_RANDOM_ENEMIES\", \"DISPEL_BOTH\"], \"random_pair_has_per_target_roll\": false, \"independent_of\": \"PRECEDING_PYROBLAST_APPLICATION\"}], \"domain_gaps\": [\"DG-33\"], \"resolved_review_items\": [\"R2025-01\", \"R2025-04\"], \"reconciliation_provenance\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2025 RECONCILIATION\", \"date\": \"2026-10-03\", \"message_id\": null, \"message_id_note\": \"No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.\", \"evidence_file\": \"batches/2025/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.\", \"application_changes_authorized\": false}, \"paired_effect_relation\": \"INDEPENDENT_EFFECTS\", \"related_source_lines\": [8, 9], \"source_trigger_label\": \"OMITTED_IN_THIS_BULLET\", \"trigger_normalized_name\": \"AFTER_BEING_ATTACKED\", \"trigger_origin\": \"USER_CONFIRMED_CONTINUATION_OF_SOURCE_LINE_8\"}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 10, \"raw_English\": \"Immune to fury reduction, charm, death seed, weakened state, and poisonous wind.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"weakened state\", \"source_span\": [45, 59], \"canonical_concept\": \"Weakened State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:weakened_state\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"poisonous wind\", \"source_span\": [65, 79], \"canonical_concept\": \"Poisonous Wind\", \"category\": \"STATUS\", \"current_application_identity\": \"status:poisonous_wind\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}, {\"raw_term\": \"death seed\", \"source_span\": [33, 43], \"canonical_concept\": \"Death Seed\", \"category\": \"STATUS\", \"current_application_identity\": \"status:death_seed\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"charm\", \"source_span\": [26, 31], \"canonical_concept\": \"Charm\", \"category\": \"STATUS\", \"current_application_identity\": null, \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}], \"targets\": {\"raw_wording\": \"Immune to fury reduction, charm, death seed, weakened state, and poisonous wind.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SOURCE_UNSPECIFIED\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"IMMUNITY_OR_RESISTANCE\", \"percentage_resistances\": [], \"absolute_status_immunities\": [\"Weakened State\", \"Poisonous Wind\", \"Death Seed\", \"Charm\"], \"attacker_bypass_states\": [], \"absolute_mechanic_immunities\": [\"FURY_REDUCTION\"], \"bypass_note\": \"Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.\", \"do_not_convert_percent_resistance_to_absolute_state\": true, \"explicit_resistance_parameters\": []}], \"domain_gaps\": [\"DG-05\"]}]"
+  },
+  "skills": [
+    {
+      "name": "Ice Dragon Tornado",
+      "original_text": {
+        "text": "Ice Dragon Tornado\nAttacks all enemies with 300% growth rate.\n90% rate to make all enemies enter curse fixation for 2 rounds.\n1 random ally enters superarmor state for 2 rounds.\n(30%) Armor break 2 random enemies for 2 rounds.\nDecreases all enemies' final damage by 30% for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944"
+      },
+      "effects": [
+        {
+          "id": "effect:cc:85080601285ac76213d0:curse_fixation:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:curse_fixation",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to make all enemies enter curse fixation for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "SPECIAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1450502498853851228.json",
+                "locator": "skill=skill:ninja_source_1450502498853851228:1;text_offset=62",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1450502498853851228.json",
+                "locator": "/structured_extraction/15",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "content/ninja_source_1450502498853851228.json",
+                "locator": "skill=skill:ninja_source_1450502498853851228:1;documented_mechanics_json/1",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        }
+      ],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "documented_mechanics_json": "[{\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 21, \"raw_English\": \"Attacks all enemies with 300% growth rate.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Ice Dragon Tornado\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Attacks all enemies with 300% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [300.0], \"growth_coefficients\": [300.0]}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_DAMAGE\", \"coefficient_percent\": 300.0, \"basis\": \"PRIMARY_ATTACK\", \"targets\": {\"raw_wording\": \"Attacks all enemies with 300% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"coefficient_not_stat\": \"Skill Growth Rate\", \"target_selector\": \"ALL_ENEMIES\"}], \"domain_gaps\": []}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 22, \"raw_English\": \"90% rate to make all enemies enter curse fixation for 2 rounds.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Ice Dragon Tornado\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"curse fixation\", \"source_span\": [35, 49], \"canonical_concept\": \"Curse Fixation\", \"category\": \"STATUS\", \"current_application_identity\": \"status:curse_fixation\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}], \"targets\": {\"raw_wording\": \"90% rate to make all enemies enter curse fixation for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [90.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Curse Fixation\", \"application_identity\": \"status:curse_fixation\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"90% rate to make all enemies enter curse fixation for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2, \"base_application_chance_percent\": 90, \"roll_scope\": \"PER_TARGET_PER_STATUS_INDEPENDENT\", \"chance_before_Control_Rate_CC_Resistance\": true, \"eligible_selection\": \"SOURCE_ENEMIES\"}], \"domain_gaps\": []}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 23, \"raw_English\": \"1 random ally enters superarmor state for 2 rounds.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Ice Dragon Tornado\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"superarmor\", \"source_span\": [21, 31], \"canonical_concept\": \"Superarmor State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:superarmor\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"1 random ally enters superarmor state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ALLY\", \"raw\": \"1 random ally\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Superarmor State\", \"application_identity\": \"status:superarmor\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"1 random ally enters superarmor state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ALLY\", \"raw\": \"1 random ally\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 24, \"raw_English\": \"(30%) Armor break 2 random enemies for 2 rounds.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Ice Dragon Tornado\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"Armor break\", \"source_span\": [6, 17], \"canonical_concept\": \"Armor Break\", \"category\": \"STATUS\", \"current_application_identity\": \"status:armor_break\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"(30%) Armor break 2 random enemies for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [30.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Armor Break\", \"application_identity\": \"status:armor_break\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"(30%) Armor break 2 random enemies for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2, \"source_configured_parameter_percent\": 30, \"parameter_not_probability\": true, \"configured_magnitude_percent\": 30, \"evidence\": \"SOURCE_EXPLICIT parameter; Guide configurable-state/reapplication knowledge\"}], \"domain_gaps\": []}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 25, \"raw_English\": \"Decreases all enemies' final damage by 30% for 2 rounds.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Ice Dragon Tornado\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"final damage\", \"canonical_concept\": \"Final Damage\", \"category\": \"STAT\", \"current_application_identity\": \"stat:final_damage\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Decreases all enemies' final damage by 30% for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [30.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Final Damage\"], \"source_percent\": 30, \"operation\": \"DECREASE\", \"raw_segment\": \" all enemies' final damage by 30%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Decreases all enemies' final damage by 30% for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 26, \"raw_English\": \"Dispels all allies' debuffs.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Ice Dragon Tornado\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Dispels all allies' debuffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"CLEANSE_DEBUFFS\", \"targets\": {\"raw_wording\": \"Dispels all allies' debuffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"chance_scope\": \"DETERMINISTIC\", \"not_Expel_CC\": true}], \"domain_gaps\": []}, {\"ninja\": \"Xmas Temari\", \"release_year\": 2025, \"release_month\": 12, \"role\": \"Supporter\", \"line\": 27, \"raw_English\": \"Restores 68 self fury, 30 for allies.\", \"message_id\": \"1451269954933493944\", \"message_link\": \"https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944\", \"raw_English_file\": \"Supporter\\\\Xmas Temari\\\\sources\\\\1451269954933493944-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Ice Dragon Tornado\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Restores 68 self fury, 30 for allies.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF_AND_ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"FURY_RESTORATION\", \"raw_targets_and_amounts\": \"Restores 68 self fury, 30 for allies.\", \"amounts\": [68, 30], \"avoid_double_counting_self\": \"Separate self and allies portions retained; no new reset/consumption rule.\"}], \"domain_gaps\": []}]",
+      "id": "skill:ninja_source_1450502498853851228:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1:",
+      "original_text": {
+        "text": "Talent Awakening 1:\nWhen attacked, if self hp is higher than the attacker's, increases all allies' avoid injury by 30%.\nIf self hp is lower than the attacker's, increases self avoid injury by 30%.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1450502498853851228/1451269954933493944"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1450502498853851228:aw1",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "gender": "FEMALE",
+  "biography": "Temari is imperturbable in fighting, looks fierce, but she is a mature and sensible girl actually. And she always be blandness to Gaara.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1450502498853851228"
+  },
+  "release_year": 2025,
+  "release_month": 12,
+  "rating": "SSR"
+}

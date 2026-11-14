@@ -1,0 +1,28 @@
+{
+  "status": "INSTALLED",
+  "date": "2026-11-13",
+  "pack_version": "2026.11.13-november-additions",
+  "counts": {
+    "accessory_set_definition": 51,
+    "equipment_set_definition": 57,
+    "ninja_definition": 83
+  },
+  "catalogue_revision": 11,
+  "added_ids": [
+    "ninja:source_1560725954488172585",
+    "ninja:source_1570387175424528445",
+    "equipment_set:legendary",
+    "equipment_set:warlord",
+    "accessory_set:legendary",
+    "accessory_set:warlord"
+  ],
+  "primary_media_registered": 38,
+  "prior_definitions_unchanged": 185,
+  "user_data_unchanged": true,
+  "automatic_backup": true,
+  "repeat_is_byte_identical_noop": true,
+  "real_desktop_checks": 11,
+  "source_preparation": "../2026-11-13-preparation",
+  "local_installation_report": "target/november-2026-validation/live-install-report.json",
+  "installation_report_sha256": "5a256c0aa68259e8d1d8b52e9259e9fa9115a8f3b43c4e8224bc67a3320d8121"
+}

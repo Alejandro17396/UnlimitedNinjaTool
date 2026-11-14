@@ -1,0 +1,712 @@
+{
+  "intake_format": "review-preparation/1.0",
+  "capture_date": "2026-11-13",
+  "capture_timezone": "Europe/Madrid",
+  "language": "en",
+  "intake_only": true,
+  "application_imported": false,
+  "review_status": "CLARIFICATIONS_RECORDED",
+  "clarification_file": "user-clarifications.json",
+  "category": "ACCESSORY",
+  "name": "Warlord",
+  "user_requested_name": "Warlords",
+  "available_stages": [
+    "BASE",
+    "R1",
+    "R2"
+  ],
+  "missing_stages": [],
+  "future_stages_excluded": [
+    "R3"
+  ],
+  "stage_evidence": "BASE from user-supplied in-game redeem list/tooltips and user stage identification; R1/R2 remain the separately labelled historical Discord snapshots.",
+  "pieces": [
+    {
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stat_id": "stat:force",
+      "values_by_stage": {
+        "BASE": 52000,
+        "R1": 60000,
+        "R2": 65000
+      },
+      "assets": {
+        "BASE": "accessories/warlord/assets/pieces/BASE/Headband.png",
+        "R1": "accessories/warlord/assets/pieces/R1/Headband.png",
+        "R2": "accessories/warlord/assets/pieces/R2/Headband.png"
+      },
+      "source_piece_name": "Warlord Headband",
+      "required_level": 106,
+      "base_value_authority": "DIRECT_TOOLTIP",
+      "base_value_source_frame": "user-evidence/frames/frame-025.png"
+    },
+    {
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stat_id": "stat:force",
+      "values_by_stage": {
+        "BASE": 52000,
+        "R1": 60000,
+        "R2": 65000
+      },
+      "assets": {
+        "BASE": "accessories/warlord/assets/pieces/BASE/Necklace.png",
+        "R1": "accessories/warlord/assets/pieces/R1/Necklace.png",
+        "R2": "accessories/warlord/assets/pieces/R2/Necklace.png"
+      },
+      "source_piece_name": "Warlord Necklace",
+      "required_level": 106,
+      "base_value_authority": "USER_CONFIRMED_IDENTICAL_PAIR_VALUE",
+      "base_value_source_frame": "user-evidence/frames/frame-025.png"
+    },
+    {
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stat_id": "stat:chakra",
+      "values_by_stage": {
+        "BASE": 52000,
+        "R1": 60000,
+        "R2": 65000
+      },
+      "assets": {
+        "BASE": "accessories/warlord/assets/pieces/BASE/Pendant.png",
+        "R1": "accessories/warlord/assets/pieces/R1/Pendant.png",
+        "R2": "accessories/warlord/assets/pieces/R2/Pendant.png"
+      },
+      "source_piece_name": "Warlord Pendant",
+      "required_level": 106,
+      "base_value_authority": "DIRECT_TOOLTIP",
+      "base_value_source_frame": "user-evidence/frames/frame-033.png"
+    },
+    {
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stat_id": "stat:chakra",
+      "values_by_stage": {
+        "BASE": 52000,
+        "R1": 60000,
+        "R2": 65000
+      },
+      "assets": {
+        "BASE": "accessories/warlord/assets/pieces/BASE/Amulet.png",
+        "R1": "accessories/warlord/assets/pieces/R1/Amulet.png",
+        "R2": "accessories/warlord/assets/pieces/R2/Amulet.png"
+      },
+      "source_piece_name": "Warlord Amulet",
+      "required_level": 106,
+      "base_value_authority": "USER_CONFIRMED_IDENTICAL_PAIR_VALUE",
+      "base_value_source_frame": "user-evidence/frames/frame-033.png"
+    },
+    {
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stat_id": "stat:agility",
+      "values_by_stage": {
+        "BASE": 54000,
+        "R1": 60000,
+        "R2": 65000
+      },
+      "assets": {
+        "BASE": "accessories/warlord/assets/pieces/BASE/Bangle.png",
+        "R1": "accessories/warlord/assets/pieces/R1/Bangle.png",
+        "R2": "accessories/warlord/assets/pieces/R2/Bangle.png"
+      },
+      "source_piece_name": "Warlord Bangle",
+      "required_level": 106,
+      "base_value_authority": "DIRECT_TOOLTIP",
+      "base_value_source_frame": "user-evidence/frames/frame-041.png"
+    },
+    {
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stat_id": "stat:agility",
+      "values_by_stage": {
+        "BASE": 54000,
+        "R1": 60000,
+        "R2": 65000
+      },
+      "assets": {
+        "BASE": "accessories/warlord/assets/pieces/BASE/Bracelet.png",
+        "R1": "accessories/warlord/assets/pieces/R1/Bracelet.png",
+        "R2": "accessories/warlord/assets/pieces/R2/Bracelet.png"
+      },
+      "source_piece_name": "Warlord Bracelet",
+      "required_level": 106,
+      "base_value_authority": "USER_CONFIRMED_IDENTICAL_PAIR_VALUE",
+      "base_value_source_frame": "user-evidence/frames/frame-041.png"
+    },
+    {
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stat_id": "stat:power",
+      "values_by_stage": {
+        "BASE": 530000,
+        "R1": 600000,
+        "R2": 650000
+      },
+      "assets": {
+        "BASE": "accessories/warlord/assets/pieces/BASE/Gloves.png",
+        "R1": "accessories/warlord/assets/pieces/R1/Gloves.png",
+        "R2": "accessories/warlord/assets/pieces/R2/Gloves.png"
+      },
+      "source_piece_name": "Warlord Gloves",
+      "required_level": 106,
+      "base_value_authority": "DIRECT_TOOLTIP",
+      "base_value_source_frame": "user-evidence/frames/frame-048.png"
+    },
+    {
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stat_id": "stat:power",
+      "values_by_stage": {
+        "BASE": 530000,
+        "R1": 600000,
+        "R2": 650000
+      },
+      "assets": {
+        "BASE": "accessories/warlord/assets/pieces/BASE/Ring.png",
+        "R1": "accessories/warlord/assets/pieces/R1/Ring.png",
+        "R2": "accessories/warlord/assets/pieces/R2/Ring.png"
+      },
+      "source_piece_name": "Warlord Ring",
+      "required_level": 106,
+      "base_value_authority": "USER_CONFIRMED_IDENTICAL_PAIR_VALUE",
+      "base_value_source_frame": "user-evidence/frames/frame-048.png"
+    }
+  ],
+  "bonuses_by_stage": {
+    "BASE": {
+      "pair_bonuses": {
+        "FORCE": {
+          "original_text": "Force+30000\nAttack+25%\nDecrease the success rate of enemy's control skills+40%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:force",
+              "value": 30000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:attack",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "value": 40,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [],
+          "source_frame": "user-evidence/frames/frame-025.png",
+          "source_pair_name": "Warlord Sniper Set"
+        },
+        "CHAKRA": {
+          "original_text": "Chakra+30000\nAttack+25%\nDamage rate+25%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:chakra",
+              "value": 30000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:attack",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [],
+          "source_frame": "user-evidence/frames/frame-033.png",
+          "source_pair_name": "Warlord Iron Will Set"
+        },
+        "AGILITY": {
+          "original_text": "Agility+30000\nAttack+25%\nAvoid injury rate+25%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:agility",
+              "value": 30000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:attack",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [],
+          "source_frame": "user-evidence/frames/frame-041.png",
+          "source_pair_name": "Warlord Upset Set"
+        },
+        "POWER": {
+          "original_text": "Power+80000\nHP+30%\nIncrease The Success rate of control skills+30%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:power",
+              "value": 80000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:hp",
+              "value": 30,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "value": 30,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [],
+          "source_frame": "user-evidence/frames/frame-048.png",
+          "source_pair_name": "Warlord Focus Set"
+        }
+      },
+      "full_set_bonus": {
+        "original_text": "Weaken enemy's ATK+30%\nWeaken enemy's DEF+30%\nAvoid injury rate+25%\nDamage rate+25%\nDecrease the success rate of enemy's control skills+30%",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:weaken_enemy_attack",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:ignore_defense",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:avoid_injury",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:damage_rate",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:control_resistance",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": []
+      },
+      "aggregation_note": "One 8-piece bonus repeated on all tooltips; apply once, together with the four active pair bonuses. CC Resistance: Force pair 40 + full set 30 = 70."
+    },
+    "R1": {
+      "pair_bonuses": {
+        "FORCE": {
+          "original_text": "Force +40000; Attack +25%; CC resistance 40%; Avoid-Injury Rate +5%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:force",
+              "value": 40000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:attack",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "value": 40,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "value": 5,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": []
+        },
+        "CHAKRA": {
+          "original_text": "Chakra +40000; Attack +25%; Damage Rate +30%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:chakra",
+              "value": 40000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:attack",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "value": 30,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": []
+        },
+        "AGILITY": {
+          "original_text": "Agility +40000; Attack +25%; Avoid-Injury Rate +25%; Control skill success rate +10%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:agility",
+              "value": 40000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:attack",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "value": 10,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": []
+        },
+        "POWER": {
+          "original_text": "Power +90000; HP +30%; Control skill success rate +30%; Damage taken reduction +5%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:power",
+              "value": 90000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:hp",
+              "value": 30,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "value": 30,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:final_damage_reduction",
+              "value": 5,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": []
+        }
+      },
+      "full_set_bonus": {
+        "original_text": "Weaken enemy ATK +30%; Weaken enemy DEF +30%; Avoid-Injury Rate +25%; Damage Rate +25%; CC resistance +30%; Bonus damage after ATK +5%; HP +5%",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:weaken_enemy_attack",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:ignore_defense",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:avoid_injury",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:damage_rate",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:final_damage",
+            "value": 5,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:hp",
+            "value": 5,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:control_resistance",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": []
+      },
+      "aggregation_confirmation": {
+        "authority": "USER_CONFIRMED",
+        "clarification_id": "WA-01",
+        "force_pair_cc_resistance": 40,
+        "full_set_cc_resistance": 30,
+        "complete_set_cc_resistance": 70,
+        "note": "The repeated 8-effect text is one complete-set bonus. Add it once to active pair bonuses; do not attach +40 CC Resistance to the Power pair."
+      }
+    },
+    "R2": {
+      "pair_bonuses": {
+        "FORCE": {
+          "original_text": "Force +55000; Attack +25%; CC resistance 40%; Avoid-Injury Rate +5%; Bonus damage after ATK +5%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:force",
+              "value": 55000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:attack",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "value": 40,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "value": 5,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:final_damage",
+              "value": 5,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": []
+        },
+        "CHAKRA": {
+          "original_text": "Chakra +55000; Attack +25%; Damage Rate +30%; Damage taken reduction +5%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:chakra",
+              "value": 55000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:attack",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "value": 30,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:final_damage_reduction",
+              "value": 5,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": []
+        },
+        "AGILITY": {
+          "original_text": "Agility +55000; Attack +15%; Avoid-Injury Rate +30%; Bonus damage after ATK +5%; Control skill success rate +25%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:agility",
+              "value": 55000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:attack",
+              "value": 15,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "value": 30,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:final_damage",
+              "value": 5,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": []
+        },
+        "POWER": {
+          "original_text": "Power +105000; HP +30%; Control skill success rate +30%; Damage taken reduction +5%; Damage rate +5%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:power",
+              "value": 105000,
+              "target": "SELF",
+              "operation": "ADD_FLAT"
+            },
+            {
+              "stat_id": "stat:hp",
+              "value": 30,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "value": 30,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:final_damage_reduction",
+              "value": 5,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "value": 5,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": []
+        }
+      },
+      "full_set_bonus": {
+        "original_text": "Weaken enemy ATK +30%; Weaken enemy DEF +30%; Avoid-Injury Rate +30%; Damage Rate +25%; CC resistance +30%; Bonus damage after ATK +5%; HP +10%; Attack +10%",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:weaken_enemy_attack",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:ignore_defense",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:avoid_injury",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:damage_rate",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:final_damage",
+            "value": 5,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:hp",
+            "value": 10,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:attack",
+            "value": 10,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:control_resistance",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": []
+      },
+      "aggregation_confirmation": {
+        "authority": "USER_CONFIRMED",
+        "clarification_id": "WA-01",
+        "force_pair_cc_resistance": 40,
+        "full_set_cc_resistance": 30,
+        "complete_set_cc_resistance": 70,
+        "note": "The repeated 8-effect text is one complete-set bonus. Add it once to active pair bonuses; do not attach +40 CC Resistance to the Power pair."
+      }
+    }
+  },
+  "source_images": [
+    "accessories/warlord/sources/accessories-r1.png",
+    "accessories/warlord/sources/accessories-r2.png",
+    "user-evidence/frames/frame-025.png",
+    "user-evidence/frames/frame-033.png",
+    "user-evidence/frames/frame-041.png",
+    "user-evidence/frames/frame-048.png"
+  ],
+  "review_items": [],
+  "current_base_evidence": "user-evidence/in-game-reading.json"
+}

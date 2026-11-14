@@ -4,6 +4,13 @@ import { t, tf, type MessageKey, useUiTextState } from "./i18n";
 import { Media } from "./Media";
 import { Pager } from "./Pager";
 import { MechanicalImpact } from "./MechanicalImpact";
+import {
+  ControlFilters,
+  ControlSummary,
+  controlHelp,
+  controlText,
+} from "./ControlDiscovery";
+import type { ControlQuery, ControlReport } from "./controlTypes";
 import type { MechanicalRequest } from "./mechanicalApi";
 import type { GearKind, GearSession } from "./gearApi";
 import {
@@ -34,6 +41,7 @@ import {
 export interface DiscoverySession {
   mechanical?: MechanicalRequest;
   gear?: Partial<Record<GearKind, GearSession>>;
+  control?: ControlQuery;
   profiles: StrategicProfile[];
   /** Null until the engine's defaults are known. */
   minBand: Band | null;
@@ -149,8 +157,15 @@ function ResultCard({
   hybridBand: Band;
   onWhy: () => void;
 }) {
-  const chosen = card.profiles.filter((p) => p.selected);
-  const others = card.profiles.filter((p) => !p.selected && p.band !== "NONE");
+  const chosen = card.profiles.filter(
+    (p) => p.selected && !(card.control && p.profile === "CONTROL"),
+  );
+  const others = card.profiles.filter(
+    (p) =>
+      !p.selected &&
+      p.band !== "NONE" &&
+      !(card.control && p.profile === "CONTROL"),
+  );
   const formation = chosen.some((p) => p.peak_availability === "FORMATION");
   const conditional = chosen.some(
     (p) =>
@@ -182,6 +197,7 @@ function ResultCard({
           {t("dscWhy")}
         </button>
       </div>
+      {card.control && <ControlSummary report={card.control} />}
       <ul className="gd-card-profiles" aria-label={t("dscProfiles")}>
         {chosen.map((p) => (
           <li key={p.profile}>
@@ -196,7 +212,7 @@ function ResultCard({
         ))}
       </ul>
       <div className="gd-card-tags">
-        {card.hybrid && (
+        {card.hybrid && !card.control && (
           <span
             className="tag gd-hybrid"
             title={tf("dscHybridHelp", { band: bandLabel(hybridBand) })}
@@ -671,6 +687,7 @@ function Carrier({ carrier, open }: { carrier: CarrierView; open: boolean }) {
 
 function WhyPanel({
   explanation,
+  control,
   focus,
   inResults,
   hybridBand,
@@ -678,6 +695,7 @@ function WhyPanel({
   onOpenInLibrary,
 }: {
   explanation: Explanation;
+  control?: ControlReport;
   focus: StrategicProfile[];
   inResults: boolean;
   hybridBand: Band;
@@ -689,7 +707,9 @@ function WhyPanel({
   useEffect(() => heading.current?.focus(), [e.entity.id]);
   // Selected profiles first, then the others that have something to say.
   const ordered = [
-    ...e.profiles.filter((p) => focus.includes(p.profile)),
+    ...e.profiles.filter(
+      (p) => focus.includes(p.profile) && !(control && p.profile === "CONTROL"),
+    ),
     ...e.profiles.filter(
       (p) =>
         !focus.includes(p.profile) &&
@@ -710,11 +730,16 @@ function WhyPanel({
           <small>
             {[
               e.subtitle,
-              tf("dscViewing", {
-                stage: e.stage,
-                tier: t(key("dscTier_", e.tier)),
-                lens: t(key("dscLens_", e.lens ?? "ALL")),
-              }),
+              control
+                ? controlText(
+                    `${e.stage} · declarative Control`,
+                    `${e.stage} · Control declarativo`,
+                  )
+                : tf("dscViewing", {
+                    stage: e.stage,
+                    tier: t(key("dscTier_", e.tier)),
+                    lens: t(key("dscLens_", e.lens ?? "ALL")),
+                  }),
             ]
               .filter(Boolean)
               .join(" · ")}
@@ -730,13 +755,14 @@ function WhyPanel({
         </div>
       </header>
       {!inResults && <p className="notice">{t("dscNotInResults")}</p>}
-      {e.mechanical_impact && (
+      {control && <ControlSummary report={control} details />}
+      {e.mechanical_impact && !focus.includes("CONTROL") && (
         <MechanicalImpact
           key={`${e.entity.id}:${e.stage}:${e.tier}`}
           evidence={e.mechanical_impact}
         />
       )}
-      {e.hybrid && (
+      {e.hybrid && !control && (
         <p>
           <span
             className="tag gd-hybrid"
@@ -840,6 +866,15 @@ export function GuidedDiscovery({
   }, [update, attempt]);
 
   const { profiles, minBand, tier, stage, lens, kind, role } = session;
+  const control =
+    session.control ??
+    ({
+      function: "ALL",
+      order: "NAME",
+      dealer_id: null,
+      nature: null,
+    } as ControlQuery);
+  const controlSelected = profiles.includes("CONTROL") && kind === "NINJA";
   const ready = minBand !== null && tier !== null && stage !== null;
   const request = ready
     ? {
@@ -849,6 +884,7 @@ export function GuidedDiscovery({
         lens,
         stage,
         kind,
+        ...(controlSelected ? { control } : {}),
         ...(kind === "NINJA" && role !== "ALL" ? { role } : {}),
       }
     : undefined;
@@ -865,28 +901,35 @@ export function GuidedDiscovery({
     latest.current = requestKey;
     setLoading(true);
     setError("");
-    strategicApi
-      .discover(request)
-      .then((response) => {
-        if (latest.current !== requestKey) return;
-        const selected = sessionRef.current.selected;
-        const card = selected
-          ? response.results.find((c) => c.entity.id === selected.id)
-          : undefined;
-        update({
-          response,
-          answered: requestKey,
-          ...(card && selected && card.stage !== selected.stage
-            ? { selected: { id: card.entity.id, stage: card.stage } }
-            : {}),
+    const load = () =>
+      strategicApi
+        .discover(request)
+        .then((response) => {
+          if (latest.current !== requestKey) return;
+          const selected = sessionRef.current.selected;
+          const card = selected
+            ? response.results.find((c) => c.entity.id === selected.id)
+            : undefined;
+          update({
+            response,
+            answered: requestKey,
+            ...(card && selected && card.stage !== selected.stage
+              ? { selected: { id: card.entity.id, stage: card.stage } }
+              : {}),
+          });
+        })
+        .catch((e) => {
+          if (latest.current === requestKey) setError(() => errorMessage(e));
+        })
+        .finally(() => {
+          if (latest.current === requestKey) setLoading(false);
         });
-      })
-      .catch((e) => {
-        if (latest.current === requestKey) setError(() => errorMessage(e));
-      })
-      .finally(() => {
-        if (latest.current === requestKey) setLoading(false);
-      });
+    if (!controlSelected) {
+      void load();
+      return;
+    }
+    const timer = setTimeout(() => void load(), 200);
+    return () => clearTimeout(timer);
     // `request` is fully described by `requestKey`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [requestKey, attempt, update]);
@@ -942,6 +985,20 @@ export function GuidedDiscovery({
   const hybridBand = options?.hybrid_min_band ?? "HIGH";
   const profileList = profiles.map(profileLabel).join(` ${t("dscAnd")} `);
 
+  const stageControl = options && stage !== null && (
+    <Choice
+      label={t("dscStage")}
+      help={t("dscStageHelp")}
+      value={stage}
+      options={options.stages.map((s) => ({
+        value: s,
+        label: t(key("dscStage_", s)),
+        help: t(key("dscStageHelp_", s)),
+      }))}
+      onChange={(s) => change({ stage: s })}
+    />
+  );
+
   const controls = options && ready && (
     <div className="dsc-toolbar">
       <div className="dsc-toolbar-row">
@@ -957,7 +1014,9 @@ export function GuidedDiscovery({
                 type="button"
                 className="gd-chip"
                 aria-pressed={profiles.includes(p)}
-                title={t(key("dscProfileHelp_", p))}
+                title={
+                  p === "CONTROL" ? controlHelp() : t(key("dscProfileHelp_", p))
+                }
                 aria-describedby={`gd-help-${p}`}
                 onClick={() => toggle(p)}
               >
@@ -968,7 +1027,7 @@ export function GuidedDiscovery({
           </div>
           {options.profiles.map((p) => (
             <span key={p} id={`gd-help-${p}`} hidden>
-              {t(key("dscProfileHelp_", p))}
+              {p === "CONTROL" ? controlHelp() : t(key("dscProfileHelp_", p))}
             </span>
           ))}
         </fieldset>
@@ -1005,56 +1064,57 @@ export function GuidedDiscovery({
           </div>
         )}
       </div>
-      {profiles.includes("CONTROL") && (
-        <small className="gd-choice-help">{t("dscProfileHelp_CONTROL")}</small>
+      {controlSelected && (
+        <ControlFilters
+          value={control}
+          onChange={(control) => change({ control, selected: null })}
+          dealers={session.response?.control_dealers ?? []}
+        />
       )}
-      <details className="gd-refine" open>
+      {controlSelected && <div className="control-stage">{stageControl}</div>}
+      <details className="gd-refine" open={!controlSelected}>
         <summary>{t("dscRefine")}</summary>
         <div className="dsc-refine-grid">
-          <Choice
-            label={t("dscMinBand")}
-            help={t("dscMinBandHelp")}
-            value={minBand}
-            options={options.min_bands.map((b) => ({
-              value: b,
-              label: tf("dscMinBandOption", { band: bandLabel(b) }),
-              help: t("dscMinBandHelp"),
-            }))}
-            onChange={(b) => change({ minBand: b })}
-          />
-          <Choice
-            label={t("dscStage")}
-            help={t("dscStageHelp")}
-            value={stage}
-            options={options.stages.map((s) => ({
-              value: s,
-              label: t(key("dscStage_", s)),
-              help: t(key("dscStageHelp_", s)),
-            }))}
-            onChange={(s) => change({ stage: s })}
-          />
-          <Choice
-            label={t("dscTier")}
-            help={t("dscTierHelp")}
-            value={tier}
-            options={options.tiers.map((x) => ({
-              value: x,
-              label: t(key("dscTier_", x)),
-              help: t(key("dscTierHelp_", x)),
-            }))}
-            onChange={(x) => change({ tier: x })}
-          />
-          <Choice
-            label={t("dscLens")}
-            help={t("dscLensHelp")}
-            value={lens ?? "ALL"}
-            options={(["ALL", ...options.lenses] as const).map((l) => ({
-              value: l,
-              label: t(key("dscLens_", l)),
-              help: t(key("dscLensHelp_", l)),
-            }))}
-            onChange={(l) => change({ lens: l === "ALL" ? null : l })}
-          />
+          {(!controlSelected || profiles.length > 1) && (
+            <Choice
+              label={t("dscMinBand")}
+              help={t("dscMinBandHelp")}
+              value={minBand}
+              options={options.min_bands.map((b) => ({
+                value: b,
+                label: tf("dscMinBandOption", { band: bandLabel(b) }),
+                help: t("dscMinBandHelp"),
+              }))}
+              onChange={(b) => change({ minBand: b })}
+            />
+          )}
+          {!controlSelected && stageControl}
+          {(!controlSelected || profiles.length > 1) && (
+            <Choice
+              label={t("dscTier")}
+              help={t("dscTierHelp")}
+              value={tier}
+              options={options.tiers.map((x) => ({
+                value: x,
+                label: t(key("dscTier_", x)),
+                help: t(key("dscTierHelp_", x)),
+              }))}
+              onChange={(x) => change({ tier: x })}
+            />
+          )}
+          {(!controlSelected || profiles.length > 1) && (
+            <Choice
+              label={t("dscLens")}
+              help={t("dscLensHelp")}
+              value={lens ?? "ALL"}
+              options={(["ALL", ...options.lenses] as const).map((l) => ({
+                value: l,
+                label: t(key("dscLens_", l)),
+                help: t(key("dscLensHelp_", l)),
+              }))}
+              onChange={(l) => change({ lens: l === "ALL" ? null : l })}
+            />
+          )}
         </div>
         <div className="dsc-role-filter">
           {kind === "NINJA" && (
@@ -1078,13 +1138,20 @@ export function GuidedDiscovery({
   );
 
   return (
-    <div className="discovery">
+    <div className={`discovery${controlSelected ? " control-discovery" : ""}`}>
       <header className="dsc-header">
         <div>
           <span className="eyebrow">{t("dscEyebrow")}</span>
           <h1>{t("GuidedDiscovery")}</h1>
         </div>
-        <p className="muted gd-intro">{t("dscIntro")}</p>
+        <p className="muted gd-intro">
+          {controlSelected
+            ? controlText(
+                "Real CC dealers, compatible supports and opening evidence.",
+                "Aplicadores reales de CC, apoyos compatibles y evidencias de apertura.",
+              )
+            : t("dscIntro")}
+        </p>
         <button
           type="button"
           className="gd-link"
@@ -1142,13 +1209,18 @@ export function GuidedDiscovery({
               )}
               {results.length > 0 ? (
                 <p className="count" role="status">
-                  {tf("dscResultsHeadline", {
-                    count: results.length,
-                    evaluated: response.evaluated,
-                    kind: kindLabel(response.kind),
-                    profiles: profileList,
-                    band: bandLabel(response.min_band),
-                  })}
+                  {controlSelected
+                    ? controlText(
+                        `${results.length} Control results · ${response.evaluated} evaluated · ordered by the selected component`,
+                        `${results.length} resultados de Control · ${response.evaluated} evaluados · ordenados por el componente seleccionado`,
+                      )
+                    : tf("dscResultsHeadline", {
+                        count: results.length,
+                        evaluated: response.evaluated,
+                        kind: kindLabel(response.kind),
+                        profiles: profileList,
+                        band: bandLabel(response.min_band),
+                      })}
                   {loading && ` · ${t("dscLoading")}`}
                 </p>
               ) : (
@@ -1156,14 +1228,26 @@ export function GuidedDiscovery({
                   <div className="gd-empty" role="status">
                     <p>
                       <strong>
-                        {tf("dscNoResults", {
-                          kind: kindLabel(response.kind),
-                          profiles: profileList,
-                          band: bandLabel(response.min_band),
-                        })}
+                        {controlSelected
+                          ? controlText(
+                              "No Control candidates satisfy these filters.",
+                              "Ningún candidato de Control cumple estos filtros.",
+                            )
+                          : tf("dscNoResults", {
+                              kind: kindLabel(response.kind),
+                              profiles: profileList,
+                              band: bandLabel(response.min_band),
+                            })}
                       </strong>
                     </p>
-                    <p className="muted">{t("dscNoResultsHint")}</p>
+                    <p className="muted">
+                      {controlSelected
+                        ? controlText(
+                            "Try another function, application mechanism or recipient context.",
+                            "Prueba otra función, mecanismo de aplicación o contexto de destinatario.",
+                          )
+                        : t("dscNoResultsHint")}
+                    </p>
                   </div>
                 )
               )}
@@ -1221,6 +1305,12 @@ export function GuidedDiscovery({
           ) : (
             <WhyPanel
               explanation={explanation}
+              control={
+                controlSelected
+                  ? (results.find((c) => c.entity.id === selected.id)
+                      ?.control ?? explanation.control)
+                  : undefined
+              }
               focus={profiles}
               hybridBand={hybridBand}
               inResults={

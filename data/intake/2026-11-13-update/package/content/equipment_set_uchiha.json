@@ -1,0 +1,256 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:uchiha",
+  "name": "Uchiha",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:uchiha_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 51000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:uchiha_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 51000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:uchiha_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:uchiha_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:uchiha_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 51000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:uchiha_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:uchiha_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 51000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:uchiha_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 520000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Avoid-Injury Rate +30%, HP +30%",
+      "display_text": "Avoid Injury Rate +30%, HP +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_uchiha:aaf343fc4dacdeec:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Avoid-Injury Rate +30%, HP +30%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +20000, Damager Rate +40%, Reduce Final Damage Taken +30%",
+      "display_text": "Agility +20000, Damage Rate +40%, Final Damage Reduction +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_uchiha:4f934d8df3c857d1:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage_reduction",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +20000, Damager Rate +40%, Reduce Final Damage Taken +30%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +28000, Weaken enemy ATK +20%, After being attacked, 35% chance to enter S-Super Dodge for 1 round",
+      "display_text": "Agility +28000, Weaken Enemy Attack +20%, After being attacked, 35% chance to enter S-Super Dodge for 1 round",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_uchiha:dd214a3d666e5f4a:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 28000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +28000, Weaken enemy ATK +20%, After being attacked, 35% chance to enter S-Super Dodge for 1 round"
+        },
+        {
+          "id": "effect:intake:equipment_set_uchiha:29841bb6fd4da498:1",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACKED",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 1
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL",
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:s_super_dodge",
+              "duration_rounds": 1
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After being attacked, 35% chance to enter S-Super Dodge for 1 round",
+          "chance": 35,
+          "chance_scope": "PER_ACTIVATION"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"APPLY_STATUS\", \"raw_text\": \"After being attacked, 35% chance to enter S-Super Dodge for 1 round\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_ATTACKED\", \"trigger\": \"AFTER_ATTACKED\", \"target\": {\"side\": \"SELF\", \"selection\": \"ALL\", \"include_wearer\": true}, \"chance_percent\": 35, \"chance_scope\": \"PER_ACTIVATION\", \"duration_rounds\": 1, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}], \"status_id\": \"status:s_super_dodge\", \"explicit_magnitude_percent\": null, \"magnitude_percent\": null, \"removal_policy\": \"UNCLEANSABLE\", \"identity_reference\": \"Ninja K17 / Guide\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +28000, Weaken enemy ATK +20%, After being attacked, 35% chance to enter S-Super Dodge for 1 round"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

@@ -38,6 +38,134 @@ pub struct GeneralOpponentEnvelope {
     pub scenarios: Vec<OpponentClass>,
 }
 
+/// Enumerate only dimensions mentioned by the supplied selectors, under the shared proof budget.
+pub(crate) fn logical_recipients(
+    selectors: &[TargetSelector],
+) -> Result<(Vec<Actor>, Vec<String>)> {
+    let mut dimensions = vec![];
+    let mut actors = vec![Actor {
+        actor_id: "impact:logical-enemy".into(),
+        team: "impact:enemy".into(),
+        character_id: ContentId("impact:other-enemy".into()),
+        role: NinjaRole::Vanguard,
+        gender: None,
+        combat_type: None,
+        nature: Nature::None,
+        character_group_ids: vec![],
+        is_main_character: false,
+        active: true,
+        alive: true,
+    }];
+    macro_rules! expand {
+        ($needed:expr, $name:expr, $values:expr, $field:ident) => {
+            if $needed {
+                dimensions.push($name.to_string());
+                let values = $values;
+                if actors.len().saturating_mul(values.len()) > 32768 {
+                    return Err(EvaluationError(
+                        "Opponent coverage exceeds exact proof budget; no general value certified"
+                            .into(),
+                    ));
+                }
+                actors = actors
+                    .into_iter()
+                    .flat_map(|actor| {
+                        values.iter().map(move |value| {
+                            let mut a = actor.clone();
+                            a.$field = value.clone();
+                            a
+                        })
+                    })
+                    .collect();
+            }
+        };
+    }
+    expand!(
+        selectors.iter().any(|s| !s.roles.is_empty()),
+        "role: Vanguard / Assaulter / Support",
+        NinjaRole::ALL.to_vec(),
+        role
+    );
+    expand!(
+        selectors.iter().any(|s| !s.natures.is_empty()),
+        "Nature: None / Fire / Water / Earth / Wind / Thunder",
+        Nature::ALL.to_vec(),
+        nature
+    );
+    expand!(
+        selectors.iter().any(|s| !s.genders.is_empty()),
+        "gender: unspecified / Male / Female",
+        [None, Some(Gender::Male), Some(Gender::Female)],
+        gender
+    );
+    expand!(
+        selectors.iter().any(|s| !s.combat_types.is_empty()),
+        "combat type: unspecified / Taijutsu / Ninjutsu / Genjutsu",
+        [
+            None,
+            Some(CombatType::Taijutsu),
+            Some(CombatType::Ninjutsu),
+            Some(CombatType::Genjutsu)
+        ],
+        combat_type
+    );
+    expand!(
+        selectors.iter().any(|s| s.is_main_character.is_some()),
+        "main character: false / true",
+        [false, true],
+        is_main_character
+    );
+    let mut ids: Vec<_> = selectors
+        .iter()
+        .flat_map(|s| s.character_ids.clone())
+        .collect();
+    ids.sort();
+    ids.dedup();
+    if !ids.is_empty() {
+        let mut other = ContentId("impact:other-enemy".into());
+        while ids.contains(&other) {
+            other.0.push('_');
+        }
+        ids.push(other);
+        expand!(
+            true,
+            "identity: each named ID plus other",
+            ids,
+            character_id
+        );
+    }
+    let mut groups: Vec<_> = selectors
+        .iter()
+        .flat_map(|s| s.character_group_ids.clone())
+        .collect();
+    groups.sort();
+    groups.dedup();
+    if groups.len() > 15 {
+        return Err(EvaluationError(
+            "Too many independent group predicates to certify coverage".into(),
+        ));
+    }
+    if !groups.is_empty() {
+        let memberships: Vec<Vec<_>> = (0..(1usize << groups.len()))
+            .map(|mask| {
+                groups
+                    .iter()
+                    .enumerate()
+                    .filter(|(i, _)| mask & (1 << i) != 0)
+                    .map(|(_, g)| g.clone())
+                    .collect()
+            })
+            .collect();
+        expand!(
+            true,
+            "groups: all membership combinations, including none",
+            memberships,
+            character_group_ids
+        );
+    }
+    Ok((actors, dimensions))
+}
+
 impl NinjaImpactProjector {
     /// Fixed player context first; minimize over enemies second. Optimizing the player's Nature
     /// belongs outside this method. In particular max(player) min(enemy) is not min max.
@@ -51,117 +179,7 @@ impl NinjaImpactProjector {
         let baseline = self.project(request)?.contexts.remove(0);
         let source = self.source_actor();
         let selectors = self.enemy_selectors(request.tier);
-        let mut dimensions = vec![];
-        let mut actors = vec![Actor {
-            actor_id: "impact:logical-enemy".into(),
-            team: "impact:enemy".into(),
-            character_id: ContentId("impact:other-enemy".into()),
-            role: NinjaRole::Vanguard,
-            gender: None,
-            combat_type: None,
-            nature: Nature::None,
-            character_group_ids: vec![],
-            is_main_character: false,
-            active: true,
-            alive: true,
-        }];
-        macro_rules! expand {
-            ($needed:expr, $name:expr, $values:expr, $field:ident) => {
-                if $needed {
-                    dimensions.push($name.to_string());
-                    let values = $values;
-                    if actors.len().saturating_mul(values.len()) > 32768 {
-                        return Err(EvaluationError("Opponent coverage exceeds exact proof budget; no general value certified".into()));
-                    }
-                    actors = actors.into_iter().flat_map(|actor| values.iter().map(move |value| {
-                        let mut a = actor.clone(); a.$field = value.clone(); a
-                    })).collect();
-                }
-            };
-        }
-        expand!(
-            selectors.iter().any(|s| !s.roles.is_empty()),
-            "role: Vanguard / Assaulter / Support",
-            NinjaRole::ALL.to_vec(),
-            role
-        );
-        expand!(
-            selectors.iter().any(|s| !s.natures.is_empty()),
-            "Nature: None / Fire / Water / Earth / Wind / Thunder",
-            Nature::ALL.to_vec(),
-            nature
-        );
-        expand!(
-            selectors.iter().any(|s| !s.genders.is_empty()),
-            "gender: unspecified / Male / Female",
-            [None, Some(Gender::Male), Some(Gender::Female)],
-            gender
-        );
-        expand!(
-            selectors.iter().any(|s| !s.combat_types.is_empty()),
-            "combat type: unspecified / Taijutsu / Ninjutsu / Genjutsu",
-            [
-                None,
-                Some(CombatType::Taijutsu),
-                Some(CombatType::Ninjutsu),
-                Some(CombatType::Genjutsu)
-            ],
-            combat_type
-        );
-        expand!(
-            selectors.iter().any(|s| s.is_main_character.is_some()),
-            "main character: false / true",
-            [false, true],
-            is_main_character
-        );
-        let mut ids: Vec<_> = selectors
-            .iter()
-            .flat_map(|s| s.character_ids.clone())
-            .collect();
-        ids.sort();
-        ids.dedup();
-        if !ids.is_empty() {
-            let mut other = ContentId("impact:other-enemy".into());
-            while ids.contains(&other) {
-                other.0.push('_');
-            }
-            ids.push(other);
-            expand!(
-                true,
-                "identity: each named ID plus other",
-                ids,
-                character_id
-            );
-        }
-        let mut groups: Vec<_> = selectors
-            .iter()
-            .flat_map(|s| s.character_group_ids.clone())
-            .collect();
-        groups.sort();
-        groups.dedup();
-        if groups.len() > 15 {
-            return Err(EvaluationError(
-                "Too many independent group predicates to certify coverage".into(),
-            ));
-        }
-        if !groups.is_empty() {
-            let memberships: Vec<Vec<_>> = (0..(1usize << groups.len()))
-                .map(|mask| {
-                    groups
-                        .iter()
-                        .enumerate()
-                        .filter(|(i, _)| mask & (1 << i) != 0)
-                        .map(|(_, g)| g.clone())
-                        .collect()
-                })
-                .collect();
-            expand!(
-                true,
-                "groups: all membership combinations, including none",
-                memberships,
-                character_group_ids
-            );
-        }
+        let (actors, dimensions) = logical_recipients(&selectors)?;
         let logical_contexts = actors.len();
         let mut classes: BTreeMap<Vec<bool>, (Actor, usize)> = BTreeMap::new();
         for actor in actors {

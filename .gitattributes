@@ -1,6 +1,10 @@
 # Migration history compares the embedded SQL text across checkouts/platforms.
 *.sql text eol=lf
 
+# The November package manifest verifies the exact Windows-generated JSON bytes.
+data/intake/2026-11-13-update/package/*.json text eol=crlf
+data/intake/2026-11-13-update/package/content/*.json text eol=crlf
+
 # Frozen diagnostic evidence: preserve exact bytes and recorded SHA-256 across platforms.
 docs/reports/2026-10-06-auditoria-discovery-adicional.md -text whitespace=cr-at-eol,-blank-at-eof
 docs/reports/2026-10-06-auditoria-discovery-adicional.json -text

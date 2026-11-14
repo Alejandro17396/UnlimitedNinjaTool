@@ -901,28 +901,271 @@ test(
   },
 );
 
+async function startWithComparisonCatalogue(
+  name,
+  packageDirectory = join(root, "data/intake/package"),
+) {
+  const data = join(suite, name);
+  await mkdir(data, { recursive: true });
+  const importer = spawn(
+    join(root, "target/debug/persistence.exe"),
+    [
+      "apply-package",
+      join(data, "catalogue.sqlite"),
+      "catalogue.json",
+      packageDirectory,
+    ],
+    { cwd: root, stdio: ["ignore", "pipe", "pipe"] },
+  );
+  let output = "";
+  importer.stdout.on("data", (b) => (output += b));
+  importer.stderr.on("data", (b) => (output += b));
+  const [code] = await once(importer, "exit");
+  assert.equal(code, 0, output);
+  return { data, app: await start(data, name) };
+}
+
+test(
+  "real desktop: focus and customize a ninja comparison",
+  { timeout: 180_000 },
+  async () => {
+    const { app } = await startWithComparisonCatalogue(
+      "comparison-focus",
+      process.env.UNLIMITED_NINJA_SMOKE_COMPARISON_PACKAGE,
+    );
+    try {
+      const { page } = app;
+      await page.setViewportSize({ width: 1440, height: 950 });
+      const ninjas = await page.evaluate(() =>
+        window.__TAURI_INTERNALS__.invoke("list_ninjas"),
+      );
+      const second = ninjas.some((n) => n.name === "Sesshomaru")
+        ? "Sesshomaru"
+        : "Awakened Mitsuki";
+      await page.getByRole("button", { name: "Compare", exact: true }).click();
+      for (const [side, name] of [
+        ["Left", "Naruto (6-tails mode)"],
+        ["Right", second],
+      ]) {
+        await page
+          .getByRole("button", { name: `Choose an item ${side}` })
+          .click();
+        const picker = page.getByRole("dialog");
+        await picker
+          .getByRole("combobox", { name: "Item", exact: true })
+          .fill(name);
+        await picker.getByRole("option", { name, exact: true }).click();
+        await picker
+          .getByRole("button", { name: "Capture selections" })
+          .click();
+      }
+      const board = page.locator(".cmp-passives");
+      const button = (name) => board.getByRole("button", { name, exact: true });
+      const focus = board.getByRole("combobox", { name: "Focus" });
+      await focus.selectOption("offense");
+      await expect(
+        board.getByRole("columnheader", { name: second, exact: true }),
+      ).toBeVisible();
+      const eyes = board.getByRole("button", { name: /^Hide / });
+      const eyeName = await eyes.first().getAttribute("aria-label");
+      const count = await button(eyeName).count();
+      await eyes.first().click();
+      await expect(button("Show hidden rows (1)")).toBeVisible();
+      await expect(eyes.first()).toBeFocused();
+      await page.getByRole("button", { name: "Swap", exact: true }).click();
+      await expect(board.getByRole("columnheader").nth(1)).toHaveText(second);
+      await expect(focus).toHaveValue("offense");
+      await expect(button("Show hidden rows (1)")).toBeVisible();
+      await expect(button(eyeName)).toHaveCount(count - 1);
+      await button("Show hidden rows (1)").click();
+      await expect(button(eyeName)).toHaveCount(count);
+      await button("Accumulated").click();
+      await expect(focus).toHaveValue("offense");
+      const policy = board.getByRole("combobox", { name: "Conditions" });
+      await policy.selectOption({ label: "With requirements met" });
+      await eyes.first().click();
+      await policy.selectOption({ label: "As configured" });
+      await expect(button("Show hidden rows (1)")).toHaveCount(0);
+      await board.getByRole("checkbox", { name: "Only differences" }).check();
+      await eyes.last().click();
+      await board.getByRole("table").scrollIntoViewIfNeeded();
+      await board.screenshot({ path: join(suite, "comparison-offense.png") });
+      await page.setViewportSize({ width: 780, height: 680 });
+      await board.scrollIntoViewIfNeeded();
+      const controls = board.locator(".cmp-table-filters");
+      const fits = await controls.evaluate(
+        (el) =>
+          el.scrollWidth <= el.clientWidth + 1 &&
+          el.getBoundingClientRect().right <= innerWidth + 1,
+      );
+      assert.ok(
+        fits,
+        "recipient and theme controls fit in the narrow viewport",
+      );
+      await board.screenshot({
+        path: join(suite, "comparison-offense-narrow.png"),
+      });
+      const help = board.getByRole("button", {
+        name: "Help with comparison modes and conditions",
+      });
+      await help.focus();
+      await page.keyboard.press("Enter");
+      await expect(
+        page.getByRole("region", {
+          name: "Help with comparison modes and conditions",
+        }),
+      ).toContainText("Bonuses must work together");
+      await page.keyboard.press("Escape");
+      await expect(help).toBeFocused();
+      await button("Reset filters").click();
+      await expect(focus).toHaveValue("all");
+      await button("Combat impact").click();
+      await focus.selectOption("defense");
+      await expect(board.getByRole("rowheader").first()).toContainText(
+        /protection/i,
+      );
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
+  "real desktop: nominal comparison of AW1 Mitsuki and Susano",
+  { timeout: 180_000 },
+  async () => {
+    const { app } = await startWithComparisonCatalogue("comparison-nominal");
+    try {
+      const { page } = app;
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await page.getByRole("button", { name: "Compare", exact: true }).click();
+      for (const [side, name] of [
+        ["Left", "Awakened Mitsuki"],
+        ["Right", "Susano Itachi&Sasuke"],
+      ]) {
+        await page
+          .getByRole("button", { name: `Choose an item ${side}` })
+          .click();
+        const dialog = page.getByRole("dialog");
+        await dialog
+          .getByRole("combobox", { name: "Item", exact: true })
+          .fill(name);
+        await dialog.getByRole("option", { name, exact: true }).click();
+        await dialog
+          .getByRole("combobox", { name: "Variant / awakening" })
+          .selectOption("AW1");
+        await dialog
+          .getByRole("button", { name: "Capture selections" })
+          .click();
+      }
+      const board = page.locator(".cmp-passives");
+      const button = (name) => board.getByRole("button", { name, exact: true });
+      await expect(button("Individual")).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await expect(button("All")).toHaveAttribute("aria-pressed", "true");
+      await button("Accumulated").click();
+      const statRow = (name, audience) =>
+        board.getByRole("row").filter({
+          has: page
+            .getByRole("rowheader")
+            .filter({ hasText: name })
+            .filter({ hasText: audience }),
+        });
+      const teamAttack = statRow(/^AttackAll allies/, /including self/);
+      await expect(teamAttack).toHaveCount(1);
+      await expect(teamAttack).toContainText("25%");
+      await expect(teamAttack).toContainText("30%");
+      const otherAir = statRow(/^Avoid Injury Rate/, /Other allies/);
+      await expect(otherAir).toHaveCount(1);
+      await expect(otherAir).toContainText("40%");
+      await otherAir
+        .getByRole("button", { name: /Sources & breakdown/ })
+        .click();
+      let cases = page.getByRole("dialog");
+      await expect(
+        cases.getByRole("button", { name: /Except.*0%.*0%.*Tie/ }),
+      ).toBeVisible();
+      await page.keyboard.press("Escape");
+      await button("Combat impact").click();
+      const allies = statRow(/^DR\/AIR protection/, /Other allies/);
+      await expect(allies).toHaveCount(1);
+      await expect(allies).toContainText("0 or 40 nominal pts");
+      await expect(allies).toContainText(
+        "Awakened Mitsuki contributes more in every case",
+      );
+      await expect(
+        statRow(/^Final damage protection/, /All allies/),
+      ).toContainText("35 nominal pts");
+      await allies.getByRole("button", { name: /Sources & breakdown/ }).click();
+      cases = page.getByRole("dialog");
+      await expect(
+        cases.getByRole("button", { name: /Except.*Mitsuki \+50/ }),
+      ).toBeVisible();
+      await cases.getByRole("button", { name: /Water.*Mitsuki \+10/ }).click();
+      await expect(cases).toContainText("Damage Rate");
+      await page.keyboard.press("Escape");
+      await page.screenshot({
+        path: join(suite, "nominal-all-recipients.png"),
+      });
+      for (let swap = 0; swap < 2; swap++) {
+        await page.getByRole("button", { name: "Swap", exact: true }).click();
+        await expect(board.getByRole("columnheader").nth(1)).toHaveText(
+          swap ? "Awakened Mitsuki" : "Susano Itachi&Sasuke",
+        );
+        await button("Combat impact").click();
+        const amounts = allies.getByRole("cell");
+        await expect(amounts.nth(swap)).toHaveText("0 or 40 nominal pts");
+        await expect(amounts.nth(1 - swap)).toHaveText("50 nominal pts");
+        await expect(allies).toContainText(
+          "Awakened Mitsuki contributes more in every case",
+        );
+      }
+      await button("Accumulated").click();
+      await button("Self").click();
+      await board
+        .getByRole("combobox", { name: "Conditions" })
+        .selectOption("potential");
+      const air = board
+        .getByRole("row")
+        .filter({ hasText: "Avoid Injury Rate" });
+      await expect(air).toContainText("75%");
+      await expect(air).toContainText("115%");
+      await button("Combat impact").click();
+      const protection = board
+        .getByRole("row")
+        .filter({ hasText: "DR/AIR protection" });
+      await expect(protection).toHaveCount(1);
+      await expect(protection).toContainText("125 nominal pts");
+      await expect(protection).toContainText("115 nominal pts");
+      const open = protection.getByRole("button", {
+        name: /Sources & breakdown/,
+      });
+      await open.click();
+      const panel = page.getByRole("dialog");
+      await expect(panel).toContainText("50 nominal pts");
+      await expect(panel).toContainText("40 nominal pts");
+      await expect(panel).toContainText("Damage Rate");
+      const bounds = await panel.boundingBox();
+      assert.ok(bounds && bounds.x > 0 && bounds.x + bounds.width >= 1438);
+      await page.keyboard.press("Escape");
+      await expect(open).toBeFocused();
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
 test(
   "real desktop: comparison contribution profiles preserve known Nature magnitudes",
   { timeout: 180_000 },
   async () => {
-    const data = join(suite, "comparison-profiles");
-    await mkdir(data, { recursive: true });
-    const importer = spawn(
-      join(root, "target/debug/persistence.exe"),
-      [
-        "apply-package",
-        join(data, "catalogue.sqlite"),
-        "catalogue.json",
-        join(root, "data/intake/package"),
-      ],
-      { cwd: root, stdio: ["ignore", "pipe", "pipe"] },
+    const { data, app } = await startWithComparisonCatalogue(
+      "comparison-profiles",
     );
-    let output = "";
-    importer.stdout.on("data", (b) => (output += b));
-    importer.stderr.on("data", (b) => (output += b));
-    const [code] = await once(importer, "exit");
-    assert.equal(code, 0, output);
-    const app = await start(data, "comparison-profiles");
     try {
       const page = app.page;
       await page.setViewportSize({ width: 1440, height: 1000 });
@@ -970,13 +1213,14 @@ test(
       await expect(row).toContainText("Different Nature coverage");
       await expect(row).not.toContainText("Unknown");
       await row.getByText("Sources & breakdown", { exact: true }).click();
-      await expect(row.getByText("Shared", { exact: true })).toBeVisible();
-      await expect(row).toContainText("Water");
-      await expect(row).toContainText("Earth");
-      await row.scrollIntoViewIfNeeded();
+      const details = page.getByRole("dialog");
+      await expect(details.getByText("Shared", { exact: true })).toBeVisible();
+      await expect(details).toContainText("Water");
+      await expect(details).toContainText("Earth");
       await page.screenshot({
         path: join(suite, "comparison-profile-natures.png"),
       });
+      await page.keyboard.press("Escape");
       const cc = panel.getByRole("region", {
         name: "CC Resistance equivalent",
         exact: true,

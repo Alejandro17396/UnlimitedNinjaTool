@@ -207,7 +207,7 @@ fn same_source(a: &Value, b: &Value) -> bool {
         && a["effect_id"] == b["effect_id"]
         && a.get("build_source") == b.get("build_source")
 }
-fn contributions(f: &Facts) -> Vec<ProfileContribution> {
+pub(super) fn contributions(f: &Facts) -> Vec<ProfileContribution> {
     let mut out = f.profile_contributions.clone();
     for numeric in &f.numeric {
         for part in &numeric.parts {
@@ -474,8 +474,36 @@ fn eligible_region_possible(r: &Region, c: &Region) -> bool {
         }
     }
     let intersection = Value::Object(intersection);
-    !c.excluded.iter().any(|e| {
-        coverage_contains(e, &intersection) || positive.iter().any(|p| coverage_contains(e, p))
+    // These dimensions are total on Actor. Several excluded policies can exhaust
+    // them together. Optional gender/combat type must retain their unspecified case.
+    let mut candidates = vec![intersection];
+    for axis in ["roles", "natures", "is_main_character"] {
+        if !c.excluded.iter().any(|e| e.get(axis).is_some()) {
+            continue;
+        }
+        candidates = candidates
+            .into_iter()
+            .flat_map(|region| {
+                let mut choices = axis_values(&region, axis);
+                if choices.is_empty() {
+                    choices = universe(axis);
+                }
+                choices.into_iter().map(move |choice| {
+                    let mut narrowed = region.clone();
+                    narrowed[axis] = if axis == "is_main_character" {
+                        choice
+                    } else {
+                        json!([choice])
+                    };
+                    narrowed
+                })
+            })
+            .collect();
+    }
+    candidates.iter().any(|candidate| {
+        !c.excluded.iter().any(|e| {
+            coverage_contains(e, candidate) || positive.iter().any(|p| coverage_contains(e, p))
+        })
     })
 }
 fn related(a: &Value, b: &Value) -> bool {
@@ -566,7 +594,7 @@ fn profile_cell(
         parts: values.iter().map(|c| c.part.clone()).collect(),
     }
 }
-fn logical_target(selector: &Value, coverage: &Value) -> Option<TargetSelector> {
+pub(super) fn logical_target(selector: &Value, coverage: &Value) -> Option<TargetSelector> {
     let mut target = selector.clone();
     let object = target.as_object_mut()?;
     object.remove("_comparison_choice");

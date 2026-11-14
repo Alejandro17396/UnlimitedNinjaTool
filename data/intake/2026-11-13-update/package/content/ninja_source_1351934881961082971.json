@@ -1,0 +1,535 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351934881961082971",
+  "name": "Uchiha Mikoto",
+  "role": "ASSAULTER",
+  "combat_type": "TAIJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 40000,
+      "growth": 40
+    },
+    "chakra": {
+      "value": 27000,
+      "growth": 27
+    },
+    "agility": {
+      "value": 38000,
+      "growth": 38
+    },
+    "power": {
+      "value": 400000,
+      "growth": 40
+    }
+  },
+  "talent": {
+    "name": "Magic Death of the Phoenix",
+    "original_text": {
+      "text": "Magic Death of the Phoenix\nIncreases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 112%, and hp and attack by 30%.\nIncreases ally supporters' control rate by 20%.\nDecreases enemy vanguard and assaulters' physical defense by 50%, and enemy supporters' strategy defense by 50%.\nUpon death, applies avoid control to 2 random allies for 2 rounds.\nImmune to 50% control rate and defenses, 150% reflect rate, fury reduction, charm, and blind.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351934881961082971/1354185121904721942"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351934881961082971:3cfab817ca556247:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:force",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351934881961082971:d2cc6d9012e1fb5e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 86.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351934881961082971:fa765ef32451f938:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351934881961082971:887324ba4118cf2f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351934881961082971:99818d424008841c:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 112.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, and hp and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351934881961082971:9bd538daa023a277:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, and hp and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351934881961082971:7f859df9399d676f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "roles": [
+            "SUPPORT"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases ally supporters' control rate by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351934881961082971:c8bec6b6fba056a3:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "roles": [
+            "ASSAULTER",
+            "VANGUARD"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemy vanguard and assaulters' physical defense by 50%, and enemy supporters' strategy defense by 50%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351934881961082971:cc2abbff003e4175:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "roles": [
+            "SUPPORT"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemy vanguard and assaulters' physical defense by 50%, and enemy supporters' strategy defense by 50%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351934881961082971:56aac459e8e6658e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:ignore_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:charm"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:blind"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 50% control rate and defenses, 150% reflect rate, fury reduction, charm, and blind."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Magic Mirror",
+      "original_text": {
+        "text": "Magic Mirror\nAttacks all enemies with 330% growth rate.\nDeals 70% physical penetration damage.\n90% rate to seal and chaos enemies for 2 rounds.\nHeals all allies with 100% rate.\nIncreases all allies' s.attack by 40% for 2 rounds (can exceed cap).\nDecreases enemies' final damage reduction and avoid injury by 30% for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351934881961082971/1354185121904721942"
+      },
+      "effects": [
+        {
+          "id": "effect:intake:ninja_source_1351934881961082971:e46aca95ee9ef3f4:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "DEAL_DAMAGE",
+              "basis": "PHYSICAL_ATTACK",
+              "coefficient": 70.0,
+              "damage_type": "PIERCE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Deals 70% physical penetration damage."
+        },
+        {
+          "id": "effect:cc:122b62fce52a6c307729:seal:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:seal",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to seal and chaos enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351934881961082971.json",
+                "locator": "skill=skill:ninja_source_1351934881961082971:1;text_offset=95",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351934881961082971.json",
+                "locator": "/normalized_notes/8",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        },
+        {
+          "id": "effect:cc:122b62fce52a6c307729:chaos:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:chaos",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to seal and chaos enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351934881961082971.json",
+                "locator": "skill=skill:ninja_source_1351934881961082971:1;text_offset=95",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351934881961082971.json",
+                "locator": "/normalized_notes/8",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        }
+      ],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351934881961082971:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1",
+      "original_text": {
+        "text": "Talent Awakening 1\n\nIncreases self final damage by 20%.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351934881961082971/1354185121904721942"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351934881961082971:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351934881961082971:4843e2573628801f:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:final_damage",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases self final damage by 20%."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gender": "FEMALE",
+  "biography": "The inner heart is calm and warm, firm and gentle to protect her husband, she takes care of her two sons, Sasuke and Itachi.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351934881961082971"
+  },
+  "release_year": 2021,
+  "release_month": 3,
+  "rating": "SSS"
+}

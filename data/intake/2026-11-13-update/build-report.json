@@ -1,0 +1,26 @@
+{
+  "pack_version": "2026.11.13-november-additions",
+  "prior_definitions": 185,
+  "total_definitions": 191,
+  "added_ids": [
+    "ninja:source_1560725954488172585",
+    "ninja:source_1570387175424528445",
+    "equipment_set:legendary",
+    "equipment_set:warlord",
+    "accessory_set:legendary",
+    "accessory_set:warlord"
+  ],
+  "total_assets": 1113,
+  "new_registered_assets": 38,
+  "equipment_warlord_stages": [
+    "BASE",
+    "R5"
+  ],
+  "accessory_warlord_stages": [
+    "BASE",
+    "R1",
+    "R2"
+  ],
+  "representative_piece_images": "Current BASE crops; historical refinement crops preserved in evidence.",
+  "unchanged_prior_content": true
+}

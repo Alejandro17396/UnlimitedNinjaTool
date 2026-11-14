@@ -753,9 +753,11 @@ it("shows known magnitude and Nature coverage in Changes and Stats instead of re
   expect(panel.getByText("No shared Nature coverage")).toBeVisible();
   expect(panel.getByText("Unknown")).not.toBeVisible();
   await user.click(panel.getAllByText("Sources & breakdown")[0]);
-  expect(panel.getByText("Shared")).toBeVisible();
-  expect(panel.getByText(/^Only (Source|.*Left)/)).toBeVisible();
-  expect(panel.getByText(/^Only (Other|.*Right)/)).toBeVisible();
+  const detail = within(screen.getByRole("dialog"));
+  expect(detail.getByText("Shared")).toBeVisible();
+  expect(detail.getByText(/^Only (Source|.*Left)/)).toBeVisible();
+  expect(detail.getByText(/^Only (Other|.*Right)/)).toBeVisible();
+  await user.keyboard("{Escape}");
   await user.click(panel.getByText("Received by the selected Ninja / wearer"));
   expect(panel.getByText("Unknown")).toBeVisible();
 });
@@ -803,8 +805,9 @@ it("shows aggregated contribution profiles for selected and other allies with al
     panel.getByText(/All allies · Except: Highest Attack ally/),
   ).toBeVisible();
   await user.click(panel.getAllByText("Sources & breakdown")[0]);
-  expect(panel.getByText(/Talent X · All allies/)).toBeVisible();
-  expect(panel.getByText(/Talent Y · Highest Attack ally/)).toBeVisible();
+  const detail = within(screen.getByRole("dialog"));
+  expect(detail.getByText(/Talent X · All allies/)).toBeVisible();
+  expect(detail.getByText(/Talent Y · Highest Attack ally/)).toBeVisible();
 });
 it("labels unresolved ranked-selector intersections as membership scenarios with known numbers", async () => {
   const row = profileRow({ a: cell(50), b: cell(40), delta: -10 });
@@ -916,9 +919,13 @@ it("compares one CC defensive dimension with configurable Self coverage and raw-
   expect(
     group.getByText("Requires assigning a compatible Nature"),
   ).toBeVisible();
-  expect(group.queryByText(/Control Rate · -25/)).not.toBeVisible();
+  expect(group.queryByText(/Control Rate · -25/)).not.toBeInTheDocument();
   await user.click(group.getByText("Sources & breakdown"));
-  expect(group.getByText(/Control Rate · -25 pp · All enemies/)).toBeVisible();
+  expect(
+    within(screen.getByRole("dialog")).getByText(
+      /Control Rate · -25 pp · All enemies/,
+    ),
+  ).toBeVisible();
 });
 it("groups lowest-HP baseline and selected Self as alternatives under one stat", async () => {
   const baseline = profileRow({

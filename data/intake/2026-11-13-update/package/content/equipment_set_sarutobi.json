@@ -1,0 +1,251 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:sarutobi",
+  "name": "Sarutobi",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:sarutobi_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 55000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:sarutobi_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 55000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:sarutobi_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 54000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:sarutobi_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 54000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:sarutobi_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 55000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:sarutobi_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 54000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:sarutobi_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 55000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:sarutobi_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 560000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Damage Rate +30%, Force +20000, Chakra +20000, Agility +20000",
+      "display_text": "Damage Rate +30%, Force +20000, Chakra +20000, Agility +20000",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_sarutobi:fe41378df70f3afb:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:chakra",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +30%, Force +20000, Chakra +20000, Agility +20000"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Force +22000, Chakra +22000, Attack +25%, HP +30%",
+      "display_text": "Force +22000, Chakra +22000, Attack +25%, HP +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_sarutobi:a161627672cc8b4c:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 22000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:chakra",
+              "operation": "ADD_FLAT",
+              "value": 22000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Force +22000, Chakra +22000, Attack +25%, HP +30%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Damage Rate +30%, Avoid-Injury Rate +30%, Every 10% HP loss will ignore 6% enemy attack power",
+      "display_text": "Damage Rate +30%, Avoid Injury Rate +30%, Every 10% HP loss will ignore 6% enemy attack power",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_sarutobi:9522ad4f063f56e5:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +30%, Avoid-Injury Rate +30%, Every 10% HP loss will ignore 6% enemy attack power"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"CONDITIONAL_STAT\", \"raw_text\": \"Every 10% HP loss will ignore 6% enemy attack power\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"HP_LOSS_CONDITION\", \"trigger\": \"HP_LOSS_CONDITION\", \"target\": {\"side\": \"SELF\", \"selection\": \"ALL\", \"include_wearer\": true}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": null, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"hp_loss_basis\", \"accumulation_scope\", \"cap_policy\", \"recalculation_policy\", \"scaling\", \"enemy_attack_debuff\"], \"resolved_review_ids\": [\"EQ-RQ-022\"]}], \"stat_id\": \"stat:weaken_enemy_attack\", \"every_hp_loss_percent\": 10, \"increment_percent_points\": 6, \"hp_loss_basis\": \"CURRENT_MISSING_HP_AS_PERCENT_OF_MAX_HP\", \"accumulation_scope\": \"CURRENT_STATE_DYNAMIC\", \"cap_policy\": \"NO_ADDITIONAL_ARTIFICIAL_CAP; NATURAL_ALIVE_LIMIT\", \"recalculation_policy\": \"RECOMPUTE_FROM_CURRENT_HP; HEALING_REMOVES_UNSATISFIED_STEPS\", \"scaling\": {\"threshold_mode\": \"DISCRETE_10_PERCENT_STEPS\", \"missing_hp_percent_formula\": \"100 * (MAX_HP - CURRENT_HP) / MAX_HP\", \"active_steps_formula\": \"floor(current_missing_hp_percent / 10)\", \"bonus_percent_points_formula\": \"active_steps * 6\", \"active_condition\": \"CURRENT_HP > 0\", \"dead_wearer\": \"NO_ACTIVE_BONUS\", \"historical_maximum_retained\": false, \"healing_removes_steps\": true, \"additional_cap\": null, \"natural_max_active_steps_while_alive\": 9, \"derived_max_bonus_pp_while_alive\": 54, \"maxima_origin\": \"MATHEMATICALLY_DERIVED_FROM_CONFIRMED_ALIVE_THRESHOLD_RULE\"}, \"enemy_attack_debuff\": false, \"normalization_status\": \"USER_CONFIRMED\", \"resolved_review_ids\": [\"EQ-RQ-022\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Damage Rate +30%, Avoid-Injury Rate +30%, Every 10% HP loss will ignore 6% enemy attack power"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

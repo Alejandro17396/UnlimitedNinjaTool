@@ -1,0 +1,282 @@
+{
+  "capture_date": "2026-11-13",
+  "authority": "USER_SUPPLIED_IN_GAME_CAPTURE",
+  "video": {
+    "path": "user-evidence/warlord-accessories-base.mp4",
+    "sha256": "b84ac21870aeb8fefe6ae22505890249786772ce3a722331edf746a30dce4c85",
+    "bytes": 16673637,
+    "width": 954,
+    "height": 620,
+    "fps": 30,
+    "duration_seconds": 50.8
+  },
+  "equipment_photo": {
+    "path": "user-evidence/warlord-belt-base.png",
+    "sha256": "b276ccc2267509378dc9b22d50e0a4db8e68e844485a74f299a1d60042d31815"
+  },
+  "extraction": {
+    "operation": "DECODE_VIDEO_FRAMES_TO_PNG",
+    "audio_exported": false,
+    "resized": false,
+    "frame_interval_seconds": 1,
+    "count": 51,
+    "tool": "FFmpeg from imageio-ffmpeg 0.8.1"
+  },
+  "frames": [
+    {
+      "path": "user-evidence/frames/frame-001.png",
+      "sampled_second": 0,
+      "sha256": "bfa9e6218a097df939bcb3e716d4e3f07ce254278823df2c04533a50b79d6642"
+    },
+    {
+      "path": "user-evidence/frames/frame-002.png",
+      "sampled_second": 1,
+      "sha256": "44bb3f3844ccacca93d2df3374e3e5d9d227503591d1eb2772caf315720df861"
+    },
+    {
+      "path": "user-evidence/frames/frame-003.png",
+      "sampled_second": 2,
+      "sha256": "3ff1d910ec8e3969f57fe9e8bdf95c9d14a6717ec61ff4b908e51d26529c4369"
+    },
+    {
+      "path": "user-evidence/frames/frame-004.png",
+      "sampled_second": 3,
+      "sha256": "15947dc71fb526baf5bbe55df868cb7f0d67f7448e6d919260d83ab63efa00f5"
+    },
+    {
+      "path": "user-evidence/frames/frame-005.png",
+      "sampled_second": 4,
+      "sha256": "95d1b85d24b65669546df7a7bca8aa2c4ace98499da31bc00414d62bac18b67e"
+    },
+    {
+      "path": "user-evidence/frames/frame-006.png",
+      "sampled_second": 5,
+      "sha256": "0869d8cb45f96d10268c97b888825bc6dfec4d481db5b61e901f8a441e76e45f"
+    },
+    {
+      "path": "user-evidence/frames/frame-007.png",
+      "sampled_second": 6,
+      "sha256": "c6f87e73d73ba90168966cf36b3f7530940cf5fe7f4e343c18c3dc0929cff0f1"
+    },
+    {
+      "path": "user-evidence/frames/frame-008.png",
+      "sampled_second": 7,
+      "sha256": "7d4106229e03954eb1872f86f1649bf6cd623ed897acb8681f3f65cec05762ef"
+    },
+    {
+      "path": "user-evidence/frames/frame-009.png",
+      "sampled_second": 8,
+      "sha256": "607cf2f986c39448adfcc3e67b3dd2324c61da8000d6c89991ffed86db86ace9"
+    },
+    {
+      "path": "user-evidence/frames/frame-010.png",
+      "sampled_second": 9,
+      "sha256": "fc62818058f5e8f40e83d5d59a7d189442b2a426fbc1e043951d229ef6a86dc9"
+    },
+    {
+      "path": "user-evidence/frames/frame-011.png",
+      "sampled_second": 10,
+      "sha256": "90a278acb5e4e8fdeb27af481a798d3de227381ef6331ea7f2fa94a264bce6b3"
+    },
+    {
+      "path": "user-evidence/frames/frame-012.png",
+      "sampled_second": 11,
+      "sha256": "f7ab79b771aea5cfd806f83ed3e81f3038e3acb7a5fa4e1cd45e7376e1360840"
+    },
+    {
+      "path": "user-evidence/frames/frame-013.png",
+      "sampled_second": 12,
+      "sha256": "aaf4c8a7207a18b25f58918f9eb3dac3a9a9a8592d5243563e8a6a879cb954f6"
+    },
+    {
+      "path": "user-evidence/frames/frame-014.png",
+      "sampled_second": 13,
+      "sha256": "0e55029423d1400f99667e98f910213204771439bd3043e3f536b90a732a1624"
+    },
+    {
+      "path": "user-evidence/frames/frame-015.png",
+      "sampled_second": 14,
+      "sha256": "9da3dcad6273b626d0307ff3b5d95581bede6ee128cf198a9c9da7be62920fee"
+    },
+    {
+      "path": "user-evidence/frames/frame-016.png",
+      "sampled_second": 15,
+      "sha256": "1a52d4bba99d7cbd1137b32b34a784c651872aff521230581918445db62859bc"
+    },
+    {
+      "path": "user-evidence/frames/frame-017.png",
+      "sampled_second": 16,
+      "sha256": "4aa409f0063b1086fee83853e74d8799af85a541f74d0c7da5391646903e1f48"
+    },
+    {
+      "path": "user-evidence/frames/frame-018.png",
+      "sampled_second": 17,
+      "sha256": "399d633582c413ddfa1b3d460505252868472e94daed4983d9b585580a93e15a"
+    },
+    {
+      "path": "user-evidence/frames/frame-019.png",
+      "sampled_second": 18,
+      "sha256": "ec940e5a6d06f5b1af4c0426d52fba20e5a1c3dfbbf8572bd33d63c44768fcfe"
+    },
+    {
+      "path": "user-evidence/frames/frame-020.png",
+      "sampled_second": 19,
+      "sha256": "7af94e3a0544e59d1c9c5c446c50f907fcb7c83f2a56076beac72d7aec143a41"
+    },
+    {
+      "path": "user-evidence/frames/frame-021.png",
+      "sampled_second": 20,
+      "sha256": "c555ce096e43382a530113c3c4b6d2454c544cd777744a653a77fa5ada767aae"
+    },
+    {
+      "path": "user-evidence/frames/frame-022.png",
+      "sampled_second": 21,
+      "sha256": "d5c38ca1d2787d3482b4f8bfeefb03e17e0677c3cc5d4a5d2d0144e704aa827e"
+    },
+    {
+      "path": "user-evidence/frames/frame-023.png",
+      "sampled_second": 22,
+      "sha256": "c74f90a2252d6feb942d3ed63b6b3913601c15d30989d8acd1d379d9c0b7d3c2"
+    },
+    {
+      "path": "user-evidence/frames/frame-024.png",
+      "sampled_second": 23,
+      "sha256": "d588a8f2cb8be42fb475d323687c7922e1a266b0318d0091102100b14b05dfe6"
+    },
+    {
+      "path": "user-evidence/frames/frame-025.png",
+      "sampled_second": 24,
+      "sha256": "c1cdbb3785b48de75360e2bf07c498c58a771827e8f35227b099ac9eee8cb800"
+    },
+    {
+      "path": "user-evidence/frames/frame-026.png",
+      "sampled_second": 25,
+      "sha256": "c9b7d84aa33da51b2bcf4e7e16ae8008e4441a25be04c7c2588008b11a1cb3d9"
+    },
+    {
+      "path": "user-evidence/frames/frame-027.png",
+      "sampled_second": 26,
+      "sha256": "bfd8606fbedf4f13b38615e39eac1106b245fec2d025826377a8bdf15d1f3fa1"
+    },
+    {
+      "path": "user-evidence/frames/frame-028.png",
+      "sampled_second": 27,
+      "sha256": "777d7edd740aebf612a1926748fe229c002ca76f5277f4b41f4eca4560a084b0"
+    },
+    {
+      "path": "user-evidence/frames/frame-029.png",
+      "sampled_second": 28,
+      "sha256": "1763f2fd1f55ef2d19663df5d0d200929184376f3c5ebe51aab0993ecebc6553"
+    },
+    {
+      "path": "user-evidence/frames/frame-030.png",
+      "sampled_second": 29,
+      "sha256": "58eda8b261d81f9a0d9818fd398151c2238278701c452a73c20e5ef4dbc9c88a"
+    },
+    {
+      "path": "user-evidence/frames/frame-031.png",
+      "sampled_second": 30,
+      "sha256": "265235465cf11cdd67da52f7bcae79d825cb3893437ecd983503ce3e95bd43e3"
+    },
+    {
+      "path": "user-evidence/frames/frame-032.png",
+      "sampled_second": 31,
+      "sha256": "335eebeafa5eb4edc04ddf0dd3e00580452b20416ea29dfbc6bd095db134da0b"
+    },
+    {
+      "path": "user-evidence/frames/frame-033.png",
+      "sampled_second": 32,
+      "sha256": "832091fae53739a4006ba01a9fa7faf7b8e5641a900a52b30404256a4f293ca6"
+    },
+    {
+      "path": "user-evidence/frames/frame-034.png",
+      "sampled_second": 33,
+      "sha256": "3b32f22e8a43563f05ca32bcf8e73f33389504d03a9fc5c96d8e2a828348c445"
+    },
+    {
+      "path": "user-evidence/frames/frame-035.png",
+      "sampled_second": 34,
+      "sha256": "fd3c7d00022acc444e018ad84f341c809c06e801c6ea1c926eedc075a93929f9"
+    },
+    {
+      "path": "user-evidence/frames/frame-036.png",
+      "sampled_second": 35,
+      "sha256": "08c394dfa705d4f4b7bb76d6cd157f95630263256c9de3d4fd1b408a82a507fa"
+    },
+    {
+      "path": "user-evidence/frames/frame-037.png",
+      "sampled_second": 36,
+      "sha256": "00241386aed9c0a18fd9c52fbb45fee706fd19bce11c3db4833a2f5d8cbefc01"
+    },
+    {
+      "path": "user-evidence/frames/frame-038.png",
+      "sampled_second": 37,
+      "sha256": "e0b84862cc7c88376934205aa574f69afa7d1ffc58a638a70c741e74a7fca49c"
+    },
+    {
+      "path": "user-evidence/frames/frame-039.png",
+      "sampled_second": 38,
+      "sha256": "6df98daa173de66f323d8aea11146dbd9e775982d75f72d07acd9f0faec864fb"
+    },
+    {
+      "path": "user-evidence/frames/frame-040.png",
+      "sampled_second": 39,
+      "sha256": "839efd4017e4c5e295357a491e250643fd513c58fd91203bea6b806cc6de679c"
+    },
+    {
+      "path": "user-evidence/frames/frame-041.png",
+      "sampled_second": 40,
+      "sha256": "d0e570e5171a2f05e657cd248f38728e4bca67836f3753a91b1101fca282f3ce"
+    },
+    {
+      "path": "user-evidence/frames/frame-042.png",
+      "sampled_second": 41,
+      "sha256": "6fb299d1c1da15ba730f736a65d7b6a029ac47f47a409810a0d697242da4fb39"
+    },
+    {
+      "path": "user-evidence/frames/frame-043.png",
+      "sampled_second": 42,
+      "sha256": "cc8a0224b8502da3f84d4b0ee19919366790347f5fa6a9673cf05a873efe0bb3"
+    },
+    {
+      "path": "user-evidence/frames/frame-044.png",
+      "sampled_second": 43,
+      "sha256": "3c789d35175661b18aaf729ed2e1250683d18164503c54e58ef1bcf372cc3f8b"
+    },
+    {
+      "path": "user-evidence/frames/frame-045.png",
+      "sampled_second": 44,
+      "sha256": "c81641dee720b4f00d8d457d44b01ed4341644b22d0eef58c78519bf9a95e93c"
+    },
+    {
+      "path": "user-evidence/frames/frame-046.png",
+      "sampled_second": 45,
+      "sha256": "fbf2feff519fb0ea998dc6104897426383971d12b1b7ffd1ccdb3670302175a3"
+    },
+    {
+      "path": "user-evidence/frames/frame-047.png",
+      "sampled_second": 46,
+      "sha256": "1b2e0e4291d60486733192027a9cf9f83fbe1390eb79f508731ddd9d72e9916e"
+    },
+    {
+      "path": "user-evidence/frames/frame-048.png",
+      "sampled_second": 47,
+      "sha256": "b098148d546474765623b2e35caf07fc25526433df5b75d8edeeb34caec74109"
+    },
+    {
+      "path": "user-evidence/frames/frame-049.png",
+      "sampled_second": 48,
+      "sha256": "34c327ae738c390715f91412781e1eeb1f165f3429efb8fee843be35fc5f1c70"
+    },
+    {
+      "path": "user-evidence/frames/frame-050.png",
+      "sampled_second": 49,
+      "sha256": "a3bf2f2250920fa7e91a71ce9ba698eb6a5eaa6f1e207336c8f314dd31e48968"
+    },
+    {
+      "path": "user-evidence/frames/frame-051.png",
+      "sampled_second": 50,
+      "sha256": "e03654fe9f8fe693ca07776b5180dcba89ccc210de42df5dfc20390f8714148d"
+    }
+  ]
+}

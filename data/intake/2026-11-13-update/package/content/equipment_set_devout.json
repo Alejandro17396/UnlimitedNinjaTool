@@ -1,0 +1,238 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:devout",
+  "name": "Devout",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:devout_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 36000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:devout_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 36000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:devout_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 34000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:devout_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 34000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:devout_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 36000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:devout_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 36000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:devout_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 36000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:devout_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 380000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Avoid-Injury Rate +30%, HP +10%",
+      "display_text": "Avoid Injury Rate +30%, HP +10%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_devout:00439cd323f9292d:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Avoid-Injury Rate +30%, HP +10%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +18000, Defense +20%, After attack increase Support Attack by 20% for 1 round",
+      "display_text": "Agility +18000, Defense +20%, After attack increase Support Attack by 20% for 1 round",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_devout:6d043aa9be16a7c8:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 18000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +18000, Defense +20%, After attack increase Support Attack by 20% for 1 round"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"MODIFY_STAT\", \"raw_text\": \"After attack increase Support Attack by 20% for 1 round\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"trigger\": \"AFTER_SKILL\", \"target\": {\"side\": \"ALLY\", \"selection\": \"ALL\", \"include_wearer\": true, \"role\": \"SUPPORTER\", \"wearer_eligibility\": \"YES_IF_SUPPORTER\", \"except_self\": false}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": 1, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Numbers/raw from original image; missing target/timing/chance scope remain UNKNOWN/null. No new occurrence confirmation inferred.\"}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"date\": \"2026-10-03\", \"reference\": \"../../../reconciliations/batch-04-user-clarifications/user-clarifications.json\", \"review_ids\": [\"EQ-RQ-026\", \"EQ-RQ-027\"], \"status\": \"CONFIRMED\", \"limits\": \"Occurrence-specific resolution; earlier UNKNOWN in provenance describes acquisition state and is superseded for these resolved fields; raw wording untouched\"}], \"stat_id\": \"stat:attack\", \"value\": 20, \"unit\": \"PERCENT_POINTS\", \"raw_timing\": \"After attack\", \"operation\": \"ADD\", \"review_ids\": [], \"trigger_resolution\": \"AFTER_WEARER_OWN_SKILL_FINISHES_RESOLVES\", \"normal_basic_attack_triggers\": false, \"resolved_review_ids\": [\"EQ-RQ-026\", \"EQ-RQ-027\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +18000, Defense +20%, After attack increase Support Attack by 20% for 1 round"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Damage taken reduction +30%, Agility +26000, After receiving attack, 50% chance to Stun enemy for 1 round",
+      "display_text": "Final Damage Reduction +30%, Agility +26000, After receiving attack, 50% chance to Stun enemy for 1 round",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_devout:541a01262de9e812:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage_reduction",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 26000,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage taken reduction +30%, Agility +26000, After receiving attack, 50% chance to Stun enemy for 1 round"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"APPLY_STATUS\", \"raw_text\": \"After receiving attack, 50% chance to Stun enemy for 1 round\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_ATTACKED\", \"trigger\": \"AFTER_ATTACKED\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"TRIGGERING_ATTACKER\", \"include_wearer\": false, \"count\": 1, \"selector_reference\": \"ENEMY_WHO_ATTACKED_WEARER_IN_THIS_RECEIVED_ATTACK_EVENT\"}, \"chance_percent\": 50, \"chance_scope\": \"PER_ACTIVATION\", \"duration_rounds\": 1, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Numbers/raw from original image; missing target/timing/chance scope remain UNKNOWN/null. No new occurrence confirmation inferred.\"}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"date\": \"2026-10-03\", \"reference\": \"../../../reconciliations/batch-04-user-clarifications/user-clarifications.json\", \"review_ids\": [\"EQ-RQ-027\"], \"status\": \"CONFIRMED\", \"limits\": \"Occurrence-specific resolution; earlier UNKNOWN in provenance describes acquisition state and is superseded for these resolved fields; raw wording untouched\"}], \"status_id\": null, \"raw_status_name\": \"Stun\", \"canonical_status_name\": \"Stun\", \"canonical_identity_reference\": \"Ninja VOCABULARY K10\", \"status_identity\": \"CONFIRMED\", \"application_mapping\": \"ABSENT\", \"removal_policy\": \"CLEANSABLE\", \"mechanics\": [{\"type\": \"TURN_LOSS_CC\"}], \"domain_gap_id\": \"EQ-DG-005\", \"review_ids\": [], \"chance_event\": \"ONE_ROLL_PER_RECEIVED_ATTACK\", \"chance_roll_count\": 1, \"independent_between_received_attacks\": true, \"chance_sequence\": [\"Wearer receives attack\", \"Roll50% once for that received attack\", \"Success: Stun triggering attacker1round; failure:no Stun\", \"Next received attack:new independent roll against its own attacker\"], \"resolved_review_ids\": [\"EQ-RQ-027\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Damage taken reduction +30%, Agility +26000, After receiving attack, 50% chance to Stun enemy for 1 round"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

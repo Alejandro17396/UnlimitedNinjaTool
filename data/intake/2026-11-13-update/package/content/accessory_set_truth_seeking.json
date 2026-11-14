@@ -1,0 +1,665 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:truth_seeking",
+  "name": "Truth-Seeking",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:truth_seeking_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 68000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:truth_seeking_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 68000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:truth_seeking_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 68000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:truth_seeking_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 68000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:truth_seeking_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 68000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:truth_seeking_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 68000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:truth_seeking_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 680000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:truth_seeking_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 680000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Final DMG +30%\nWeaken enemy’s DEF +30%",
+      "display_text": "Final Damage +30%\nIgnore Defense +30%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_truth_seeking:dd3abcb751dc9eb5:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Final DMG +30%\nWeaken enemy’s DEF +30%"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Attack +30%\nWeaken enemy’s DEF +25%",
+      "display_text": "Attack +30%\nIgnore Defense +25%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_truth_seeking:c7d4b3e0fc37c583:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Attack +30%\nWeaken enemy’s DEF +25%"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Damage Rate +30%\nWeaken enemy’s DEF +30%",
+      "display_text": "Damage Rate +30%\nIgnore Defense +30%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_truth_seeking:a19da7404682c784:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +30%\nWeaken enemy’s DEF +30%"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Attack +20%\nDamage Rate +30%\nPunch Rate +15%",
+      "display_text": "Attack +20%\nDamage Rate +30%\nPunch Rate +15%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_truth_seeking:d9a95ef787b66faf:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:punch_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Attack +20%\nDamage Rate +30%\nPunch Rate +15%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "Final DMG +30%\nWeaken enemy’s ATK +25%\nPhysical Attack +15%\nAfter a skill, deals Physical\nDMG(60%) to the enemy with the\nlowest Avoid Injury Rate",
+    "display_text": "Final Damage +30%\nWeaken Enemy Attack +25%\nPhysical Attack +15%\nAfter a skill, deals Physical DMG(60%) to the enemy with the lowest Avoid Injury Rate",
+    "effects": [
+      {
+        "id": "effect:intake:accessory_set_truth_seeking:37efa9fdc6e826c2:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 15,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Final DMG +30%\nWeaken enemy’s ATK +25%\nPhysical Attack +15%\nAfter a skill, deals Physical\nDMG(60%) to the enemy with the\nlowest Avoid Injury Rate"
+      }
+    ],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": [{\"scope\": \"FULL_SET\", \"trigger_raw\": \"After a skill\", \"action_raw\": \"deals Physical DMG(60%)\", \"damage_type_raw\": \"Physical\", \"coefficient_percent\": 60, \"damage_basis\": \"Physical Attack\", \"target_raw\": \"the enemy with the lowest Avoid Injury Rate\", \"tie_break\": \"UNKNOWN\", \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"physical_damage_truth_seeking/post_skill_selection\"}, \"normalized_trigger\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_BATTLE_STATE\", \"SELECT_USING_CURRENT_RANKING_VALUE\", \"RESOLVE_ACCESSORY_FOLLOW_UP\"], \"damage_type\": \"Physical Damage\", \"basis_owner\": \"SOURCE_CARRIER\", \"new_follow_up_hit\": true, \"normalized_selector\": {\"kind\": \"RANKED\", \"team\": \"ENEMIES\", \"ranking_key\": \"Avoid Injury Rate\", \"value_mode\": \"CURRENT\", \"ranking_direction\": \"LOWEST\", \"selection_time\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"tie_break\": \"UNKNOWN\", \"empty_pool_behavior\": \"UNKNOWN\", \"residual_ids\": [\"RT02\", \"RT04\"]}}]}",
+    "editorial_notes": [
+      {
+        "field": "effects",
+        "source": "Intake + user import policy, 2026-10-03",
+        "validation": "Source retained; pending mechanics excluded from static totals",
+        "note": "Pending combat mechanics: Final DMG +30%\nWeaken enemy’s ATK +25%\nPhysical Attack +15%\nAfter a skill, deals Physical\nDMG(60%) to the enemy with the\nlowest Avoid Injury Rate"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "stage": "R1",
+      "piece_stats": [
+        {
+          "piece_id": "accessory_piece:truth_seeking_headband",
+          "stats": [
+            {
+              "stat_id": "stat:force",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:truth_seeking_necklace",
+          "stats": [
+            {
+              "stat_id": "stat:force",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:truth_seeking_pendant",
+          "stats": [
+            {
+              "stat_id": "stat:chakra",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:truth_seeking_amulet",
+          "stats": [
+            {
+              "stat_id": "stat:chakra",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:truth_seeking_bangle",
+          "stats": [
+            {
+              "stat_id": "stat:agility",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:truth_seeking_bracelet",
+          "stats": [
+            {
+              "stat_id": "stat:agility",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:truth_seeking_gloves",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 695000
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:truth_seeking_ring",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 695000
+            }
+          ]
+        }
+      ],
+      "pair_bonuses": [
+        {
+          "stage": "R1",
+          "source_text": "Final DMG +35%\nWeaken enemy’s DEF +30%",
+          "display_text": "Final Damage +35%\nIgnore Defense +30%",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_truth_seeking:a5e5d0fa403d0868:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:final_damage",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:ignore_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Final DMG +35%\nWeaken enemy’s DEF +30%"
+            }
+          ],
+          "category": "FORCE",
+          "required_slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": []}"
+        },
+        {
+          "stage": "R1",
+          "source_text": "Attack +30%\nWeaken enemy’s DEF +30%",
+          "display_text": "Attack +30%\nIgnore Defense +30%",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_truth_seeking:80760bd630a8a9f4:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:ignore_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Attack +30%\nWeaken enemy’s DEF +30%"
+            }
+          ],
+          "category": "CHAKRA",
+          "required_slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": []}"
+        },
+        {
+          "stage": "R1",
+          "source_text": "Damage Rate +30%\nWeaken enemy’s DEF +35%",
+          "display_text": "Damage Rate +30%\nIgnore Defense +35%",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_truth_seeking:7bd9c4d3cf6892e4:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:ignore_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Damage Rate +30%\nWeaken enemy’s DEF +35%"
+            }
+          ],
+          "category": "AGILITY",
+          "required_slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": []}"
+        },
+        {
+          "stage": "R1",
+          "source_text": "Attack +20%\nDamage Rate +30%\nPunch Rate +15%",
+          "display_text": "Attack +20%\nDamage Rate +30%\nPunch Rate +15%",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_truth_seeking:d9a95ef787b66faf:2",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:punch_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 15,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Attack +20%\nDamage Rate +30%\nPunch Rate +15%"
+            }
+          ],
+          "category": "POWER",
+          "required_slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": []}"
+        }
+      ],
+      "full_set_bonus": {
+        "stage": "R1",
+        "source_text": "Final DMG +40%\nWeaken enemy’s ATK +25%\nPhysical Attack +15%\nAfter a skill, deals Physical\nDMG(60%) to the enemy with the\nlowest Avoid Injury Rate",
+        "display_text": "Final Damage +40%\nWeaken Enemy Attack +25%\nPhysical Attack +15%\nAfter a skill, deals Physical DMG(60%) to the enemy with the lowest Avoid Injury Rate",
+        "effects": [
+          {
+            "id": "effect:intake:accessory_set_truth_seeking:d39e44bfec82d79f:1",
+            "trigger": "ALWAYS",
+            "resolution_timing": "IMMEDIATE",
+            "lifetime": {
+              "type": "WHILE_SOURCE_ACTIVE"
+            },
+            "target": {
+              "side": "SELF",
+              "selection": "ALL"
+            },
+            "conditions": [],
+            "actions": [
+              {
+                "type": "MODIFY_STAT",
+                "stat_id": "stat:final_damage",
+                "operation": "ADD_PERCENT_POINTS",
+                "value": 40,
+                "stacking_rule": "ADDITIVE"
+              },
+              {
+                "type": "MODIFY_STAT",
+                "stat_id": "stat:weaken_enemy_attack",
+                "operation": "ADD_PERCENT_POINTS",
+                "value": 25,
+                "stacking_rule": "ADDITIVE"
+              },
+              {
+                "type": "MODIFY_STAT",
+                "stat_id": "stat:physical_attack",
+                "operation": "ADD_PERCENT_POINTS",
+                "value": 15,
+                "stacking_rule": "ADDITIVE"
+              }
+            ],
+            "calculation_support": "FULL",
+            "source_text": "Final DMG +40%\nWeaken enemy’s ATK +25%\nPhysical Attack +15%\nAfter a skill, deals Physical\nDMG(60%) to the enemy with the\nlowest Avoid Injury Rate"
+          }
+        ],
+        "required_pieces": 8,
+        "documented_mechanics_json": "{\"mechanics\": [{\"scope\": \"FULL_SET\", \"trigger_raw\": \"After a skill\", \"action_raw\": \"deals Physical DMG(60%)\", \"damage_type_raw\": \"Physical\", \"coefficient_percent\": 60, \"damage_basis\": \"Physical Attack\", \"target_raw\": \"the enemy with the lowest Avoid Injury Rate\", \"tie_break\": \"UNKNOWN\", \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"physical_damage_truth_seeking/post_skill_selection\"}, \"normalized_trigger\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_BATTLE_STATE\", \"SELECT_USING_CURRENT_RANKING_VALUE\", \"RESOLVE_ACCESSORY_FOLLOW_UP\"], \"damage_type\": \"Physical Damage\", \"basis_owner\": \"SOURCE_CARRIER\", \"new_follow_up_hit\": true, \"normalized_selector\": {\"kind\": \"RANKED\", \"team\": \"ENEMIES\", \"ranking_key\": \"Avoid Injury Rate\", \"value_mode\": \"CURRENT\", \"ranking_direction\": \"LOWEST\", \"selection_time\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"tie_break\": \"UNKNOWN\", \"empty_pool_behavior\": \"UNKNOWN\", \"residual_ids\": [\"RT02\", \"RT04\"]}}]}",
+        "editorial_notes": [
+          {
+            "field": "effects",
+            "source": "Intake + user import policy, 2026-10-03",
+            "validation": "Source retained; pending mechanics excluded from static totals",
+            "note": "Pending combat mechanics: Final DMG +40%\nWeaken enemy’s ATK +25%\nPhysical Attack +15%\nAfter a skill, deals Physical\nDMG(60%) to the enemy with the\nlowest Avoid Injury Rate"
+          }
+        ]
+      }
+    }
+  ],
+  "official_name": "Truth-Seeking"
+}

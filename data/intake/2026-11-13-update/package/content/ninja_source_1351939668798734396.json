@@ -1,0 +1,562 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351939668798734396",
+  "name": "Uzumaki Boruto",
+  "role": "VANGUARD",
+  "combat_type": "NINJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 40000,
+      "growth": 40
+    },
+    "chakra": {
+      "value": 25000,
+      "growth": 25
+    },
+    "agility": {
+      "value": 41000,
+      "growth": 41
+    },
+    "power": {
+      "value": 440000,
+      "growth": 44
+    }
+  },
+  "talent": {
+    "name": "TALENT",
+    "original_text": {
+      "text": "Pure Eye\nIncreases self agility, force, and hp, 86% speed, 70% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 116%, hp by 40%, attack by 25%, and control resistance by 20%.\nIncreases wind chakra allies' avoid injury by 25%, water chakra allies' defenses by 40%, and fire chakra allies' final damage reduction by 20%.\nDecreases enemies' damage rate by 35%, and punch rate by 45%.\nFor every 10% hp loss, increases all allies' final damage reduction by 5%, and defenses by 10%.\nIncreases self dodge rate by 120% (can exceed cap).\nImmune to 55% control rate, fury reduction, wind bound, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:b9c076b9d54a9590:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 86.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp, 86% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:f2a3afbe9741d473:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp, 86% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:f92caa361fe94412:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp, 86% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:188f1bf39bf4ee84:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 40%, attack by 25%, and control resistance by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:031f656f09f4c55f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 40%, attack by 25%, and control resistance by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:950a93a6c4460c84:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 40%, attack by 25%, and control resistance by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:73872ebeeae4cfe8:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 40%, attack by 25%, and control resistance by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:dce785bd399f6e1d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "WIND"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases wind chakra allies' avoid injury by 25%, water chakra allies' defenses by 40%, and fire chakra allies' final damage reduction by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:adb52b03837e8143:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "WATER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases wind chakra allies' avoid injury by 25%, water chakra allies' defenses by 40%, and fire chakra allies' final damage reduction by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:b75b311a5963d00d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "FIRE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases wind chakra allies' avoid injury by 25%, water chakra allies' defenses by 40%, and fire chakra allies' final damage reduction by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:d96f7dca35110353:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' damage rate by 35%, and punch rate by 45%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:5ba093bba3008a74:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -45.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' damage rate by 35%, and punch rate by 45%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:5cca2a20f5aa41c1:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:dodge_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 120.0,
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": "CAN_EXCEED_CAP"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self dodge rate by 120% (can exceed cap)."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939668798734396:5f699731550cfde5:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 55.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:wind_bound"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 55% control rate, fury reduction, wind bound, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "SPECIAL_SKILL",
+      "original_text": {
+        "text": "Ultra-Big Ball Rasengan\nAttacks 2 random enemies with 480% growth rate.\nHighest hp enemy enters wind bound for 2 rounds.\nEnemy supporters enter weakened state for 2 rounds.\nDecreases enemies' attack by 35%, and healing rate by 50%.\nAll allies enter super dodge for 2 rounds, and ally supporters enter control immune state for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408"
+      },
+      "effects": [
+        {
+          "id": "effect:cc:c74ce6923b26499b332a:wind_bound:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "HIGHEST",
+            "quantity": 1,
+            "ranking_key": "CURRENT_HP"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:wind_bound",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "Highest hp enemy enters wind bound for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "DIRECT"
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "SPECIAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351939668798734396.json",
+                "locator": "skill=skill:ninja_source_1351939668798734396:1;text_offset=72",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351939668798734396.json",
+                "locator": "/structured_extraction/15",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-01",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-05",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "target_context": {
+              "selection_timing": "AFTER_SKILL_DAMAGE",
+              "tie_policy": "UNKNOWN"
+            }
+          }
+        }
+      ],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351939668798734396:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1:",
+      "original_text": {
+        "text": "Talent Awakening 1:\nFuuton: Gale Palm\nAfter being attacked, 30% chance to dispel wind chakra allies' debuffs.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351939668798734396:aw1",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "stage": "AW2",
+      "name": "Talent Awakening 2:",
+      "original_text": {
+        "text": "Talent Awakening 2:\nWhen attacked, decreases all allies' aid rate by 90%.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351939668798734396:aw2",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351939668798734396:ef273aee8f8d8a74:1",
+              "trigger": "ON_BEING_ATTACKED",
+              "resolution_timing": "AFTER_DAMAGE",
+              "lifetime": {
+                "type": "UNSPECIFIED"
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_self": true
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:aid_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -90.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "When attacked, decreases all allies' aid rate by 90%."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gender": "MALE",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351939668798734396"
+  },
+  "release_year": 2023,
+  "release_month": 2,
+  "rating": "SR"
+}

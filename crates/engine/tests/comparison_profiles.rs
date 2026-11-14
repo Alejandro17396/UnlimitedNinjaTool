@@ -56,6 +56,30 @@ fn unrestricted_vs_nature_restricted_is_a_known_magnitude() {
         vec![json!("FIRE"), json!("THUNDER")]
     );
 }
+
+#[test]
+fn exhaustive_role_exclusions_require_a_real_recipient() {
+    let enemy = |roles: &[&str]| json!({"side":"ENEMY","selection":"ALL","roles":roles});
+    let mut a = one(-30., enemy(&["VANGUARD", "ASSAULTER"]));
+    add(&mut a, effect(-40., enemy(&["SUPPORT"])), "support");
+    let b = one(-30., enemy(&[]));
+    let rows = compare(&a, &b);
+    assert_eq!(rows.len(), 2);
+    assert!(
+        rows.iter()
+            .any(|r| r.a.value == Some(-30.) && r.delta == Some(0.))
+    );
+    assert!(
+        rows.iter()
+            .any(|r| r.a.value == Some(-40.) && r.delta == Some(10.))
+    );
+    // A qualified Support rule still leaves non-Fire Supports outside both policies.
+    let mut a = one(-30., enemy(&["VANGUARD", "ASSAULTER"]));
+    let mut qualified = enemy(&["SUPPORT"]);
+    qualified["natures"] = json!(["FIRE"]);
+    add(&mut a, effect(-40., qualified), "qualified");
+    assert!(compare(&a, &b).iter().any(|r| r.a.state == State::Absent));
+}
 #[test]
 fn equal_nature_sets_ignore_order_and_duplicates() {
     let a = one(40., target("ALL", None, &["FIRE", "WATER", "FIRE"]));
@@ -347,6 +371,163 @@ fn with_actor(mut f: Facts) -> Facts {
     f.self_actor=Some(serde_json::from_value(json!({"actor_id":"self","team":"friendly","character_id":"ninja:test","role":"SUPPORT","combat_type":"GENJUTSU","nature":"NONE","active":true,"alive":true})).unwrap());
     f
 }
+
+#[test]
+fn player_potential_has_independent_witnesses_and_one_enemy_per_layer() {
+    use engine::comparison::player::{self, Audience};
+    let mut a = with_actor(one(40., target("ALL", None, &["FIRE"])));
+    add(
+        &mut a,
+        effect(35., target("ALL", None, &["EARTH"])),
+        "exclusive",
+    );
+    let b = with_actor(one(50., target("ALL", None, &["WATER"])));
+    let p = player::compare(&a, &b);
+    let r = p
+        .impact_potential
+        .iter()
+        .find(|r| r.audience == Audience::Own)
+        .unwrap();
+    assert_eq!((r.a.value, r.b.value), (Some(40.), Some(50.)));
+    assert_eq!(r.a.natures, vec![Nature::Fire]);
+    assert_eq!(r.b.natures, vec![Nature::Water]);
+    let captured = p
+        .captured
+        .iter()
+        .find(|r| r.audience == Audience::Own)
+        .unwrap();
+    assert_eq!((captured.a.value, captured.b.value), (Some(0.), Some(0.)));
+    for (role, points) in [("SUPPORT", 20.), ("ASSAULTER", 30.)] {
+        let mut suppress = effect(
+            points,
+            json!({"side":"ENEMY","selection":"ALL","roles":[role]}),
+        );
+        if let EffectAction::ModifyStat {
+            stat_id, operation, ..
+        } = &mut suppress.actions[0]
+        {
+            *stat_id = "stat:damage_rate".into();
+            *operation = Operation::ReducePercentPoints;
+        }
+        add(&mut a, suppress, role);
+    }
+    let mut random = effect(99., target("RANDOM", None, &[]));
+    random.target.quantity = Some(1);
+    add(&mut a, random, "random");
+    let p = player::compare(&a, &b);
+    let mut amounts = p
+        .impact_potential
+        .iter()
+        .filter(|r| r.audience == Audience::Own)
+        .map(|r| r.a.value.unwrap() as i32)
+        .collect::<Vec<_>>();
+    amounts.sort();
+    assert_eq!(amounts, vec![40, 60, 70]);
+    assert!(p.a.iter().any(|t| t.conditional && t.value == 99.));
+    assert!(
+        p.individual
+            .iter()
+            .any(|r| r.a.value == Some(-30.) && r.audience == Audience::Enemies)
+    );
+}
+#[test]
+fn player_final_damage_keeps_both_directions_and_activation_separate() {
+    use engine::comparison::player::{self, Audience};
+    let mut a = with_actor(one(75., target("ALL", None, &[])));
+    let b = with_actor(Facts::new(Domain::Ninja));
+    for (side, stat, value, trigger, op) in [
+        (
+            "SELF",
+            "stat:final_damage",
+            12.,
+            "ALWAYS",
+            Operation::AddPercentPoints,
+        ),
+        (
+            "ENEMY",
+            "stat:final_damage_reduction",
+            8.,
+            "ALWAYS",
+            Operation::ReducePercentPoints,
+        ),
+        (
+            "SELF",
+            "stat:final_damage_reduction",
+            22.,
+            "ALWAYS",
+            Operation::AddPercentPoints,
+        ),
+        (
+            "ENEMY",
+            "stat:final_damage",
+            4.,
+            "ALWAYS",
+            Operation::ReducePercentPoints,
+        ),
+        (
+            "SELF",
+            "stat:final_damage",
+            100.,
+            "AFTER_SKILL",
+            Operation::AddPercentPoints,
+        ),
+        (
+            "SELF",
+            "stat:final_damage",
+            1.3,
+            "ALWAYS",
+            Operation::MultiplyCurrent,
+        ),
+        (
+            "SELF",
+            "stat:final_damage_received",
+            9.,
+            "ALWAYS",
+            Operation::AddPercentPoints,
+        ),
+    ] {
+        let mut e = effect(value, json!({"side":side,"selection":"ALL"}));
+        e.trigger = trigger.into();
+        if let EffectAction::ModifyStat {
+            stat_id,
+            operation,
+            stacking_rule,
+            ..
+        } = &mut e.actions[0]
+        {
+            *stat_id = stat.into();
+            *operation = op;
+            if op == Operation::MultiplyCurrent {
+                *stacking_rule = Some("MULTIPLY_CURRENT".into());
+            }
+        }
+        add(&mut a, e, &format!("{trigger}-{side}-{stat}-{value}"));
+    }
+    let views = player::compare(&a, &b);
+    let own: Vec<_> = views
+        .impact_captured
+        .iter()
+        .filter(|r| r.audience == Audience::Own)
+        .collect();
+    assert_eq!(own.len(), 3);
+    for (basis, total, parts) in [
+        ("basis:FINAL_DAMAGE_OFFENSE", 20., 2),
+        ("basis:FINAL_DAMAGE_DEFENSE", 26., 2),
+        ("basis:DAMAGE_AVOID_DEFENSE", 75., 1),
+    ] {
+        let r = own.iter().find(|r| r.stat == basis).unwrap();
+        assert_eq!((r.a.value, r.a.parts.len()), (Some(total), parts));
+        assert_eq!(r.outcome, "A");
+    }
+    assert!(views.a.iter().any(|t| t.conditional && t.value == 100.));
+    assert!(
+        views
+            .a
+            .iter()
+            .any(|t| t.operation == Operation::MultiplyCurrent)
+    );
+}
+
 fn cc_reduction(value: f64, op: Operation) -> Effect {
     let mut e = effect(value, target("ALL", None, &[]));
     e.target.side = Side::Enemy;

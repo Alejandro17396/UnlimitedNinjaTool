@@ -1,0 +1,462 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351936227234025584",
+  "name": "Daiguren Toshiro",
+  "role": "ASSAULTER",
+  "combat_type": "TAIJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 48000,
+      "growth": 48
+    },
+    "chakra": {
+      "value": 22000,
+      "growth": 22
+    },
+    "agility": {
+      "value": 35000,
+      "growth": 35
+    },
+    "power": {
+      "value": 400000,
+      "growth": 40
+    }
+  },
+  "talent": {
+    "name": "Daiguren",
+    "original_text": {
+      "text": "Daiguren\nIncreases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 112%, attack by 30%, and hp by 30%.\nDecreases enemies' damage rate by 30%.\nAfter being attacked, 50% chance to dispel enemies' buffs, and 50% chance to petrify the attacker for 2 rounds.\nImmune to 10% enemy attack, 75% control rate, 150% reflect rate, charm, fury reduction, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351936227234025584:2a3b61b12c41e372:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:force",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936227234025584:4021eb76e6bb19ca:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 86.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936227234025584:96ab5001a577c780:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936227234025584:cda350503dd1a9d4:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936227234025584:aed420af3c4715dc:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 112.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, attack by 30%, and hp by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936227234025584:08e580e72ea25634:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, attack by 30%, and hp by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936227234025584:54e86694d661facc:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, attack by 30%, and hp by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936227234025584:ffe7ccbc60663b28:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' damage rate by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936227234025584:178405e22d5609cb:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 10.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:charm"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 10% enemy attack, 75% control rate, 150% reflect rate, charm, fury reduction, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Sennen Hyoro",
+      "original_text": {
+        "text": "Sennen Hyoro\nAttacks enemies with 350% growth rate.\nDeals 60% penetration damage to male enemies.\n95% rate to charm all enemies for 2 rounds.\nDecreases enemies' healing rate by 60%.\nMakes self and ally vanguard immune to control for 2 rounds.\nIncreases ally vanguard's defenses by 500% for 2 rounds.\nRestores 68 self fury, 30 for allies.\n\nCharm\nUncleansable chaos effect, and increases final damage and damage rate by 220%.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848"
+      },
+      "effects": [
+        {
+          "id": "effect:intake:ninja_source_1351936227234025584:542d78b1b3255d66:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "genders": [
+              "MALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "DEAL_DAMAGE",
+              "basis": "PRIMARY_ATTACK",
+              "coefficient": 60.0,
+              "damage_type": "PIERCE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Deals 60% penetration damage to male enemies."
+        },
+        {
+          "id": "effect:cc:915f0250ba3d2981ccf5:charm:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:charm",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "95% rate to charm all enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 95.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351936227234025584.json",
+                "locator": "skill=skill:ninja_source_1351936227234025584:1;text_offset=98",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351936227234025584.json",
+                "locator": "/normalized_notes/7",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "content/ninja_source_1351936227234025584.json",
+                "locator": "skill=skill:ninja_source_1351936227234025584:1;status_detail=Charm",
+                "knowledge": "SOURCE_DOCUMENTED"
+              }
+            ],
+            "source_properties": [
+              {
+                "stat_id": "stat:final_damage",
+                "value": 220.0
+              },
+              {
+                "stat_id": "stat:damage_rate",
+                "value": 220.0
+              }
+            ]
+          }
+        }
+      ],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351936227234025584:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1",
+      "original_text": {
+        "text": "Talent Awakening 1\n\nAwaken Ice Dragon: Immune to 40% s.block.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351936227234025584:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351936227234025584:26f93e6c7ce2f982:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:s_block_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 40.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Awaken Ice Dragon: Immune to 40% s.block."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "character_group_ids": [
+    "group:ninja:kawaki_named_allies",
+    "group:ninja:named_source_1351936227234025584"
+  ],
+  "gender": "MALE",
+  "biography": "Hitsugaya is generally mature and serious, in contrast to his free-spirited lieutenant.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351936227234025584"
+  },
+  "release_year": 2021,
+  "release_month": 8,
+  "rating": "SSS"
+}

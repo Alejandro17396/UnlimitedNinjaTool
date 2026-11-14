@@ -1,0 +1,301 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:baryon",
+  "name": "Baryon",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:baryon_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 74000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:baryon_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 74000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:baryon_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 74000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:baryon_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 74000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:baryon_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 74000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:baryon_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 74000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:baryon_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 74000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:baryon_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 740000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Agility +25000, Force +25000, Attack +20%, Damage rate +20%",
+      "display_text": "Agility +25000, Force +25000, Attack +20%, Damage Rate +20%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_baryon:ed517afbf2c47e87:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +25000, Force +25000, Attack +20%, Damage rate +20%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +35000, Force +35000, Bonus damage after attack +20%, Weaken enemy’s ATK +30%\nAfter released a skill, has 50% chance to make 1 random ally enter super armor state for 2 rounds",
+      "display_text": "Agility +35000, Force +35000, Final Damage +20%, Weaken Enemy Attack +30%\nAfter released a skill, has 50% chance to make 1 random ally enter super armor state for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_baryon:15ca60e53c11ba6a:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +35000, Force +35000, Bonus damage after attack +20%, Weaken enemy’s ATK +30%\nAfter released a skill, has 50% chance to make 1 random ally enter super armor state for 2 rounds"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"After released a skill, has 50% chance to make 1 random ally enter super armor state for 2 rounds\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"APPLY_STATUS\", \"target\": {\"side\": \"ALLY\", \"selection\": \"RANDOM\", \"count\": 1, \"include_wearer\": true, \"wearer_eligibility\": \"Subject to the same role/nature filters as every other ally\"}, \"status_id\": \"status:superarmor\", \"magnitude_percent\": null, \"chance_percent\": 50, \"duration_rounds\": 2, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}, {\"review_id\": \"EQ-RQ-007\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target.include_wearer\", \"target.selection\", \"target.wearer_eligibility\"]}, {\"review_id\": \"EQ-RQ-006\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target.include_wearer\"]}], \"raw_text_origin\": \"IMAGE_ONLY\", \"chance_scope_note\": \"Single selected target. No unconfirmed multi-target probability rule inferred for this 50 percent clause.\", \"resolved_review_id\": \"EQ-RQ-006\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +35000, Force +35000, Bonus damage after attack +20%, Weaken enemy’s ATK +30%\nAfter released a skill, has 50% chance to make 1 random ally enter super armor state for 2 rounds"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Attack +20%, Decrease CC Rate +25%, Damage rate +10%, Bonus damage after attack +10%\nAfter released a skill, has 75% chances to make 2 random enemies enter Chaotic Storm state for 2 rounds",
+      "display_text": "Attack +20%, CC Resistance +25%, Damage Rate +10%, Final Damage +10%\nAfter released a skill, has 75% chances to make 2 random enemies enter Chaotic Storm state for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_baryon:732af510d31f7550:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Attack +20%, Decrease CC Rate +25%, Damage rate +10%, Bonus damage after attack +10%\nAfter released a skill, has 75% chances to make 2 random enemies enter Chaotic Storm state for 2 rounds"
+        },
+        {
+          "id": "effect:intake:equipment_set_baryon:b23239571d50d46c:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 2,
+            "include_self": false
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:chaotic_storm",
+              "duration_rounds": 2,
+              "magnitude": 20
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After released a skill, has 75% chances to make 2 random enemies enter Chaotic Storm state for 2 rounds",
+          "chance": 75,
+          "chance_scope": "PER_ACTIVATION"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"After released a skill, has 75% chances to make 2 random enemies enter Chaotic Storm state for 2 rounds\", \"trigger_actor\": \"WEARER\", \"chance_scope\": \"PER_ACTIVATION\", \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"APPLY_STATUS\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"RANDOM\", \"count\": 2, \"include_wearer\": false}, \"status_id\": \"status:chaotic_storm\", \"magnitude_percent\": 20, \"chance_percent\": 75, \"duration_rounds\": 2, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}, {\"review_id\": \"EQ-RQ-006\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"chance_scope\", \"roll_model\", \"magnitude_percent\", \"magnitude_origin\", \"magnitude_rule\"]}], \"raw_text_origin\": \"IMAGE_ONLY\", \"roll_model\": {\"scope\": \"PER_ACTIVATION\", \"shared_activation_rolls\": 1, \"chance_percent\": 75, \"sequence\": [\"ROLL_ONCE\", \"IF_FAIL_APPLY_TO_NO_TARGETS\", \"IF_SUCCESS_SELECT_2_RANDOM_ENEMIES\", \"APPLY_CHAOTIC_STORM_TO_BOTH\"], \"per_target_rolls\": false}, \"explicit_magnitude_percent\": null, \"magnitude_origin\": \"USER_CONFIRMED_CANONICAL_DEFAULT\", \"magnitude_rule\": {\"status_id\": \"status:chaotic_storm\", \"explicit_magnitude_wins\": true, \"omitted_magnitude_percent\": 20}, \"resolved_review_id\": \"EQ-RQ-006\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Attack +20%, Decrease CC Rate +25%, Damage rate +10%, Bonus damage after attack +10%\nAfter released a skill, has 75% chances to make 2 random enemies enter Chaotic Storm state for 2 rounds"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

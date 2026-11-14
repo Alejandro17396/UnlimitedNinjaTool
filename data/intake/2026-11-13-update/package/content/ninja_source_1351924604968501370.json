@@ -1,0 +1,558 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351924604968501370",
+  "name": "1-Tail Gaara",
+  "role": "ASSAULTER",
+  "combat_type": "TAIJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 34000,
+      "growth": 33
+    },
+    "chakra": {
+      "value": 29000,
+      "growth": 30
+    },
+    "agility": {
+      "value": 29000,
+      "growth": 30
+    },
+    "power": {
+      "value": 350000,
+      "growth": 35
+    }
+  },
+  "talent": {
+    "name": "Sand Organ",
+    "original_text": {
+      "text": "Sand Organ\nIncreases self agility and force (60%), 83% speed, 75% damage rate, and 50% avoid injury.\nIncreases all allies' speed by 110%, damage rate by 40%, and attack by 30%.\nDecreases enemies' defenses by 30%.\nIncreases self attack by 10%, and s.crit by 50%.\nAfter being attacked, 24% chance to activate Shield of the Crane, increasing self defenses by 100% for 1 round. Upon subsequent hits, 8% chance for Shield of the Crane to break, causing self chaos for 1 round.\nImmune to 50% control rate, 150% reflect rate, wind bound, fury reduction, and death seed.",
+      "language": "en",
+      "provenance": "Intake 1351924604968501370"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351924604968501370:b4e93034e7e25af8:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:force",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility and force (60%), 83% speed, 75% damage rate, and 50% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924604968501370:c81af93b2107e635:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 83.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility and force (60%), 83% speed, 75% damage rate, and 50% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924604968501370:a4706f257f1f7cd5:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility and force (60%), 83% speed, 75% damage rate, and 50% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924604968501370:2243d7b43bf6ab64:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility and force (60%), 83% speed, 75% damage rate, and 50% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924604968501370:a6b242df60568b0e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 110.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 110%, damage rate by 40%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924604968501370:cfb817e4b1350bbd:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 110%, damage rate by 40%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924604968501370:752dd58fe552fccf:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 110%, damage rate by 40%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924604968501370:1a9ac5457e3ab36d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' defenses by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924604968501370:79c3803908eb5a4a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 10.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self attack by 10%, and s.crit by 50%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924604968501370:275512c2c3326e66:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:s_crit",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self attack by 10%, and s.crit by 50%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924604968501370:4caf30038b4b494a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:wind_bound"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 50% control rate, 150% reflect rate, wind bound, fury reduction, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Sand Funeral",
+      "original_text": {
+        "text": "Sand Funeral\nAttacks enemies with 350% growth rate.\nDeals a second hit to the lowest hp enemy with 200% rate.\n90% rate to wind bound enemies for 2 rounds.\nDecreases enemies' aid rate by 40% and avoid injury by 30% for 2 rounds.\nRestores 50 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "Intake 1351924604968501370"
+      },
+      "effects": [
+        {
+          "id": "effect:intake:ninja_source_1351924604968501370:e93f2ccf91fcdec8:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:aid_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": -40.0,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decreases enemies' aid rate by 40% and avoid injury by 30% for 2 rounds."
+        },
+        {
+          "id": "effect:intake:ninja_source_1351924604968501370:281d6ba360e5aabe:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": -30.0,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decreases enemies' aid rate by 40% and avoid injury by 30% for 2 rounds."
+        },
+        {
+          "id": "effect:cc:06af0e0d9f384c50384a:wind_bound:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:wind_bound",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to wind bound enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351924604968501370.json",
+                "locator": "skill=skill:ninja_source_1351924604968501370:1;text_offset=110",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351924604968501370.json",
+                "locator": "/normalized_notes/12",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351924604968501370.json",
+                "locator": "/normalized_notes/27",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        }
+      ],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351924604968501370:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1",
+      "original_text": {
+        "text": "Talent Awakening 1\nIncreases self crit rate by 30% (can exceed cap).",
+        "language": "en",
+        "provenance": "Intake 1351924604968501370"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351924604968501370:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351924604968501370:ae492d092a75d689:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:crit_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30.0,
+                  "stacking_rule": "ADDITIVE",
+                  "cap_policy": "CAN_EXCEED_CAP"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases self crit rate by 30% (can exceed cap)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "AW2",
+      "name": "Talent Awakening 2",
+      "original_text": {
+        "text": "Talent Awakening 2\nImmune to super dodge and s-super dodge.",
+        "language": "en",
+        "provenance": "Intake 1351924604968501370"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351924604968501370:aw2",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351924604968501370:b5e5cfdc11de07bc:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:super_dodge"
+                },
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:s_super_dodge"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Immune to super dodge and s-super dodge."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "character_group_ids": [
+    "group:ninja:jinchuriki_legacy"
+  ],
+  "gender": "MALE",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351924604968501370"
+  },
+  "release_year": 2020,
+  "release_month": 2
+}

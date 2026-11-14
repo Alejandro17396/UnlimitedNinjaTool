@@ -1,0 +1,516 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351945614606205018",
+  "name": "Hayate&Yugao",
+  "role": "ASSAULTER",
+  "combat_type": "TAIJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 46000,
+      "growth": 46
+    },
+    "chakra": {
+      "value": 23000,
+      "growth": 23
+    },
+    "agility": {
+      "value": 43000,
+      "growth": 43
+    },
+    "power": {
+      "value": 430000,
+      "growth": 43
+    }
+  },
+  "talent": {
+    "name": "Talent",
+    "original_text": {
+      "text": "Talent\nIncreases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.\nIncreases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and ignore defense by 30%.\nIncreases water, earth, and fire allies' control rate by 30%, and punch rate by 25%.\nDecreases enemies' avoid injury by 30%, and defenses by 30%.\nImmune to 10% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, weakened state, fury reduction, death seed, and poisonous wind.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:ed08a324aeddbfbe:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:force",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:21f46a616fbb5946:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 87.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:9cd630d6045b7921:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:19e96ce265b7cb97:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:2716bbdbd9506fcf:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 118.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and ignore defense by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:101bd465fa94109f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and ignore defense by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:9774e4ecd90c8bb9:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and ignore defense by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:f1547e6961d954c4:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and ignore defense by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:be53495cd7ad6e06:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:ignore_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and ignore defense by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:8d9124e4dc03c279:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "FIRE",
+            "WATER",
+            "EARTH"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases water, earth, and fire allies' control rate by 30%, and punch rate by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:e9077d216a40dc3d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "FIRE",
+            "WATER",
+            "EARTH"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases water, earth, and fire allies' control rate by 30%, and punch rate by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:071c063682ef044a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' avoid injury by 30%, and defenses by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:094b0d20a6857c25:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' avoid injury by 30%, and defenses by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945614606205018:82bde1f6e6c48228:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack_reduction_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 10.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 55.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:s_super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:weakened_state"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:poisonous_wind"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 10% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, weakened state, fury reduction, death seed, and poisonous wind."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown.",
+    "documented_mechanics_json": "[{\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 2, \"raw_English\": \"Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Talent\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"avoid injury\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"damage rate\", \"canonical_concept\": \"Damage Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:damage_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"agility\", \"canonical_concept\": \"Agility\", \"category\": \"STAT\", \"current_application_identity\": \"stat:agility\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"force\", \"canonical_concept\": \"Force\", \"category\": \"STAT\", \"current_application_identity\": \"stat:force\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [60.0, 87.0, 75.0, 75.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Agility\", \"Force\", \"HP\"], \"source_percent\": 60, \"operation\": \"INCREASE\", \"unit\": \"SOURCE_PERCENT\", \"source_group_parentheses\": true}, {\"concepts\": [\"Speed\"], \"source_percent\": 87, \"operation\": \"INCREASE\", \"raw_segment\": \"87% speed\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Damage Rate\"], \"source_percent\": 75, \"operation\": \"INCREASE\", \"raw_segment\": \"75% damage rate\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 75, \"operation\": \"INCREASE\", \"raw_segment\": \"75% avoid injury\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}], \"targets\": {\"raw_wording\": \"Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 3, \"raw_English\": \"Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and ignore defense by 30%.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Talent\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"final damage\", \"canonical_concept\": \"Final Damage\", \"category\": \"STAT\", \"current_application_identity\": \"stat:final_damage\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"ignore defense\", \"canonical_concept\": \"Ignore Defense\", \"category\": \"STAT\", \"current_application_identity\": \"stat:ignore_defense\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and ignore defense by 30%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [118.0, 30.0, 30.0, 40.0, 30.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Speed\"], \"source_percent\": 118, \"operation\": \"INCREASE\", \"raw_segment\": \" all allies' speed by 118%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Final Damage\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", final damage by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Attack\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", attack by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"HP\"], \"source_percent\": 40, \"operation\": \"INCREASE\", \"raw_segment\": \", hp by 40%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Ignore Defense\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", and ignore defense by 30%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and ignore defense by 30%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-01\"]}, {\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 4, \"raw_English\": \"Increases water, earth, and fire allies' control rate by 30%, and punch rate by 25%.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Talent\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"control rate\", \"canonical_concept\": \"Control Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"punch rate\", \"canonical_concept\": \"Punch Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:punch_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases water, earth, and fire allies' control rate by 30%, and punch rate by 25%.\", \"roles\": [], \"nature_union\": [\"Water\", \"Earth\", \"Fire\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0, 25.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Control Rate\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \" water, earth, and fire allies' control rate by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Punch Rate\"], \"source_percent\": 25, \"operation\": \"INCREASE\", \"raw_segment\": \", and punch rate by 25%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases water, earth, and fire allies' control rate by 30%, and punch rate by 25%.\", \"roles\": [], \"nature_union\": [\"Water\", \"Earth\", \"Fire\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 5, \"raw_English\": \"Decreases enemies' avoid injury by 30%, and defenses by 30%.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Talent\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"avoid injury\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"defenses\", \"canonical_concept\": \"Defense\", \"category\": \"STAT_MODIFIER\", \"current_application_identity\": null, \"classification\": \"KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL\", \"semantics\": \"Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.\", \"evidence\": \"USER_CONFIRMED_CURRENT, prior batch rules\"}], \"targets\": {\"raw_wording\": \"Decreases enemies' avoid injury by 30%, and defenses by 30%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0, 30.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 30, \"operation\": \"DECREASE\", \"raw_segment\": \" enemies' avoid injury by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Defense\"], \"source_percent\": 30, \"operation\": \"DECREASE\", \"raw_segment\": \", and defenses by 30%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemies' avoid injury by 30%, and defenses by 30%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-02\"]}, {\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 6, \"raw_English\": \"Immune to 10% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, weakened state, fury reduction, death seed, and poisonous wind.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Talent\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"s-super dodge\", \"source_span\": [82, 95], \"canonical_concept\": \"S-Super Dodge\", \"category\": \"STATUS\", \"current_application_identity\": \"status:s_super_dodge\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"super dodge\", \"source_span\": [69, 80], \"canonical_concept\": \"Super Dodge\", \"category\": \"STATUS\", \"current_application_identity\": \"status:super_dodge\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"CLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"weakened state\", \"source_span\": [97, 111], \"canonical_concept\": \"Weakened State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:weakened_state\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"poisonous wind\", \"source_span\": [145, 159], \"canonical_concept\": \"Poisonous Wind\", \"category\": \"STATUS\", \"current_application_identity\": \"status:poisonous_wind\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}, {\"raw_term\": \"death seed\", \"source_span\": [129, 139], \"canonical_concept\": \"Death Seed\", \"category\": \"STATUS\", \"current_application_identity\": \"status:death_seed\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"attack reduction\", \"canonical_concept\": \"Attack Reduction Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack_reduction_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"reflect rate\", \"canonical_concept\": \"Reflect Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:reflect_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"control rate\", \"canonical_concept\": \"CC Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Immune to 10% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, weakened state, fury reduction, death seed, and poisonous wind.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SOURCE_UNSPECIFIED\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [10.0, 55.0, 150.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"IMMUNITY_OR_RESISTANCE\", \"percentage_resistances\": [{\"raw_term\": \"attack reduction\", \"canonical_concept\": \"Attack Reduction Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack_reduction_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"reflect rate\", \"canonical_concept\": \"Reflect Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:reflect_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"control rate\", \"canonical_concept\": \"CC Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"absolute_status_immunities\": [\"Weakened State\", \"Poisonous Wind\", \"Death Seed\"], \"attacker_bypass_states\": [\"S-Super Dodge\", \"Super Dodge\"], \"absolute_mechanic_immunities\": [\"FURY_REDUCTION\"], \"bypass_note\": \"Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.\", \"do_not_convert_percent_resistance_to_absolute_state\": true, \"explicit_resistance_parameters\": [{\"concept\": \"Attack Reduction Resistance\", \"percentage_points\": 10, \"target\": \"SELF\", \"interpretation\": \"Resistance amount, not immunity proc chance\", \"evidence\": \"SOURCE_EXPLICIT plus accumulated confirmed exact terminology\"}, {\"concept\": \"CC Resistance\", \"percentage_points\": 55, \"target\": \"SELF\", \"interpretation\": \"Resistance amount, not immunity proc chance\", \"evidence\": \"SOURCE_EXPLICIT plus accumulated confirmed exact terminology\"}, {\"concept\": \"Reflect Resistance\", \"percentage_points\": 150, \"target\": \"SELF\", \"interpretation\": \"Resistance amount, not immunity proc chance\", \"evidence\": \"SOURCE_EXPLICIT plus accumulated confirmed exact terminology\"}]}], \"domain_gaps\": []}]"
+  },
+  "skills": [
+    {
+      "name": "Skill",
+      "original_text": {
+        "text": "Skill\nAttacks enemies with 330% growth rate.\nHeals all allies with 50% rate.\nPuts 2 random allies into shatter storm for 2 rounds.\nPuts 2 random enemies into upwind state for 2 rounds.\nPuts 2 random enemies into chaotic storm for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "documented_mechanics_json": "[{\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 15, \"raw_English\": \"Attacks enemies with 330% growth rate.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Skill\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Attacks enemies with 330% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [330.0], \"growth_coefficients\": [330.0]}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_DAMAGE\", \"coefficient_percent\": 330.0, \"basis\": \"PRIMARY_ATTACK\", \"targets\": {\"raw_wording\": \"Attacks enemies with 330% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"coefficient_not_stat\": \"Skill Growth Rate\", \"target_selector\": \"SOURCE_ENEMIES\", \"target_note\": \"Source plural wording retained; no narrower target invented.\"}], \"domain_gaps\": []}, {\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 16, \"raw_English\": \"Heals all allies with 50% rate.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Skill\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Heals all allies with 50% rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [50.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_HEAL\", \"coefficient_percent\": 50.0, \"basis\": \"APPLIER_ATTACK\", \"target\": \"ALL_ALLIES\", \"not_stat_healing_rate\": true, \"evidence\": \"2020 USER_CONFIRMED\"}], \"domain_gaps\": [\"DG-18\"]}, {\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 17, \"raw_English\": \"Puts 2 random allies into shatter storm for 2 rounds.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Skill\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"shatter storm\", \"source_span\": [26, 39], \"canonical_concept\": \"Shatter Storm\", \"category\": \"STATUS\", \"current_application_identity\": \"status:shatter_storm\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Puts 2 random allies into shatter storm for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ALLY\", \"raw\": \"2 random allies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Shatter Storm\", \"application_identity\": \"status:shatter_storm\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Puts 2 random allies into shatter storm for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ALLY\", \"raw\": \"2 random allies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 18, \"raw_English\": \"Puts 2 random enemies into upwind state for 2 rounds.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Skill\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"upwind\", \"source_span\": [27, 33], \"canonical_concept\": \"Upwind State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:upwind\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Puts 2 random enemies into upwind state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Upwind State\", \"application_identity\": \"status:upwind\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Puts 2 random enemies into upwind state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 19, \"raw_English\": \"Puts 2 random enemies into chaotic storm for 2 rounds.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Skill\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"chaotic storm\", \"source_span\": [27, 40], \"canonical_concept\": \"Chaotic Storm\", \"category\": \"STATUS\", \"current_application_identity\": \"status:chaotic_storm\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Puts 2 random enemies into chaotic storm for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Chaotic Storm\", \"application_identity\": \"status:chaotic_storm\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Puts 2 random enemies into chaotic storm for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 20, \"raw_English\": \"Dispels all allies' debuffs.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Skill\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Dispels all allies' debuffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"CLEANSE_DEBUFFS\", \"targets\": {\"raw_wording\": \"Dispels all allies' debuffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"chance_scope\": \"DETERMINISTIC\", \"not_Expel_CC\": true}], \"domain_gaps\": []}, {\"ninja\": \"Hayate&Yugao\", \"release_year\": 2025, \"release_month\": 2, \"role\": \"Assaulter\", \"line\": 21, \"raw_English\": \"Restores 68 self fury, 30 for allies.\", \"message_id\": \"1353100999455281274\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274\", \"raw_English_file\": \"Assaulter\\\\Hayate&Yugao\\\\sources\\\\1353100999455281274-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Skill\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Restores 68 self fury, 30 for allies.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF_AND_ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"FURY_RESTORATION\", \"raw_targets_and_amounts\": \"Restores 68 self fury, 30 for allies.\", \"amounts\": [68, 30], \"avoid_double_counting_self\": \"Separate self and allies portions retained; no new reset/consumption rule.\"}], \"domain_gaps\": []}]",
+      "id": "skill:ninja_source_1351945614606205018:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1",
+      "original_text": {
+        "text": "Talent Awakening 1\nBorn with 25% resistance to defense shield.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351945614606205018/1353100999455281274"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351945614606205018:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351945614606205018:19e23add7d4aed2d:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:defense_shield_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Born with 25% resistance to defense shield."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "biography": "Galloping in the darkness, recalling the light of the moon.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351945614606205018"
+  },
+  "release_year": 2025,
+  "release_month": 2,
+  "rating": "SSR"
+}

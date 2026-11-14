@@ -1,0 +1,388 @@
+{
+  "intake_format": "review-preparation/1.0",
+  "capture_date": "2026-11-13",
+  "capture_timezone": "Europe/Madrid",
+  "language": "en",
+  "intake_only": true,
+  "application_imported": false,
+  "review_status": "CLARIFICATIONS_RECORDED",
+  "clarification_file": "user-clarifications.json",
+  "category": "ACCESSORY",
+  "name": "Legendary",
+  "available_stages": [
+    "BASE",
+    "R1"
+  ],
+  "stage_evidence": "Unlabelled lower-stat card + explicitly labelled R1 Upgrade message.",
+  "pieces": [
+    {
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stat_id": "stat:force",
+      "values_by_stage": {
+        "BASE": 68000,
+        "R1": 69500
+      },
+      "assets": {
+        "BASE": "accessories/legendary/assets/pieces/BASE/Headband.png",
+        "R1": "accessories/legendary/assets/pieces/R1/Headband.png"
+      }
+    },
+    {
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stat_id": "stat:force",
+      "values_by_stage": {
+        "BASE": 68000,
+        "R1": 69500
+      },
+      "assets": {
+        "BASE": "accessories/legendary/assets/pieces/BASE/Necklace.png",
+        "R1": "accessories/legendary/assets/pieces/R1/Necklace.png"
+      }
+    },
+    {
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stat_id": "stat:chakra",
+      "values_by_stage": {
+        "BASE": 68000,
+        "R1": 69500
+      },
+      "assets": {
+        "BASE": "accessories/legendary/assets/pieces/BASE/Pendant.png",
+        "R1": "accessories/legendary/assets/pieces/R1/Pendant.png"
+      }
+    },
+    {
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stat_id": "stat:chakra",
+      "values_by_stage": {
+        "BASE": 68000,
+        "R1": 69500
+      },
+      "assets": {
+        "BASE": "accessories/legendary/assets/pieces/BASE/Amulet.png",
+        "R1": "accessories/legendary/assets/pieces/R1/Amulet.png"
+      }
+    },
+    {
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stat_id": "stat:agility",
+      "values_by_stage": {
+        "BASE": 68000,
+        "R1": 69500
+      },
+      "assets": {
+        "BASE": "accessories/legendary/assets/pieces/BASE/Bangle.png",
+        "R1": "accessories/legendary/assets/pieces/R1/Bangle.png"
+      }
+    },
+    {
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stat_id": "stat:agility",
+      "values_by_stage": {
+        "BASE": 68000,
+        "R1": 69500
+      },
+      "assets": {
+        "BASE": "accessories/legendary/assets/pieces/BASE/Bracelet.png",
+        "R1": "accessories/legendary/assets/pieces/R1/Bracelet.png"
+      }
+    },
+    {
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stat_id": "stat:power",
+      "values_by_stage": {
+        "BASE": 680000,
+        "R1": 695000
+      },
+      "assets": {
+        "BASE": "accessories/legendary/assets/pieces/BASE/Gloves.png",
+        "R1": "accessories/legendary/assets/pieces/R1/Gloves.png"
+      }
+    },
+    {
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stat_id": "stat:power",
+      "values_by_stage": {
+        "BASE": 680000,
+        "R1": 695000
+      },
+      "assets": {
+        "BASE": "accessories/legendary/assets/pieces/BASE/Ring.png",
+        "R1": "accessories/legendary/assets/pieces/R1/Ring.png"
+      }
+    }
+  ],
+  "bonuses_by_stage": {
+    "BASE": {
+      "pair_bonuses": {
+        "FORCE": {
+          "original_text": "Damage rate +40\nFinal DMG +20%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:damage_rate",
+              "value": 40,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:final_damage",
+              "value": 20,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [],
+          "unit_confirmation": {
+            "stat_id": "stat:damage_rate",
+            "value": 40,
+            "unit": "PERCENT_POINTS",
+            "authority": "USER_CONFIRMED",
+            "clarification_id": "LA-01"
+          }
+        },
+        "CHAKRA": {
+          "original_text": "Attack +28%\nAfter a skill, decreases 3 random enemies Defense(30%) for 2 rounds",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:attack",
+              "value": 28,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [
+            {
+              "trigger": "AFTER_USING_SKILL",
+              "target": "RANDOM_ENEMIES",
+              "count": 3,
+              "stat_ids": [
+                "stat:physical_defense",
+                "stat:strategy_defense"
+              ],
+              "value": -30,
+              "unit": "PERCENT_POINTS",
+              "rounds": 2
+            }
+          ]
+        },
+        "AGILITY": {
+          "original_text": "Final DMG +30%\nAfter a skill, makes 2 random enemies enter Corrosion state(20%) for 2 rounds",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:final_damage",
+              "value": 30,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [
+            {
+              "trigger": "AFTER_USING_SKILL",
+              "target": "RANDOM_ENEMIES",
+              "count": 2,
+              "status": "corrosion",
+              "magnitude_percent": 20,
+              "rounds": 2,
+              "status_id": "status:corrosion"
+            }
+          ]
+        },
+        "POWER": {
+          "original_text": "Attack +23%\nAfter a skill, deals 180% Strat.Attack to the enemy with the lowest HP",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:attack",
+              "value": 23,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [
+            {
+              "trigger": "AFTER_USING_SKILL",
+              "target": "LOWEST_HP_ENEMY",
+              "strategy_attack_percent": 180
+            }
+          ]
+        }
+      },
+      "full_set_bonus": {
+        "original_text": "Weaken enemy’s DEF +70%. Weaken enemy’s ATK +20%. Damage rate +35%. After using a skill, has a 50% chance to make ally Assaulters enter Acceleration state(15%) for 2 rounds (Cannot be dispelled)",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:ignore_defense",
+            "value": 70,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:weaken_enemy_attack",
+            "value": 20,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:damage_rate",
+            "value": 35,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": [
+          {
+            "trigger": "AFTER_USING_SKILL",
+            "chance_percent": 50,
+            "target": "ALLY_ASSAULTERS",
+            "status": "acceleration",
+            "magnitude_percent": 15,
+            "rounds": 2,
+            "dispellable": false,
+            "status_id": "status:acceleration"
+          }
+        ]
+      }
+    },
+    "R1": {
+      "pair_bonuses": {
+        "FORCE": {
+          "original_text": "Damage rate +40\nFinal DMG +25%",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:damage_rate",
+              "value": 40,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            },
+            {
+              "stat_id": "stat:final_damage",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [],
+          "unit_confirmation": {
+            "stat_id": "stat:damage_rate",
+            "value": 40,
+            "unit": "PERCENT_POINTS",
+            "authority": "USER_CONFIRMED",
+            "clarification_id": "LA-01"
+          }
+        },
+        "CHAKRA": {
+          "original_text": "Attack +30%\nAfter a skill, decreases 3 random enemies Defense(30%) for 2 rounds",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:attack",
+              "value": 30,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [
+            {
+              "trigger": "AFTER_USING_SKILL",
+              "target": "RANDOM_ENEMIES",
+              "count": 3,
+              "stat_ids": [
+                "stat:physical_defense",
+                "stat:strategy_defense"
+              ],
+              "value": -30,
+              "unit": "PERCENT_POINTS",
+              "rounds": 2
+            }
+          ]
+        },
+        "AGILITY": {
+          "original_text": "Final DMG +35%\nAfter a skill, makes 2 random enemies enter Corrosion state(20%) for 2 rounds",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:final_damage",
+              "value": 35,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [
+            {
+              "trigger": "AFTER_USING_SKILL",
+              "target": "RANDOM_ENEMIES",
+              "count": 2,
+              "status": "corrosion",
+              "magnitude_percent": 20,
+              "rounds": 2,
+              "status_id": "status:corrosion"
+            }
+          ]
+        },
+        "POWER": {
+          "original_text": "Attack +25%\nAfter a skill, deals 195% Strat.Attack to the enemy with the lowest HP",
+          "static_stat_plan": [
+            {
+              "stat_id": "stat:attack",
+              "value": 25,
+              "target": "SELF",
+              "operation": "ADD_PERCENT_POINTS"
+            }
+          ],
+          "conditional_plan": [
+            {
+              "trigger": "AFTER_USING_SKILL",
+              "target": "LOWEST_HP_ENEMY",
+              "strategy_attack_percent": 195
+            }
+          ]
+        }
+      },
+      "full_set_bonus": {
+        "original_text": "Weaken enemy’s DEF +70%. Weaken enemy’s ATK +25%. Damage rate +35%. After using a skill, has a 50% chance to make ally Assaulters enter Acceleration state(15%) for 2 rounds (Cannot be dispelled)",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:ignore_defense",
+            "value": 70,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:weaken_enemy_attack",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:damage_rate",
+            "value": 35,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": [
+          {
+            "trigger": "AFTER_USING_SKILL",
+            "chance_percent": 50,
+            "target": "ALLY_ASSAULTERS",
+            "status": "acceleration",
+            "magnitude_percent": 15,
+            "rounds": 2,
+            "dispellable": false,
+            "status_id": "status:acceleration"
+          }
+        ]
+      }
+    }
+  },
+  "source_images": [
+    "accessories/legendary/sources/accessories-base.png",
+    "accessories/legendary/sources/accessories-r1.png"
+  ],
+  "review_items": []
+}

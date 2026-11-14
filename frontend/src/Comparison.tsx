@@ -52,6 +52,7 @@ import {
   sideLabel,
 } from "./comparisonPresentation";
 import { ComparisonOverview, CombatNotes } from "./ComparisonOverview";
+import { PlayerTableSession } from "./playerTableSettings";
 import { ComparisonReader, type ReaderCache } from "./ComparisonReader";
 import { Tabs } from "./Tabs";
 import { t, tf } from "./i18n";
@@ -201,7 +202,9 @@ export function ComparisonProvider({
           open: setOpenItem,
         }}
       >
-        {children}
+        <PlayerTableSession a={a} b={b} revision={revision}>
+          {children}
+        </PlayerTableSession>
         {error && (
           <div role="alert" className="comparison-error">
             <span>
@@ -635,6 +638,7 @@ function NumericTable({
   names?: { a: string; b: string };
   grouped?: boolean;
 }) {
+  const [selected, setSelected] = useState<NumericDifference>();
   return rows.length ? (
     <div className="table-scroll">
       <table className="comparison-stats">
@@ -756,59 +760,86 @@ function NumericTable({
                 {r.key.qualifiers.defensive_equivalence ? (
                   <small>{t("cmpDefensiveEquivalent")}</small>
                 ) : null}
-                <details>
-                  <summary>{t("cmpBreakdown")}</summary>
-                  {r.projection && (
-                    <CoverageDetails projection={r.projection} names={names} />
-                  )}
-                  {r.projection && (
-                    <details>
-                      <summary>{t("cmpRules")}</summary>
-                      <pre>{JSON.stringify(r.projection, null, 2)}</pre>
-                    </details>
-                  )}
-                  <p>
-                    {t("stacking")}: {r.key.stacking_rule ?? t("noData")} ·{" "}
-                    {t("cap")}: {r.key.cap_policy ?? t("noData")}
-                  </p>
-                  <pre>{JSON.stringify(r.key.qualifiers, null, 2)}</pre>
-                  <div className="comparison-columns">
-                    {(["a", "b"] as const).map((side) => (
-                      <div key={side}>
-                        <b>{names[side]}</b>
-                        {r[side].parts.map((p, j) => (
-                          <p key={j}>
-                            {sourceText(p.source)} ·{" "}
-                            {String(p.source.target_label ?? "")} ·{" "}
-                            {quantity(
-                              p.value,
-                              r.key.operation,
-                              r.key.stat_id.startsWith("basis:"),
-                            )}
-                            {r.key.stat_id.startsWith("basis:") && (
-                              <small>
-                                {String(p.source.comparison_basis)} ·{" "}
-                                {p.source.own === undefined
-                                  ? ""
-                                  : t(p.source.own ? "fcOwn" : "fcAllies")}
-                              </small>
-                            )}
-                            {r.key.stat_id.startsWith("basis:") && (
-                              <details>
-                                <summary>{t("cmpDetails")}</summary>
-                                <pre>{JSON.stringify(p.source, null, 2)}</pre>
-                              </details>
-                            )}
-                            <OriginalEffectEvidence
-                              source={p.source}
-                              labels={labels}
-                            />
-                          </p>
+                <button
+                  type="button"
+                  className="cmp-read"
+                  aria-haspopup="dialog"
+                  onClick={() => setSelected(r)}
+                >
+                  {t("cmpBreakdown")}
+                </button>
+                {selected === r && (
+                  <Modal
+                    role="dialog"
+                    title={
+                      displayLabel(labels[r.key.stat_id] ?? r.key.stat_id) +
+                      " · " +
+                      t("cmpBreakdown")
+                    }
+                    onCancel={() => setSelected(undefined)}
+                  >
+                    <div className="cmp-context-body">
+                      <button onClick={() => setSelected(undefined)}>
+                        {t("cmpClosePanel")}
+                      </button>
+                      {r.projection && (
+                        <CoverageDetails
+                          projection={r.projection}
+                          names={names}
+                        />
+                      )}
+                      {r.projection && (
+                        <details>
+                          <summary>{t("cmpRules")}</summary>
+                          <pre>{JSON.stringify(r.projection, null, 2)}</pre>
+                        </details>
+                      )}
+                      <p>
+                        {t("stacking")}: {r.key.stacking_rule ?? t("noData")} ·{" "}
+                        {t("cap")}: {r.key.cap_policy ?? t("noData")}
+                      </p>
+                      <pre>{JSON.stringify(r.key.qualifiers, null, 2)}</pre>
+                      <div className="comparison-columns">
+                        {(["a", "b"] as const).map((side) => (
+                          <div key={side}>
+                            <b>{names[side]}</b>
+                            {r[side].parts.map((p, j) => (
+                              <div key={j}>
+                                {sourceText(p.source)} ·{" "}
+                                {String(p.source.target_label ?? "")} ·{" "}
+                                {quantity(
+                                  p.value,
+                                  r.key.operation,
+                                  r.key.stat_id.startsWith("basis:"),
+                                )}
+                                {r.key.stat_id.startsWith("basis:") && (
+                                  <small>
+                                    {String(p.source.comparison_basis)} ·{" "}
+                                    {p.source.own === undefined
+                                      ? ""
+                                      : t(p.source.own ? "fcOwn" : "fcAllies")}
+                                  </small>
+                                )}
+                                {r.key.stat_id.startsWith("basis:") && (
+                                  <details>
+                                    <summary>{t("cmpDetails")}</summary>
+                                    <pre>
+                                      {JSON.stringify(p.source, null, 2)}
+                                    </pre>
+                                  </details>
+                                )}
+                                <OriginalEffectEvidence
+                                  source={p.source}
+                                  labels={labels}
+                                />
+                              </div>
+                            ))}
+                          </div>
                         ))}
                       </div>
-                    ))}
-                  </div>
-                </details>
+                    </div>
+                  </Modal>
+                )}
               </th>
               {(["a", "b"] as const).map((side) => (
                 <td key={side}>
@@ -1851,6 +1882,8 @@ export function ComparisonView() {
                     label: t("cmpSummary"),
                     content: active === "summary" && (
                       <ComparisonOverview
+                        player={result.player}
+                        recordedGrants={result.recorded_grants}
                         d={differences}
                         a={result.a}
                         b={result.b}

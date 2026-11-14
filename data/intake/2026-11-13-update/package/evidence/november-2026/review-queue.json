@@ -1,0 +1,17 @@
+{
+  "items": [],
+  "resolved_ids": [
+    "HK-01",
+    "HK-02",
+    "LA-01",
+    "WA-01",
+    "WE-01",
+    "WE-02",
+    "WE-03",
+    "WE-04",
+    "WA-02"
+  ],
+  "resolution_file": "user-clarifications.json",
+  "note": "Warlord equipment BASE and R5 item stats and bonuses are documented. Intermediate equipment refinements are intentionally omitted. No application import.",
+  "source_gaps": []
+}

@@ -1,0 +1,968 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:warlord",
+  "name": "Warlord",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:warlord_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 30000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:warlord_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 30000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:warlord_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 30000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:warlord_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 30000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:warlord_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 30000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:warlord_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 30000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:warlord_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 30000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:warlord_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 300000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Aid Rate +20%, Force +8000, Agility +8000, Chakra +8000, Power +8000",
+      "effects": [
+        {
+          "id": "effect:november:equipment_warlord:126",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:aid_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Aid Rate +20%, Force +8000, Agility +8000, Chakra +8000, Power +8000"
+        },
+        {
+          "id": "effect:november:equipment_warlord:127",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 8000,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Aid Rate +20%, Force +8000, Agility +8000, Chakra +8000, Power +8000"
+        },
+        {
+          "id": "effect:november:equipment_warlord:128",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 8000,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Aid Rate +20%, Force +8000, Agility +8000, Chakra +8000, Power +8000"
+        },
+        {
+          "id": "effect:november:equipment_warlord:129",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:chakra",
+              "operation": "ADD_FLAT",
+              "value": 8000,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Aid Rate +20%, Force +8000, Agility +8000, Chakra +8000, Power +8000"
+        },
+        {
+          "id": "effect:november:equipment_warlord:130",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 8000,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Aid Rate +20%, Force +8000, Agility +8000, Chakra +8000, Power +8000"
+        }
+      ],
+      "documented_mechanics_json": "{\"original_text\": \"Aid Rate +20%, Force +8000, Agility +8000, Chakra +8000, Power +8000\", \"static_stat_plan\": [{\"stat_id\": \"stat:aid_rate\", \"value\": 20, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:force\", \"value\": 8000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:agility\", \"value\": 8000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:chakra\", \"value\": 8000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:power\", \"value\": 8000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}",
+      "required_pieces": 2
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Weaken enemy's DEF +30%, Weaken enemy's ATK +50%, Agility +12000",
+      "effects": [
+        {
+          "id": "effect:november:equipment_warlord:131",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Weaken enemy's DEF +30%, Weaken enemy's ATK +50%, Agility +12000"
+        },
+        {
+          "id": "effect:november:equipment_warlord:132",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 50,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Weaken enemy's DEF +30%, Weaken enemy's ATK +50%, Agility +12000"
+        },
+        {
+          "id": "effect:november:equipment_warlord:133",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 12000,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Weaken enemy's DEF +30%, Weaken enemy's ATK +50%, Agility +12000"
+        }
+      ],
+      "documented_mechanics_json": "{\"original_text\": \"Weaken enemy's DEF +30%, Weaken enemy's ATK +50%, Agility +12000\", \"static_stat_plan\": [{\"stat_id\": \"stat:ignore_defense\", \"value\": 30, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:weaken_enemy_attack\", \"value\": 50, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:agility\", \"value\": 12000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}",
+      "required_pieces": 4
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Damage Rate +60%, Avoid-Injury Rate +50%, Agility +15000, Power +30000",
+      "effects": [
+        {
+          "id": "effect:november:equipment_warlord:134",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 60,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +60%, Avoid-Injury Rate +50%, Agility +15000, Power +30000"
+        },
+        {
+          "id": "effect:november:equipment_warlord:135",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 50,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +60%, Avoid-Injury Rate +50%, Agility +15000, Power +30000"
+        },
+        {
+          "id": "effect:november:equipment_warlord:136",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 15000,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +60%, Avoid-Injury Rate +50%, Agility +15000, Power +30000"
+        },
+        {
+          "id": "effect:november:equipment_warlord:137",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 30000,
+              "type": "MODIFY_STAT",
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +60%, Avoid-Injury Rate +50%, Agility +15000, Power +30000"
+        }
+      ],
+      "documented_mechanics_json": "{\"original_text\": \"Damage Rate +60%, Avoid-Injury Rate +50%, Agility +15000, Power +30000\", \"static_stat_plan\": [{\"stat_id\": \"stat:damage_rate\", \"value\": 60, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:avoid_injury\", \"value\": 50, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:agility\", \"value\": 15000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:power\", \"value\": 30000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}",
+      "required_pieces": 6
+    }
+  ],
+  "variants": [
+    {
+      "stage": "R5",
+      "piece_stats": [
+        {
+          "piece_id": "equipment_piece:warlord_kunai",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 71000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:warlord_shuriken",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 71000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:warlord_armor",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 71000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:warlord_headband",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 71000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:warlord_scroll",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_attack",
+              "value": 71000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:warlord_cloak",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_defense",
+              "value": 71000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:warlord_boots",
+          "stats": [
+            {
+              "stat_id": "stat:speed",
+              "value": 71000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:warlord_belt",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 710000
+            }
+          ]
+        }
+      ],
+      "set_bonuses": [
+        {
+          "stage": "R5",
+          "source_text": "Aid Rate +25%, Force +18000, Agility +18000, Chakra +18000, Power +35000, Punch Rate +30%",
+          "effects": [
+            {
+              "id": "effect:november:equipment_warlord:138",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:aid_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Aid Rate +25%, Force +18000, Agility +18000, Chakra +18000, Power +35000, Punch Rate +30%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:139",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:punch_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Aid Rate +25%, Force +18000, Agility +18000, Chakra +18000, Power +35000, Punch Rate +30%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:140",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:force",
+                  "operation": "ADD_FLAT",
+                  "value": 18000,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Aid Rate +25%, Force +18000, Agility +18000, Chakra +18000, Power +35000, Punch Rate +30%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:141",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 18000,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Aid Rate +25%, Force +18000, Agility +18000, Chakra +18000, Power +35000, Punch Rate +30%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:142",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:chakra",
+                  "operation": "ADD_FLAT",
+                  "value": 18000,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Aid Rate +25%, Force +18000, Agility +18000, Chakra +18000, Power +35000, Punch Rate +30%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:143",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:power",
+                  "operation": "ADD_FLAT",
+                  "value": 35000,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Aid Rate +25%, Force +18000, Agility +18000, Chakra +18000, Power +35000, Punch Rate +30%"
+            }
+          ],
+          "documented_mechanics_json": "{\"original_text\": \"Aid Rate +25%, Force +18000, Agility +18000, Chakra +18000, Power +35000, Punch Rate +30%\", \"static_stat_plan\": [{\"stat_id\": \"stat:aid_rate\", \"value\": 25, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:punch_rate\", \"value\": 30, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:force\", \"value\": 18000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:agility\", \"value\": 18000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:chakra\", \"value\": 18000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:power\", \"value\": 35000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}",
+          "required_pieces": 2
+        },
+        {
+          "stage": "R5",
+          "source_text": "Weaken enemy's DEF +45%, Weaken enemy's ATK +50%, Agility +23000, HP +30%, CC Rate +5%, CC Resist +5%",
+          "effects": [
+            {
+              "id": "effect:november:equipment_warlord:144",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:ignore_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 45,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Weaken enemy's DEF +45%, Weaken enemy's ATK +50%, Agility +23000, HP +30%, CC Rate +5%, CC Resist +5%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:145",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:weaken_enemy_attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 50,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Weaken enemy's DEF +45%, Weaken enemy's ATK +50%, Agility +23000, HP +30%, CC Rate +5%, CC Resist +5%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:146",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:hp",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Weaken enemy's DEF +45%, Weaken enemy's ATK +50%, Agility +23000, HP +30%, CC Rate +5%, CC Resist +5%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:147",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:control_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 5,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Weaken enemy's DEF +45%, Weaken enemy's ATK +50%, Agility +23000, HP +30%, CC Rate +5%, CC Resist +5%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:148",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 5,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Weaken enemy's DEF +45%, Weaken enemy's ATK +50%, Agility +23000, HP +30%, CC Rate +5%, CC Resist +5%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:149",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 23000,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Weaken enemy's DEF +45%, Weaken enemy's ATK +50%, Agility +23000, HP +30%, CC Rate +5%, CC Resist +5%"
+            }
+          ],
+          "documented_mechanics_json": "{\"original_text\": \"Weaken enemy's DEF +45%, Weaken enemy's ATK +50%, Agility +23000, HP +30%, CC Rate +5%, CC Resist +5%\", \"static_stat_plan\": [{\"stat_id\": \"stat:ignore_defense\", \"value\": 45, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:weaken_enemy_attack\", \"value\": 50, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:hp\", \"value\": 30, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:control_rate\", \"value\": 5, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:control_resistance\", \"value\": 5, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:agility\", \"value\": 23000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}",
+          "required_pieces": 4
+        },
+        {
+          "stage": "R5",
+          "source_text": "Damage Rate +75%, Avoid-Injury Rate +50%, Agility +20000, Power +120000, Attack +35%, CC Rate +8%, CC Resist +8%",
+          "effects": [
+            {
+              "id": "effect:november:equipment_warlord:150",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 75,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Damage Rate +75%, Avoid-Injury Rate +50%, Agility +20000, Power +120000, Attack +35%, CC Rate +8%, CC Resist +8%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:151",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 50,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Damage Rate +75%, Avoid-Injury Rate +50%, Agility +20000, Power +120000, Attack +35%, CC Rate +8%, CC Resist +8%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:152",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Damage Rate +75%, Avoid-Injury Rate +50%, Agility +20000, Power +120000, Attack +35%, CC Rate +8%, CC Resist +8%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:153",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:control_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 8,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Damage Rate +75%, Avoid-Injury Rate +50%, Agility +20000, Power +120000, Attack +35%, CC Rate +8%, CC Resist +8%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:154",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 8,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Damage Rate +75%, Avoid-Injury Rate +50%, Agility +20000, Power +120000, Attack +35%, CC Rate +8%, CC Resist +8%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:155",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 20000,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Damage Rate +75%, Avoid-Injury Rate +50%, Agility +20000, Power +120000, Attack +35%, CC Rate +8%, CC Resist +8%"
+            },
+            {
+              "id": "effect:november:equipment_warlord:156",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "stat_id": "stat:power",
+                  "operation": "ADD_FLAT",
+                  "value": 120000,
+                  "type": "MODIFY_STAT",
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Damage Rate +75%, Avoid-Injury Rate +50%, Agility +20000, Power +120000, Attack +35%, CC Rate +8%, CC Resist +8%"
+            }
+          ],
+          "documented_mechanics_json": "{\"original_text\": \"Damage Rate +75%, Avoid-Injury Rate +50%, Agility +20000, Power +120000, Attack +35%, CC Rate +8%, CC Resist +8%\", \"static_stat_plan\": [{\"stat_id\": \"stat:damage_rate\", \"value\": 75, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:avoid_injury\", \"value\": 50, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:attack\", \"value\": 35, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:control_rate\", \"value\": 8, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:control_resistance\", \"value\": 8, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:agility\", \"value\": 20000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:power\", \"value\": 120000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}",
+          "required_pieces": 6
+        }
+      ]
+    }
+  ],
+  "documented_mechanics_json": "{\"intake_format\": \"review-preparation/1.0\", \"capture_date\": \"2026-11-13\", \"capture_timezone\": \"Europe/Madrid\", \"language\": \"en\", \"intake_only\": true, \"application_imported\": false, \"review_status\": \"CLARIFICATIONS_RECORDED\", \"clarification_file\": \"user-clarifications.json\", \"category\": \"EQUIPMENT\", \"name\": \"Warlord\", \"user_requested_name\": \"Warlords\", \"documented_bonus_stages\": [\"BASE\", \"R5\"], \"source_stage_labels\": [\"Warlord Base\", \"SSR5 Warlord\"], \"missing_stages\": [], \"future_stages_excluded\": [\"R6\"], \"header_scope\": \"INDIVIDUAL_PIECE_BASE_STATS\", \"header_note\": \"BASE item stats are 30000 / Belt Power 300000 from user clarification and Belt photo. R5 item stats are 71000 / Belt Power 710000 from the Discord header, with its stage explicitly confirmed by the user. BASE and SSR5 2/4/6 bonuses are both present in the Discord image.\", \"header_confirmation\": \"WE-04\", \"pieces\": [{\"name\": \"Kunai\", \"stat_id\": \"stat:physical_attack\", \"base_stats\": [{\"stat_id\": \"stat:physical_attack\", \"value\": 30000}], \"asset\": \"equipment/warlord/assets/pieces/SOURCE/Kunai.png\", \"values_by_stage\": {\"BASE\": 30000, \"R5\": 71000}, \"stage_sources\": {\"BASE\": \"user-evidence/in-game-reading.json\", \"R5\": \"equipment/warlord/sources/equipment-base-and-ssr5.png\"}, \"base_stats_stage\": \"BASE\", \"base_stats_authority\": \"DIRECT_USER_CONFIRMATION\"}, {\"name\": \"Shuriken\", \"stat_id\": \"stat:physical_attack\", \"base_stats\": [{\"stat_id\": \"stat:physical_attack\", \"value\": 30000}], \"asset\": \"equipment/warlord/assets/pieces/SOURCE/Shuriken.png\", \"values_by_stage\": {\"BASE\": 30000, \"R5\": 71000}, \"stage_sources\": {\"BASE\": \"user-evidence/in-game-reading.json\", \"R5\": \"equipment/warlord/sources/equipment-base-and-ssr5.png\"}, \"base_stats_stage\": \"BASE\", \"base_stats_authority\": \"DIRECT_USER_CONFIRMATION\"}, {\"name\": \"Armor\", \"stat_id\": \"stat:physical_defense\", \"base_stats\": [{\"stat_id\": \"stat:physical_defense\", \"value\": 30000}], \"asset\": \"equipment/warlord/assets/pieces/SOURCE/Armor.png\", \"values_by_stage\": {\"BASE\": 30000, \"R5\": 71000}, \"stage_sources\": {\"BASE\": \"user-evidence/in-game-reading.json\", \"R5\": \"equipment/warlord/sources/equipment-base-and-ssr5.png\"}, \"base_stats_stage\": \"BASE\", \"base_stats_authority\": \"DIRECT_USER_CONFIRMATION\"}, {\"name\": \"Headband\", \"stat_id\": \"stat:physical_defense\", \"base_stats\": [{\"stat_id\": \"stat:physical_defense\", \"value\": 30000}], \"asset\": \"equipment/warlord/assets/pieces/SOURCE/Headband.png\", \"values_by_stage\": {\"BASE\": 30000, \"R5\": 71000}, \"stage_sources\": {\"BASE\": \"user-evidence/in-game-reading.json\", \"R5\": \"equipment/warlord/sources/equipment-base-and-ssr5.png\"}, \"base_stats_stage\": \"BASE\", \"base_stats_authority\": \"DIRECT_USER_CONFIRMATION\"}, {\"name\": \"Scroll\", \"stat_id\": \"stat:strategy_attack\", \"base_stats\": [{\"stat_id\": \"stat:strategy_attack\", \"value\": 30000}], \"asset\": \"equipment/warlord/assets/pieces/SOURCE/Scroll.png\", \"values_by_stage\": {\"BASE\": 30000, \"R5\": 71000}, \"stage_sources\": {\"BASE\": \"user-evidence/in-game-reading.json\", \"R5\": \"equipment/warlord/sources/equipment-base-and-ssr5.png\"}, \"base_stats_stage\": \"BASE\", \"base_stats_authority\": \"DIRECT_USER_CONFIRMATION\"}, {\"name\": \"Cloak\", \"stat_id\": \"stat:strategy_defense\", \"base_stats\": [{\"stat_id\": \"stat:strategy_defense\", \"value\": 30000}], \"asset\": \"equipment/warlord/assets/pieces/SOURCE/Cloak.png\", \"values_by_stage\": {\"BASE\": 30000, \"R5\": 71000}, \"stage_sources\": {\"BASE\": \"user-evidence/in-game-reading.json\", \"R5\": \"equipment/warlord/sources/equipment-base-and-ssr5.png\"}, \"base_stats_stage\": \"BASE\", \"base_stats_authority\": \"DIRECT_USER_CONFIRMATION\"}, {\"name\": \"Boots\", \"stat_id\": \"stat:speed\", \"base_stats\": [{\"stat_id\": \"stat:speed\", \"value\": 30000}], \"asset\": \"equipment/warlord/assets/pieces/SOURCE/Boots.png\", \"values_by_stage\": {\"BASE\": 30000, \"R5\": 71000}, \"stage_sources\": {\"BASE\": \"user-evidence/in-game-reading.json\", \"R5\": \"equipment/warlord/sources/equipment-base-and-ssr5.png\"}, \"base_stats_stage\": \"BASE\", \"base_stats_authority\": \"DIRECT_USER_CONFIRMATION\"}, {\"name\": \"Belt\", \"stat_id\": \"stat:power\", \"base_stats\": [{\"stat_id\": \"stat:power\", \"value\": 300000}], \"asset\": \"equipment/warlord/assets/pieces/SOURCE/Belt.png\", \"values_by_stage\": {\"BASE\": 300000, \"R5\": 710000}, \"stage_sources\": {\"BASE\": \"user-evidence/in-game-reading.json\", \"R5\": \"equipment/warlord/sources/equipment-base-and-ssr5.png\"}, \"base_stats_stage\": \"BASE\", \"base_stats_authority\": \"IN_GAME_PHOTO_AND_USER_CONFIRMATION\"}], \"bonuses_by_stage\": {\"BASE\": {\"2\": {\"original_text\": \"Aid Rate +20%, Force +8000, Agility +8000, Chakra +8000, Power +8000\", \"static_stat_plan\": [{\"stat_id\": \"stat:aid_rate\", \"value\": 20, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:force\", \"value\": 8000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:agility\", \"value\": 8000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:chakra\", \"value\": 8000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:power\", \"value\": 8000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}, \"4\": {\"original_text\": \"Weaken enemy's DEF +30%, Weaken enemy's ATK +50%, Agility +12000\", \"static_stat_plan\": [{\"stat_id\": \"stat:ignore_defense\", \"value\": 30, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:weaken_enemy_attack\", \"value\": 50, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:agility\", \"value\": 12000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}, \"6\": {\"original_text\": \"Damage Rate +60%, Avoid-Injury Rate +50%, Agility +15000, Power +30000\", \"static_stat_plan\": [{\"stat_id\": \"stat:damage_rate\", \"value\": 60, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:avoid_injury\", \"value\": 50, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:agility\", \"value\": 15000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:power\", \"value\": 30000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}}, \"R5\": {\"2\": {\"original_text\": \"Aid Rate +25%, Force +18000, Agility +18000, Chakra +18000, Power +35000, Punch Rate +30%\", \"static_stat_plan\": [{\"stat_id\": \"stat:aid_rate\", \"value\": 25, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:punch_rate\", \"value\": 30, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:force\", \"value\": 18000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:agility\", \"value\": 18000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:chakra\", \"value\": 18000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:power\", \"value\": 35000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}, \"4\": {\"original_text\": \"Weaken enemy's DEF +45%, Weaken enemy's ATK +50%, Agility +23000, HP +30%, CC Rate +5%, CC Resist +5%\", \"static_stat_plan\": [{\"stat_id\": \"stat:ignore_defense\", \"value\": 45, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:weaken_enemy_attack\", \"value\": 50, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:hp\", \"value\": 30, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:control_rate\", \"value\": 5, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:control_resistance\", \"value\": 5, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:agility\", \"value\": 23000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}, \"6\": {\"original_text\": \"Damage Rate +75%, Avoid-Injury Rate +50%, Agility +20000, Power +120000, Attack +35%, CC Rate +8%, CC Resist +8%\", \"static_stat_plan\": [{\"stat_id\": \"stat:damage_rate\", \"value\": 75, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:avoid_injury\", \"value\": 50, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:attack\", \"value\": 35, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:control_rate\", \"value\": 8, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:control_resistance\", \"value\": 8, \"target\": \"SELF\", \"operation\": \"ADD_PERCENT_POINTS\"}, {\"stat_id\": \"stat:agility\", \"value\": 20000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}, {\"stat_id\": \"stat:power\", \"value\": 120000, \"target\": \"SELF\", \"operation\": \"ADD_FLAT\"}], \"conditional_plan\": []}}}, \"source_images\": [\"equipment/warlord/sources/equipment-base-and-ssr5.png\", \"user-evidence/warlord-belt-base.png\"], \"review_items\": [], \"available_stages\": [\"BASE\", \"R5\"], \"omitted_stages\": [\"R1\", \"R2\", \"R3\", \"R4\"], \"omission_reason\": \"USER_REQUESTED: prepare only BASE and R5; intermediate refinements are intentionally excluded.\", \"discord_r5_header\": {\"stage\": \"R5\", \"stats\": {\"physical_attack\": 71000, \"physical_defense\": 71000, \"strategy_attack\": 71000, \"strategy_defense\": 71000, \"speed\": 71000, \"power\": 710000}, \"authority\": \"DISCORD_SOURCE_WITH_USER_CONFIRMED_STAGE\", \"status\": \"CONFIRMED\", \"clarification_id\": \"WE-04\", \"note\": \"User confirms the Discord 71000 / 710000 item-stat header belongs to R5. It is a distinct refinement, not obsolete BASE data.\"}, \"current_base_stats\": {\"physical_attack\": 30000, \"physical_defense\": 30000, \"strategy_attack\": 30000, \"strategy_defense\": 30000, \"speed\": 30000, \"power\": 300000}, \"current_r5_piece_stats_status\": \"CONFIRMED\", \"current_r5_piece_stats_note\": \"Use the Discord R5 item-stat header and SSR5 Warlord bonus block; a second in-game R5 photo is not required.\", \"current_base_evidence\": \"user-evidence/in-game-reading.json\"}"
+}

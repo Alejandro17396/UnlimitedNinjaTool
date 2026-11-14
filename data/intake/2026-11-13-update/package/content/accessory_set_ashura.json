@@ -1,0 +1,302 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:ashura",
+  "name": "Ashura",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:ashura_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 45000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:ashura_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 45000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:ashura_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 45000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:ashura_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 45000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:ashura_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 47000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:ashura_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 47000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:ashura_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 460000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:ashura_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 460000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Physical Attack +15%\nReduce enemy CC success rate +40%",
+      "display_text": "Physical Attack +15%\nCC Resistance +40%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_ashura:15ac4b0a4b5d0b70:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Physical Attack +15%\nReduce enemy CC success rate +40%"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Physical Attack +15%\nHP +30%",
+      "display_text": "Physical Attack +15%\nHP +30%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_ashura:09c07902a90b95e6:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Physical Attack +15%\nHP +30%"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Physical Attack +15%\nAvoid-Injury Rate +30%",
+      "display_text": "Physical Attack +15%\nAvoid Injury Rate +30%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_ashura:6ea9beea943f3f2f:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Physical Attack +15%\nAvoid-Injury Rate +30%"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Physical Attack +15%\nAfter skill, clear all supports debuff",
+      "display_text": "Physical Attack +15%\nAfter skill, clear all supports debuff",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_ashura:81b028bf924a0a02:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Physical Attack +15%\nAfter skill, clear all supports debuff"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After skill, clear all supports debuff\", \"source_id\": \"1381180538517323838\", \"trigger\": \"AFTER_SKILL\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": null, \"duration_status\": \"NOT_APPLICABLE_INSTANT_EFFECT\", \"normalization_status\": \"EXPLICIT_SOURCE_WITH_CONFIRMED_RULES\", \"review_queue_ids\": [], \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_STATE\", \"SELECT_TARGET\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"CLEANSE_DEBUFFS\", \"removes\": \"ALL_CURRENTLY_CLEANSABLE_OR_DISPELLABLE_NEGATIVE_EFFECTS\", \"includes\": [\"NORMAL_DEBUFFS\", \"CLEANSABLE_CC\", \"CLEANSABLE_DOTS\"], \"excludes_uncleansable\": true, \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"rule\": \"cleanses_dispels\"}, \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL_ELIGIBLE_ROLES\", \"roles\": [\"SUPPORTER\"], \"self_eligible_if_matching\": true, \"evidence\": \"USER_CONFIRMED U05 allied role collections\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Physical Attack +15%\nAfter skill, clear all supports debuff"
+        }
+      ]
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "After being hit, 30% chance to trigger S-Super Flash for 1 round",
+    "display_text": "After being hit, 30% chance to trigger S-Super Flash for 1 round",
+    "effects": [],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After being hit, 30% chance to trigger S-Super Flash for 1 round\", \"source_id\": \"1381180538517323838\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": 30, \"chance_status\": \"EXPLICIT_SOURCE_NO_CLAMP\", \"duration_rounds\": 1, \"duration_status\": \"EXPLICIT_SOURCE\", \"normalization_status\": \"USER_CONFIRMED_U09\", \"review_queue_ids\": [], \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"APPLY_STATUS\", \"status_observed\": \"S-Super Flash\", \"canonical_status_id\": \"status:s_super_dodge\", \"normalized_status\": \"S-Super Dodge\", \"status_identity_status\": \"USER_CONFIRMED_ALIAS_EXISTING_CANONICAL_STATUS\", \"normalized_status_effects\": [{\"kind\": \"PROTECT\", \"protects_from\": [\"INCOMING_DAMAGE\", \"DEBUFFS\", \"DOTS\", \"PENETRATION_DAMAGE\", \"FURY_REDUCTION\"]}], \"removal_policy\": \"UNCLEANSABLE\", \"target\": {\"side\": \"SELF\", \"selector\": \"WEARER\", \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U09\", \"source_file\": \"reconciliation/U09/USER-CLARIFICATIONS.json\", \"rule\": \"AQ01\"}}, \"resolved_review_ids\": [\"AQ01\"], \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U09\", \"source_file\": \"reconciliation/U09/USER-CLARIFICATIONS.json\", \"rule\": \"AQ01\"}, \"trigger_interpretation\": {\"timing\": \"AFTER_RECEIVED_ATTACK_RESOLVES\", \"user_confirmed_wording\": \"AFTER_BEING_HIT\", \"canonical_intake_trigger\": \"AFTER_BEING_ATTACKED\", \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U09\", \"source_file\": \"reconciliation/U09/USER-CLARIFICATIONS.json\", \"rule\": \"AQ01\"}}, \"status_alias_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U09\", \"source_file\": \"reconciliation/U09/USER-CLARIFICATIONS.json\", \"rule\": \"AQ01\"}, \"status_kind\": \"BUFF\", \"removal_exception\": {\"condition\": \"ATTACKER_IMMUNE_TO_S_SUPER_DODGE\", \"behavior\": \"ONLY_INTERACTIONS_EXPLICITLY_ALLOWED_BY_CONCRETE_GUIDE_SOURCE\", \"not_unconditional_dispellable\": true}, \"definition_evidence\": {\"authority\": \"GUIDE_CONFIRMED\", \"source_id\": \"U05-GUIDE\", \"source_file\": \"reconciliation/U05/GUIDE-REFERENCE-USER-SUPPLIED.txt\", \"delivery\": \"Game Guide reference supplied and explicitly confirmed by human in current request; not independently fetched or attributed to an invented Discord message\"}, \"definition_reference\": {\"source_file\": \"reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json\", \"canonical_id\": \"status:s_super_dodge\"}, \"reapplication\": {\"user_excerpt\": \"same status reapplied → DOES NOT STACK → refreshes duration\", \"explicitly_confirmed_statuses\": [\"Bond\", \"Strong\", \"Dispirited\"], \"general_default\": \"NO_STACK_REFRESH_DURATION\", \"duration_update\": \"RESET_TO_NEW_APPLICATION_DURATION; DO_NOT_SUM_REMAINING_DURATION\", \"explicit_source_stacking_rule_overrides\": true, \"scope_limit\": \"Status reapplication, not a ban on adding distinct piece stats or separate static bonuses\", \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"status_reapplication\"}}}]}",
+    "editorial_notes": [
+      {
+        "field": "effects",
+        "source": "Intake + user import policy, 2026-10-03",
+        "validation": "Source retained; pending mechanics excluded from static totals",
+        "note": "Pending combat mechanics: After being hit, 30% chance to trigger S-Super Flash for 1 round"
+      }
+    ]
+  },
+  "variants": [],
+  "official_name": "Ashura"
+}

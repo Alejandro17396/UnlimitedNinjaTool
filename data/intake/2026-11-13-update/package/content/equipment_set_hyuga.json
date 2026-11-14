@@ -1,0 +1,216 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:hyuga",
+  "name": "Hyuga",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:hyuga_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 53000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:hyuga_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 53000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:hyuga_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 52000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:hyuga_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 52000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:hyuga_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 53000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:hyuga_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 52000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:hyuga_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 53000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:hyuga_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 540000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Damage Rate +30%, Weaken enemy DEF +30%",
+      "display_text": "Damage Rate +30%, Ignore Defense +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_hyuga:efab08d3b9355f9b:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +30%, Weaken enemy DEF +30%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Attack +25%, HP +20%",
+      "display_text": "Attack +25%, HP +20%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_hyuga:35493a30fbe17dac:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Attack +25%, HP +20%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Damage Rate +40%, After skill, deal 40% Penetration Damage to 3 enemies",
+      "display_text": "Damage Rate +40%, After skill, deal 40% Penetration Damage to 3 enemies",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_hyuga:ec789b8ea1ed150b:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +40%, After skill, deal 40% Penetration Damage to 3 enemies"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"DAMAGE\", \"raw_text\": \"After skill, deal 40% Penetration Damage to 3 enemies\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"trigger\": \"AFTER_SKILL\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"RANDOM\", \"include_wearer\": false, \"count\": 3, \"replacement\": \"WITHOUT_REPLACEMENT\", \"shortage_policy\": \"USE_ALL_AVAILABLE_ELIGIBLE_TARGETS\"}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": null, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"target.selection\", \"target.replacement\", \"target.shortage_policy\"], \"resolved_review_ids\": [\"EQ-RQ-020\"]}], \"damage_type\": \"PIERCE\", \"damage_base\": \"SOURCE_PRIMARY_ATTACK\", \"coefficient_percent\": 40, \"basis_origin\": \"Confirmed Ninja Penetration Damage identity: source Attack; no Physical-only wording in this image\", \"normalization_status\": \"USER_CONFIRMED\", \"resolved_review_ids\": [\"EQ-RQ-020\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Damage Rate +40%, After skill, deal 40% Penetration Damage to 3 enemies"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

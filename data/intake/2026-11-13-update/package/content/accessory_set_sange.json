@@ -1,0 +1,705 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:sange",
+  "name": "Sange",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:sange_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 66000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sange_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 66000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sange_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 66000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sange_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 66000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sange_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 66000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sange_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 66000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sange_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 660000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sange_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 660000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nAttack +22%\nDamage Rate +10%",
+      "display_text": "CC Resistance +30%\nAttack +22%\nDamage Rate +10%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sange:e0e3247fdf0e3011:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 22,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC Rate +30%\nAttack +22%\nDamage Rate +10%"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nAttack +10%\nDamage Rate +25%",
+      "display_text": "CC Resistance +30%\nAttack +10%\nDamage Rate +25%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sange:669ea434f61fbccf:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC Rate +30%\nAttack +10%\nDamage Rate +25%"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nFinal DMG +30%\nAvoid injury rate +12%",
+      "display_text": "CC Resistance +30%\nFinal Damage +30%\nAvoid Injury Rate +12%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sange:e0465708e40dc3ee:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 12,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC Rate +30%\nFinal DMG +30%\nAvoid injury rate +12%"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nFinal DMG reduction +20%\nHP +20%",
+      "display_text": "CC Resistance +30%\nFinal Damage Reduction +20%\nHP +20%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sange:38df15d88e25d05d:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage_reduction",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC Rate +30%\nFinal DMG reduction +20%\nHP +20%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "Decrease enemy CC Rate +2%\nWeaken enemy’s ATK +25%\nFinal DMG reduction +10%\nAvoid injury rate +10%",
+    "display_text": "CC Resistance +2%\nWeaken Enemy Attack +25%\nFinal Damage Reduction +10%\nAvoid Injury Rate +10%",
+    "effects": [
+      {
+        "id": "effect:intake:accessory_set_sange:4dfc2b4e76c97cad:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 2,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 10,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 10,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decrease enemy CC Rate +2%\nWeaken enemy’s ATK +25%\nFinal DMG reduction +10%\nAvoid injury rate +10%"
+      }
+    ],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": []}"
+  },
+  "variants": [
+    {
+      "stage": "R1",
+      "piece_stats": [
+        {
+          "piece_id": "accessory_piece:sange_headband",
+          "stats": [
+            {
+              "stat_id": "stat:force",
+              "value": 67500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:sange_necklace",
+          "stats": [
+            {
+              "stat_id": "stat:force",
+              "value": 67500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:sange_pendant",
+          "stats": [
+            {
+              "stat_id": "stat:chakra",
+              "value": 67500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:sange_amulet",
+          "stats": [
+            {
+              "stat_id": "stat:chakra",
+              "value": 67500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:sange_bangle",
+          "stats": [
+            {
+              "stat_id": "stat:agility",
+              "value": 67500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:sange_bracelet",
+          "stats": [
+            {
+              "stat_id": "stat:agility",
+              "value": 67500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:sange_gloves",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 675000
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:sange_ring",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 675000
+            }
+          ]
+        }
+      ],
+      "pair_bonuses": [
+        {
+          "stage": "R1",
+          "source_text": "Decrease enemy CC Rate +30%\nAttack +25%\nDamage Rate +10%",
+          "display_text": "CC Resistance +30%\nAttack +25%\nDamage Rate +10%",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_sange:1abd43817ffff494:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 10,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Decrease enemy CC Rate +30%\nAttack +25%\nDamage Rate +10%"
+            }
+          ],
+          "category": "FORCE",
+          "required_slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": []}"
+        },
+        {
+          "stage": "R1",
+          "source_text": "Decrease enemy CC Rate +30%\nAttack +10%\nDamage Rate +25%",
+          "display_text": "CC Resistance +30%\nAttack +10%\nDamage Rate +25%",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_sange:669ea434f61fbccf:2",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 10,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Decrease enemy CC Rate +30%\nAttack +10%\nDamage Rate +25%"
+            }
+          ],
+          "category": "CHAKRA",
+          "required_slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": []}"
+        },
+        {
+          "stage": "R1",
+          "source_text": "Decrease enemy CC Rate +30%\nFinal DMG +30%\nAvoid injury rate +15%",
+          "display_text": "CC Resistance +30%\nFinal Damage +30%\nAvoid Injury Rate +15%",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_sange:0fe19d21f59ada8c:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:final_damage",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 15,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Decrease enemy CC Rate +30%\nFinal DMG +30%\nAvoid injury rate +15%"
+            }
+          ],
+          "category": "AGILITY",
+          "required_slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": []}"
+        },
+        {
+          "stage": "R1",
+          "source_text": "Decrease enemy CC Rate +30%\nFinal DMG reduction +20%\nHP +25%",
+          "display_text": "CC Resistance +30%\nFinal Damage Reduction +20%\nHP +25%",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_sange:5d3d8d7fa4a3e3df:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:final_damage_reduction",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:hp",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Decrease enemy CC Rate +30%\nFinal DMG reduction +20%\nHP +25%"
+            }
+          ],
+          "category": "POWER",
+          "required_slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": []}"
+        }
+      ],
+      "full_set_bonus": {
+        "stage": "R1",
+        "source_text": "Decrease enemy CC Rate +5%\nWeaken enemy’s ATK +25%\nFinal DMG reduction +10%\nAvoid injury rate +15%",
+        "display_text": "CC Resistance +5%\nWeaken Enemy Attack +25%\nFinal Damage Reduction +10%\nAvoid Injury Rate +15%",
+        "effects": [
+          {
+            "id": "effect:intake:accessory_set_sange:13c9cdae4302f255:1",
+            "trigger": "ALWAYS",
+            "resolution_timing": "IMMEDIATE",
+            "lifetime": {
+              "type": "WHILE_SOURCE_ACTIVE"
+            },
+            "target": {
+              "side": "SELF",
+              "selection": "ALL"
+            },
+            "conditions": [],
+            "actions": [
+              {
+                "type": "MODIFY_STAT",
+                "stat_id": "stat:control_resistance",
+                "operation": "ADD_PERCENT_POINTS",
+                "value": 5,
+                "stacking_rule": "ADDITIVE"
+              },
+              {
+                "type": "MODIFY_STAT",
+                "stat_id": "stat:weaken_enemy_attack",
+                "operation": "ADD_PERCENT_POINTS",
+                "value": 25,
+                "stacking_rule": "ADDITIVE"
+              },
+              {
+                "type": "MODIFY_STAT",
+                "stat_id": "stat:final_damage_reduction",
+                "operation": "ADD_PERCENT_POINTS",
+                "value": 10,
+                "stacking_rule": "ADDITIVE"
+              },
+              {
+                "type": "MODIFY_STAT",
+                "stat_id": "stat:avoid_injury",
+                "operation": "ADD_PERCENT_POINTS",
+                "value": 15,
+                "stacking_rule": "ADDITIVE"
+              }
+            ],
+            "calculation_support": "FULL",
+            "source_text": "Decrease enemy CC Rate +5%\nWeaken enemy’s ATK +25%\nFinal DMG reduction +10%\nAvoid injury rate +15%"
+          }
+        ],
+        "required_pieces": 8,
+        "documented_mechanics_json": "{\"mechanics\": []}"
+      }
+    }
+  ],
+  "official_name": "Sange"
+}

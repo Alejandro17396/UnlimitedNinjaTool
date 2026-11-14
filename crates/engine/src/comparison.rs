@@ -5,6 +5,7 @@ use domain::*;
 use serde::Serialize;
 use serde_json::{Value, json};
 mod adapters;
+pub mod player;
 pub mod formation;
 mod profiles;
 pub use adapters::*;

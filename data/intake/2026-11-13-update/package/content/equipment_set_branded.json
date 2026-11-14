@@ -1,0 +1,282 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:branded",
+  "name": "Branded",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:branded_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 72500
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:branded_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 72500
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:branded_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 72500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:branded_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 72500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:branded_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 72500
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:branded_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 72500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:branded_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 72500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:branded_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 725000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Agility +25000, Force +25000, Attack +15%, HP +35%",
+      "display_text": "Agility +25000, Force +25000, Attack +15%, HP +35%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_branded:68b40e8328846a31:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +25000, Force +25000, Attack +15%, HP +35%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +35000, Force +35000, Bonus damage after attack +30%, Weaken enemy's ATK +30%",
+      "display_text": "Agility +35000, Force +35000, Final Damage +30%, Weaken Enemy Attack +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_branded:f7adc7430005caee:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +35000, Force +35000, Bonus damage after attack +30%, Weaken enemy's ATK +30%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Attack +20%, Decrease CC Rate +25%, Immune Weaken DEF +35%\nAfter released a skill, put self into Super Armor state for 2 rounds",
+      "display_text": "Attack +20%, CC Resistance +25%, Resistance to Ignore Defense +35%\nAfter released a skill, put self into Super Armor state for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_branded:c7eaa38665df4f07:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:resistance_to_ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Attack +20%, Decrease CC Rate +25%, Immune Weaken DEF +35%\nAfter released a skill, put self into Super Armor state for 2 rounds"
+        },
+        {
+          "id": "effect:intake:equipment_set_branded:5618a2aaaf6b4b2e:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL",
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:superarmor",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After released a skill, put self into Super Armor state for 2 rounds"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"APPLY_STATUS\", \"raw_text\": \"After released a skill, put self into Super Armor state for 2 rounds\", \"raw_text_origin\": \"IMAGE_ONLY\", \"origin\": \"IMAGE_SOURCE_WITH_CONFIRMED_VOCABULARY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"trigger\": \"AFTER_SKILL\", \"timing\": \"AFTER_SKILL\", \"target\": {\"side\": \"SELF\", \"selection\": \"ALL\", \"include_wearer\": true}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": 2, \"normalization_provenance\": [{\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-002\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"source_actor\", \"trigger_actor\", \"timing\"]}], \"status_id\": \"status:superarmor\", \"magnitude_percent\": null, \"explicit_magnitude_percent\": null}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Attack +20%, Decrease CC Rate +25%, Immune Weaken DEF +35%\nAfter released a skill, put self into Super Armor state for 2 rounds"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

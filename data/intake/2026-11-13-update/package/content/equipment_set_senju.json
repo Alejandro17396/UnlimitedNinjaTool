@@ -1,0 +1,244 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:senju",
+  "name": "Senju",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:senju_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 47000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:senju_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 47000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:senju_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 46000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:senju_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 46000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:senju_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 47000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:senju_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 46000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:senju_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 47000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:senju_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 480000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Avoid-Injury Rate +30%, CC Resistance +15%",
+      "display_text": "Avoid Injury Rate +30%, CC Resistance +15%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_senju:06fcd3fef9d8977d:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Avoid-Injury Rate +30%, CC Resistance +15%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Force +20000, HP +30%, Strategy/Physical DEF +30%",
+      "display_text": "Force +20000, HP +30%, Defense +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_senju:38c63b13013b1b66:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Force +20000, HP +30%, Strategy/Physical DEF +30%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Force +40000, Weaken enemy ATK +35%, S.Block +20%(After blocking attack, deduct 20% attackers current HP)",
+      "display_text": "Force +40000, Weaken Enemy Attack +35%, S.Block +20%(After blocking attack, deduct 20% attackers current HP)",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_senju:e59aff74bd13523b:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 40000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:s_block",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Force +40000, Weaken enemy ATK +35%, S.Block +20%(After blocking attack, deduct 20% attackers current HP)"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"S_BLOCK_SECONDARY_DAMAGE\", \"raw_text\": \"S.Block +20%(After blocking attack, deduct 20% attackers current HP)\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_SUCCESSFUL_BLOCK\", \"trigger\": \"AFTER_SUCCESSFUL_BLOCK\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"ATTACKER\", \"include_wearer\": false}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": null, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}], \"coefficient_percent\": 20, \"damage_base\": \"TARGET_CURRENT_HP\", \"canonical_mechanic_name\": \"S.Block\", \"canonical_identity_reference\": \"Ninja K24 / DG-25\", \"application_stat_id\": null, \"domain_gap_id\": \"EQ-DG-004\", \"normal_counter_component\": \"SEPARATE; no normal Block formula invented\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Force +40000, Weaken enemy ATK +35%, S.Block +20%(After blocking attack, deduct 20% attackers current HP)"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

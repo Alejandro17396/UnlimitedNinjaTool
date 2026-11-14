@@ -1,0 +1,21 @@
+Immortal Body
+Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, 75% avoid injury, 50% hp, and 60% block rate.
+Increases all allies' speed by 118%, defenses by 25%, resistance to ignore defense by 20%, attack by 30%, damage rate by 30%, final damage reduction by 30%, and hp by 35%.
+Decreases all enemies' control rate by 25%, attack by 30%, damage rate by 35%, and punch rate by 45%.
+After being attacked, has a 30% chance to dispel all allies' debuffs.
+After death, revives once per battle with 60% hp and dispels all allies' debuffs.
+Immune to 10% of enemy attack reduction, 55% control rate, 150% reflect rate, super dodge, and s-super dodge, death seed, fury reduction, imprison, and weakened state.
+
+Talent Awakening 1: Power of Akatsuki
+Born with 60% s.block rate (After successfully blocking an attack, reduces the attacker's current hp by 60%).
+(Does not work in PvE).
+
+Beyond Death
+Attacks all enemies with 330% growth rate.
+Heals all allies with 50% rate.
+Self enters (15%) shatter storm state for 2 rounds.
+2 random allies enter (20%) strong state for 2 rounds.
+2 random enemies enter (20%) chaotic storm state for 2 rounds.
+2 random enemies enter (70%) heal reduction for 2 rounds.
+Dispels all enemies' buffs.
+Restores 68 self fury, 30 for allies.

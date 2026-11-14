@@ -456,17 +456,19 @@ describe("Guided Discovery", () => {
     ).toBeVisible();
   });
 
-  it("explains Control as CC support, not CC application", async () => {
+  it("explains Control dealers and supports and sends the declarative query", async () => {
     const user = await start();
     expect(chip(/^Control$/).getAttribute("title")).toMatch(
-      /Direct CC application from skills is not fully scored yet/,
+      /Discover real CC dealers and compatible supports/,
     );
     await user.click(chip(/^Control$/));
-    expect(
-      screen.getByText(/Measures support for landing crowd control/, {
-        selector: "small",
-      }),
-    ).toBeVisible();
+    expect(screen.getByLabelText("Control function")).toBeVisible();
+    await waitFor(() => expect(last().control?.function).toBe("ALL"));
+    await user.selectOptions(
+      screen.getByLabelText("Control function"),
+      "DEALER",
+    );
+    await waitFor(() => expect(last().control?.function).toBe("DEALER"));
   });
 
   it("sends Moderate/High, stage, contribution tier, point of view and kind", async () => {

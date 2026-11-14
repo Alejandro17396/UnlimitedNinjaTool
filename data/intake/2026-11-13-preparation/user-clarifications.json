@@ -1,0 +1,49 @@
+{
+  "authority": "DIRECT_USER_CLARIFICATION",
+  "language": "en",
+  "recorded_date": "2026-11-13",
+  "original_source_files_unchanged": true,
+  "decisions": [
+    {
+      "id": "HK-01",
+      "resolution": "The grouped Agility/Force/HP +60% phrase means Agility/Force/Power +60%. Hidan-Kakuzu also has a separate self HP +50% bonus. Do not turn Power into HP or sum them as +110% HP.",
+      "related_application": "Apply the same confirmed attribute distinction to the equivalent Force/Agility/HP +60% phrase in Sesshomaru; keep his all-allies HP +40% separate."
+    },
+    {
+      "id": "HK-02",
+      "resolution": "Hidan-Kakuzu cannot perform this S.Block in PvE. Both the awakening S.Block and its 60% attacker-current-HP reduction are PvP-only. His ordinary talent Block Rate is separate."
+    },
+    {
+      "id": "LA-01",
+      "resolution": "Legendary accessory Force-pair Damage Rate +40 means +40 percentage points, at both documented stages."
+    },
+    {
+      "id": "WA-01",
+      "resolution": "Warlord Force pair grants CC Resistance +40%; completing all eight accessories adds +30% once, giving +70% combined. Force and Power are distinct. The repeated 8-effect blocks are the same one full-set bonus.",
+      "correction_to_prior_analysis": "The previously claimed Power-quadrant discrepancy was an extraction error; it is not used as source data."
+    },
+    {
+      "id": "WE-01",
+      "resolution": "Warlord chart headers are intrinsic individual-piece stats, not 2/4/6-piece bonuses: 71000 Physical Attack for Kunai/Shuriken, 71000 Physical Defense for Headband/Armor, 71000 Strategy Attack for Scroll, 71000 Strategy Defense for Cloak, 71000 Speed for Boots, and 710000 Power for Belt.",
+      "status": "REFINEMENT_ASSIGNMENT_RESOLVED_BY_WE-04",
+      "resolution_note": "The 71000/710000 values belong to R5; 30000/300000 belongs to BASE. Both stages are retained."
+    },
+    {
+      "id": "WE-02",
+      "resolution": "Warlord artwork confirmed: Shuriken left, Kunai right, Scroll underneath."
+    },
+    {
+      "id": "WE-03",
+      "resolution": "Warlord equipment BASE: 30000 per individual non-Belt piece, 300000 Power for Belt. The supplied unenchanted Belt photo confirms 300000; this does not supersede the separate R5 values."
+    },
+    {
+      "id": "WE-04",
+      "resolution": "Warlord equipment R5 uses the Discord item-stat header: 71000 for each non-Belt piece and 710000 Power for Belt. BASE uses 30000/300000. The Discord image contains both BASE and SSR5 2/4/6 bonus blocks. Prepare only BASE and R5; intentionally omit R1/R2/R3/R4.",
+      "correction_to_prior_analysis": "The previous classification of 71000/710000 as obsolete BASE evidence, and the claimed R5 evidence gap, were incorrect. Both stage statistics and bonuses are documented."
+    },
+    {
+      "id": "WA-02",
+      "resolution": "Warlord accessory BASE per-piece attributes: Force 52000, Chakra 52000, Agility 54000, Power 530000. User confirms the unshown tooltip of each partner has the same stats. Use newly extracted BASE artwork for all eight slots; retain separate R1/R2 artwork."
+    }
+  ]
+}

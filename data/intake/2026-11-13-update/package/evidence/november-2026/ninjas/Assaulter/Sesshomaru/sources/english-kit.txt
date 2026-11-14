@@ -1,0 +1,30 @@
+Azure Fang
+Increases self force, agility, and hp by 60%.
+Born with 88% speed, 80% damage rate, 80% avoid injury rate, and 7% attack.
+Increases all allies' speed by 120%, damage rate by 30%, hp by 40%, and attack by 33%.
+Increases ally vanguards' block rate by 25%.
+After being attacked, has a 30% chance to dispel buffs from all enemies.
+Ignores 55% enemy control rate and 150% reflect rate.
+Immune to super dodge, s-super dodge, death seed, fury reduction, poison wind, wind bound, and weakened state.
+
+Awakening lvl 1: Demonic Light Whip
+Born with 10% ignore attack reduction and 20% ignore defense.
+Increases all allies' control rate by 30%, final damage by 35%, and punch rate by 25%.
+Decreases all enemies' attack by 18% and defense by 40%.
+
+Awakening lvl 2: Poison Claw
+Born with 10% ignore attack reduction.
+Increases all allies' final damage reduction by 40%, defense by 40%, and resistance to ignore defense by 30%.
+Increases ally supporters' control immunity by 10%.
+Decreases all enemies' control rate by 25%, attack by 33%, damage rate by 40%, and punch rate by 45%.
+Awakening lvl 2 replaces awakening lvl 1.
+
+Frost Burial
+Attacks all enemies with a 300% growth rate.
+Deals 100% physical attack to the enemy with the highest hp.
+Heals all allies with a 50% rate.
+Makes 1 random enemy enter (20%) upwind state for 2 rounds.
+Makes 2 random enemies enter (20%) corrosion state for 2 rounds.
+Makes 2 random enemies enter (30%) armor break state for 2 rounds.
+Dispels all allies' debuffs.
+Restores 68 fury for self, 30 for allies.

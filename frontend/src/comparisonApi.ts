@@ -181,6 +181,8 @@ export type StatDirections = Record<
   }
 >;
 export interface ComparisonResponse {
+  recorded_grants?: [RecordedGrant[], RecordedGrant[]];
+  player?: PlayerViews;
   stat_directions?: StatDirections;
   formation?: FormationDifferences | null;
   catalogue: CatalogueIdentity;
@@ -196,6 +198,77 @@ export interface ComparisonResponse {
     bonuses: SemanticDifference[];
   } | null;
   stat_labels: Record<string, string>;
+}
+export interface PlayerTarget {
+  quantity?: number | null;
+  ranking_key?: string | null;
+  side: "SELF" | "ALLY" | "ENEMY";
+  include_self: boolean;
+  selection: string;
+  roles: string[];
+  natures: string[];
+  genders?: string[];
+  combat_types: string[];
+  character_ids: string[];
+  character_group_ids: string[];
+  is_main_character?: boolean | null;
+}
+export interface RecordedGrant {
+  stat: string;
+  rank_stat: string;
+  highest: boolean;
+  value: number;
+  text: string;
+}
+export interface PlayerTerm {
+  stat: string;
+  operation: string;
+  value: number;
+  target: PlayerTarget;
+  source: Record<string, unknown>;
+  supported: boolean;
+  conditional: boolean;
+  activation?: Record<string, unknown>;
+  stacking: string | null;
+  cap: string | null;
+  qualifiers: Record<string, unknown>;
+}
+export interface PlayerAmount {
+  value: number | null;
+  parts: number[];
+  natures: string[];
+  unknown: boolean;
+}
+export interface PlayerPredicate {
+  target: PlayerTarget;
+  opponent: boolean;
+}
+export interface PlayerRow {
+  comparison_group?: number;
+  shared_recipient_scope?: boolean;
+  stat: string;
+  operation: string;
+  audience: "OWN" | "ALLIES" | "ENEMIES";
+  a: PlayerAmount;
+  b: PlayerAmount;
+  component_values: [number[], number[]];
+  outcome: "A" | "B" | "TIE" | "UNKNOWN" | "QUANTITY";
+  dominance: "A" | "B" | null;
+  context: {
+    included: PlayerPredicate[];
+    excluded: PlayerPredicate[];
+    roles: string[];
+    proof_limited: boolean;
+  };
+}
+export interface PlayerViews {
+  a: PlayerTerm[];
+  b: PlayerTerm[];
+  individual: PlayerRow[];
+  captured: PlayerRow[];
+  potential: PlayerRow[];
+  impact_captured: PlayerRow[];
+  impact_potential: PlayerRow[];
 }
 export const domainOfRecipe = (r: Recipe): ComparisonDomain =>
   r.type === "FORMATION_BUILD"

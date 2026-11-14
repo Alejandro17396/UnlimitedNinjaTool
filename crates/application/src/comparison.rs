@@ -198,6 +198,9 @@ fn direction_for_increase(id: &str, enemy: bool) -> Option<engine::strategic::Di
 
 #[derive(Debug, Serialize)]
 pub struct Response {
+    pub recorded_grants: [Vec<engine::comparison::player::RecordedRankedGrant>; 2],
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub player: Option<engine::comparison::player::Views>,
     pub formation: Option<crate::formation_comparison::FormationDifferences>,
     pub catalogue: CatalogueIdentity,
     pub a: Option<Item>,
@@ -904,7 +907,31 @@ pub fn compare_with_query(
     let a_non_formation = a
         .as_ref()
         .is_some_and(|item| item.domain != Domain::Formation);
+    let mut player = a
+        .as_ref()
+        .zip(b.as_ref())
+        .filter(|(a, _)| a.domain != Domain::Formation)
+        .map(|(a, b)| engine::comparison::player::compare(&a.facts, &b.facts));
+    if let Some(views) = &mut player {
+        for term in views.a.iter_mut().chain(&mut views.b) {
+            term.source["target_label"] = json!(presentation::target(&term.target));
+        }
+    }
+    let recorded_grants = |item: &Option<Item>| {
+        item.iter()
+            .flat_map(|item| &item.facts.documentation)
+            .filter(|doc| doc.semantics["reason"] == "UNCOVERED_SOURCE_TEXT")
+            .filter_map(|doc| {
+                engine::comparison::player::recorded_ranked_grant(
+                    doc.semantics["text"].as_str()?,
+                    &s.stats,
+                )
+            })
+            .collect()
+    };
     Ok(Response {
+        recorded_grants: [recorded_grants(&a), recorded_grants(&b)],
+        player,
         formation: a
             .as_ref()
             .zip(b.as_ref())

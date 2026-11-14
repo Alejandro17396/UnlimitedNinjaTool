@@ -1,0 +1,629 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351946562183364729",
+  "name": "Hyakki Sasori",
+  "role": "SUPPORT",
+  "combat_type": "GENJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 25000,
+      "growth": 25
+    },
+    "chakra": {
+      "value": 38000,
+      "growth": 38
+    },
+    "agility": {
+      "value": 40000,
+      "growth": 40
+    },
+    "power": {
+      "value": 420000,
+      "growth": 42
+    }
+  },
+  "talent": {
+    "name": "Red Secret Technique",
+    "original_text": {
+      "text": "Red Secret Technique\nIncreases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 116%.\nIncreases thunder chakra allies' attack by 30% and punch rate by 20%.\nDecreases inactivated chakra enemies' immunity to cc by 20%, earth chakra enemies' avoid injury by 30%, and fire chakra enemies' dot damage by 30% (poison, ignite, power loss, orochi poison, vein damage, bleed, split, unification, safeguard, burst, scorching flame, incinerate each by 30% growth rate).\nImmune to 10% enemy attack, 150% reflect rate, super dodge, disable, void, and poisonous wind.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351946562183364729:67abbeeae1d45c9f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351946562183364729:7af40fe37c061554:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 92.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351946562183364729:71c13de04620f898:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351946562183364729:3486755c8b702387:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351946562183364729:66ca7cf36ae522de:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351946562183364729:17e9ba2ca1cbe878:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases thunder chakra allies' attack by 30% and punch rate by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351946562183364729:a931d9cbe0791c83:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases thunder chakra allies' attack by 30% and punch rate by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351946562183364729:77e06d0d9daf9509:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "natures": [
+            "NONE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases inactivated chakra enemies' immunity to cc by 20%, earth chakra enemies' avoid injury by 30%, and fire chakra enemies' dot damage by 30% (poison, ignite, power loss, orochi poison, vein damage, bleed, split, unification, safeguard, burst, scorching flame, incinerate each by 30% growth rate)."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351946562183364729:53b72d7abe64dea6:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "natures": [
+            "EARTH"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases inactivated chakra enemies' immunity to cc by 20%, earth chakra enemies' avoid injury by 30%, and fire chakra enemies' dot damage by 30% (poison, ignite, power loss, orochi poison, vein damage, bleed, split, unification, safeguard, burst, scorching flame, incinerate each by 30% growth rate)."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351946562183364729:31bf3ee510fe4284:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "natures": [
+            "FIRE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:dot_damage",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE",
+            "dot_types": [
+              "status:poison",
+              "status:ignite",
+              "status:power_loss",
+              "status:orochi_poison",
+              "status:vein_damage",
+              "status:bleed",
+              "status:split",
+              "status:unification",
+              "status:safeguard",
+              "status:burst",
+              "status:scorching_flame",
+              "status:incinerate"
+            ]
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases inactivated chakra enemies' immunity to cc by 20%, earth chakra enemies' avoid injury by 30%, and fire chakra enemies' dot damage by 30% (poison, ignite, power loss, orochi poison, vein damage, bleed, split, unification, safeguard, burst, scorching flame, incinerate each by 30% growth rate)."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351946562183364729:aead23ab78b1a0ae:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 10.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:disable"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:void"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:poisonous_wind"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 10% enemy attack, 150% reflect rate, super dodge, disable, void, and poisonous wind."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Normal Skill",
+      "original_text": {
+        "text": "Normal Skill\nAttacks enemies with 330% growth rate.\n90% rate to void enemies for 2 rounds (void: avoids receiving skill damage but not normal attack damage. Cannot be cleansed).\n90% rate to wind bound enemies for 2 rounds.\nAllies enter soul imprisonment (unable to restore fury, increases cc rate by 15%, resistance to cc by 15%. Cannot be cleansed).\nDispels 3 random enemies' buffs.\nGives thunder chakra allies heal state of 90% rate.\nGives ally assaulters/vanguard shatter storm for 2 rounds.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262"
+      },
+      "effects": [
+        {
+          "id": "effect:cc:745baee00193117126cf:wind_bound:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:wind_bound",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to wind bound enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "NORMAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351946562183364729.json",
+                "locator": "skill=skill:ninja_source_1351946562183364729:1;text_offset=178",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351946562183364729.json",
+                "locator": "/normalized_notes/7",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        }
+      ],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351946562183364729:1"
+    },
+    {
+      "name": "Special Skill",
+      "original_text": {
+        "text": "Special Skill\nAttacks enemies with 300% growth rate.\n90% rate to imprison enemies for 2 rounds.\nPoisons enemies with 120% rate for 3 rounds.\nDispels all allies' debuffs.\nGives ally vanguard/assaulters fury shield for 3 rounds.\nDecreases enemies' counter rate by 40% and healing rate by 50% for 3 rounds.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262"
+      },
+      "effects": [
+        {
+          "id": "effect:intake:ninja_source_1351946562183364729:9e1c7f3783ba1b61:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 3
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:counter_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": -40.0,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decreases enemies' counter rate by 40% and healing rate by 50% for 3 rounds."
+        },
+        {
+          "id": "effect:intake:ninja_source_1351946562183364729:e6d2e1cac4d73e3c:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 3
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:healing_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": -50.0,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decreases enemies' counter rate by 40% and healing rate by 50% for 3 rounds."
+        },
+        {
+          "id": "effect:cc:501b3ffeafe04030578d:imprison:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:imprison",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to imprison enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "SPECIAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351946562183364729.json",
+                "locator": "skill=skill:ninja_source_1351946562183364729:2;text_offset=53",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351946562183364729.json",
+                "locator": "/normalized_notes/11",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        }
+      ],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351946562183364729:2"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1:",
+      "original_text": {
+        "text": "Talent Awakening 1:\nIncreases block rate by 30% (can exceed cap). Immune to charm.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351946562183364729:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351946562183364729:c510ff44c413ad35:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:block_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30.0,
+                  "stacking_rule": "ADDITIVE",
+                  "cap_policy": "CAN_EXCEED_CAP"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases block rate by 30% (can exceed cap). Immune to charm."
+            },
+            {
+              "id": "effect:intake:ninja_source_1351946562183364729:43fcdee909dd635f:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:charm"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases block rate by 30% (can exceed cap). Immune to charm."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gender": "MALE",
+  "biography": "Fine art, it is something wonderful and eternal beauty!",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351946562183364729"
+  },
+  "release_year": 2022,
+  "release_month": 2,
+  "rating": "SSS"
+}

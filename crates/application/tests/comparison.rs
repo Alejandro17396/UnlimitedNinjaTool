@@ -34,6 +34,193 @@ fn total(item: &Item, stat: &str, op: Operation) -> f64 {
         .map(|r| r.value)
         .sum()
 }
+
+#[test]
+fn player_views_keep_real_aw1_auras_roles_and_nominal_sources_separate() {
+    use engine::comparison::player::{Audience, Row};
+    let mut s = catalogue();
+    for raw in [
+        include_str!("../../../data/intake/package/content/ninja_source_1373338905251938404.json"),
+        include_str!("../../../data/intake/package/content/ninja_source_1351953128878112869.json"),
+    ] {
+        s.contents.push(application::parse_content(raw).unwrap());
+    }
+    s.stats =
+        serde_json::from_str(include_str!("../../../data/intake/package/stats.json")).unwrap();
+    let pick = |id: &str| {
+        capture_recipe(
+            &s,
+            Recipe::NinjaBase {
+                character_id: id.into(),
+                awakening_stage: Stage("AW1".into()),
+            },
+        )
+    };
+    let a = pick("ninja:source_1373338905251938404");
+    let b = pick("ninja:source_1351953128878112869");
+    let run = |a, b| {
+        compare(
+            &s,
+            &Request {
+                a: Some(a),
+                b: Some(b),
+            },
+        )
+        .unwrap()
+    };
+    let result = run(a.clone(), b.clone());
+    let p = result.player.unwrap();
+    fn only<'a>(rows: &'a [Row], id: &str, aud: Audience) -> &'a Row {
+        let mut rs = rows.iter().filter(|r| r.stat == id && r.audience == aud);
+        let r = rs.next().unwrap();
+        assert!(rs.next().is_none(), "{id}");
+        r
+    }
+    let check = |rows: &[Row], id: &str, aud, expected: (f64, f64)| {
+        let r = only(rows, id, aud);
+        assert_eq!(
+            (r.a.value, r.b.value),
+            (Some(expected.0), Some(expected.1)),
+            "{id}"
+        );
+        assert!(!r.a.unknown && !r.b.unknown);
+    };
+    check(
+        &p.individual,
+        "stat:avoid_injury",
+        Audience::Own,
+        (75., 75.),
+    );
+    check(
+        &p.individual,
+        "stat:avoid_injury",
+        Audience::Allies,
+        (0., 40.),
+    );
+    check(&p.individual, "stat:hp", Audience::Allies, (40., 30.));
+    check(&p.captured, "stat:avoid_injury", Audience::Own, (75., 75.));
+    check(
+        &p.potential,
+        "stat:avoid_injury",
+        Audience::Own,
+        (75., 115.),
+    );
+    check(
+        &p.captured,
+        "stat:control_resistance",
+        Audience::Own,
+        (30., 55.),
+    );
+    check(
+        &p.potential,
+        "stat:control_resistance",
+        Audience::Own,
+        (55., 55.),
+    );
+    check(&p.captured, "stat:speed", Audience::Allies, (118., 116.));
+    let other_air: Vec<_> = p
+        .potential
+        .iter()
+        .filter(|r| r.stat == "stat:avoid_injury" && r.audience == Audience::Allies)
+        .collect();
+    assert_eq!(other_air.len(), 2);
+    assert!(other_air[0].comparison_group.is_some());
+    assert_eq!(other_air[0].comparison_group, other_air[1].comparison_group);
+    assert!(!other_air[0].shared_recipient_scope);
+    assert!(
+        other_air
+            .iter()
+            .any(|r| r.a.value == Some(0.) && r.b.value == Some(40.))
+    );
+    assert!(
+        other_air
+            .iter()
+            .any(|r| r.a.value == Some(0.) && r.b.value == Some(0.))
+    );
+    check(
+        &p.impact_captured,
+        "basis:DAMAGE_AVOID_DEFENSE",
+        Audience::Own,
+        (125., 75.),
+    );
+    check(
+        &p.impact_potential,
+        "basis:DAMAGE_AVOID_DEFENSE",
+        Audience::Own,
+        (125., 115.),
+    );
+    let impact = only(
+        &p.impact_potential,
+        "basis:DAMAGE_AVOID_DEFENSE",
+        Audience::Own,
+    );
+    assert_eq!(impact.outcome, "A");
+    assert_eq!(impact.a.parts.len(), 2);
+    assert_eq!(impact.b.parts.len(), 2);
+    assert_eq!(impact.component_values[0].iter().sum::<f64>(), 125.);
+    assert_eq!(
+        impact.b.natures,
+        vec![Nature::Water, Nature::Earth, Nature::Thunder]
+    );
+    let attack: Vec<_> = p
+        .captured
+        .iter()
+        .filter(|r| r.stat == "stat:attack" && r.audience == Audience::Enemies)
+        .collect();
+    assert_eq!(attack.len(), 2);
+    for (rows, stat) in [
+        (&p.captured, "stat:attack"),
+        (&p.impact_captured, "basis:FINAL_DAMAGE_DEFENSE"),
+    ] {
+        let wearer = only(rows, stat, Audience::Own);
+        let teammate = only(rows, stat, Audience::Allies);
+        assert!(wearer.shared_recipient_scope && teammate.shared_recipient_scope);
+        assert_eq!(wearer.comparison_group, teammate.comparison_group);
+        assert_eq!(wearer.a.parts, teammate.a.parts);
+        assert_eq!(wearer.b.parts, teammate.b.parts);
+    }
+    for r in attack {
+        assert_eq!(r.dominance, Some("A"));
+        assert_eq!(r.b.value, Some(-30.));
+        if r.context.roles.contains(&NinjaRole::Support) {
+            assert_eq!(r.context.roles.len(), 1);
+            assert_eq!((r.a.value, r.outcome), (Some(-40.), "A"));
+        } else {
+            assert!(r.context.roles.contains(&NinjaRole::Vanguard));
+            assert!(r.context.roles.contains(&NinjaRole::Assaulter));
+            assert_eq!((r.a.value, r.outcome), (Some(-30.), "TIE"));
+        }
+    }
+    let grant = &result.recorded_grants[1][0];
+    assert_eq!(
+        (&grant.stat.0, &grant.rank_stat.0, grant.value),
+        (
+            &"stat:hp".to_string(),
+            &"stat:avoid_injury".to_string(),
+            30.
+        )
+    );
+    let mut water = b.clone();
+    if let Recipe::NinjaBuild { build } = &mut water.recipe {
+        build.profile.nature = Nature::Water;
+    }
+    let reverse = run(water, a).player.unwrap();
+    check(
+        &reverse.captured,
+        "stat:avoid_injury",
+        Audience::Own,
+        (115., 75.),
+    );
+    assert_eq!(
+        only(
+            &reverse.impact_captured,
+            "basis:DAMAGE_AVOID_DEFENSE",
+            Audience::Own
+        )
+        .outcome,
+        "B"
+    );
+}
 #[test]
 fn equipment_capture_is_exact_and_weapon_alternatives_are_not_summed() {
     let s = catalogue();
@@ -80,6 +267,71 @@ fn equipment_capture_is_exact_and_weapon_alternatives_are_not_summed() {
         )
         .is_err()
     );
+}
+
+#[test]
+fn player_impact_uses_actual_equipment_thresholds_and_accessory_pairs() {
+    use engine::comparison::player::Audience;
+    let s = catalogue();
+    let both = |a, b| {
+        compare(
+            &s,
+            &Request {
+                a: Some(a),
+                b: Some(b),
+            },
+        )
+        .unwrap()
+        .player
+        .unwrap()
+    };
+    let full = capture_recipe(&s, set("R1"));
+    let mut partial = full.clone();
+    let Recipe::EquipmentBuild { loadout } = &mut partial.recipe else {
+        panic!()
+    };
+    loadout.armor = None;
+    loadout.belt = None;
+    let p = both(full, partial);
+    let defense = p
+        .impact_captured
+        .iter()
+        .find(|r| r.stat == "basis:DAMAGE_AVOID_DEFENSE" && r.audience == Audience::Own)
+        .unwrap();
+    assert_eq!((defense.a.value, defense.b.value), (Some(40.), Some(40.)));
+    assert_eq!(defense.a.parts.len(), 2);
+    let offense = p
+        .impact_captured
+        .iter()
+        .find(|r| r.stat == "basis:DAMAGE_AVOID_OFFENSE" && r.audience == Audience::Own)
+        .unwrap();
+    assert_eq!((offense.a.value, offense.b.value), (Some(35.), Some(0.)));
+    let full = capture_recipe(
+        &s,
+        Recipe::AccessorySet {
+            set_id: "accessory_set:izanami".into(),
+            stage: Stage("R1".into()),
+        },
+    );
+    let mut mixed = full.clone();
+    let Recipe::AccessoryBuild { loadout } = &mut mixed.recipe else {
+        panic!()
+    };
+    loadout.ring = None;
+    loadout.bangle.as_mut().unwrap().stage = Stage("BASE".into());
+    let p = both(full, mixed);
+    for (id, b) in [
+        ("basis:DAMAGE_AVOID_DEFENSE", 20.),
+        ("basis:FINAL_DAMAGE_DEFENSE", 0.),
+    ] {
+        let r = p
+            .impact_captured
+            .iter()
+            .find(|r| r.stat == id && r.audience == Audience::Own)
+            .unwrap();
+        assert_eq!((r.a.value, r.b.value), (Some(25.), Some(b)));
+        assert_eq!(r.a.parts.len(), 1);
+    }
 }
 
 #[test]

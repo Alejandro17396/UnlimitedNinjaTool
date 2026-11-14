@@ -1,0 +1,352 @@
+{
+  "intake_format": "review-preparation/1.0",
+  "capture_date": "2026-11-13",
+  "capture_timezone": "Europe/Madrid",
+  "language": "en",
+  "intake_only": true,
+  "application_imported": false,
+  "review_status": "CLARIFICATIONS_RECORDED",
+  "clarification_file": "user-clarifications.json",
+  "category": "NINJA",
+  "name": "Sesshomaru",
+  "role": "ASSAULTER",
+  "combat_type": "TAIJUTSU",
+  "rating": "UR",
+  "collaboration": true,
+  "source_card_origin": "Other",
+  "source_channel": "assaulters",
+  "release_year": 2026,
+  "release_month": 11,
+  "release_evidence": {
+    "message_id": "1570833914984005727",
+    "channel_id": "1058103959115546755",
+    "line": "Sesshomaru (November 2026)"
+  },
+  "english_kit_url": "https://discord.com/channels/606786856411201566/1570387175424528445/1570387192294015057",
+  "card_biography": "Even Tenseiga's mercy cannot save a heart consumed by obsession",
+  "base_attributes": {
+    "force": {
+      "value": 47500,
+      "growth": 47.5
+    },
+    "chakra": {
+      "value": 24000,
+      "growth": 24
+    },
+    "agility": {
+      "value": 44500,
+      "growth": 44.5
+    },
+    "power": {
+      "value": 440000,
+      "growth": 44
+    }
+  },
+  "attribute_note": "The card labels the fourth attribute HP; application base-attribute convention is Power.",
+  "talent": {
+    "original_text": "Azure Fang\nIncreases self force, agility, and hp by 60%.\nBorn with 88% speed, 80% damage rate, 80% avoid injury rate, and 7% attack.\nIncreases all allies' speed by 120%, damage rate by 30%, hp by 40%, and attack by 33%.\nIncreases ally vanguards' block rate by 25%.\nAfter being attacked, has a 30% chance to dispel buffs from all enemies.\nIgnores 55% enemy control rate and 150% reflect rate.\nImmune to super dodge, s-super dodge, death seed, fury reduction, poison wind, wind bound, and weakened state.",
+    "static_stat_plan": [
+      {
+        "stat_id": "stat:force",
+        "value": 60,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:agility",
+        "value": 60,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:power",
+        "value": 60,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:speed",
+        "value": 88,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:damage_rate",
+        "value": 80,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:avoid_injury",
+        "value": 80,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:attack",
+        "value": 7,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:speed",
+        "value": 120,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:damage_rate",
+        "value": 30,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:hp",
+        "value": 40,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:attack",
+        "value": 33,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:block_rate",
+        "value": 25,
+        "target": "ALLY_VANGUARDS",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:control_resistance",
+        "value": 55,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:reflect_resistance",
+        "value": 150,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      }
+    ],
+    "conditional_plan": [
+      {
+        "trigger": "AFTER_BEING_ATTACKED",
+        "chance_percent": 30,
+        "action": "DISPEL_BUFFS",
+        "target": "ALL_ENEMIES"
+      }
+    ],
+    "normalized_text": "Azure Fang\nIncreases self force, agility, and power by 60%.\nBorn with 88% speed, 80% damage rate, 80% avoid injury rate, and 7% attack.\nIncreases all allies' speed by 120%, damage rate by 30%, hp by 40%, and attack by 33%.\nIncreases ally vanguards' block rate by 25%.\nAfter being attacked, has a 30% chance to dispel buffs from all enemies.\nIgnores 55% enemy control rate and 150% reflect rate.\nImmune to super dodge, s-super dodge, death seed, fury reduction, poison wind, wind bound, and weakened state.",
+    "source_wording_correction": {
+      "source_phrase": "force, agility, and hp by 60%",
+      "normalized_attributes": [
+        "stat:force",
+        "stat:agility",
+        "stat:power"
+      ],
+      "value": 60,
+      "authority": "APPLICATION_OF_USER_CONFIRMED_ATTRIBUTE_DISTINCTION",
+      "clarification_id": "HK-01",
+      "note": "Same grouped attribute phrase as Hidan-Kakuzu. Does not change the separate all-allies HP +40%."
+    },
+    "immunity_terms": [
+      "super dodge",
+      "s-super dodge",
+      "death seed",
+      "fury reduction",
+      "poison wind",
+      "wind bound",
+      "weakened state"
+    ]
+  },
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Demonic Light Whip",
+      "original_text": "Awakening lvl 1: Demonic Light Whip\nBorn with 10% ignore attack reduction and 20% ignore defense.\nIncreases all allies' control rate by 30%, final damage by 35%, and punch rate by 25%.\nDecreases all enemies' attack by 18% and defense by 40%.",
+      "static_stat_plan": [
+        {
+          "stat_id": "stat:attack_reduction_resistance",
+          "value": 10,
+          "target": "SELF",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:ignore_defense",
+          "value": 20,
+          "target": "SELF",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:control_rate",
+          "value": 30,
+          "target": "ALL_ALLIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:final_damage",
+          "value": 35,
+          "target": "ALL_ALLIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:punch_rate",
+          "value": 25,
+          "target": "ALL_ALLIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:attack",
+          "value": -18,
+          "target": "ALL_ENEMIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:physical_defense",
+          "value": -40,
+          "target": "ALL_ENEMIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": -40,
+          "target": "ALL_ENEMIES",
+          "operation": "ADD_PERCENT_POINTS"
+        }
+      ]
+    },
+    {
+      "stage": "AW2",
+      "name": "Poison Claw",
+      "original_text": "Awakening lvl 2: Poison Claw\nBorn with 10% ignore attack reduction.\nIncreases all allies' final damage reduction by 40%, defense by 40%, and resistance to ignore defense by 30%.\nIncreases ally supporters' control immunity by 10%.\nDecreases all enemies' control rate by 25%, attack by 33%, damage rate by 40%, and punch rate by 45%.\nAwakening lvl 2 replaces awakening lvl 1.",
+      "replaces": "AW1",
+      "static_stat_plan": [
+        {
+          "stat_id": "stat:attack_reduction_resistance",
+          "value": 10,
+          "target": "SELF",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:final_damage_reduction",
+          "value": 40,
+          "target": "ALL_ALLIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 40,
+          "target": "ALL_ALLIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 40,
+          "target": "ALL_ALLIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:resistance_to_ignore_defense",
+          "value": 30,
+          "target": "ALL_ALLIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:control_rate",
+          "value": -25,
+          "target": "ALL_ENEMIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:attack",
+          "value": -33,
+          "target": "ALL_ENEMIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:damage_rate",
+          "value": -40,
+          "target": "ALL_ENEMIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:punch_rate",
+          "value": -45,
+          "target": "ALL_ENEMIES",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:control_resistance",
+          "value": 10,
+          "target": "ALLY_SUPPORTERS",
+          "operation": "ADD_PERCENT_POINTS"
+        }
+      ],
+      "semantic_evidence": "docs/36-ninja-catalogue-semantics.md: percentual control-immunity translations share stat:control_resistance. This is not categorical immunity."
+    }
+  ],
+  "awakening_storage_plan": "Use one replaceable awakening effect group: AW1 adds it; AW2 replaces it completely. Do not retain AW1 ignore defense, final damage, punch rate or enemy defense reduction in AW2.",
+  "special_skill": {
+    "name": "Frost Burial",
+    "original_text": "Frost Burial\nAttacks all enemies with a 300% growth rate.\nDeals 100% physical attack to the enemy with the highest hp.\nHeals all allies with a 50% rate.\nMakes 1 random enemy enter (20%) upwind state for 2 rounds.\nMakes 2 random enemies enter (20%) corrosion state for 2 rounds.\nMakes 2 random enemies enter (30%) armor break state for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 fury for self, 30 for allies.",
+    "trigger": "ON_SKILL_RELEASE",
+    "damage": [
+      {
+        "target": "ALL_ENEMIES",
+        "growth_percent": 300
+      },
+      {
+        "target": "HIGHEST_HP_ENEMY",
+        "physical_attack_percent": 100
+      }
+    ],
+    "healing": {
+      "target": "ALL_ALLIES",
+      "rate_percent": 50
+    },
+    "statuses": [
+      {
+        "status": "upwind",
+        "target": "RANDOM_ENEMIES",
+        "count": 1,
+        "magnitude_percent": 20,
+        "rounds": 2,
+        "status_id": "status:upwind"
+      },
+      {
+        "status": "corrosion",
+        "target": "RANDOM_ENEMIES",
+        "count": 2,
+        "magnitude_percent": 20,
+        "rounds": 2,
+        "status_id": "status:corrosion"
+      },
+      {
+        "status": "armor_break",
+        "target": "RANDOM_ENEMIES",
+        "count": 2,
+        "magnitude_percent": 30,
+        "rounds": 2,
+        "status_id": "status:armor_break"
+      }
+    ],
+    "dispel": {
+      "target": "ALL_ALLIES",
+      "kind": "DEBUFFS"
+    },
+    "fury": {
+      "self": 68,
+      "allies": 30
+    }
+  },
+  "normal_skill_status": "NOT_DOCUMENTED_IN_ACQUIRED_SOURCES",
+  "assets": {
+    "portrait": "ninjas/Assaulter/Sesshomaru/portrait/Sesshomaru-portrait.png",
+    "stats_card": "ninjas/Assaulter/Sesshomaru/sources/stats-card.png",
+    "skill_preview": "ninjas/Assaulter/Sesshomaru/skill/sesshooooo.gif"
+  },
+  "review_items": []
+}

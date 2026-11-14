@@ -1,0 +1,491 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1503359563213050017",
+  "name": "Naruto (6-tails mode)",
+  "role": "ASSAULTER",
+  "combat_type": "TAIJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 46000,
+      "growth": 46
+    },
+    "chakra": {
+      "value": 22500,
+      "growth": 22.5
+    },
+    "agility": {
+      "value": 43500,
+      "growth": 43.5
+    },
+    "power": {
+      "value": 430000,
+      "growth": 43
+    }
+  },
+  "talent": {
+    "name": "Tailed Beast Mode",
+    "original_text": {
+      "text": "Tailed Beast Mode\nIncreases self force, agility, and hp (60%), 87% speed, 130% damage rate, and 75% avoid injury.\nIncreases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 25%, and hp by 35%.\nIncreases earth, fire, and thunder chakra allies' control rate by 30%, and punch rate by 25%.\nDecreases all enemies' attack by 15%, and defenses by 35%.\nImmune to 10% attack reduction, 55% control rate, super dodge, s-super dodge, 150% reflect rate, death seed, fury reduction, weakened state, and poisonous wind.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:f804a9616e27d9bb:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:force",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self force, agility, and hp (60%), 87% speed, 130% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:0a367b9aeb0467d4:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 87.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self force, agility, and hp (60%), 87% speed, 130% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:c8fa5a54a61495f0:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 130.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self force, agility, and hp (60%), 87% speed, 130% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:8a3e1884fcd51c20:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self force, agility, and hp (60%), 87% speed, 130% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:8c5cd691bb452912:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 118.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 25%, and hp by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:63c6ea9252cb1a69:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 25%, and hp by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:f5eb41cb85c4ef85:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 25%, and hp by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:dd01947f109cca8a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 25%, and hp by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:c5cdca20901d4297:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 25%, and hp by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:402c23876e944307:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "FIRE",
+            "EARTH",
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases earth, fire, and thunder chakra allies' control rate by 30%, and punch rate by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:aad66b7045fd9e03:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "FIRE",
+            "EARTH",
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases earth, fire, and thunder chakra allies' control rate by 30%, and punch rate by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:fdbd4b343b9560ba:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -15.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases all enemies' attack by 15%, and defenses by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:0339e209b48dbb6d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -35.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases all enemies' attack by 15%, and defenses by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1503359563213050017:5d418614e7ba31ae:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack_reduction_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 10.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 55.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:s_super_dodge"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:weakened_state"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:poisonous_wind"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 10% attack reduction, 55% control rate, super dodge, s-super dodge, 150% reflect rate, death seed, fury reduction, weakened state, and poisonous wind."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown.",
+    "documented_mechanics_json": "[{\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 2, \"raw_English\": \"Increases self force, agility, and hp (60%), 87% speed, 130% damage rate, and 75% avoid injury.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Tailed Beast Mode\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"avoid injury\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"damage rate\", \"canonical_concept\": \"Damage Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:damage_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"agility\", \"canonical_concept\": \"Agility\", \"category\": \"STAT\", \"current_application_identity\": \"stat:agility\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"force\", \"canonical_concept\": \"Force\", \"category\": \"STAT\", \"current_application_identity\": \"stat:force\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases self force, agility, and hp (60%), 87% speed, 130% damage rate, and 75% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [60.0, 87.0, 130.0, 75.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Agility\", \"Force\", \"HP\"], \"source_percent\": 60, \"operation\": \"INCREASE\", \"unit\": \"SOURCE_PERCENT\", \"source_group_parentheses\": true}, {\"concepts\": [\"Speed\"], \"source_percent\": 87, \"operation\": \"INCREASE\", \"raw_segment\": \"87% speed\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Damage Rate\"], \"source_percent\": 130, \"operation\": \"INCREASE\", \"raw_segment\": \"130% damage rate\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 75, \"operation\": \"INCREASE\", \"raw_segment\": \"75% avoid injury\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}], \"targets\": {\"raw_wording\": \"Increases self force, agility, and hp (60%), 87% speed, 130% damage rate, and 75% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"raw_target_groups_retained\": true}]}, {\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 3, \"raw_English\": \"Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 25%, and hp by 35%.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Tailed Beast Mode\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"damage rate\", \"canonical_concept\": \"Damage Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:damage_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"final damage\", \"canonical_concept\": \"Final Damage\", \"category\": \"STAT\", \"current_application_identity\": \"stat:final_damage\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 25%, and hp by 35%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [118.0, 30.0, 30.0, 25.0, 35.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Speed\"], \"source_percent\": 118, \"operation\": \"INCREASE\", \"raw_segment\": \" all allies' speed by 118%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Attack\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", attack by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Damage Rate\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", damage rate by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Final Damage\"], \"source_percent\": 25, \"operation\": \"INCREASE\", \"raw_segment\": \", final damage by 25%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"HP\"], \"source_percent\": 35, \"operation\": \"INCREASE\", \"raw_segment\": \", and hp by 35%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 25%, and hp by 35%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}]}, {\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 4, \"raw_English\": \"Increases earth, fire, and thunder chakra allies' control rate by 30%, and punch rate by 25%.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Tailed Beast Mode\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"control rate\", \"canonical_concept\": \"Control Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"punch rate\", \"canonical_concept\": \"Punch Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:punch_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases earth, fire, and thunder chakra allies' control rate by 30%, and punch rate by 25%.\", \"roles\": [], \"nature_union\": [\"Earth\", \"Thunder\", \"Fire\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0, 25.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Control Rate\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \" earth, fire, and thunder chakra allies' control rate by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Punch Rate\"], \"source_percent\": 25, \"operation\": \"INCREASE\", \"raw_segment\": \", and punch rate by 25%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases earth, fire, and thunder chakra allies' control rate by 30%, and punch rate by 25%.\", \"roles\": [], \"nature_union\": [\"Earth\", \"Thunder\", \"Fire\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}]}, {\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 5, \"raw_English\": \"Decreases all enemies' attack by 15%, and defenses by 35%.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Tailed Beast Mode\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"defenses\", \"canonical_concept\": \"Defense\", \"category\": \"STAT_MODIFIER\", \"current_application_identity\": null, \"classification\": \"KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL\", \"semantics\": \"Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.\", \"evidence\": \"USER_CONFIRMED_CURRENT, prior batch rules\"}], \"targets\": {\"raw_wording\": \"Decreases all enemies' attack by 15%, and defenses by 35%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [15.0, 35.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Attack\"], \"source_percent\": 15, \"operation\": \"DECREASE\", \"raw_segment\": \" all enemies' attack by 15%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Defense\"], \"source_percent\": 35, \"operation\": \"DECREASE\", \"raw_segment\": \", and defenses by 35%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Decreases all enemies' attack by 15%, and defenses by 35%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"raw_target_groups_retained\": true}]}, {\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 6, \"raw_English\": \"Immune to 10% attack reduction, 55% control rate, super dodge, s-super dodge, 150% reflect rate, death seed, fury reduction, weakened state, and poisonous wind.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Tailed Beast Mode\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"s-super dodge\", \"source_span\": [63, 76], \"canonical_concept\": \"S-Super Dodge\", \"category\": \"STATUS\", \"current_application_identity\": \"status:s_super_dodge\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"super dodge\", \"source_span\": [50, 61], \"canonical_concept\": \"Super Dodge\", \"category\": \"STATUS\", \"current_application_identity\": \"status:super_dodge\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"CLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"weakened state\", \"source_span\": [125, 139], \"canonical_concept\": \"Weakened State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:weakened_state\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"poisonous wind\", \"source_span\": [145, 159], \"canonical_concept\": \"Poisonous Wind\", \"category\": \"STATUS\", \"current_application_identity\": \"status:poisonous_wind\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}, {\"raw_term\": \"death seed\", \"source_span\": [97, 107], \"canonical_concept\": \"Death Seed\", \"category\": \"STATUS\", \"current_application_identity\": \"status:death_seed\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"attack reduction\", \"canonical_concept\": \"Attack Reduction Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack_reduction_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"reflect rate\", \"canonical_concept\": \"Reflect Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:reflect_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"control rate\", \"canonical_concept\": \"CC Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Immune to 10% attack reduction, 55% control rate, super dodge, s-super dodge, 150% reflect rate, death seed, fury reduction, weakened state, and poisonous wind.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SOURCE_UNSPECIFIED\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [10.0, 55.0, 150.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"IMMUNITY_OR_RESISTANCE\", \"percentage_resistances\": [{\"raw_term\": \"attack reduction\", \"canonical_concept\": \"Attack Reduction Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack_reduction_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"reflect rate\", \"canonical_concept\": \"Reflect Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:reflect_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"control rate\", \"canonical_concept\": \"CC Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"absolute_status_immunities\": [\"Weakened State\", \"Poisonous Wind\", \"Death Seed\"], \"attacker_bypass_states\": [\"S-Super Dodge\", \"Super Dodge\"], \"absolute_mechanic_immunities\": [\"FURY_REDUCTION\"], \"bypass_note\": \"Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.\", \"do_not_convert_percent_resistance_to_absolute_state\": true}]}]"
+  },
+  "skills": [
+    {
+      "name": "Tailed Beast Bomb",
+      "original_text": {
+        "text": "Tailed Beast Bomb\nAttacks all enemies with 300% growth rate.\nHeals all allies with 50% rate.\n2 random enemies enter (20%) chaotic storm state for 2 rounds.\n2 random enemies enter (30%) corrosion state for 2 rounds.\n2 random allies enter (20%) strong state for 2 rounds.\nIncreases ally vanguard's speed by 15% for 2 rounds.\nDispels enemies' buffs.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "documented_mechanics_json": "[{\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 12, \"raw_English\": \"Attacks all enemies with 300% growth rate.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Tailed Beast Bomb\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Attacks all enemies with 300% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [300.0], \"growth_coefficients\": [300.0]}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_DAMAGE\", \"coefficient_percent\": 300.0, \"basis\": \"PHYSICAL_ATTACK\", \"targets\": {\"raw_wording\": \"Attacks all enemies with 300% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"coefficient_not_stat\": \"Skill Growth Rate\", \"basis_evidence\": \"Main card offensive type; Hinata Physical basis confirmed in pilot\", \"target\": \"ALL_ENEMIES\"}]}, {\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 13, \"raw_English\": \"Heals all allies with 50% rate.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Tailed Beast Bomb\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Heals all allies with 50% rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [50.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_HEAL\", \"coefficient_percent\": 50.0, \"basis\": \"APPLIER_ATTACK\", \"target\": \"ALL_ALLIES\", \"not_stat_healing_rate\": true, \"evidence\": \"2020 USER_CONFIRMED\"}]}, {\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 14, \"raw_English\": \"2 random enemies enter (20%) chaotic storm state for 2 rounds.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Tailed Beast Bomb\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"chaotic storm\", \"source_span\": [29, 42], \"canonical_concept\": \"Chaotic Storm\", \"category\": \"STATUS\", \"current_application_identity\": \"status:chaotic_storm\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"2 random enemies enter (20%) chaotic storm state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [20.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Chaotic Storm\", \"application_identity\": \"status:chaotic_storm\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"2 random enemies enter (20%) chaotic storm state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2, \"configured_magnitude_percent\": 20, \"parameter_not_probability\": true, \"magnitude_origin\": \"SOURCE_EXPLICIT\"}]}, {\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 15, \"raw_English\": \"2 random enemies enter (30%) corrosion state for 2 rounds.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Tailed Beast Bomb\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"corrosion\", \"source_span\": [29, 38], \"canonical_concept\": \"Corrosion State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:corrosion\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"2 random enemies enter (30%) corrosion state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [30.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Corrosion State\", \"application_identity\": \"status:corrosion\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"2 random enemies enter (30%) corrosion state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2, \"configured_magnitude_percent\": 30, \"parameter_not_probability\": true, \"magnitude_origin\": \"SOURCE_EXPLICIT\"}]}, {\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 16, \"raw_English\": \"2 random allies enter (20%) strong state for 2 rounds.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Tailed Beast Bomb\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"strong state\", \"source_span\": [28, 40], \"canonical_concept\": \"Strong State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:strong\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"2 random allies enter (20%) strong state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ALLY\", \"raw\": \"2 random allies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [20.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Strong State\", \"application_identity\": \"status:strong\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"2 random allies enter (20%) strong state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ALLY\", \"raw\": \"2 random allies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"duration_rounds\": 2, \"configured_magnitude_percent\": 20, \"parameter_not_probability\": true, \"magnitude_origin\": \"SOURCE_EXPLICIT\"}]}, {\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 17, \"raw_English\": \"Increases ally vanguard's speed by 15% for 2 rounds.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Tailed Beast Bomb\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases ally vanguard's speed by 15% for 2 rounds.\", \"roles\": [\"Vanguard\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [15.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Speed\"], \"source_percent\": 15, \"operation\": \"INCREASE\", \"raw_segment\": \" ally vanguard's speed by 15%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases ally vanguard's speed by 15% for 2 rounds.\", \"roles\": [\"Vanguard\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}]}, {\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 18, \"raw_English\": \"Dispels enemies' buffs.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Tailed Beast Bomb\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Dispels enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DISPEL_BUFFS\", \"targets\": {\"raw_wording\": \"Dispels enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"chance_scope\": \"DETERMINISTIC\", \"not_Expel_CC\": true}]}, {\"ninja\": \"Naruto (6-tails mode)\", \"release_year\": 2026, \"release_month\": 5, \"role\": \"Assaulter\", \"line\": 19, \"raw_English\": \"Restores 68 self fury, 30 for allies.\", \"message_id\": \"1503359687934869607\", \"message_link\": \"https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607\", \"raw_English_file\": \"Assaulter\\\\Naruto (6-tails mode)\\\\sources\\\\1503359687934869607-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Tailed Beast Bomb\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Restores 68 self fury, 30 for allies.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF_AND_ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"FURY_RESTORATION\", \"raw_targets_and_amounts\": \"Restores 68 self fury, 30 for allies.\", \"amounts\": [68, 30], \"avoid_double_counting_self\": \"Separate self and allies portions retained; no new reset/consumption rule.\"}]}]",
+      "id": "skill:ninja_source_1503359563213050017:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1: Violent Nature",
+      "original_text": {
+        "text": "Talent Awakening 1: Violent Nature\nAfter death, deals 120% rate physical damage to the lowest hp enemy.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1503359563213050017/1503359687934869607"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1503359563213050017:aw1",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "gender": "MALE",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1503359563213050017"
+  },
+  "release_year": 2026,
+  "release_month": 5,
+  "rating": "SSR"
+}

@@ -1,0 +1,395 @@
+{
+  "intake_format": "review-preparation/1.0",
+  "capture_date": "2026-11-13",
+  "capture_timezone": "Europe/Madrid",
+  "language": "en",
+  "intake_only": true,
+  "application_imported": false,
+  "review_status": "CLARIFICATIONS_RECORDED",
+  "clarification_file": "user-clarifications.json",
+  "category": "EQUIPMENT",
+  "name": "Legendary",
+  "available_stages": [
+    "BASE",
+    "R2"
+  ],
+  "missing_stages": [
+    "R1"
+  ],
+  "stage_evidence": "Unlabelled lower-stat card + explicitly labelled R2 Upgrade message; no R1 interpolation.",
+  "pieces": [
+    {
+      "name": "Kunai",
+      "stat_id": "stat:physical_attack",
+      "values_by_stage": {
+        "BASE": 79000,
+        "R2": 87000
+      },
+      "assets": {
+        "BASE": "equipment/legendary/assets/pieces/BASE/Kunai.png",
+        "R2": "equipment/legendary/assets/pieces/R2/Kunai.png"
+      }
+    },
+    {
+      "name": "Shuriken",
+      "stat_id": "stat:physical_attack",
+      "values_by_stage": {
+        "BASE": 79000,
+        "R2": 87000
+      },
+      "assets": {
+        "BASE": "equipment/legendary/assets/pieces/BASE/Shuriken.png",
+        "R2": "equipment/legendary/assets/pieces/R2/Shuriken.png"
+      }
+    },
+    {
+      "name": "Armor",
+      "stat_id": "stat:physical_defense",
+      "values_by_stage": {
+        "BASE": 79000,
+        "R2": 87000
+      },
+      "assets": {
+        "BASE": "equipment/legendary/assets/pieces/BASE/Armor.png",
+        "R2": "equipment/legendary/assets/pieces/R2/Armor.png"
+      }
+    },
+    {
+      "name": "Headband",
+      "stat_id": "stat:physical_defense",
+      "values_by_stage": {
+        "BASE": 79000,
+        "R2": 87000
+      },
+      "assets": {
+        "BASE": "equipment/legendary/assets/pieces/BASE/Headband.png",
+        "R2": "equipment/legendary/assets/pieces/R2/Headband.png"
+      }
+    },
+    {
+      "name": "Scroll",
+      "stat_id": "stat:strategy_attack",
+      "values_by_stage": {
+        "BASE": 79000,
+        "R2": 87000
+      },
+      "assets": {
+        "BASE": "equipment/legendary/assets/pieces/BASE/Scroll.png",
+        "R2": "equipment/legendary/assets/pieces/R2/Scroll.png"
+      }
+    },
+    {
+      "name": "Cloak",
+      "stat_id": "stat:strategy_defense",
+      "values_by_stage": {
+        "BASE": 79000,
+        "R2": 87000
+      },
+      "assets": {
+        "BASE": "equipment/legendary/assets/pieces/BASE/Cloak.png",
+        "R2": "equipment/legendary/assets/pieces/R2/Cloak.png"
+      }
+    },
+    {
+      "name": "Boots",
+      "stat_id": "stat:speed",
+      "values_by_stage": {
+        "BASE": 79000,
+        "R2": 87000
+      },
+      "assets": {
+        "BASE": "equipment/legendary/assets/pieces/BASE/Boots.png",
+        "R2": "equipment/legendary/assets/pieces/R2/Boots.png"
+      }
+    },
+    {
+      "name": "Belt",
+      "stat_id": "stat:power",
+      "values_by_stage": {
+        "BASE": 790000,
+        "R2": 870000
+      },
+      "assets": {
+        "BASE": "equipment/legendary/assets/pieces/BASE/Belt.png",
+        "R2": "equipment/legendary/assets/pieces/R2/Belt.png"
+      }
+    }
+  ],
+  "bonuses_by_stage": {
+    "BASE": {
+      "2": {
+        "original_text": "Agility +25000, Force +25000, Attack +20%, Avoid injury rate +25%",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:agility",
+            "value": 25000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:force",
+            "value": 25000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:attack",
+            "value": 20,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:avoid_injury",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": []
+      },
+      "4": {
+        "original_text": "Agility +35000, Force +35000, HP +25%, Final DMG +15%, Weaken enemy’s ATK +33%, Decrease CC rate +15%. After being attacked, has a 50% chance to make 2 random allies enter Super Defense state (20%) for 2 rounds.",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:agility",
+            "value": 35000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:force",
+            "value": 35000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:hp",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:final_damage",
+            "value": 15,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:weaken_enemy_attack",
+            "value": 33,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:control_resistance",
+            "value": 15,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": [
+          {
+            "trigger": "AFTER_BEING_ATTACKED",
+            "chance_percent": 50,
+            "target": "RANDOM_ALLIES",
+            "count": 2,
+            "status": "super_defense",
+            "magnitude_percent": 20,
+            "rounds": 2,
+            "status_id": "status:super_defense"
+          }
+        ]
+      },
+      "6": {
+        "original_text": "Power +60000, Damage Rate +35%, Final DMG Reduction +20%, Avoid injury rate +15%, Decrease CC rate +20%, Attack +13%. After using a skill, makes SELF enter Super Armor state for 2 rounds.",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:power",
+            "value": 60000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:damage_rate",
+            "value": 35,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:final_damage_reduction",
+            "value": 20,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:avoid_injury",
+            "value": 15,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:control_resistance",
+            "value": 20,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:attack",
+            "value": 13,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": [
+          {
+            "trigger": "AFTER_USING_SKILL",
+            "target": "SELF",
+            "status": "super_armor",
+            "rounds": 2,
+            "status_id": "status:superarmor"
+          }
+        ]
+      }
+    },
+    "R2": {
+      "2": {
+        "original_text": "Agility +25000, Force +25000, Attack +22%, Avoid injury rate +30%",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:agility",
+            "value": 25000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:force",
+            "value": 25000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:attack",
+            "value": 22,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:avoid_injury",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": []
+      },
+      "4": {
+        "original_text": "Agility +35000, Force +35000, HP +30%, Final DMG +20%, Weaken enemy’s ATK +33%, Decrease CC rate +15%. After being attacked, has a 50% chance to make 2 random allies enter Super Defense state (20%) for 2 rounds.",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:agility",
+            "value": 35000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:force",
+            "value": 35000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:hp",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:final_damage",
+            "value": 20,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:weaken_enemy_attack",
+            "value": 33,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:control_resistance",
+            "value": 15,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": [
+          {
+            "trigger": "AFTER_BEING_ATTACKED",
+            "chance_percent": 50,
+            "target": "RANDOM_ALLIES",
+            "count": 2,
+            "status": "super_defense",
+            "magnitude_percent": 20,
+            "rounds": 2,
+            "status_id": "status:super_defense"
+          }
+        ]
+      },
+      "6": {
+        "original_text": "Power +60000, Damage Rate +35%, Final DMG Reduction +25%, Avoid injury rate +15%, Decrease CC rate +20%, Attack +15%. After using a skill, makes SELF enter Super Armor state for 2 rounds.",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:power",
+            "value": 60000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:damage_rate",
+            "value": 35,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:final_damage_reduction",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:avoid_injury",
+            "value": 15,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:control_resistance",
+            "value": 20,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:attack",
+            "value": 15,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": [
+          {
+            "trigger": "AFTER_USING_SKILL",
+            "target": "SELF",
+            "status": "super_armor",
+            "rounds": 2,
+            "status_id": "status:superarmor"
+          }
+        ]
+      }
+    }
+  },
+  "review_items": [],
+  "source_images": [
+    "equipment/legendary/sources/equipment-base.png",
+    "equipment/legendary/sources/equipment-r2.png"
+  ]
+}

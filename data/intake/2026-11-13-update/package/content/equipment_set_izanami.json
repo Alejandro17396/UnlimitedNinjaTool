@@ -1,0 +1,935 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:izanami",
+  "name": "Izanami",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:izanami_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 77000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:izanami_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 77000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:izanami_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 77000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:izanami_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 77000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:izanami_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 77000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:izanami_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 77000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:izanami_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 77000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:izanami_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 770000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "required_pieces": 2,
+      "stage": "BASE",
+      "source_text": "Agility +25000, Force +25000, Attack +20%, Avoid injury rate +20%",
+      "display_text": "Agility +25000, Force +25000, Attack +20%, Avoid Injury Rate +20%.",
+      "effects": [
+        {
+          "id": "effect:seed:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        }
+      ],
+      "editorial_notes": [
+        {
+          "field": "source_text",
+          "source": "Izanami BASE user-supplied screenshot",
+          "validation": "User confirmed extraction, 2026-09-28",
+          "note": "Literal source retained independently from normalized display and mechanics."
+        }
+      ]
+    },
+    {
+      "required_pieces": 4,
+      "stage": "BASE",
+      "source_text": "Agility +35000, Force +35000, Avoid injury rate +15%, Weaken enemy’s DEF +30%,\nWeaken enemy’s ATK +30%, Decrease CC rate +15%",
+      "display_text": "Agility +35000, Force +35000, Avoid Injury Rate +15%, Ignore Defense +30%, Weaken Enemy Attack +30%, CC Resistance +15%.",
+      "effects": [
+        {
+          "id": "effect:seed:2",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        }
+      ],
+      "editorial_notes": [
+        {
+          "field": "source_text",
+          "source": "Izanami BASE user-supplied screenshot",
+          "validation": "User confirmed extraction, 2026-09-28",
+          "note": "Literal source retained independently from normalized display and mechanics."
+        }
+      ]
+    },
+    {
+      "required_pieces": 6,
+      "stage": "BASE",
+      "source_text": "Power +60000, Immune Weaken DEF +35%, Attack +22%, Damage rate 35%, Decrease CC rate +17%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill",
+      "display_text": "Power +60000, Resistance to Ignore Defense +35%, Attack +21%, Damage Rate +35%, CC Resistance +17%.\nAfter using a skill, deals Pierce damage equal to 50% of Physical Attack to all enemies.",
+      "effects": [
+        {
+          "id": "effect:seed:4",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 60000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:resistance_to_ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 21,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 17,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:seed:3",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "DEAL_DAMAGE",
+              "basis": "PHYSICAL_ATTACK",
+              "coefficient": 50,
+              "damage_type": "PIERCE"
+            }
+          ],
+          "calculation_support": "PARTIAL"
+        }
+      ],
+      "editorial_notes": [
+        {
+          "field": "6-piece Attack",
+          "source": "Izanami BASE screenshot",
+          "validation": "User validation, 2026-09-28",
+          "note": "Screenshot shows Attack +22%; validated mechanical value is +21%. Original text preserved."
+        },
+        {
+          "field": "source_text",
+          "source": "Izanami BASE user-supplied screenshot",
+          "validation": "User confirmed extraction, 2026-09-28",
+          "note": "Literal source retained independently from normalized display and mechanics."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "stage": "R1",
+      "piece_stats": [
+        {
+          "piece_id": "equipment_piece:izanami_kunai",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_shuriken",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_scroll",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_attack",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_armor",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_headband",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_cloak",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_defense",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_boots",
+          "stats": [
+            {
+              "stat_id": "stat:speed",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_belt",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 820000
+            }
+          ]
+        }
+      ],
+      "set_bonuses": [
+        {
+          "required_pieces": 2,
+          "stage": "R1",
+          "source_text": "Agility +25000, Force +25000, Attack +20%, Avoid injury rate +25%",
+          "display_text": "Agility +25000, Force +25000, Attack +20%, Avoid Injury Rate +25%.",
+          "effects": [
+            {
+              "id": "effect:seed:5",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 25000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:force",
+                  "operation": "ADD_FLAT",
+                  "value": 25000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            }
+          ],
+          "editorial_notes": [
+            {
+              "field": "source_text",
+              "source": "Izanami R1 user-supplied screenshot",
+              "validation": "User confirmed extraction, 2026-09-28",
+              "note": "Literal source retained independently from normalized display and mechanics."
+            }
+          ]
+        },
+        {
+          "required_pieces": 4,
+          "stage": "R1",
+          "source_text": "Agility +35000, Force +35000, Avoid injury rate +15%, Weaken enemy’s DEF +30%,\nWeaken enemy’s ATK +31%, Decrease CC rate +15%",
+          "display_text": "Agility +35000, Force +35000, Avoid Injury Rate +15%, Ignore Defense +30%, Weaken Enemy Attack +31%, CC Resistance +15%.",
+          "effects": [
+            {
+              "id": "effect:seed:6",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 35000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:force",
+                  "operation": "ADD_FLAT",
+                  "value": 35000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 15,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:ignore_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:weaken_enemy_attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 31,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 15,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            }
+          ],
+          "editorial_notes": [
+            {
+              "field": "source_text",
+              "source": "Izanami R1 user-supplied screenshot",
+              "validation": "User confirmed extraction, 2026-09-28",
+              "note": "Literal source retained independently from normalized display and mechanics."
+            }
+          ]
+        },
+        {
+          "required_pieces": 6,
+          "stage": "R1",
+          "source_text": "Power +60000, Immune Weaken DEF +35%, Attack +21%, Damage rate 35%, Decrease CC rate +20%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill",
+          "display_text": "Power +60000, Resistance to Ignore Defense +35%, Attack +22%, Damage Rate +35%, CC Resistance +20%.\nAfter using a skill, deals Pierce damage equal to 50% of Physical Attack to all enemies.",
+          "effects": [
+            {
+              "id": "effect:seed:8",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:power",
+                  "operation": "ADD_FLAT",
+                  "value": 60000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:resistance_to_ignore_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 22,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:seed:7",
+              "trigger": "ON_SKILL",
+              "resolution_timing": "AFTER_SKILL",
+              "lifetime": {
+                "type": "INSTANT"
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "DEAL_DAMAGE",
+                  "basis": "PHYSICAL_ATTACK",
+                  "coefficient": 50,
+                  "damage_type": "PIERCE"
+                }
+              ],
+              "calculation_support": "PARTIAL"
+            }
+          ],
+          "editorial_notes": [
+            {
+              "field": "6-piece Attack",
+              "source": "Izanami R1 screenshot",
+              "validation": "User validation, 2026-09-28",
+              "note": "Screenshot shows Attack +21%; validated mechanical value is +22%. Original text preserved."
+            },
+            {
+              "field": "source_text",
+              "source": "Izanami R1 user-supplied screenshot",
+              "validation": "User confirmed extraction, 2026-09-28",
+              "note": "Literal source retained independently from normalized display and mechanics."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "R2",
+      "piece_stats": [
+        {
+          "piece_id": "equipment_piece:izanami_kunai",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_shuriken",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_scroll",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_attack",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_armor",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_headband",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_cloak",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_defense",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_boots",
+          "stats": [
+            {
+              "stat_id": "stat:speed",
+              "value": 82000
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:izanami_belt",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 820000
+            }
+          ]
+        }
+      ],
+      "set_bonuses": [
+        {
+          "required_pieces": 2,
+          "stage": "R2",
+          "source_text": "Agility +25000, Force +25000, Attack +20%, Avoid injury rate +30%",
+          "display_text": "Agility +25000, Force +25000, Attack +20%, Avoid Injury Rate +30%.",
+          "effects": [
+            {
+              "id": "effect:seed:9",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 25000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:force",
+                  "operation": "ADD_FLAT",
+                  "value": 25000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            }
+          ],
+          "editorial_notes": [
+            {
+              "field": "source_text",
+              "source": "Izanami R2 user-supplied screenshot",
+              "validation": "User confirmed extraction, 2026-09-28",
+              "note": "Literal source retained independently from normalized display and mechanics."
+            }
+          ]
+        },
+        {
+          "required_pieces": 4,
+          "stage": "R2",
+          "source_text": "Agility +35000, Force +35000, Avoid injury rate +15%, Weaken enemy’s DEF +30%,\nWeaken enemy’s ATK +33%, Decrease CC rate +15%",
+          "display_text": "Agility +35000, Force +35000, Avoid Injury Rate +15%, Ignore Defense +30%, Weaken Enemy Attack +33%, CC Resistance +15%.",
+          "effects": [
+            {
+              "id": "effect:seed:10",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 35000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:force",
+                  "operation": "ADD_FLAT",
+                  "value": 35000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 15,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:ignore_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:weaken_enemy_attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 33,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 15,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            }
+          ],
+          "editorial_notes": [
+            {
+              "field": "source_text",
+              "source": "Izanami R2 user-supplied screenshot",
+              "validation": "User confirmed extraction, 2026-09-28",
+              "note": "Literal source retained independently from normalized display and mechanics."
+            }
+          ]
+        },
+        {
+          "required_pieces": 6,
+          "stage": "R2",
+          "source_text": "Power +60000, Immune Weaken DEF +35%, Attack +22%, Damage rate 35%, Decrease CC rate+20%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill",
+          "display_text": "Power +60000, Resistance to Ignore Defense +35%, Attack +22%, Damage Rate +35%, CC Resistance +20%.\nAfter using a skill, deals Pierce damage equal to 50% of Physical Attack to all enemies.",
+          "effects": [
+            {
+              "id": "effect:seed:12",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:power",
+                  "operation": "ADD_FLAT",
+                  "value": 60000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:resistance_to_ignore_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 22,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:seed:11",
+              "trigger": "ON_SKILL",
+              "resolution_timing": "AFTER_SKILL",
+              "lifetime": {
+                "type": "INSTANT"
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "DEAL_DAMAGE",
+                  "basis": "PHYSICAL_ATTACK",
+                  "coefficient": 50,
+                  "damage_type": "PIERCE"
+                }
+              ],
+              "calculation_support": "PARTIAL"
+            }
+          ],
+          "editorial_notes": [
+            {
+              "field": "source_text",
+              "source": "Izanami R2 user-supplied screenshot",
+              "validation": "User confirmed extraction, 2026-09-28",
+              "note": "Literal source retained independently from normalized display and mechanics."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

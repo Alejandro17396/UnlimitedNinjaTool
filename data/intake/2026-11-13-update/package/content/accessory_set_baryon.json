@@ -1,0 +1,340 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:baryon",
+  "name": "Baryon",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:baryon_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 65000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:baryon_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 65000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:baryon_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 65000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:baryon_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 65000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:baryon_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 65000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:baryon_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 65000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:baryon_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 650000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:baryon_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 650000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Decrease the success rate of\nenemy’s control skills +30%\nDamage rate +40%",
+      "display_text": "CC Resistance +30%\nDamage Rate +40%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_baryon:7afd2d34f0868ffc:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease the success rate of\nenemy’s control skills +30%\nDamage rate +40%"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease the success rate of\nenemy’s control skills +30%\nAttack +30%",
+      "display_text": "CC Resistance +30%\nAttack +30%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_baryon:5f004085c2ef600b:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease the success rate of\nenemy’s control skills +30%\nAttack +30%"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease the success rate of\nenemy’s control skills +30%\nWeaken enemy’s DEF +45%\nAttack +10%",
+      "display_text": "CC Resistance +30%\nIgnore Defense +45%\nAttack +10%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_baryon:e6b4e8f3ef8cccf3:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 45,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease the success rate of\nenemy’s control skills +30%\nWeaken enemy’s DEF +45%\nAttack +10%"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease the success rate of\nenemy’s control skills +20%\nDamage rate +50%",
+      "display_text": "CC Resistance +20%\nDamage Rate +50%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_baryon:5ed07c27f9921a5e:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 50,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease the success rate of\nenemy’s control skills +20%\nDamage rate +50%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "Weaken enemy’s ATK +25%\nBonus damage after attack +30%\nAfter released a skill, makes 3\nrandom enemies enter painful\nwill state for 2 rounds",
+    "display_text": "Weaken Enemy Attack +25%\nFinal Damage +30%\nAfter released a skill, makes 3 random enemies enter painful will state for 2 rounds",
+    "effects": [
+      {
+        "id": "effect:intake:accessory_set_baryon:90d33e6bf7ed1ae2:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Weaken enemy’s ATK +25%\nBonus damage after attack +30%\nAfter released a skill, makes 3\nrandom enemies enter painful\nwill state for 2 rounds"
+      }
+    ],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": [{\"scope\": \"FULL_SET\", \"trigger_raw\": \"After released a skill\", \"target_raw\": \"3 random enemies\", \"target_count\": 3, \"status_raw\": \"painful will state\", \"strength_percent\": null, \"strength_status\": \"NOT_APPLICABLE_BINARY_STATUS\", \"duration_rounds\": 2, \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"painful_will/random_selection/post_skill_selection\"}, \"normalized_trigger\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_BATTLE_STATE\", \"SELECT_USING_CURRENT_RANKING_VALUE\", \"RESOLVE_ACCESSORY_FOLLOW_UP\"], \"normalized_selector\": {\"kind\": \"RANDOM\", \"team\": \"ENEMIES\", \"requested_count\": 3, \"without_replacement\": true, \"uniqueness_scope\": \"ONE_SELECTION_INVOCATION\", \"insufficient_valid_targets\": \"SELECT_ALL_AVAILABLE_VALID_TARGETS\", \"independent_source_selections_may_overlap\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"random_selection\"}}, \"normalized_status\": \"Painful Will\", \"status_reapplication\": {\"stacks\": false, \"duration\": \"RESET_TO_NEW_APPLICATION_DURATION\", \"explicit_source_rule_overrides\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"status_reapplication\"}}, \"status_kind\": \"CLEANSABLE_DEBUFF\", \"cleansable\": true, \"binary\": true, \"intensity_required\": false, \"effect\": \"UNABLE_TO_ADD_OR_GAIN_BUFFS\"}]}",
+    "editorial_notes": [
+      {
+        "field": "effects",
+        "source": "Intake + user import policy, 2026-10-03",
+        "validation": "Source retained; pending mechanics excluded from static totals",
+        "note": "Pending combat mechanics: Weaken enemy’s ATK +25%\nBonus damage after attack +30%\nAfter released a skill, makes 3\nrandom enemies enter painful\nwill state for 2 rounds"
+      }
+    ]
+  },
+  "variants": [],
+  "official_name": "Baryon"
+}

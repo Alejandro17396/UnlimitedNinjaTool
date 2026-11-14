@@ -1,0 +1,323 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:sarutobi_def",
+  "name": "Sarutobi · DEF",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:sarutobi_def_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sarutobi_def_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sarutobi_def_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sarutobi_def_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sarutobi_def_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 52000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sarutobi_def_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 52000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sarutobi_def_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 510000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sarutobi_def_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 510000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Decrease the success rate of enemy control skills +30%\nFor every 15% HP loss, S.Block+ dmg taken is reduced by 8%",
+      "display_text": "CC Resistance +30%\nFor every 15% HP loss, S.Block+ dmg taken is reduced by 8%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sarutobi_def:ba27759bfe22e3f0:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease the success rate of enemy control skills +30%\nFor every 15% HP loss, S.Block+ dmg taken is reduced by 8%"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"For every 15% HP loss, S.Block+ dmg taken is reduced by 8%\", \"source_id\": \"1381180983721725962\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"HP_LOSS_THRESHOLD\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": null, \"duration_status\": \"WHILE_CONDITION_MET\", \"review_queue_ids\": [], \"target\": {\"side\": \"SELF\"}, \"kind\": \"CONDITIONAL_MODIFIER\", \"observed_hp_loss_threshold_percent\": 15, \"threshold_basis\": \"CURRENT_MISSING_HP_AS_PERCENT_OF_MAX_HP\", \"observed_increment_percent\": 8, \"threshold_percent\": 15, \"threshold_formula\": \"floor(100 * (MaxHP - CurrentHP) / MaxHP / 15)\", \"while_alive\": true, \"recompute_on\": [\"CURRENT_HP_CHANGE\", \"MAX_HP_CHANGE\"], \"healing_behavior\": \"REMOVE_BONUSES_FOR_THRESHOLDS_NO_LONGER_MET\", \"artificial_cap\": null, \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ10\"}, \"damage_resistance_per_threshold\": {\"canonical_concept\": \"S.Block damage resistance\", \"current_application_identity\": null, \"damage_component\": \"S_BLOCK_SPECIAL_COMPONENT\", \"value\": 8, \"unit\": \"REDUCTION_PERCENT\", \"aggregation\": \"SUM_ACTIVE_THRESHOLD_INCREMENTS\", \"reduction_mode\": \"RELATIVE\", \"scope\": \"STATED_COMPONENT_ONLY\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Decrease the success rate of enemy control skills +30%\nFor every 15% HP loss, S.Block+ dmg taken is reduced by 8%"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Attack +20%\nFor every 15% HP loss, S.Crit+ dmg reduction is increased by 8%",
+      "display_text": "Attack +20%\nFor every 15% HP loss, S.Crit+ dmg reduction is increased by 8%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sarutobi_def:bbe6918fff263463:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Attack +20%\nFor every 15% HP loss, S.Crit+ dmg reduction is increased by 8%"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"For every 15% HP loss, S.Crit+ dmg reduction is increased by 8%\", \"source_id\": \"1381180983721725962\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"HP_LOSS_THRESHOLD\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": null, \"duration_status\": \"WHILE_CONDITION_MET\", \"review_queue_ids\": [], \"target\": {\"side\": \"SELF\"}, \"kind\": \"CONDITIONAL_MODIFIER\", \"observed_hp_loss_threshold_percent\": 15, \"threshold_basis\": \"CURRENT_MISSING_HP_AS_PERCENT_OF_MAX_HP\", \"observed_increment_percent\": 8, \"threshold_percent\": 15, \"threshold_formula\": \"floor(100 * (MaxHP - CurrentHP) / MaxHP / 15)\", \"while_alive\": true, \"recompute_on\": [\"CURRENT_HP_CHANGE\", \"MAX_HP_CHANGE\"], \"healing_behavior\": \"REMOVE_BONUSES_FOR_THRESHOLDS_NO_LONGER_MET\", \"artificial_cap\": null, \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ10\"}, \"damage_resistance_per_threshold\": {\"canonical_concept\": \"S.Crit incoming-damage reduction\", \"current_application_identity\": null, \"damage_component\": \"S_CRIT_SPECIAL_COMPONENT\", \"value\": 8, \"unit\": \"REDUCTION_PERCENT\", \"aggregation\": \"SUM_ACTIVE_THRESHOLD_INCREMENTS\", \"reduction_mode\": \"RELATIVE\", \"scope\": \"STATED_COMPONENT_ONLY\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Attack +20%\nFor every 15% HP loss, S.Crit+ dmg reduction is increased by 8%"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease the success rate of enemy control skills +25%\nFor every 15% HP loss, penetration damage received reduced by 8%",
+      "display_text": "CC Resistance +25%\nFor every 15% HP loss, penetration damage received reduced by 8%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sarutobi_def:0aa44242c81f61c1:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease the success rate of enemy control skills +25%\nFor every 15% HP loss, penetration damage received reduced by 8%"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"For every 15% HP loss, penetration damage received reduced by 8%\", \"source_id\": \"1381180983721725962\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"HP_LOSS_THRESHOLD\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": null, \"duration_status\": \"WHILE_CONDITION_MET\", \"review_queue_ids\": [], \"target\": {\"side\": \"SELF\"}, \"kind\": \"CONDITIONAL_MODIFIER\", \"observed_hp_loss_threshold_percent\": 15, \"threshold_basis\": \"CURRENT_MISSING_HP_AS_PERCENT_OF_MAX_HP\", \"observed_increment_percent\": 8, \"threshold_percent\": 15, \"threshold_formula\": \"floor(100 * (MaxHP - CurrentHP) / MaxHP / 15)\", \"while_alive\": true, \"recompute_on\": [\"CURRENT_HP_CHANGE\", \"MAX_HP_CHANGE\"], \"healing_behavior\": \"REMOVE_BONUSES_FOR_THRESHOLDS_NO_LONGER_MET\", \"artificial_cap\": null, \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ10\"}, \"damage_resistance_per_threshold\": {\"canonical_concept\": \"Penetration damage received reduction\", \"current_application_identity\": null, \"damage_component\": \"PENETRATION_DAMAGE\", \"value\": 8, \"unit\": \"REDUCTION_PERCENT\", \"aggregation\": \"SUM_ACTIVE_THRESHOLD_INCREMENTS\", \"reduction_mode\": \"RELATIVE\", \"scope\": \"STATED_COMPONENT_ONLY\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Decrease the success rate of enemy control skills +25%\nFor every 15% HP loss, penetration damage received reduced by 8%"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "HP +30%\nFor every 15% HP loss, Final Damage received is reduced by 8%",
+      "display_text": "HP +30%\nFor every 15% HP loss, Final Damage received is reduced by 8%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sarutobi_def:b651339d30b0326f:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "HP +30%\nFor every 15% HP loss, Final Damage received is reduced by 8%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"For every 15% HP loss, Final Damage received is reduced by 8%\", \"source_id\": \"1381180983721725962\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"HP_LOSS_THRESHOLD\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": null, \"duration_status\": \"WHILE_CONDITION_MET\", \"review_queue_ids\": [], \"target\": {\"side\": \"SELF\"}, \"kind\": \"CONDITIONAL_MODIFIER\", \"observed_hp_loss_threshold_percent\": 15, \"threshold_basis\": \"CURRENT_MISSING_HP_AS_PERCENT_OF_MAX_HP\", \"observed_increment_percent\": 8, \"threshold_percent\": 15, \"threshold_formula\": \"floor(100 * (MaxHP - CurrentHP) / MaxHP / 15)\", \"while_alive\": true, \"recompute_on\": [\"CURRENT_HP_CHANGE\", \"MAX_HP_CHANGE\"], \"healing_behavior\": \"REMOVE_BONUSES_FOR_THRESHOLDS_NO_LONGER_MET\", \"artificial_cap\": null, \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ10\"}, \"normalized_stat_modifiers_per_threshold\": [{\"stat_id\": \"stat:final_damage_reduction\", \"value\": 8, \"unit\": \"PERCENTAGE_POINTS\"}], \"lexical_equivalence\": \"Final Damage received reduction represented once as Final Damage Reduction increase (U05/U07)\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: HP +30%\nFor every 15% HP loss, Final Damage received is reduced by 8%"
+        }
+      ]
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "Weaken enemy's ATK +30%",
+    "display_text": "Weaken Enemy Attack +30%",
+    "effects": [
+      {
+        "id": "effect:intake:accessory_set_sarutobi_def:5e1efb4b2b125580:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Weaken enemy's ATK +30%"
+      }
+    ],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": []}"
+  },
+  "variants": [],
+  "official_name": "Sarutobi",
+  "variant_disambiguator": "DEF"
+}

@@ -1,0 +1,1264 @@
+{
+  "operation": "LOSSLESS_PIXEL_CROP",
+  "capture_date": "2026-11-13",
+  "coordinate_system": "Zero-based native pixels; left/top plus width/height. No resampling.",
+  "frame_preserved": true,
+  "resized": false,
+  "background_removed": false,
+  "assets": [
+    {
+      "source": "ninjas/Vanguard/Hidan-Kakuzu/sources/stats-card.png",
+      "source_sha256": "36069ab919f6721aad2f6065dd3b78750898ab6441547a49706da608fa64e8c5",
+      "source_dimensions": {
+        "height": 387,
+        "width": 397
+      },
+      "output": "ninjas/Vanguard/Hidan-Kakuzu/portrait/Hidan-Kakuzu-portrait.png",
+      "identity": "PORTRAIT",
+      "bounding_box": {
+        "left": 27,
+        "top": 27,
+        "width": 79,
+        "height": 69
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "f1a2f370db20a5857bd4c6d3909127385972cd8821c28ad97179a621b93badcd",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "ninjas/Assaulter/Sesshomaru/sources/stats-card.png",
+      "source_sha256": "b4e17097ca61faeae1d29301b8da177c4cfd4a13c4ffbd40868e961a2fa65af9",
+      "source_dimensions": {
+        "height": 388,
+        "width": 397
+      },
+      "output": "ninjas/Assaulter/Sesshomaru/portrait/Sesshomaru-portrait.png",
+      "identity": "PORTRAIT",
+      "bounding_box": {
+        "left": 27,
+        "top": 27,
+        "width": 79,
+        "height": 69
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "ecceca72309a58643940bfca5d26cb6fe9f99dc3d14e0123ef6e367b34cdaca0",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "source_sha256": "45061bab4e14e2da9cfbf8af52aabeb23e9d893102c55148ab4c57a63e4a21e7",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1058
+      },
+      "output": "equipment/legendary/assets/pieces/BASE/Kunai.png",
+      "identity": "KUNAI",
+      "bounding_box": {
+        "left": 165,
+        "top": 32,
+        "width": 90,
+        "height": 90
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "8d67e606652c8faf8814d846c7f4ffb9d971fd74e25aa0c6bc26f3301b252d32",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "source_sha256": "45061bab4e14e2da9cfbf8af52aabeb23e9d893102c55148ab4c57a63e4a21e7",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1058
+      },
+      "output": "equipment/legendary/assets/pieces/BASE/Shuriken.png",
+      "identity": "SHURIKEN",
+      "bounding_box": {
+        "left": 271,
+        "top": 32,
+        "width": 90,
+        "height": 90
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "634a6906df1cff11051adc46295f99b85b86dc89e0344bad4512737ec4895dff",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "source_sha256": "45061bab4e14e2da9cfbf8af52aabeb23e9d893102c55148ab4c57a63e4a21e7",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1058
+      },
+      "output": "equipment/legendary/assets/pieces/BASE/Armor.png",
+      "identity": "ARMOR",
+      "bounding_box": {
+        "left": 699,
+        "top": 32,
+        "width": 88,
+        "height": 88
+      },
+      "assignment_note": "Assigned by visible artwork: armor is left and headband right in the Physical Defense cell.",
+      "output_sha256": "0a23d31c2f09c46c495b928f2be7ebe3f48ed3a8b0648359ba37a6283e6369ef",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "source_sha256": "45061bab4e14e2da9cfbf8af52aabeb23e9d893102c55148ab4c57a63e4a21e7",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1058
+      },
+      "output": "equipment/legendary/assets/pieces/BASE/Headband.png",
+      "identity": "HEADBAND",
+      "bounding_box": {
+        "left": 798,
+        "top": 32,
+        "width": 89,
+        "height": 88
+      },
+      "assignment_note": "Assigned by visible artwork: armor is left and headband right in the Physical Defense cell.",
+      "output_sha256": "b995777454a9d1524c6532237db31f3973087e6129179af0a9dc0c5743f2732f",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "source_sha256": "45061bab4e14e2da9cfbf8af52aabeb23e9d893102c55148ab4c57a63e4a21e7",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1058
+      },
+      "output": "equipment/legendary/assets/pieces/BASE/Scroll.png",
+      "identity": "SCROLL",
+      "bounding_box": {
+        "left": 220,
+        "top": 244,
+        "width": 88,
+        "height": 88
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "ca572fc5e0836bc6de46879873cb378fbd57e62327661268c4d6252aadfff0de",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "source_sha256": "45061bab4e14e2da9cfbf8af52aabeb23e9d893102c55148ab4c57a63e4a21e7",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1058
+      },
+      "output": "equipment/legendary/assets/pieces/BASE/Cloak.png",
+      "identity": "CLOAK",
+      "bounding_box": {
+        "left": 748,
+        "top": 244,
+        "width": 89,
+        "height": 88
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "ef3955b2d9f6eb5a6b7fac9b0cd95d66a52b87e227431bb9d7ad93696aa259fc",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "source_sha256": "45061bab4e14e2da9cfbf8af52aabeb23e9d893102c55148ab4c57a63e4a21e7",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1058
+      },
+      "output": "equipment/legendary/assets/pieces/BASE/Boots.png",
+      "identity": "BOOTS",
+      "bounding_box": {
+        "left": 220,
+        "top": 453,
+        "width": 89,
+        "height": 89
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "5e75a02910a18d765ce9d91a365ff9adac6c0c3b33303b71cfd1c64b262cfdaf",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "source_sha256": "45061bab4e14e2da9cfbf8af52aabeb23e9d893102c55148ab4c57a63e4a21e7",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1058
+      },
+      "output": "equipment/legendary/assets/pieces/BASE/Belt.png",
+      "identity": "BELT",
+      "bounding_box": {
+        "left": 748,
+        "top": 453,
+        "width": 89,
+        "height": 89
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "6e9630e53239c377272271e7b0fc5db65dc10344dba550d3816425b9c3172697",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "source_sha256": "79bb9984ea0083ff59932583bd457a471078682ee1b038354eb81b6aea762e19",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1060
+      },
+      "output": "equipment/legendary/assets/pieces/R2/Kunai.png",
+      "identity": "KUNAI",
+      "bounding_box": {
+        "left": 167,
+        "top": 32,
+        "width": 90,
+        "height": 90
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "a1b88c5963fcd9ba355650724f7a99f8b8b4627c020e2d1dca19276524b1bae5",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "source_sha256": "79bb9984ea0083ff59932583bd457a471078682ee1b038354eb81b6aea762e19",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1060
+      },
+      "output": "equipment/legendary/assets/pieces/R2/Shuriken.png",
+      "identity": "SHURIKEN",
+      "bounding_box": {
+        "left": 273,
+        "top": 32,
+        "width": 90,
+        "height": 90
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "45cc9ee09526a14bc83881eaecbe5d773ad68af0da2e08a5ff7b9176090d81b4",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "source_sha256": "79bb9984ea0083ff59932583bd457a471078682ee1b038354eb81b6aea762e19",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1060
+      },
+      "output": "equipment/legendary/assets/pieces/R2/Armor.png",
+      "identity": "ARMOR",
+      "bounding_box": {
+        "left": 701,
+        "top": 32,
+        "width": 88,
+        "height": 88
+      },
+      "assignment_note": "Assigned by visible artwork: armor is left and headband right in the Physical Defense cell.",
+      "output_sha256": "0a43bf3087f485ceca8327e72e4b5af1a7ce67601672bfc7e9e5c103ac1bc2a1",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "source_sha256": "79bb9984ea0083ff59932583bd457a471078682ee1b038354eb81b6aea762e19",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1060
+      },
+      "output": "equipment/legendary/assets/pieces/R2/Headband.png",
+      "identity": "HEADBAND",
+      "bounding_box": {
+        "left": 800,
+        "top": 32,
+        "width": 89,
+        "height": 88
+      },
+      "assignment_note": "Assigned by visible artwork: armor is left and headband right in the Physical Defense cell.",
+      "output_sha256": "e3d3765f5ba9a6e0443c3f1185d089087f3ce6a3d55fafd8c0100df0ce5c2a80",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "source_sha256": "79bb9984ea0083ff59932583bd457a471078682ee1b038354eb81b6aea762e19",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1060
+      },
+      "output": "equipment/legendary/assets/pieces/R2/Scroll.png",
+      "identity": "SCROLL",
+      "bounding_box": {
+        "left": 222,
+        "top": 244,
+        "width": 88,
+        "height": 88
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "61ccb005162fe83cbc313f716148b689cde314890c7ca42e01508a9d185bbf1f",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "source_sha256": "79bb9984ea0083ff59932583bd457a471078682ee1b038354eb81b6aea762e19",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1060
+      },
+      "output": "equipment/legendary/assets/pieces/R2/Cloak.png",
+      "identity": "CLOAK",
+      "bounding_box": {
+        "left": 750,
+        "top": 244,
+        "width": 89,
+        "height": 88
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "f360d14ba58599743c0c61c65b2ee5dfb5d32cc27835d5f5831a1458a222222c",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "source_sha256": "79bb9984ea0083ff59932583bd457a471078682ee1b038354eb81b6aea762e19",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1060
+      },
+      "output": "equipment/legendary/assets/pieces/R2/Boots.png",
+      "identity": "BOOTS",
+      "bounding_box": {
+        "left": 222,
+        "top": 453,
+        "width": 89,
+        "height": 89
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "fa6dd32d71801f5828b3747e2365a182bdeca2f165f125e6c81a581a258fa42c",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "source_sha256": "79bb9984ea0083ff59932583bd457a471078682ee1b038354eb81b6aea762e19",
+      "source_dimensions": {
+        "height": 1023,
+        "width": 1060
+      },
+      "output": "equipment/legendary/assets/pieces/R2/Belt.png",
+      "identity": "BELT",
+      "bounding_box": {
+        "left": 750,
+        "top": 453,
+        "width": 89,
+        "height": 89
+      },
+      "assignment_note": "Assigned by visible artwork and stat cell.",
+      "output_sha256": "89e6e4c4d7bd4d1ba5f9765f552a5d7b5793e62bc6428de875b09e862beeb842",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "source_sha256": "3c4b72c54de13b84f8a4a6f0c8ed3bd677eae58bacc37949344b7a9fd1c2c4bc",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/BASE/Headband.png",
+      "identity": "HEADBAND",
+      "bounding_box": {
+        "left": 185,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "7cdb25fa2cbc87bb264eb7f1de89f16ee377611faa1d125d4d908526322714a0",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "source_sha256": "3c4b72c54de13b84f8a4a6f0c8ed3bd677eae58bacc37949344b7a9fd1c2c4bc",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/BASE/Necklace.png",
+      "identity": "NECKLACE",
+      "bounding_box": {
+        "left": 277,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "823b8cc1d8606f08c2e2ce16ef7816a7090824802b7db4c28df5640a21034df6",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "source_sha256": "3c4b72c54de13b84f8a4a6f0c8ed3bd677eae58bacc37949344b7a9fd1c2c4bc",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/BASE/Pendant.png",
+      "identity": "PENDANT",
+      "bounding_box": {
+        "left": 720,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "da94453d0d1b7352adf08c02b547e354bb9f43ee46e26682abdbc6825c3c9022",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "source_sha256": "3c4b72c54de13b84f8a4a6f0c8ed3bd677eae58bacc37949344b7a9fd1c2c4bc",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/BASE/Amulet.png",
+      "identity": "AMULET",
+      "bounding_box": {
+        "left": 812,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "27d8b0bbda10ee1037c43ff9fa906e1580dc665efdec2a53db4bcd81cca74bdb",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "source_sha256": "3c4b72c54de13b84f8a4a6f0c8ed3bd677eae58bacc37949344b7a9fd1c2c4bc",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/BASE/Bangle.png",
+      "identity": "BANGLE",
+      "bounding_box": {
+        "left": 185,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "f3a600474103b7b71c87c0ec852024eb3eb8f1454fc10dd52d124963b1cb0297",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "source_sha256": "3c4b72c54de13b84f8a4a6f0c8ed3bd677eae58bacc37949344b7a9fd1c2c4bc",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/BASE/Bracelet.png",
+      "identity": "BRACELET",
+      "bounding_box": {
+        "left": 277,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "06573c7cb1239909290d5678cf6cc0889ec2aba9a535e637e8403d27578dd90d",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "source_sha256": "3c4b72c54de13b84f8a4a6f0c8ed3bd677eae58bacc37949344b7a9fd1c2c4bc",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/BASE/Gloves.png",
+      "identity": "GLOVES",
+      "bounding_box": {
+        "left": 720,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "badc25bda4dc4784d3160ee7e80ac19068e4e790fe7168ef6b68919a5b76d789",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "source_sha256": "3c4b72c54de13b84f8a4a6f0c8ed3bd677eae58bacc37949344b7a9fd1c2c4bc",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/BASE/Ring.png",
+      "identity": "RING",
+      "bounding_box": {
+        "left": 812,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "4e123c92a8526b8376ae9df4d483a1eb14ec6fe7cbf4b2f65fa3a89d3b5d3f2a",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "source_sha256": "2dc25aefe0504a88193f94e2484c4790217a8e8559f1c9e4c29ff856a0bab24c",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/R1/Headband.png",
+      "identity": "HEADBAND",
+      "bounding_box": {
+        "left": 185,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "d826e6263814d563af615fb1b64acd799c7e5cdf636520fefe19a75f4cc48512",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "source_sha256": "2dc25aefe0504a88193f94e2484c4790217a8e8559f1c9e4c29ff856a0bab24c",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/R1/Necklace.png",
+      "identity": "NECKLACE",
+      "bounding_box": {
+        "left": 277,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "08f5f4a8a61999a94d00a6df46a3dc59145ccb31c745303446fcea25bdb7927e",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "source_sha256": "2dc25aefe0504a88193f94e2484c4790217a8e8559f1c9e4c29ff856a0bab24c",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/R1/Pendant.png",
+      "identity": "PENDANT",
+      "bounding_box": {
+        "left": 720,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "816e7c2b6e3317b44412ff8ef5c4bf339123932a4400ea91bc92dae2f5b2a5c0",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "source_sha256": "2dc25aefe0504a88193f94e2484c4790217a8e8559f1c9e4c29ff856a0bab24c",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/R1/Amulet.png",
+      "identity": "AMULET",
+      "bounding_box": {
+        "left": 812,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "6a07574bf0eb1944ebdf9a11a968fe89c911474495a6cad342298506ea13c9a7",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "source_sha256": "2dc25aefe0504a88193f94e2484c4790217a8e8559f1c9e4c29ff856a0bab24c",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/R1/Bangle.png",
+      "identity": "BANGLE",
+      "bounding_box": {
+        "left": 185,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "0ddb4553ad3a242896f64f919bc4ee72f2fda80c1569e4f810be60b58aa5db62",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "source_sha256": "2dc25aefe0504a88193f94e2484c4790217a8e8559f1c9e4c29ff856a0bab24c",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/R1/Bracelet.png",
+      "identity": "BRACELET",
+      "bounding_box": {
+        "left": 277,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "24b15ba0a1c5f2adba27f35627e3e78d80244579bf5e04862efa1a2968f29f4f",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "source_sha256": "2dc25aefe0504a88193f94e2484c4790217a8e8559f1c9e4c29ff856a0bab24c",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/R1/Gloves.png",
+      "identity": "GLOVES",
+      "bounding_box": {
+        "left": 720,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "a3117befc717a56f2074ee9e4cf0b0ba1839cf4a5b4f794b3105d731a3648f77",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "source_sha256": "2dc25aefe0504a88193f94e2484c4790217a8e8559f1c9e4c29ff856a0bab24c",
+      "source_dimensions": {
+        "height": 1176,
+        "width": 1073
+      },
+      "output": "accessories/legendary/assets/pieces/R1/Ring.png",
+      "identity": "RING",
+      "bounding_box": {
+        "left": 812,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "39ba5f8816fcae42e246088d8a1d5313e4f542cbf578a792376a4d265ba0e89c",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "source_sha256": "b598eebd70bdfd0291d464637bbb543efcc9f07a8dcd0e2ff4724bc00360019d",
+      "source_dimensions": {
+        "height": 1210,
+        "width": 1001
+      },
+      "output": "equipment/warlord/assets/pieces/SOURCE/Shuriken.png",
+      "identity": "SHURIKEN",
+      "bounding_box": {
+        "left": 156,
+        "top": 31,
+        "width": 90,
+        "height": 90
+      },
+      "assignment_note": "USER_CONFIRMED: left Shuriken, right Kunai; Scroll beneath them. See WE-02 in user-clarifications.json.",
+      "output_sha256": "3693ff9bba2db98b3d1c7c5e6f3b1cfa099829a0298d7c10b8d421eae84f05a1",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "source_sha256": "b598eebd70bdfd0291d464637bbb543efcc9f07a8dcd0e2ff4724bc00360019d",
+      "source_dimensions": {
+        "height": 1210,
+        "width": 1001
+      },
+      "output": "equipment/warlord/assets/pieces/SOURCE/Kunai.png",
+      "identity": "KUNAI",
+      "bounding_box": {
+        "left": 257,
+        "top": 31,
+        "width": 90,
+        "height": 90
+      },
+      "assignment_note": "USER_CONFIRMED: left Shuriken, right Kunai; Scroll beneath them. See WE-02 in user-clarifications.json.",
+      "output_sha256": "2a41a8ae1f8a585750972da8ab23eca67da782d5b2c767b4c684941ed53d8631",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "source_sha256": "b598eebd70bdfd0291d464637bbb543efcc9f07a8dcd0e2ff4724bc00360019d",
+      "source_dimensions": {
+        "height": 1210,
+        "width": 1001
+      },
+      "output": "equipment/warlord/assets/pieces/SOURCE/Headband.png",
+      "identity": "HEADBAND",
+      "bounding_box": {
+        "left": 655,
+        "top": 31,
+        "width": 90,
+        "height": 90
+      },
+      "assignment_note": "Canonical slot by visible artwork/stat cell; shared source artwork retained.",
+      "output_sha256": "6d76bf15eda13688edd4601290957415f2fa8875ba8548175fb883c2beb66eba",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "source_sha256": "b598eebd70bdfd0291d464637bbb543efcc9f07a8dcd0e2ff4724bc00360019d",
+      "source_dimensions": {
+        "height": 1210,
+        "width": 1001
+      },
+      "output": "equipment/warlord/assets/pieces/SOURCE/Armor.png",
+      "identity": "ARMOR",
+      "bounding_box": {
+        "left": 756,
+        "top": 31,
+        "width": 90,
+        "height": 90
+      },
+      "assignment_note": "Canonical slot by visible artwork/stat cell; shared source artwork retained.",
+      "output_sha256": "7e703f9d753287fe1d4b86b7b558aac5f509a46a345274d0b7cd016f6742f5eb",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "source_sha256": "b598eebd70bdfd0291d464637bbb543efcc9f07a8dcd0e2ff4724bc00360019d",
+      "source_dimensions": {
+        "height": 1210,
+        "width": 1001
+      },
+      "output": "equipment/warlord/assets/pieces/SOURCE/Scroll.png",
+      "identity": "SCROLL",
+      "bounding_box": {
+        "left": 206,
+        "top": 237,
+        "width": 90,
+        "height": 90
+      },
+      "assignment_note": "USER_CONFIRMED: left Shuriken, right Kunai; Scroll beneath them. See WE-02 in user-clarifications.json.",
+      "output_sha256": "1f671646ccd25ccca4ae5a8737e6912d51c90a9c8b17cd0fb0814b2a379c17fe",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "source_sha256": "b598eebd70bdfd0291d464637bbb543efcc9f07a8dcd0e2ff4724bc00360019d",
+      "source_dimensions": {
+        "height": 1210,
+        "width": 1001
+      },
+      "output": "equipment/warlord/assets/pieces/SOURCE/Cloak.png",
+      "identity": "CLOAK",
+      "bounding_box": {
+        "left": 705,
+        "top": 237,
+        "width": 90,
+        "height": 90
+      },
+      "assignment_note": "Canonical slot by visible artwork/stat cell; shared source artwork retained.",
+      "output_sha256": "96d19097153dcc5e565201344e511661ab24a76a1a50ce22412a113bd376c359",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "source_sha256": "b598eebd70bdfd0291d464637bbb543efcc9f07a8dcd0e2ff4724bc00360019d",
+      "source_dimensions": {
+        "height": 1210,
+        "width": 1001
+      },
+      "output": "equipment/warlord/assets/pieces/SOURCE/Boots.png",
+      "identity": "BOOTS",
+      "bounding_box": {
+        "left": 206,
+        "top": 443,
+        "width": 90,
+        "height": 91
+      },
+      "assignment_note": "Canonical slot by visible artwork/stat cell; shared source artwork retained.",
+      "output_sha256": "55b84efdf0753a89a96d536c2004b112b9ce37ea0db53a58ec620d44e01d1ffc",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "source_sha256": "b598eebd70bdfd0291d464637bbb543efcc9f07a8dcd0e2ff4724bc00360019d",
+      "source_dimensions": {
+        "height": 1210,
+        "width": 1001
+      },
+      "output": "equipment/warlord/assets/pieces/SOURCE/Belt.png",
+      "identity": "BELT",
+      "bounding_box": {
+        "left": 705,
+        "top": 443,
+        "width": 90,
+        "height": 91
+      },
+      "assignment_note": "Canonical slot by visible artwork/stat cell; shared source artwork retained.",
+      "output_sha256": "c49ccaff19908ea8b9ce09cdc2140823dd723819510ef49d59cdb69478a793b4",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "source_sha256": "390fe2f41f98df5ce180613457f114ed5dbef15b5f5fb1db92a9b51663982466",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R1/Headband.png",
+      "identity": "HEADBAND",
+      "bounding_box": {
+        "left": 73,
+        "top": 21,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "4611f8003601fe470980d800d915fb49ddfb71f2ac933db5c8af436058b412e4",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "source_sha256": "390fe2f41f98df5ce180613457f114ed5dbef15b5f5fb1db92a9b51663982466",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R1/Necklace.png",
+      "identity": "NECKLACE",
+      "bounding_box": {
+        "left": 144,
+        "top": 21,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "79a94fe154d81ca7cf10db99b9bb8a0ab0a12b26721937977e64bfffd4b1c46a",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "source_sha256": "390fe2f41f98df5ce180613457f114ed5dbef15b5f5fb1db92a9b51663982466",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R1/Pendant.png",
+      "identity": "PENDANT",
+      "bounding_box": {
+        "left": 336,
+        "top": 20,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "effa60762c3c6e23e4a533820fd8c8613a8f2a1c30927e79d053288e9efc1bff",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "source_sha256": "390fe2f41f98df5ce180613457f114ed5dbef15b5f5fb1db92a9b51663982466",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R1/Amulet.png",
+      "identity": "AMULET",
+      "bounding_box": {
+        "left": 406,
+        "top": 20,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "9b5b2ae0d261acc2f2e52692fecfa746b492b6e257f096ba05640d3f4f432a5f",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "source_sha256": "390fe2f41f98df5ce180613457f114ed5dbef15b5f5fb1db92a9b51663982466",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R1/Bangle.png",
+      "identity": "BANGLE",
+      "bounding_box": {
+        "left": 74,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "5c3e340a9790c105823d4f634e374154ad99dc9c270831b95cfa9172434ad98e",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "source_sha256": "390fe2f41f98df5ce180613457f114ed5dbef15b5f5fb1db92a9b51663982466",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R1/Bracelet.png",
+      "identity": "BRACELET",
+      "bounding_box": {
+        "left": 143,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "7471e097c04a4383ae280e826c3dec2d8c4e442e3c0c600cd297c19ca0f6d9ba",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "source_sha256": "390fe2f41f98df5ce180613457f114ed5dbef15b5f5fb1db92a9b51663982466",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R1/Gloves.png",
+      "identity": "GLOVES",
+      "bounding_box": {
+        "left": 336,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "fe7eb83e0a620f3afdd73cdc646731d05fc3d8f625b9129d513a4155c903d38a",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "source_sha256": "390fe2f41f98df5ce180613457f114ed5dbef15b5f5fb1db92a9b51663982466",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R1/Ring.png",
+      "identity": "RING",
+      "bounding_box": {
+        "left": 406,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "63356c70bb2f3b3598f35412f54d681d89c561c434864ad62305cc11519f4135",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "source_sha256": "bf6e9b088bc4845aec5dd0b1803a94f364f392f780893d3825b8fcc1b93217a4",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R2/Headband.png",
+      "identity": "HEADBAND",
+      "bounding_box": {
+        "left": 73,
+        "top": 21,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "f0ec6275d8b690a4aeff13793d7626390422efd1088a939c6ee76a688f7cd9d1",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "source_sha256": "bf6e9b088bc4845aec5dd0b1803a94f364f392f780893d3825b8fcc1b93217a4",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R2/Necklace.png",
+      "identity": "NECKLACE",
+      "bounding_box": {
+        "left": 144,
+        "top": 21,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "dff56be494e8ce3d08bbb8c5c9f396d25f2490385cbb9a195d058c7c065c87c4",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "source_sha256": "bf6e9b088bc4845aec5dd0b1803a94f364f392f780893d3825b8fcc1b93217a4",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R2/Pendant.png",
+      "identity": "PENDANT",
+      "bounding_box": {
+        "left": 336,
+        "top": 20,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "593da46b0f9be1adbe2969da9e74868fdf9cc3102798d2224636ccfdb3ee3ac7",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "source_sha256": "bf6e9b088bc4845aec5dd0b1803a94f364f392f780893d3825b8fcc1b93217a4",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R2/Amulet.png",
+      "identity": "AMULET",
+      "bounding_box": {
+        "left": 406,
+        "top": 20,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "ee2a2f36137cf8fb4e0af047d58ca5a75a5962c187bcf6e7568c7a26714d5e83",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "source_sha256": "bf6e9b088bc4845aec5dd0b1803a94f364f392f780893d3825b8fcc1b93217a4",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R2/Bangle.png",
+      "identity": "BANGLE",
+      "bounding_box": {
+        "left": 74,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "ac1ed6617f866d3f6c557036a29f48e6574303bac5dfe548a8d612f49ff71076",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "source_sha256": "bf6e9b088bc4845aec5dd0b1803a94f364f392f780893d3825b8fcc1b93217a4",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R2/Bracelet.png",
+      "identity": "BRACELET",
+      "bounding_box": {
+        "left": 143,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "b4d3f9101385d8d280dbf386eac1a31cd9fd0bc25563d6f6919b561fcc9315d4",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "source_sha256": "bf6e9b088bc4845aec5dd0b1803a94f364f392f780893d3825b8fcc1b93217a4",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R2/Gloves.png",
+      "identity": "GLOVES",
+      "bounding_box": {
+        "left": 336,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "eeb38f7f2d4be51185c3d31464280b2960c7753d984bb8faf3779f4f56000646",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "source_sha256": "bf6e9b088bc4845aec5dd0b1803a94f364f392f780893d3825b8fcc1b93217a4",
+      "source_dimensions": {
+        "height": 786,
+        "width": 532
+      },
+      "output": "accessories/warlord/assets/pieces/R2/Ring.png",
+      "identity": "RING",
+      "bounding_box": {
+        "left": 406,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "assignment_note": "Canonical slot name; not an observed full item name.",
+      "output_sha256": "a9b066f8bc5b341898204b8023f98101276b70b7bb2d686b003b69bea9789f3d",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "user-evidence/frames/frame-001.png",
+      "source_sha256": "bfa9e6218a097df939bcb3e716d4e3f07ce254278823df2c04533a50b79d6642",
+      "source_dimensions": {
+        "height": 620,
+        "width": 954
+      },
+      "output": "accessories/warlord/assets/pieces/BASE/Headband.png",
+      "identity": "HEADBAND",
+      "bounding_box": {
+        "left": 121,
+        "top": 137,
+        "width": 55,
+        "height": 55
+      },
+      "assignment_note": "BASE Warlord Headband; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused.",
+      "output_sha256": "ef887797c43695a3675204345ef36e1223034b891176b32b4b131371f1b2e192",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "user-evidence/frames/frame-001.png",
+      "source_sha256": "bfa9e6218a097df939bcb3e716d4e3f07ce254278823df2c04533a50b79d6642",
+      "source_dimensions": {
+        "height": 620,
+        "width": 954
+      },
+      "output": "accessories/warlord/assets/pieces/BASE/Necklace.png",
+      "identity": "NECKLACE",
+      "bounding_box": {
+        "left": 121,
+        "top": 385,
+        "width": 55,
+        "height": 55
+      },
+      "assignment_note": "BASE Warlord Necklace; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused.",
+      "output_sha256": "e2fd7d68217dbd675546ea3a9f116533229ff71d818e855fdee45c1084d1e088",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "user-evidence/frames/frame-001.png",
+      "source_sha256": "bfa9e6218a097df939bcb3e716d4e3f07ce254278823df2c04533a50b79d6642",
+      "source_dimensions": {
+        "height": 620,
+        "width": 954
+      },
+      "output": "accessories/warlord/assets/pieces/BASE/Pendant.png",
+      "identity": "PENDANT",
+      "bounding_box": {
+        "left": 121,
+        "top": 199,
+        "width": 55,
+        "height": 55
+      },
+      "assignment_note": "BASE Warlord Pendant; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused.",
+      "output_sha256": "222bfee294ec5b6f018a66da9c2af7a568e7cda07e798191bbf2095400dcca70",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "user-evidence/frames/frame-017.png",
+      "source_sha256": "4aa409f0063b1086fee83853e74d8799af85a541f74d0c7da5391646903e1f48",
+      "source_dimensions": {
+        "height": 620,
+        "width": 954
+      },
+      "output": "accessories/warlord/assets/pieces/BASE/Amulet.png",
+      "identity": "AMULET",
+      "bounding_box": {
+        "left": 121,
+        "top": 278,
+        "width": 55,
+        "height": 55
+      },
+      "assignment_note": "BASE Warlord Amulet; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused.",
+      "output_sha256": "594ad8f0c803630ed3ae47ca51267eee2a378bc4c39cccc9f38133e8edd26dbd",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "user-evidence/frames/frame-001.png",
+      "source_sha256": "bfa9e6218a097df939bcb3e716d4e3f07ce254278823df2c04533a50b79d6642",
+      "source_dimensions": {
+        "height": 620,
+        "width": 954
+      },
+      "output": "accessories/warlord/assets/pieces/BASE/Bangle.png",
+      "identity": "BANGLE",
+      "bounding_box": {
+        "left": 121,
+        "top": 261,
+        "width": 55,
+        "height": 55
+      },
+      "assignment_note": "BASE Warlord Bangle; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused.",
+      "output_sha256": "24150f6a22b4d68b2d9fe58184966f7c43b684c4a240c7707580d6b5641f5da7",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "user-evidence/frames/frame-017.png",
+      "source_sha256": "4aa409f0063b1086fee83853e74d8799af85a541f74d0c7da5391646903e1f48",
+      "source_dimensions": {
+        "height": 620,
+        "width": 954
+      },
+      "output": "accessories/warlord/assets/pieces/BASE/Bracelet.png",
+      "identity": "BRACELET",
+      "bounding_box": {
+        "left": 121,
+        "top": 340,
+        "width": 55,
+        "height": 55
+      },
+      "assignment_note": "BASE Warlord Bracelet; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused.",
+      "output_sha256": "0158ad8d7d006c27b7160e4922d81a0c1bf3fc388112b8856798e39fb7f888f2",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "user-evidence/frames/frame-001.png",
+      "source_sha256": "bfa9e6218a097df939bcb3e716d4e3f07ce254278823df2c04533a50b79d6642",
+      "source_dimensions": {
+        "height": 620,
+        "width": 954
+      },
+      "output": "accessories/warlord/assets/pieces/BASE/Gloves.png",
+      "identity": "GLOVES",
+      "bounding_box": {
+        "left": 121,
+        "top": 323,
+        "width": 55,
+        "height": 55
+      },
+      "assignment_note": "BASE Warlord Gloves; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused.",
+      "output_sha256": "24b4c4c7a5376f92861d0d92e499c9449c6625c2d092d70d9eb128d71a883307",
+      "pixel_preservation_verified": true
+    },
+    {
+      "source": "user-evidence/frames/frame-017.png",
+      "source_sha256": "4aa409f0063b1086fee83853e74d8799af85a541f74d0c7da5391646903e1f48",
+      "source_dimensions": {
+        "height": 620,
+        "width": 954
+      },
+      "output": "accessories/warlord/assets/pieces/BASE/Ring.png",
+      "identity": "RING",
+      "bounding_box": {
+        "left": 121,
+        "top": 402,
+        "width": 55,
+        "height": 55
+      },
+      "assignment_note": "BASE Warlord Ring; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused.",
+      "output_sha256": "69b5030e9977903a2e2e3146478af68ddf16a5c0d4e3b8c72f4a04b01f1b288b",
+      "pixel_preservation_verified": true
+    }
+  ]
+}

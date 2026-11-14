@@ -1,0 +1,285 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:longen",
+  "name": "Longen",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:longen_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 58000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:longen_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 58000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:longen_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 58000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:longen_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 58000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:longen_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 58000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:longen_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 58000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:longen_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 58000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:longen_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 580000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Force +10000, Agility +10000 HP +30%, Avoid-Injury Rate +30%",
+      "display_text": "Force +10000, Agility +10000 HP +30%, Avoid Injury Rate +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_longen:9c53d44c1ce2eedc:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 10000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 10000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Force +10000, Agility +10000 HP +30%, Avoid-Injury Rate +30%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Force +20000, Agility +20000, Damage Rate +40%, After being attacked increase self DEF by 100%",
+      "display_text": "Force +20000, Agility +20000, Damage Rate +40%, After being attacked increase self DEF by 100%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_longen:dbcb68dab366e146:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Force +20000, Agility +20000, Damage Rate +40%, After being attacked increase self DEF by 100%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"MODIFY_STAT\", \"raw_text\": \"After being attacked increase self DEF by 100%\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_ATTACKED\", \"trigger\": \"AFTER_ATTACKED\", \"target\": {\"side\": \"SELF\", \"selection\": \"ALL\", \"include_wearer\": true}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": null, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}], \"stats\": [{\"stat_id\": \"stat:physical_defense\", \"value\": 100, \"unit\": \"PERCENT_POINTS\"}, {\"stat_id\": \"stat:strategy_defense\", \"value\": 100, \"unit\": \"PERCENT_POINTS\"}], \"source_issue_id\": \"EQ-SI-021\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Force +20000, Agility +20000, Damage Rate +40%, After being attacked increase self DEF by 100%"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Force +30000, Agility +20000, Weaken enemy ATK +30%, After being attacked increase self SPD by 20% for 2 rounds",
+      "display_text": "Force +30000, Agility +20000, Weaken Enemy Attack +30%, After being attacked increase self SPD by 20% for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_longen:5bf2afc1b3497cc3:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 30000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Force +30000, Agility +20000, Weaken enemy ATK +30%, After being attacked increase self SPD by 20% for 2 rounds"
+        },
+        {
+          "id": "effect:intake:equipment_set_longen:182d9e398b5c1310:1",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACKED",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL",
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:speed",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After being attacked increase self SPD by 20% for 2 rounds"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"MODIFY_STAT\", \"raw_text\": \"After being attacked increase self SPD by 20% for 2 rounds\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_ATTACKED\", \"trigger\": \"AFTER_ATTACKED\", \"target\": {\"side\": \"SELF\", \"selection\": \"ALL\", \"include_wearer\": true}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": 2, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}], \"stat_id\": \"stat:speed\", \"value\": 20, \"unit\": \"PERCENT_POINTS\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Force +30000, Agility +20000, Weaken enemy ATK +30%, After being attacked increase self SPD by 20% for 2 rounds"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

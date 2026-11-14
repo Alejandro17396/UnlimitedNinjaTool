@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "entries": 6,
+  "discord_originals": 11,
+  "user_supplied_files": 2,
+  "decoded_video_frames": 51,
+  "crops": 66,
+  "pixel_preservation_verified": true,
+  "animated_gifs": [
+    {
+      "sha256": "6b0aaa5f8bfdfbf19b2078341d9fc0f0b95a84d9a68ea72d3b7b8b044238cc6e",
+      "bytes": 13811360,
+      "path": "ninjas/Assaulter/Sesshomaru/skill/sesshooooo.gif",
+      "frames": 123,
+      "width": 1279,
+      "height": 638
+    },
+    {
+      "sha256": "88eff68130fcb9752cdad187d71fedbdf48979e590c5245406329894bd36cc22",
+      "bytes": 16740805,
+      "path": "ninjas/Vanguard/Hidan-Kakuzu/skill/hkzombie.gif",
+      "frames": 132,
+      "width": 1249,
+      "height": 645
+    }
+  ],
+  "json_files": 15,
+  "stat_references": "ALL_REGISTERED",
+  "pending_clarification_questions": 0,
+  "scope": "Intake integrity only; user decisions recorded in user-clarifications.json. No application import."
+}

@@ -1,0 +1,262 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:reanimated",
+  "name": "Reanimated",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:reanimated_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 62000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:reanimated_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 62000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:reanimated_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 62000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:reanimated_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 62000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:reanimated_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 62000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:reanimated_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 62000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:reanimated_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 62000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:reanimated_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 620000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "HP +25%,Strategy/Physical DEF+25%",
+      "display_text": "HP +25%,Defense+25%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_reanimated:dda2c4c8f38f3640:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "HP +25%,Strategy/Physical DEF+25%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +25000, Avoid-Injury Rate+40%, Immune Imprison+80%",
+      "display_text": "Agility +25000, Avoid Injury Rate+40%, Immune Imprison+80%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_reanimated:d71c209a524e00c9:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +25000, Avoid-Injury Rate+40%, Immune Imprison+80%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"STATUS_APPLICATION_RESISTANCE\", \"raw_text\": \"Immune Imprison+80%\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"ALWAYS\", \"trigger\": \"ALWAYS\", \"target\": {\"side\": \"SELF\", \"selection\": \"ALL\", \"include_wearer\": true}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": null, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"type\", \"value_meaning\", \"resistance_percent_points\", \"operation\", \"unit\", \"scope\", \"universal_immunity\", \"absolute_immunity\", \"generic_cc_resistance\", \"status_definition_context\"], \"resolved_review_ids\": [\"EQ-RQ-025\"]}], \"status_id\": \"status:imprison\", \"raw_percent\": 80, \"value_meaning\": \"SPECIFIC_RESISTANCE_TO_STATUS_APPLICATION\", \"scope\": {\"applies_to\": \"ANY_IMPRISON_APPLICATION\", \"status_id\": \"status:imprison\", \"skill_only\": false}, \"resistance_percent_points\": 80, \"operation\": \"ADD\", \"unit\": \"PERCENT_POINTS\", \"universal_immunity\": false, \"absolute_immunity\": false, \"generic_cc_resistance\": false, \"status_definition_context\": {\"purpose\": \"Definition of existing status; not a second application action\", \"status_id\": \"status:imprison\", \"kind\": \"CC\", \"removal_policy\": \"UNCLEANSABLE\", \"mechanic\": \"PREVENT_ACTING_OR_MOVING\"}, \"normalization_status\": \"USER_CONFIRMED\", \"resolved_review_ids\": [\"EQ-RQ-025\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +25000, Avoid-Injury Rate+40%, Immune Imprison+80%"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +32000, Weaken Enemy ATK+30%, After releasing skill dispel enemy assaulter buffs",
+      "display_text": "Agility +32000, Weaken Enemy Attack+30%, After releasing skill dispel enemy assaulter buffs",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_reanimated:760e727bc7f94b56:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 32000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +32000, Weaken Enemy ATK+30%, After releasing skill dispel enemy assaulter buffs"
+        },
+        {
+          "id": "effect:intake:equipment_set_reanimated:47a84ddc2cacc452:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "roles": [
+              "ASSAULTER"
+            ],
+            "include_self": false
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "DISPEL_BUFFS"
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After releasing skill dispel enemy assaulter buffs"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"DISPEL_BUFFS\", \"raw_text\": \"After releasing skill dispel enemy assaulter buffs\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"trigger\": \"AFTER_SKILL\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"ALL\", \"include_wearer\": false, \"role\": \"ASSAULTER\"}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": null, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"target.selection\", \"target_selection_basis\"], \"resolved_review_ids\": [\"EQ-RQ-020\"]}], \"buff_selection\": \"ALL_DISPELLABLE\", \"exclude_undispellable\": true, \"target_selection_basis\": \"Direct user clarification: ALL eligible enemy Assaulters; no random/count selector\", \"buff_quantity_reference\": \"EQ-RQ-017\", \"normalization_status\": \"USER_CONFIRMED\", \"resolved_review_ids\": [\"EQ-RQ-020\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +32000, Weaken Enemy ATK+30%, After releasing skill dispel enemy assaulter buffs"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

@@ -1,0 +1,561 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:truth_seeking",
+  "name": "Truth-Seeking",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:truth_seeking_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 77500
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:truth_seeking_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 77500
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:truth_seeking_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 77500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:truth_seeking_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 77500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:truth_seeking_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 77500
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:truth_seeking_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 77500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:truth_seeking_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 77500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:truth_seeking_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 775000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Agility +15000, Attack +15%, Final DMG +15%, Damage Rate +20%",
+      "display_text": "Agility +15000, Attack +15%, Final Damage +15%, Damage Rate +20%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_truth_seeking:0207d11637d0c378:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 15000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +15000, Attack +15%, Final DMG +15%, Damage Rate +20%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +20000, Attack +20%, Punch Rate +20%, Weaken enemy’s DEF +25%",
+      "display_text": "Agility +20000, Attack +20%, Punch Rate +20%, Ignore Defense +25%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_truth_seeking:de78b4d957b39e69:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:punch_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +20000, Attack +20%, Punch Rate +20%, Weaken enemy’s DEF +25%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +25000, Attack +15%, Weaken enemy’s ATK +30%, Damage Rate +30%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill",
+      "display_text": "Agility +25000, Attack +15%, Weaken Enemy Attack +30%, Damage Rate +30%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_truth_seeking:508add51fd5adf98:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +25000, Attack +15%, Weaken enemy’s ATK +30%, Damage Rate +30%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill"
+        },
+        {
+          "id": "effect:intake:equipment_set_truth_seeking:1f1a523da86cfb30:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "DEAL_DAMAGE",
+              "basis": "PHYSICAL_ATTACK",
+              "damage_type": "PIERCE",
+              "coefficient": 50
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "Deals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"Deals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"DAMAGE\", \"damage_type\": \"PIERCE\", \"damage_base\": \"PHYSICAL_ATTACK\", \"coefficient_percent\": 50, \"target\": {\"side\": \"ENEMY\", \"selection\": \"ALL\"}, \"chance_percent\": null, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}], \"raw_text_origin\": \"IMAGE_ONLY\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +25000, Attack +15%, Weaken enemy’s ATK +30%, Damage Rate +30%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "stage": "R2",
+      "piece_stats": [
+        {
+          "piece_id": "equipment_piece:truth_seeking_kunai",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 85500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:truth_seeking_shuriken",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 85500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:truth_seeking_headband",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 85500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:truth_seeking_armor",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 85500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:truth_seeking_scroll",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_attack",
+              "value": 85500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:truth_seeking_cloak",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_defense",
+              "value": 85500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:truth_seeking_boots",
+          "stats": [
+            {
+              "stat_id": "stat:speed",
+              "value": 85500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:truth_seeking_belt",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 855000
+            }
+          ]
+        }
+      ],
+      "set_bonuses": [
+        {
+          "stage": "R2",
+          "source_text": "Agility +15000, Attack +15%, Final DMG +25%, Damage Rate +20%",
+          "display_text": "Agility +15000, Attack +15%, Final Damage +25%, Damage Rate +20%",
+          "effects": [
+            {
+              "id": "effect:intake:equipment_set_truth_seeking:b463ea86a58700c5:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 15000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 15,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:final_damage",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Agility +15000, Attack +15%, Final DMG +25%, Damage Rate +20%"
+            }
+          ],
+          "required_pieces": 2,
+          "documented_mechanics_json": "{\"effects\": []}"
+        },
+        {
+          "stage": "R2",
+          "source_text": "Agility +20000, Attack +20%, Punch Rate +30%, Weaken enemy’s DEF +25%",
+          "display_text": "Agility +20000, Attack +20%, Punch Rate +30%, Ignore Defense +25%",
+          "effects": [
+            {
+              "id": "effect:intake:equipment_set_truth_seeking:9f7b2650601bd798:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 20000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:punch_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:ignore_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Agility +20000, Attack +20%, Punch Rate +30%, Weaken enemy’s DEF +25%"
+            }
+          ],
+          "required_pieces": 4,
+          "documented_mechanics_json": "{\"effects\": []}"
+        },
+        {
+          "stage": "R2",
+          "source_text": "Agility +25000, Attack +15%, Weaken enemy’s ATK +35%, Damage Rate +30%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill",
+          "display_text": "Agility +25000, Attack +15%, Weaken Enemy Attack +35%, Damage Rate +30%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill",
+          "effects": [
+            {
+              "id": "effect:intake:equipment_set_truth_seeking:f9bb32d4aab688f7:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 25000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 15,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:weaken_enemy_attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Agility +25000, Attack +15%, Weaken enemy’s ATK +35%, Damage Rate +30%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill"
+            },
+            {
+              "id": "effect:intake:equipment_set_truth_seeking:1f1a523da86cfb30:2",
+              "trigger": "ON_SKILL",
+              "resolution_timing": "AFTER_SKILL",
+              "lifetime": {
+                "type": "INSTANT"
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "DEAL_DAMAGE",
+                  "basis": "PHYSICAL_ATTACK",
+                  "damage_type": "PIERCE",
+                  "coefficient": 50
+                }
+              ],
+              "calculation_support": "NONE",
+              "source_text": "Deals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill"
+            }
+          ],
+          "required_pieces": 6,
+          "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"Deals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"DAMAGE\", \"damage_type\": \"PIERCE\", \"damage_base\": \"PHYSICAL_ATTACK\", \"coefficient_percent\": 50, \"target\": {\"side\": \"ENEMY\", \"selection\": \"ALL\"}, \"chance_percent\": null, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}], \"raw_text_origin\": \"IMAGE_ONLY\"}]}",
+          "editorial_notes": [
+            {
+              "field": "effects",
+              "source": "Intake + user import policy, 2026-10-03",
+              "validation": "Source retained; pending mechanics excluded from static totals",
+              "note": "Pending combat mechanics: Agility +25000, Attack +15%, Weaken enemy’s ATK +35%, Damage Rate +30%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

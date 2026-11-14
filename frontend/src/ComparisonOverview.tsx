@@ -15,6 +15,9 @@ import {
 import { t, tf } from "./i18n";
 import { displayLabel } from "./i18n/presentation";
 import { ComparisonPagination } from "./ComparisonPagination";
+import { PlayerComparison } from "./PlayerComparison";
+import type { PlayerViews, RecordedGrant } from "./comparisonApi";
+import { Modal } from "./SavedDialogs";
 
 const scopes = {
   self: "cmpWearer",
@@ -168,6 +171,8 @@ export function CombatNotes({
 }
 
 export function ComparisonOverview({
+  player,
+  recordedGrants,
   d,
   a,
   b,
@@ -177,6 +182,8 @@ export function ComparisonOverview({
   onEffects,
   detail,
 }: {
+  player?: PlayerViews;
+  recordedGrants?: [RecordedGrant[], RecordedGrant[]];
   d: Differences;
   a: ComparisonItem;
   b: ComparisonItem;
@@ -202,187 +209,215 @@ export function ComparisonOverview({
   return (
     <>
       <div className="cmp-boards">
-        <section className="cmp-board cmp-passives">
-          <div className="cmp-stat-heading">
-            <h3>{t("cmpPassive")}</h3>
-            <label>
-              <input
-                type="checkbox"
-                checked={only}
-                onChange={(e) => setOnly(e.target.checked)}
-              />
-              {t("cmpOnly")}
-            </label>
-          </div>
-          <div className="cmp-scope">
-            {(Object.keys(scopes) as Scope[]).map((s) => (
-              <button
-                key={s}
-                aria-pressed={s === scope}
-                onClick={() => {
-                  setScope(s);
-                  setExpanded(undefined);
-                }}
+        {player ? (
+          <PlayerComparison
+            views={player}
+            a={a}
+            b={b}
+            d={d}
+            labels={labels}
+            grants={recordedGrants}
+            pageSize={compact ? 5 : 8}
+          />
+        ) : (
+          <section className="cmp-board cmp-passives">
+            <div className="cmp-stat-heading">
+              <h3>{t("cmpPassive")}</h3>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={only}
+                  onChange={(e) => setOnly(e.target.checked)}
+                />
+                {t("cmpOnly")}
+              </label>
+            </div>
+            <div className="cmp-scope">
+              {(Object.keys(scopes) as Scope[]).map((s) => (
+                <button
+                  key={s}
+                  aria-pressed={s === scope}
+                  onClick={() => {
+                    setScope(s);
+                    setExpanded(undefined);
+                  }}
+                >
+                  {t(
+                    s === "self" && a.domain === "NINJA"
+                      ? "cmpSelf"
+                      : scopes[s],
+                  )}
+                </button>
+              ))}
+            </div>
+            {rows.length ? (
+              <ComparisonPagination
+                items={rows}
+                reset={scope + only}
+                size={compact ? 5 : 8}
+                label={t("cmpStats")}
               >
-                {t(
-                  s === "self" && a.domain === "NINJA" ? "cmpSelf" : scopes[s],
-                )}
-              </button>
-            ))}
-          </div>
-          {rows.length ? (
-            <ComparisonPagination
-              items={rows}
-              reset={scope + only}
-              size={compact ? 5 : 8}
-              label={t("cmpStats")}
-            >
-              {(page) => (
-                <table className="cmp-quick-table">
-                  <thead>
-                    <tr>
-                      <th>{t("cmpStat")}</th>
-                      <th>{names.a}</th>
-                      <th>{names.b}</th>
-                      <th>{t("cmpDifference")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {page.map((r, i) => {
-                      const reading = readDifference(r, directions),
-                        winner = reading.winner,
-                        name = displayLabel(
-                          labels[r.key.stat_id] ??
-                            r.key.stat_id
-                              .replace(/^stat:/, "")
-                              .replaceAll("_", " "),
-                        );
-                      const amount =
-                        r.delta === null
-                          ? ""
-                          : quantity(Math.abs(r.delta), r.key.operation, true);
-                      const symbol = {
-                        advantage: "↑",
-                        equal: "=",
-                        quantity: "↔",
-                        context: "◇",
-                        unknown: "?",
-                      }[reading.kind];
-                      const text = winner
-                        ? names[winner] +
-                          " · " +
-                          (r.delta !== null &&
-                          (winner === "a" ? r.delta > 0 : r.delta < 0)
-                            ? "−" + amount.replace(/^\+/, "")
-                            : amount)
-                        : reading.kind === "equal"
-                          ? t("cmpTie")
-                          : t(reading.reason ?? "cmpAmountOnly");
-                      return (
-                        <Fragment key={i}>
-                          <tr>
-                            <th scope="row">
-                              {name}
-                              {(scope !== "self" ||
-                                reading.kind === "context" ||
-                                reading.reason === "cmpScopedAmount") && (
-                                <small>{scenario(r)}</small>
-                              )}
-                            </th>
-                            {(["a", "b"] as const).map((s) => (
-                              <td key={s}>
-                                <span
-                                  className={
-                                    winner
-                                      ? winner === s
-                                        ? "cmp-win"
-                                        : "cmp-loss"
-                                      : ""
-                                  }
-                                >
-                                  {winner && (winner === s ? "↑ " : "↓ ")}
-                                </span>
-                                {quantity(r[s].value, r.key.operation)}
-                                {r[s].value !== null &&
-                                  r[s].state === "UNKNOWN" && (
-                                    <small>{t("cmpPartialValue")}</small>
-                                  )}
-                                {r[s].state === "APPLIED" &&
-                                  r.projection?.audience === "SELF_ONLY" &&
-                                  r.projection[s === "a" ? "self_a" : "self_b"]
-                                    ?.current_eligible === false && (
-                                    <small>{t("cmpIneligibleHere")}</small>
-                                  )}
-                                {r[s].state === "ABSENT" && (
-                                  <small className="cmp-sr">
-                                    {t("cmpNoneContributed")}
-                                  </small>
+                {(page) => (
+                  <table className="cmp-quick-table">
+                    <thead>
+                      <tr>
+                        <th>{t("cmpStat")}</th>
+                        <th>{names.a}</th>
+                        <th>{names.b}</th>
+                        <th>{t("cmpDifference")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {page.map((r, i) => {
+                        const reading = readDifference(r, directions),
+                          winner = reading.winner,
+                          name = displayLabel(
+                            labels[r.key.stat_id] ??
+                              r.key.stat_id
+                                .replace(/^stat:/, "")
+                                .replaceAll("_", " "),
+                          );
+                        const amount =
+                          r.delta === null
+                            ? ""
+                            : quantity(
+                                Math.abs(r.delta),
+                                r.key.operation,
+                                true,
+                              );
+                        const symbol = {
+                          advantage: "↑",
+                          equal: "=",
+                          quantity: "↔",
+                          context: "◇",
+                          unknown: "?",
+                        }[reading.kind];
+                        const text = winner
+                          ? names[winner] +
+                            " · " +
+                            (r.delta !== null &&
+                            (winner === "a" ? r.delta > 0 : r.delta < 0)
+                              ? "−" + amount.replace(/^\+/, "")
+                              : amount)
+                          : reading.kind === "equal"
+                            ? t("cmpTie")
+                            : t(reading.reason ?? "cmpAmountOnly");
+                        return (
+                          <Fragment key={i}>
+                            <tr>
+                              <th scope="row">
+                                {name}
+                                {(scope !== "self" ||
+                                  reading.kind === "context" ||
+                                  reading.reason === "cmpScopedAmount") && (
+                                  <small>{scenario(r)}</small>
                                 )}
-                                {(r[s].state === "UNKNOWN" ||
-                                  r[s].state === "UNAVAILABLE") && (
-                                  <small>
-                                    {t(
-                                      r[s].state === "UNKNOWN"
-                                        ? "cmpUnknown"
-                                        : "cmpUnavailable",
+                              </th>
+                              {(["a", "b"] as const).map((s) => (
+                                <td key={s}>
+                                  <span
+                                    className={
+                                      winner
+                                        ? winner === s
+                                          ? "cmp-win"
+                                          : "cmp-loss"
+                                        : ""
+                                    }
+                                  >
+                                    {winner && (winner === s ? "↑ " : "↓ ")}
+                                  </span>
+                                  {quantity(r[s].value, r.key.operation)}
+                                  {r[s].value !== null &&
+                                    r[s].state === "UNKNOWN" && (
+                                      <small>{t("cmpPartialValue")}</small>
                                     )}
-                                  </small>
-                                )}
-                              </td>
-                            ))}
-                            <td>
-                              <button
-                                className="cmp-read"
-                                aria-label={
-                                  name +
-                                  " · " +
-                                  text +
-                                  " · " +
-                                  t("cmpBreakdown")
-                                }
-                                aria-expanded={expanded === r}
-                                onClick={() =>
-                                  setExpanded(expanded === r ? undefined : r)
-                                }
-                              >
-                                <span className={"cmp-" + reading.kind}>
-                                  {symbol}
-                                </span>{" "}
-                                {text}
-                                {!winner &&
-                                  r.delta !== null &&
-                                  reading.kind !== "equal" &&
-                                  reading.kind !== "unknown" && (
-                                    <small>
-                                      {tf("cmpSigned", {
-                                        name: names.b,
-                                        value: quantity(
-                                          r.delta,
-                                          r.key.operation,
-                                          true,
-                                        ),
-                                      })}
+                                  {r[s].state === "APPLIED" &&
+                                    r.projection?.audience === "SELF_ONLY" &&
+                                    r.projection[
+                                      s === "a" ? "self_a" : "self_b"
+                                    ]?.current_eligible === false && (
+                                      <small>{t("cmpIneligibleHere")}</small>
+                                    )}
+                                  {r[s].state === "ABSENT" && (
+                                    <small className="cmp-sr">
+                                      {t("cmpNoneContributed")}
                                     </small>
                                   )}
-                              </button>
-                            </td>
-                          </tr>
-                          {expanded === r && (
-                            <tr>
-                              <td colSpan={4}>{detail(r)}</td>
+                                  {(r[s].state === "UNKNOWN" ||
+                                    r[s].state === "UNAVAILABLE") && (
+                                    <small>
+                                      {t(
+                                        r[s].state === "UNKNOWN"
+                                          ? "cmpUnknown"
+                                          : "cmpUnavailable",
+                                      )}
+                                    </small>
+                                  )}
+                                </td>
+                              ))}
+                              <td>
+                                <button
+                                  className="cmp-read"
+                                  aria-label={
+                                    name +
+                                    " · " +
+                                    text +
+                                    " · " +
+                                    t("cmpBreakdown")
+                                  }
+                                  aria-expanded={expanded === r}
+                                  onClick={() =>
+                                    setExpanded(expanded === r ? undefined : r)
+                                  }
+                                >
+                                  <span className={"cmp-" + reading.kind}>
+                                    {symbol}
+                                  </span>{" "}
+                                  {text}
+                                  {!winner &&
+                                    r.delta !== null &&
+                                    reading.kind !== "equal" &&
+                                    reading.kind !== "unknown" && (
+                                      <small>
+                                        {tf("cmpSigned", {
+                                          name: names.b,
+                                          value: quantity(
+                                            r.delta,
+                                            r.key.operation,
+                                            true,
+                                          ),
+                                        })}
+                                      </small>
+                                    )}
+                                </button>
+                              </td>
                             </tr>
-                          )}
-                        </Fragment>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              )}
-            </ComparisonPagination>
-          ) : (
-            <p className="cmp-empty-rows">{t("cmpNoRows")}</p>
-          )}
-        </section>
+                          </Fragment>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                )}
+              </ComparisonPagination>
+            ) : (
+              <p className="cmp-empty-rows">{t("cmpNoRows")}</p>
+            )}
+            {expanded && (
+              <Modal
+                title={t("cmpBreakdown")}
+                role="dialog"
+                onCancel={() => setExpanded(undefined)}
+              >
+                <div className="cmp-context-body">
+                  <button onClick={() => setExpanded(undefined)}>
+                    {t("cmpClosePanel")}
+                  </button>
+                  {detail(expanded)}
+                </div>
+              </Modal>
+            )}
+          </section>
+        )}
         <CombatNotes d={d} a={a} b={b} onMore={onEffects} />
       </div>
       <p className="cmp-legend">

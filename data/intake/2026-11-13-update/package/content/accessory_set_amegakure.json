@@ -1,0 +1,370 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:amegakure",
+  "name": "Amegakure",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:amegakure_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 54000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:amegakure_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 54000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:amegakure_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 54000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:amegakure_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 54000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:amegakure_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 54000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:amegakure_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 54000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:amegakure_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 540000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:amegakure_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 540000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Phy/Str. DEF +20%\nAfter be attacked, there has 30% chance to disperse ally Support debuff",
+      "display_text": "Defense +20%\nAfter be attacked, there has 30% chance to disperse ally Support debuff",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_amegakure:6f079dda49341ba1:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Phy/Str. DEF +20%\nAfter be attacked, there has 30% chance to disperse ally Support debuff"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After be attacked, there has 30% chance to disperse ally Support debuff\", \"source_id\": \"1381181487545581651\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": 30, \"chance_status\": \"EXPLICIT_SOURCE_NO_CLAMP\", \"duration_rounds\": null, \"duration_status\": \"NOT_FOUND\", \"review_queue_ids\": [], \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL_ELIGIBLE_ROLES\", \"roles_raw\": [\"Support\"], \"self_eligible_if_matching\": true, \"collection_evidence\": \"USER_CONFIRMED U05 allied <role> includes all eligible without explicit narrower selector\"}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"CLEANSE_DEBUFFS\", \"removes\": \"ALL_CURRENTLY_CLEANSABLE_OR_DISPELLABLE_EFFECTS_OF_STATED_SIGN\", \"excludes_uncleansable\": true, \"normalization_evidence\": \"USER_CONFIRMED U03/U05\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Phy/Str. DEF +20%\nAfter be attacked, there has 30% chance to disperse ally Support debuff"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Avoid-Injury Rate +20%\nAfter be attacked, recover ally support HP rate by 30%",
+      "display_text": "Avoid Injury Rate +20%\nAfter be attacked, recover ally support HP rate by 30%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_amegakure:05c0f2e59861f1d5:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Avoid-Injury Rate +20%\nAfter be attacked, recover ally support HP rate by 30%"
+        },
+        {
+          "id": "effect:intake:accessory_set_amegakure:d3148e8c6afc81d6:1",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_BEING_ATTACKED",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "roles": [
+              "SUPPORT"
+            ],
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "HEAL",
+              "basis": "PRIMARY_ATTACK",
+              "coefficient": 30
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After be attacked, recover ally support HP rate by 30%"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After be attacked, recover ally support HP rate by 30%\", \"source_id\": \"1381181487545581651\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": null, \"duration_status\": \"NOT_APPLICABLE_INSTANT_EFFECT\", \"review_queue_ids\": [], \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL_ELIGIBLE_ROLES\", \"roles_raw\": [\"support\"], \"self_eligible_if_matching\": true}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"HEAL\", \"observed_heal_percent\": 30, \"basis\": \"WEARER_ACTUAL_PRIMARY_ATTACK\", \"coefficient_percent\": 30, \"coefficient\": 0.3, \"primary_attack_mapping\": {\"PHYSICAL\": \"PHYSICAL_ATTACK\", \"STRATEGY\": \"STRATEGY_ATTACK\"}, \"primary_attack_role_inference\": false, \"timing\": \"IMMEDIATE\", \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ05\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Avoid-Injury Rate +20%\nAfter be attacked, recover ally support HP rate by 30%"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Phy/Str. DEF +20%\nAfter be attacked, there has 30% chance to disperse ally Assault and Vanguard debuff",
+      "display_text": "Defense +20%\nAfter be attacked, there has 30% chance to disperse ally Assault and Vanguard debuff",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_amegakure:060497d0ae5411b2:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Phy/Str. DEF +20%\nAfter be attacked, there has 30% chance to disperse ally Assault and Vanguard debuff"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After be attacked, there has 30% chance to disperse ally Assault and Vanguard debuff\", \"source_id\": \"1381181487545581651\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": 30, \"chance_status\": \"EXPLICIT_SOURCE_NO_CLAMP\", \"duration_rounds\": null, \"duration_status\": \"NOT_FOUND\", \"review_queue_ids\": [], \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL_ELIGIBLE_ROLES\", \"roles_raw\": [\"Assault\", \"Vanguard\"], \"self_eligible_if_matching\": true, \"collection_evidence\": \"USER_CONFIRMED U05 allied <role> includes all eligible without explicit narrower selector\"}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"CLEANSE_DEBUFFS\", \"removes\": \"ALL_CURRENTLY_CLEANSABLE_OR_DISPELLABLE_EFFECTS_OF_STATED_SIGN\", \"excludes_uncleansable\": true, \"normalization_evidence\": \"USER_CONFIRMED U03/U05\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Phy/Str. DEF +20%\nAfter be attacked, there has 30% chance to disperse ally Assault and Vanguard debuff"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "HP +20%\nAfter be attacked, recover Assault and Vanguard HP rate by 30%",
+      "display_text": "HP +20%\nAfter be attacked, recover Assault and Vanguard HP rate by 30%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_amegakure:cd2ce2d69f0e5e52:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "HP +20%\nAfter be attacked, recover Assault and Vanguard HP rate by 30%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After be attacked, recover Assault and Vanguard HP rate by 30%\", \"source_id\": \"1381181487545581651\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": null, \"duration_status\": \"NOT_APPLICABLE_INSTANT_EFFECT\", \"review_queue_ids\": [], \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL_ELIGIBLE_ROLES\", \"roles_raw\": [\"Assault\", \"Vanguard\"], \"self_eligible_if_matching\": true}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"HEAL\", \"observed_heal_percent\": 30, \"basis\": \"WEARER_ACTUAL_PRIMARY_ATTACK\", \"coefficient_percent\": 30, \"coefficient\": 0.3, \"primary_attack_mapping\": {\"PHYSICAL\": \"PHYSICAL_ATTACK\", \"STRATEGY\": \"STRATEGY_ATTACK\"}, \"primary_attack_role_inference\": false, \"timing\": \"IMMEDIATE\", \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ05\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: HP +20%\nAfter be attacked, recover Assault and Vanguard HP rate by 30%"
+        }
+      ]
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "Weaken enemies ATK +20%\nAfter be attacked there has 40% chance to make a random enemy enter Weak State for 2 rounds",
+    "display_text": "Weaken Enemy Attack +20%\nAfter be attacked there has 40% chance to make a random enemy enter Weak State for 2 rounds",
+    "effects": [
+      {
+        "id": "effect:intake:accessory_set_amegakure:f5800300d5122bcc:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Weaken enemies ATK +20%\nAfter be attacked there has 40% chance to make a random enemy enter Weak State for 2 rounds"
+      }
+    ],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After be attacked there has 40% chance to make a random enemy enter Weak State for 2 rounds\", \"source_id\": \"1381181487545581651\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": 40, \"chance_status\": \"EXPLICIT_SOURCE_NO_CLAMP\", \"duration_rounds\": 2, \"duration_status\": \"EXPLICIT_SOURCE\", \"review_queue_ids\": [], \"target\": {\"side\": \"ENEMY\", \"selector\": \"RANDOM\", \"count\": 1, \"without_replacement\": true, \"undersupplied_pool\": \"USE_ALL_AVAILABLE\"}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"APPLY_STATUS\", \"action_normalization_status\": \"CONFIRMED\", \"status_observed\": \"Weak State\", \"canonical_status_id\": \"status:weakened_state\", \"normalized_status\": \"Weakened\", \"status_identity_status\": \"CONFIRMED\", \"normalized_status_effects\": [{\"stat\": \"Speed\", \"stat_id\": \"stat:speed\", \"value\": -20, \"unit\": \"PERCENTAGE_POINTS\"}, {\"stat\": \"Physical Defense\", \"stat_id\": \"stat:physical_defense\", \"value\": -20, \"unit\": \"PERCENTAGE_POINTS\"}, {\"stat\": \"Strategy Defense\", \"stat_id\": \"stat:strategy_defense\", \"value\": -20, \"unit\": \"PERCENTAGE_POINTS\"}, {\"kind\": \"PREVENT\", \"action\": \"ADD_OR_GAIN_BUFFS\", \"binary\": true}], \"status_kind\": \"DEBUFF\", \"removal_policy\": \"UNCLEANSABLE\", \"cleansable\": false, \"definition_evidence\": {\"authority\": \"GUIDE_CONFIRMED\", \"source_id\": \"U05-GUIDE\", \"source_file\": \"reconciliation/U05/GUIDE-REFERENCE-USER-SUPPLIED.txt\", \"delivery\": \"Game Guide reference supplied and explicitly confirmed by human in current request; not independently fetched or attributed to an invented Discord message\"}, \"intensity\": {\"status\": \"GUIDE_DEFAULT\", \"value\": 20}, \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ04\"}, \"reapplication\": {\"same_status_stacks\": false, \"refresh_duration\": true, \"explicit_source_stacking_rule_overrides\": true}}]}",
+    "editorial_notes": [
+      {
+        "field": "effects",
+        "source": "Intake + user import policy, 2026-10-03",
+        "validation": "Source retained; pending mechanics excluded from static totals",
+        "note": "Pending combat mechanics: Weaken enemies ATK +20%\nAfter be attacked there has 40% chance to make a random enemy enter Weak State for 2 rounds"
+      }
+    ]
+  },
+  "variants": [],
+  "official_name": "Amegakure"
+}

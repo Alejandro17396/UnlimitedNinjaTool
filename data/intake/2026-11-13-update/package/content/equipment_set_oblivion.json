@@ -1,0 +1,251 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:oblivion",
+  "name": "Oblivion",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:oblivion_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 24000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:oblivion_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 24000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:oblivion_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 22000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:oblivion_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 22000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:oblivion_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 24000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:oblivion_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 26000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:oblivion_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 24000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:oblivion_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 280000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Damage Rate +30%, Force +8000, Agility +8000, Chakra +8000, Power +8000",
+      "display_text": "Damage Rate +30%, Force +8000, Agility +8000, Chakra +8000, Power +8000",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_oblivion:d86271952dfb7a6c:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 8000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 8000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:chakra",
+              "operation": "ADD_FLAT",
+              "value": 8000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 8000,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +30%, Force +8000, Agility +8000, Chakra +8000, Power +8000"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +10000, Decrease enemy CC rate +30%, Bonus Damage after attack +30%",
+      "display_text": "Agility +10000, CC Resistance +30%, Final Damage +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_oblivion:5d375923c9f8cab2:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 10000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +10000, Decrease enemy CC rate +30%, Bonus Damage after attack +30%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +15000, Avoid-Injury Rate +50%, After attack increase Support Speed by 15% for 1 round",
+      "display_text": "Agility +15000, Avoid Injury Rate +50%, After attack increase Support Speed by 15% for 1 round",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_oblivion:c9c8eaa21fb0d6c3:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 15000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 50,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +15000, Avoid-Injury Rate +50%, After attack increase Support Speed by 15% for 1 round"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"MODIFY_STAT\", \"raw_text\": \"After attack increase Support Speed by 15% for 1 round\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"trigger\": \"AFTER_SKILL\", \"target\": {\"side\": \"ALLY\", \"selection\": \"ALL\", \"include_wearer\": true, \"role\": \"SUPPORTER\", \"wearer_eligibility\": \"YES_IF_SUPPORTER\", \"except_self\": false}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": 1, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Numbers/raw from original image; missing target/timing/chance scope remain UNKNOWN/null. No new occurrence confirmation inferred.\"}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"date\": \"2026-10-03\", \"reference\": \"../../../reconciliations/batch-04-user-clarifications/user-clarifications.json\", \"review_ids\": [\"EQ-RQ-026\", \"EQ-RQ-027\"], \"status\": \"CONFIRMED\", \"limits\": \"Occurrence-specific resolution; earlier UNKNOWN in provenance describes acquisition state and is superseded for these resolved fields; raw wording untouched\"}], \"stat_id\": \"stat:speed\", \"value\": 15, \"unit\": \"PERCENT_POINTS\", \"operation\": \"ADD\", \"raw_timing\": \"After attack\", \"review_ids\": [], \"trigger_resolution\": \"AFTER_WEARER_OWN_SKILL_FINISHES_RESOLVES\", \"normal_basic_attack_triggers\": false, \"resolved_review_ids\": [\"EQ-RQ-026\", \"EQ-RQ-027\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +15000, Avoid-Injury Rate +50%, After attack increase Support Speed by 15% for 1 round"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

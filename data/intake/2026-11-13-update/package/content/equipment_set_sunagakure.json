@@ -1,0 +1,300 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:sunagakure",
+  "name": "Sunagakure",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:sunagakure_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 61000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:sunagakure_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 61000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:sunagakure_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:sunagakure_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:sunagakure_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 61000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:sunagakure_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:sunagakure_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:sunagakure_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 610000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Force +20000, Agility +15000, HP +30%, Avoid-Injury Rate +35%",
+      "display_text": "Force +20000, Agility +15000, HP +30%, Avoid Injury Rate +35%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_sunagakure:2a34d972fcba3a97:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 15000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Force +20000, Agility +15000, HP +30%, Avoid-Injury Rate +35%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Force +20000, Agility +15000, Power +40000, Attack+20%, After be attacked 40% chance to disperse ally fire chakra ninjas debuff",
+      "display_text": "Force +20000, Agility +15000, Power +40000, Attack+20%, After be attacked 40% chance to disperse ally fire chakra ninjas debuff",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_sunagakure:e0e28fec5a47b2a6:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 15000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 40000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Force +20000, Agility +15000, Power +40000, Attack+20%, After be attacked 40% chance to disperse ally fire chakra ninjas debuff"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"CLEANSE_DEBUFFS\", \"raw_text\": \"After be attacked 40% chance to disperse ally fire chakra ninjas debuff\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_ATTACKED\", \"trigger\": \"AFTER_ATTACKED\", \"target\": {\"side\": \"ALLY\", \"selection\": \"ALL\", \"include_wearer\": true, \"chakra_natures\": [\"FIRE\"], \"wearer_eligibility\": \"Same FIRE Nature filter; wearer eligible if Fire unless except self\"}, \"chance_percent\": 40, \"chance_scope\": \"PER_ACTIVATION\", \"duration_rounds\": null, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"chance_scope\", \"roll_semantics\"], \"resolved_review_ids\": [\"EQ-RQ-018\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"target.selection\", \"target.include_wearer\", \"target.wearer_eligibility\"], \"resolved_review_ids\": [\"EQ-RQ-018\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"debuff_selection\", \"exclude_uncleansable\", \"quantity_source\"], \"resolved_review_ids\": [\"EQ-RQ-024\"]}], \"debuff_selection\": \"ALL_CLEANSABLE\", \"roll_semantics\": {\"roll_count_per_activation\": 1, \"failure\": \"NO_TARGET_AFFECTED\", \"success\": \"APPLY_TO_ALL_SELECTED_ELIGIBLE_TARGETS\", \"independent_application_roll_per_selected_target\": false}, \"normalization_status\": \"USER_CONFIRMED\", \"exclude_uncleansable\": true, \"quantity_source\": \"Direct user clarification for this clause: remove ALL currently cleansable debuffs per eligible/selected target\", \"resolved_review_ids\": [\"EQ-RQ-018\", \"EQ-RQ-024\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Force +20000, Agility +15000, Power +40000, Attack+20%, After be attacked 40% chance to disperse ally fire chakra ninjas debuff"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Force +25000, Agility +23000, Power +50000, Weaken enemy's ATK+30%, After being attacked 60% chance to make self enter Bond State for 1 round",
+      "display_text": "Force +25000, Agility +23000, Power +50000, Weaken Enemy Attack+30%, After being attacked 60% chance to make self enter Bond State for 1 round",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_sunagakure:b8e89f5040c59918:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 23000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 50000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Force +25000, Agility +23000, Power +50000, Weaken enemy's ATK+30%, After being attacked 60% chance to make self enter Bond State for 1 round"
+        },
+        {
+          "id": "effect:intake:equipment_set_sunagakure:1674d29b52c04456:1",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACKED",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 1
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL",
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:bond",
+              "duration_rounds": 1,
+              "magnitude": 35
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After being attacked 60% chance to make self enter Bond State for 1 round",
+          "chance": 60,
+          "chance_scope": "PER_ACTIVATION"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"APPLY_STATUS\", \"raw_text\": \"After being attacked 60% chance to make self enter Bond State for 1 round\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_ATTACKED\", \"trigger\": \"AFTER_ATTACKED\", \"target\": {\"side\": \"SELF\", \"selection\": \"ALL\", \"include_wearer\": true}, \"chance_percent\": 60, \"chance_scope\": \"PER_ACTIVATION\", \"duration_rounds\": 1, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}], \"status_id\": \"status:bond\", \"explicit_magnitude_percent\": null, \"magnitude_percent\": 35, \"magnitude_origin\": \"GUIDE_DEFAULT_AUTHORIZED_BY_EQ-RQ-016_GENERAL_RULE\", \"removal_policy\": \"UNCLEANSABLE\", \"default_mechanics\": [{\"stat_id\": \"stat:control_resistance\", \"value\": 35, \"unit\": \"PERCENT_POINTS\"}, {\"stat_id\": \"stat:block_rate\", \"value\": 35, \"unit\": \"PERCENT_POINTS\", \"cap_policy\": \"CAN_EXCEED_CAP\"}, {\"stat_id\": \"stat:avoid_injury\", \"value\": 35, \"unit\": \"PERCENT_POINTS\"}]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Force +25000, Agility +23000, Power +50000, Weaken enemy's ATK+30%, After being attacked 60% chance to make self enter Bond State for 1 round"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

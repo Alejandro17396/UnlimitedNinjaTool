@@ -1,0 +1,423 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351952803161047125",
+  "name": "Hinata the Last",
+  "role": "SUPPORT",
+  "combat_type": "GENJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 22000,
+      "growth": 22
+    },
+    "chakra": {
+      "value": 46000,
+      "growth": 46
+    },
+    "agility": {
+      "value": 43000,
+      "growth": 43
+    },
+    "power": {
+      "value": 390000,
+      "growth": 39
+    }
+  },
+  "talent": {
+    "name": "The Gentle Fist",
+    "original_text": {
+      "text": "The Gentle Fist\nIncreases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 116%, hp by 30%, attack by 30%, and ignore defense by 45%.\nIncreases water, wind, and fire allies' control rate and punch rate by 30%.\nDecreases enemies' block rate by 35%, and avoid injury rate by 50%.\nImmune to 150% reflect rate, super dodge, s-super dodge, fury reduction, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:bec8430be1b936de:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:02c00c00c3a828ee:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 92.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:04baf28ca4ce00cf:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:44e57917c0011c14:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:4e31bfb140abb94e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 30%, attack by 30%, and ignore defense by 45%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:6ac14bcbbe8f0ce5:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 30%, attack by 30%, and ignore defense by 45%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:b1783b2aacebcf56:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 30%, attack by 30%, and ignore defense by 45%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:5b320aefc6c38b40:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:ignore_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 45.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 30%, attack by 30%, and ignore defense by 45%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:f00fd69222deeb80:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "FIRE",
+            "WATER",
+            "WIND"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases water, wind, and fire allies' control rate and punch rate by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:dcab16ceaa859896:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:block_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' block rate by 35%, and avoid injury rate by 50%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:3037ccb2505b2512:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' block rate by 35%, and avoid injury rate by 50%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351952803161047125:deebb8835d9ea706:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:s_super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 150% reflect rate, super dodge, s-super dodge, fury reduction, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown.",
+    "documented_mechanics_json": "[{\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 2, \"raw_English\": \"Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"The Gentle Fist\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"avoid injury\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"damage rate\", \"canonical_concept\": \"Damage Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:damage_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"agility\", \"canonical_concept\": \"Agility\", \"category\": \"STAT\", \"current_application_identity\": \"stat:agility\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"chakra\", \"canonical_concept\": \"Chakra\", \"category\": \"STAT\", \"current_application_identity\": \"stat:chakra\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [60.0, 92.0, 70.0, 70.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Agility\", \"Chakra\", \"HP\"], \"source_percent\": 60, \"operation\": \"INCREASE\", \"unit\": \"SOURCE_PERCENT\", \"source_group_parentheses\": true}, {\"concepts\": [\"Speed\"], \"source_percent\": 92, \"operation\": \"INCREASE\", \"raw_segment\": \"92% speed\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Damage Rate\"], \"source_percent\": 70, \"operation\": \"INCREASE\", \"raw_segment\": \"70% damage rate\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 70, \"operation\": \"INCREASE\", \"raw_segment\": \"70% avoid injury\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}], \"targets\": {\"raw_wording\": \"Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 3, \"raw_English\": \"Increases all allies' speed by 116%, hp by 30%, attack by 30%, and ignore defense by 45%.\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"The Gentle Fist\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"ignore defense\", \"canonical_concept\": \"Ignore Defense\", \"category\": \"STAT\", \"current_application_identity\": \"stat:ignore_defense\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 116%, hp by 30%, attack by 30%, and ignore defense by 45%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [116.0, 30.0, 30.0, 45.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Speed\"], \"source_percent\": 116, \"operation\": \"INCREASE\", \"raw_segment\": \" all allies' speed by 116%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"HP\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", hp by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Attack\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", attack by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Ignore Defense\"], \"source_percent\": 45, \"operation\": \"INCREASE\", \"raw_segment\": \", and ignore defense by 45%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 116%, hp by 30%, attack by 30%, and ignore defense by 45%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-01\"]}, {\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 4, \"raw_English\": \"Increases water, wind, and fire allies' control rate and punch rate by 30%.\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"The Gentle Fist\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"control rate\", \"canonical_concept\": \"Control Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"punch rate\", \"canonical_concept\": \"Punch Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:punch_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases water, wind, and fire allies' control rate and punch rate by 30%.\", \"roles\": [], \"nature_union\": [\"Water\", \"Wind\", \"Fire\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Control Rate\", \"Punch Rate\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \" water, wind, and fire allies' control rate and punch rate by 30%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases water, wind, and fire allies' control rate and punch rate by 30%.\", \"roles\": [], \"nature_union\": [\"Water\", \"Wind\", \"Fire\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-14\"]}, {\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 5, \"raw_English\": \"Decreases enemies' block rate by 35%, and avoid injury rate by 50%.\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"The Gentle Fist\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"avoid injury rate\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"block rate\", \"canonical_concept\": \"Block Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:block_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemies' block rate by 35%, and avoid injury rate by 50%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [35.0, 50.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Block Rate\"], \"source_percent\": 35, \"operation\": \"DECREASE\", \"raw_segment\": \" enemies' block rate by 35%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 50, \"operation\": \"DECREASE\", \"raw_segment\": \", and avoid injury rate by 50%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemies' block rate by 35%, and avoid injury rate by 50%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 6, \"raw_English\": \"Immune to 150% reflect rate, super dodge, s-super dodge, fury reduction, and death seed.\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"The Gentle Fist\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"s-super dodge\", \"source_span\": [42, 55], \"canonical_concept\": \"S-Super Dodge\", \"category\": \"STATUS\", \"current_application_identity\": \"status:s_super_dodge\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"super dodge\", \"source_span\": [29, 40], \"canonical_concept\": \"Super Dodge\", \"category\": \"STATUS\", \"current_application_identity\": \"status:super_dodge\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"CLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"death seed\", \"source_span\": [77, 87], \"canonical_concept\": \"Death Seed\", \"category\": \"STATUS\", \"current_application_identity\": \"status:death_seed\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"reflect rate\", \"canonical_concept\": \"Reflect Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:reflect_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Immune to 150% reflect rate, super dodge, s-super dodge, fury reduction, and death seed.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SOURCE_UNSPECIFIED\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [150.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"IMMUNITY_OR_RESISTANCE\", \"percentage_resistances\": [{\"raw_term\": \"reflect rate\", \"canonical_concept\": \"Reflect Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:reflect_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"absolute_status_immunities\": [\"Death Seed\"], \"attacker_bypass_states\": [\"S-Super Dodge\", \"Super Dodge\"], \"absolute_mechanic_immunities\": [\"FURY_REDUCTION\"], \"bypass_note\": \"Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.\", \"do_not_convert_percent_resistance_to_absolute_state\": true}], \"domain_gaps\": [\"DG-26\"]}]"
+  },
+  "skills": [
+    {
+      "name": "Eight Trigrams Twin Lion Surging Shot",
+      "original_text": {
+        "text": "Eight Trigrams Twin Lion Surging Shot\nAttacks 1 random enemy with 600% growth rate.\n50% chance to put 2 random allies into super dodge state for 2 rounds.\nMakes ally vanguard and assaulters enter shatter storm state for 2 rounds.\nMakes 2 random enemies enter chaotic storm state for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 self fury, 30 for allies.\n(Chaotic Storm: 20% enemy attack and defense reduction, uncleansable.)",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "documented_mechanics_json": "[{\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 15, \"raw_English\": \"Attacks 1 random enemy with 600% growth rate.\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Eight Trigrams Twin Lion Surging Shot\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Attacks 1 random enemy with 600% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ENEMY\", \"raw\": \"1 random enemy\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [600.0], \"growth_coefficients\": [600.0]}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_DAMAGE\", \"coefficient_percent\": 600.0, \"basis\": \"PRIMARY_ATTACK\", \"targets\": {\"raw_wording\": \"Attacks 1 random enemy with 600% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ENEMY\", \"raw\": \"1 random enemy\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"coefficient_not_stat\": \"Skill Growth Rate\"}], \"domain_gaps\": []}, {\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 16, \"raw_English\": \"50% chance to put 2 random allies into super dodge state for 2 rounds.\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Eight Trigrams Twin Lion Surging Shot\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"2024_user_confirmation\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2024 RECONCILIATION\", \"date\": \"2026-10-02\", \"message_id\": null, \"message_id_note\": \"Conversation message has no externally supplied persistent message ID; do not invent a Discord source.\", \"evidence_file\": \"batches/2024/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.\", \"application_changes_authorized\": false}}, \"recognized_terms\": [{\"raw_term\": \"super dodge\", \"source_span\": [39, 50], \"canonical_concept\": \"Super Dodge\", \"category\": \"STATUS\", \"current_application_identity\": \"status:super_dodge\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"CLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"50% chance to put 2 random allies into super dodge state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ALLY\", \"raw\": \"2 random allies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\", \"selector\": \"TWO_RANDOM_ALLIES\", \"selection_timing\": \"AFTER_SUCCESSFUL_ROLL\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [50.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [{\"base_chance_percent\": 50.0, \"chance_scope\": \"SHARED_ACTIVATION\", \"origin\": \"SOURCE_EXPLICIT\", \"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"scope_evidence\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2024 RECONCILIATION\", \"date\": \"2026-10-02\", \"message_id\": null, \"message_id_note\": \"Conversation message has no externally supplied persistent message ID; do not invent a Discord source.\", \"evidence_file\": \"batches/2024/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.\", \"application_changes_authorized\": false}, \"selection_timing\": \"AFTER_SUCCESSFUL_ROLL\", \"operation_order\": [\"ROLL_ONCE\", \"IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS\", \"APPLY_TO_BOTH\"]}], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Super Dodge\", \"application_identity\": \"status:super_dodge\", \"removal_policy\": \"CLEANSABLE\", \"targets\": {\"raw_wording\": \"50% chance to put 2 random allies into super dodge state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ALLY\", \"raw\": \"2 random allies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\", \"selector\": \"TWO_RANDOM_ALLIES\", \"selection_timing\": \"AFTER_SUCCESSFUL_ROLL\"}, \"duration_rounds\": 2, \"chance_scope\": \"SHARED_ACTIVATION\", \"base_application_chance_percent\": 50, \"scope_evidence\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2024 RECONCILIATION\", \"date\": \"2026-10-02\", \"message_id\": null, \"message_id_note\": \"Conversation message has no externally supplied persistent message ID; do not invent a Discord source.\", \"evidence_file\": \"batches/2024/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.\", \"application_changes_authorized\": false}, \"selection_timing\": \"AFTER_SUCCESSFUL_ROLL\", \"operation_order\": [\"ROLL_ONCE\", \"IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS\", \"APPLY_TO_BOTH\"]}], \"domain_gaps\": [\"DG-33\"], \"resolved_review_items\": [\"R2024-01\"], \"user_clarifications\": [{\"review_item\": \"R2024-01\", \"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"provenance\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2024 RECONCILIATION\", \"date\": \"2026-10-02\", \"message_id\": null, \"message_id_note\": \"Conversation message has no externally supplied persistent message ID; do not invent a Discord source.\", \"evidence_file\": \"batches/2024/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.\", \"application_changes_authorized\": false}}]}, {\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 17, \"raw_English\": \"Makes ally vanguard and assaulters enter shatter storm state for 2 rounds.\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Eight Trigrams Twin Lion Surging Shot\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"shatter storm\", \"source_span\": [41, 54], \"canonical_concept\": \"Shatter Storm\", \"category\": \"STATUS\", \"current_application_identity\": \"status:shatter_storm\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Makes ally vanguard and assaulters enter shatter storm state for 2 rounds.\", \"roles\": [\"Vanguard\", \"Assaulter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Shatter Storm\", \"application_identity\": \"status:shatter_storm\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Makes ally vanguard and assaulters enter shatter storm state for 2 rounds.\", \"roles\": [\"Vanguard\", \"Assaulter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 18, \"raw_English\": \"Makes 2 random enemies enter chaotic storm state for 2 rounds.\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Eight Trigrams Twin Lion Surging Shot\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"chaotic storm\", \"source_span\": [29, 42], \"canonical_concept\": \"Chaotic Storm\", \"category\": \"STATUS\", \"current_application_identity\": \"status:chaotic_storm\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Makes 2 random enemies enter chaotic storm state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Chaotic Storm\", \"application_identity\": \"status:chaotic_storm\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Makes 2 random enemies enter chaotic storm state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 19, \"raw_English\": \"Dispels all allies' debuffs.\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Eight Trigrams Twin Lion Surging Shot\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Dispels all allies' debuffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"CLEANSE_DEBUFFS\", \"targets\": {\"raw_wording\": \"Dispels all allies' debuffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"chance_scope\": \"DETERMINISTIC\", \"not_Expel_CC\": true}], \"domain_gaps\": []}, {\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 20, \"raw_English\": \"Restores 68 self fury, 30 for allies.\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Eight Trigrams Twin Lion Surging Shot\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Restores 68 self fury, 30 for allies.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF_AND_ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"FURY_RESTORATION\", \"raw_targets_and_amounts\": \"Restores 68 self fury, 30 for allies.\", \"amounts\": [68, 30], \"avoid_double_counting_self\": \"Separate self and allies portions retained; no new reset/consumption rule.\"}], \"domain_gaps\": [\"DG-26\"]}, {\"ninja\": \"Hinata the Last\", \"release_year\": 2024, \"release_month\": 7, \"role\": \"Supporter\", \"line\": 23, \"raw_English\": \"(Chaotic Storm: 20% enemy attack and defense reduction, uncleansable.)\", \"message_id\": \"1351971026959077406\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406\", \"raw_English_file\": \"Supporter\\\\Hinata the Last\\\\sources\\\\1351971026959077406-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Eight Trigrams Twin Lion Surging Shot\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"Chaotic Storm\", \"source_span\": [1, 14], \"canonical_concept\": \"Chaotic Storm\", \"category\": \"STATUS\", \"current_application_identity\": \"status:chaotic_storm\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"(Chaotic Storm: 20% enemy attack and defense reduction, uncleansable.)\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [20.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"SOURCE_STATUS_DEFINITION\", \"identity\": \"Chaotic Storm\", \"modifiers\": [{\"concept\": \"Attack\", \"percentage\": 20, \"operation\": \"DECREASE\"}, {\"concept\": \"Defense\", \"percentage\": 20, \"operation\": \"DECREASE\"}], \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"SOURCE_EXPLICIT; accepted Guide identity\"}], \"domain_gaps\": [\"DG-01\"]}]",
+      "id": "skill:ninja_source_1351952803161047125:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1: Eight Trigrams Air Palm",
+      "original_text": {
+        "text": "Talent Awakening 1: Eight Trigrams Air Palm\nIncreases speed by 5% for the highest damage rate ally.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351952803161047125:aw1",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "gender": "FEMALE",
+  "editorial_notes": [
+    {
+      "field": "effects",
+      "source": "Intake + user import policy, 2026-10-03",
+      "validation": "Source retained; pending mechanics excluded from static totals",
+      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases speed by 5% for the highest damage rate ally."
+    }
+  ],
+  "biography": "Hinata and Naruto go to the moon, and successfully stop the Toneri Otsutsuki's plan to destroy the Earth, and rescue the sun to the fire.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351952803161047125"
+  },
+  "release_year": 2024,
+  "release_month": 7,
+  "rating": "SR"
+}

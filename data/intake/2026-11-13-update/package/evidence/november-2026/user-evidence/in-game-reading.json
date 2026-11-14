@@ -1,0 +1,213 @@
+{
+  "authority": "USER_SUPPLIED_IN_GAME_CAPTURE",
+  "language": "en",
+  "video": "user-evidence/warlord-accessories-base.mp4",
+  "stage": "BASE",
+  "stage_authority": "USER_IDENTIFICATION",
+  "required_level": 106,
+  "accessory_attributes_per_piece": {
+    "FORCE": 52000,
+    "CHAKRA": 52000,
+    "AGILITY": 54000,
+    "POWER": 530000
+  },
+  "pairing_rule": "User explicitly confirms the other member of each pair has identical individual stats; the video shows one detailed tooltip per family.",
+  "tooltip_observations": {
+    "FORCE": {
+      "frame": 25,
+      "second": 24,
+      "item": "Warlord Headband",
+      "type": "Headwear",
+      "pair": "Warlord Sniper Set"
+    },
+    "CHAKRA": {
+      "frame": 33,
+      "second": 32,
+      "item": "Warlord Pendant",
+      "type": "Jade",
+      "pair": "Warlord Iron Will Set"
+    },
+    "AGILITY": {
+      "frame": 41,
+      "second": 40,
+      "item": "Warlord Bangle",
+      "type": "Bangles",
+      "pair": "Warlord Upset Set"
+    },
+    "POWER": {
+      "frame": 48,
+      "second": 47,
+      "item": "Warlord Gloves",
+      "type": "Glove",
+      "pair": "Warlord Focus Set"
+    }
+  },
+  "artwork_note": "All eight BASE icons were independently cropped from visible named in-game rows. Historical R1/R2 icons remain stage-specific and are not reused for BASE.",
+  "base_bonuses": {
+    "pair_bonuses": {
+      "FORCE": {
+        "original_text": "Force+30000\nAttack+25%\nDecrease the success rate of enemy's control skills+40%",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:force",
+            "value": 30000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:attack",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:control_resistance",
+            "value": 40,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": [],
+        "source_frame": "user-evidence/frames/frame-025.png",
+        "source_pair_name": "Warlord Sniper Set"
+      },
+      "CHAKRA": {
+        "original_text": "Chakra+30000\nAttack+25%\nDamage rate+25%",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:chakra",
+            "value": 30000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:attack",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:damage_rate",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": [],
+        "source_frame": "user-evidence/frames/frame-033.png",
+        "source_pair_name": "Warlord Iron Will Set"
+      },
+      "AGILITY": {
+        "original_text": "Agility+30000\nAttack+25%\nAvoid injury rate+25%",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:agility",
+            "value": 30000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:attack",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:avoid_injury",
+            "value": 25,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": [],
+        "source_frame": "user-evidence/frames/frame-041.png",
+        "source_pair_name": "Warlord Upset Set"
+      },
+      "POWER": {
+        "original_text": "Power+80000\nHP+30%\nIncrease The Success rate of control skills+30%",
+        "static_stat_plan": [
+          {
+            "stat_id": "stat:power",
+            "value": 80000,
+            "target": "SELF",
+            "operation": "ADD_FLAT"
+          },
+          {
+            "stat_id": "stat:hp",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          },
+          {
+            "stat_id": "stat:control_rate",
+            "value": 30,
+            "target": "SELF",
+            "operation": "ADD_PERCENT_POINTS"
+          }
+        ],
+        "conditional_plan": [],
+        "source_frame": "user-evidence/frames/frame-048.png",
+        "source_pair_name": "Warlord Focus Set"
+      }
+    },
+    "full_set_bonus": {
+      "original_text": "Weaken enemy's ATK+30%\nWeaken enemy's DEF+30%\nAvoid injury rate+25%\nDamage rate+25%\nDecrease the success rate of enemy's control skills+30%",
+      "static_stat_plan": [
+        {
+          "stat_id": "stat:weaken_enemy_attack",
+          "value": 30,
+          "target": "SELF",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:ignore_defense",
+          "value": 30,
+          "target": "SELF",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:avoid_injury",
+          "value": 25,
+          "target": "SELF",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:damage_rate",
+          "value": 25,
+          "target": "SELF",
+          "operation": "ADD_PERCENT_POINTS"
+        },
+        {
+          "stat_id": "stat:control_resistance",
+          "value": 30,
+          "target": "SELF",
+          "operation": "ADD_PERCENT_POINTS"
+        }
+      ],
+      "conditional_plan": []
+    },
+    "aggregation_note": "One 8-piece bonus repeated on all tooltips; apply once, together with the four active pair bonuses. CC Resistance: Force pair 40 + full set 30 = 70."
+  },
+  "equipment_photo": {
+    "path": "user-evidence/warlord-belt-base.png",
+    "name": "Warlord Belt",
+    "required_level": 106,
+    "equipment_type": "Belts",
+    "enchant_level": 0,
+    "enchantment_fortify_attributes": 0,
+    "power": 300000,
+    "set_name": "Warlord Set",
+    "set_bonuses_confirmed_match_discord_base": true,
+    "item_power_not_set_bonus": true
+  },
+  "source_gaps": [],
+  "equipment_stage_evidence": "BASE: supplied Belt photo and user-confirmed 30000/300000. R5: Discord header 71000/710000 and SSR5 bonuses, with stage assignment explicitly confirmed by the user. Only these two stages are requested.",
+  "excluded_fields": [
+    "Redeem costs",
+    "Sale price",
+    "Jade slots",
+    "Unknown additional attributes",
+    "Unrelated UI",
+    "Video audio"
+  ]
+}

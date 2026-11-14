@@ -17,6 +17,7 @@ __pycache__/
 *.uncatalogue
 
 # Scratch files/directories (source fixtures remain tracked).
+/scratchpad/
 /tmp/
 /temp/
 *.tmp
@@ -31,6 +32,8 @@ coverage/
 
 # Generated content-package media (regenerate from the read-only Intake).
 /data/intake/package/assets/
+/data/intake/2026-11-13-update/package/assets/
+/data/intake/2026-11-13-update/local-shortcut-install-report.json
 # Local installation evidence names a physical Windows profile; do not distribute it.
 /data/intake/install-report.json
 /data/intake/final-verification.json

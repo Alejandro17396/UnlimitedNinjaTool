@@ -1,0 +1,318 @@
+{
+  "intake_format": "review-preparation/1.0",
+  "capture_date": "2026-11-13",
+  "capture_timezone": "Europe/Madrid",
+  "language": "en",
+  "intake_only": true,
+  "application_imported": false,
+  "review_status": "CLARIFICATIONS_RECORDED",
+  "clarification_file": "user-clarifications.json",
+  "category": "NINJA",
+  "name": "Hidan-Kakuzu",
+  "source_thread_name": "Hidan&Kakuzu[Zombie]",
+  "source_card_name": "Hidan&Kakuzu[Zombie]",
+  "role": "VANGUARD",
+  "combat_type": "NINJUTSU",
+  "source_card_combat_type": "Great Jutsu",
+  "combat_type_mapping": "Existing intake_pipeline.py maps Great Jutsu to NINJUTSU.",
+  "rating": "SSR",
+  "source_card_origin": "Other",
+  "release_year": 2026,
+  "release_month": 10,
+  "release_evidence": {
+    "message_id": "1428457505922748537",
+    "channel_id": "1058103959115546755",
+    "line": "Hidan-Kakuzu (October 2026)"
+  },
+  "english_kit_url": "https://discord.com/channels/606786856411201566/1560725954488172585/1560725957935898835",
+  "card_biography": "One fights for Jashin. The other fights for money. Neither has much respect for death. With Hidan's deadly ritual and Kakuzu's five hearts, this infamous Akatsuki pair became one of the most relentless duos the shinobi world had ever faced",
+  "base_attributes": {
+    "force": {
+      "value": 44000,
+      "growth": 44
+    },
+    "chakra": {
+      "value": 24000,
+      "growth": 24
+    },
+    "agility": {
+      "value": 43500,
+      "growth": 43.5
+    },
+    "power": {
+      "value": 435000,
+      "growth": 43.5
+    }
+  },
+  "attribute_note": "The card labels the fourth attribute HP. The current application stores this base attribute as Power; preserve the original HP label in evidence.",
+  "talent": {
+    "original_text": "Immortal Body\nIncreases self agility, force, and hp (60%), 87% speed, 75% damage rate, 75% avoid injury, 50% hp, and 60% block rate.\nIncreases all allies' speed by 118%, defenses by 25%, resistance to ignore defense by 20%, attack by 30%, damage rate by 30%, final damage reduction by 30%, and hp by 35%.\nDecreases all enemies' control rate by 25%, attack by 30%, damage rate by 35%, and punch rate by 45%.\nAfter being attacked, has a 30% chance to dispel all allies' debuffs.\nAfter death, revives once per battle with 60% hp and dispels all allies' debuffs.\nImmune to 10% of enemy attack reduction, 55% control rate, 150% reflect rate, super dodge, and s-super dodge, death seed, fury reduction, imprison, and weakened state.",
+    "static_stat_plan": [
+      {
+        "stat_id": "stat:agility",
+        "value": 60,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:force",
+        "value": 60,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:power",
+        "value": 60,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:hp",
+        "value": 50,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:speed",
+        "value": 87,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:damage_rate",
+        "value": 75,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:avoid_injury",
+        "value": 75,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:block_rate",
+        "value": 60,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:speed",
+        "value": 118,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:physical_defense",
+        "value": 25,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:strategy_defense",
+        "value": 25,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:resistance_to_ignore_defense",
+        "value": 20,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:attack",
+        "value": 30,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:damage_rate",
+        "value": 30,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:final_damage_reduction",
+        "value": 30,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:hp",
+        "value": 35,
+        "target": "ALL_ALLIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:control_rate",
+        "value": -25,
+        "target": "ALL_ENEMIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:attack",
+        "value": -30,
+        "target": "ALL_ENEMIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:damage_rate",
+        "value": -35,
+        "target": "ALL_ENEMIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:punch_rate",
+        "value": -45,
+        "target": "ALL_ENEMIES",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:attack_reduction_resistance",
+        "value": 10,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:control_resistance",
+        "value": 55,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      },
+      {
+        "stat_id": "stat:reflect_resistance",
+        "value": 150,
+        "target": "SELF",
+        "operation": "ADD_PERCENT_POINTS"
+      }
+    ],
+    "conditional_plan": [
+      {
+        "trigger": "AFTER_BEING_ATTACKED",
+        "chance_percent": 30,
+        "action": "DISPEL_DEBUFFS",
+        "target": "ALL_ALLIES"
+      },
+      {
+        "trigger": "AFTER_DEATH",
+        "limit": "ONCE_PER_BATTLE",
+        "action": "REVIVE",
+        "hp_percent": 60,
+        "additional_action": "DISPEL_ALL_ALLIES_DEBUFFS"
+      }
+    ],
+    "immunity_terms": [
+      "super dodge",
+      "s-super dodge",
+      "death seed",
+      "fury reduction",
+      "imprison",
+      "weakened state"
+    ],
+    "normalized_text": "Immortal Body\nIncreases self agility, force, and power (60%), 87% speed, 75% damage rate, 75% avoid injury, 50% hp, and 60% block rate.\nIncreases all allies' speed by 118%, defenses by 25%, resistance to ignore defense by 20%, attack by 30%, damage rate by 30%, final damage reduction by 30%, and hp by 35%.\nDecreases all enemies' control rate by 25%, attack by 30%, damage rate by 35%, and punch rate by 45%.\nAfter being attacked, has a 30% chance to dispel all allies' debuffs.\nAfter death, revives once per battle with 60% hp and dispels all allies' debuffs.\nImmune to 10% of enemy attack reduction, 55% control rate, 150% reflect rate, super dodge, and s-super dodge, death seed, fury reduction, imprison, and weakened state.",
+    "source_wording_correction": {
+      "source_phrase": "agility, force, and hp (60%)",
+      "normalized_attributes": [
+        "stat:agility",
+        "stat:force",
+        "stat:power"
+      ],
+      "value": 60,
+      "separate_hp_bonus": 50,
+      "authority": "USER_CONFIRMED",
+      "clarification_id": "HK-01"
+    }
+  },
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Power of Akatsuki",
+      "original_text": "Talent Awakening 1: Power of Akatsuki\nBorn with 60% s.block rate (After successfully blocking an attack, reduces the attacker's current hp by 60%).\n(Does not work in PvE).",
+      "static_stat_plan": [
+        {
+          "stat_id": "stat:s_block",
+          "value": 60,
+          "target": "SELF",
+          "operation": "ADD_PERCENT_POINTS",
+          "condition": "PVP_ONLY"
+        }
+      ],
+      "battle_mode": "PVP",
+      "works_in_pve": false,
+      "conditional_plan": [
+        {
+          "trigger": "AFTER_SUCCESSFUL_BLOCK",
+          "target": "ATTACKER",
+          "current_hp_reduction_percent": 60,
+          "works_in_pve": false
+        }
+      ],
+      "applicability_note": "User confirmed this S.Block cannot occur in PvE; its 60% attacker-current-HP reduction is also excluded. Ordinary Block Rate from the base talent remains a separate effect.",
+      "clarification_id": "HK-02"
+    }
+  ],
+  "special_skill": {
+    "name": "Beyond Death",
+    "original_text": "Beyond Death\nAttacks all enemies with 330% growth rate.\nHeals all allies with 50% rate.\nSelf enters (15%) shatter storm state for 2 rounds.\n2 random allies enter (20%) strong state for 2 rounds.\n2 random enemies enter (20%) chaotic storm state for 2 rounds.\n2 random enemies enter (70%) heal reduction for 2 rounds.\nDispels all enemies' buffs.\nRestores 68 self fury, 30 for allies.",
+    "trigger": "ON_SKILL_RELEASE",
+    "damage": [
+      {
+        "target": "ALL_ENEMIES",
+        "growth_percent": 330
+      }
+    ],
+    "healing": {
+      "target": "ALL_ALLIES",
+      "rate_percent": 50
+    },
+    "statuses": [
+      {
+        "status": "shatter_storm",
+        "target": "SELF",
+        "magnitude_percent": 15,
+        "rounds": 2,
+        "status_id": "status:shatter_storm"
+      },
+      {
+        "status": "strong",
+        "target": "RANDOM_ALLIES",
+        "count": 2,
+        "magnitude_percent": 20,
+        "rounds": 2,
+        "status_id": "status:strong"
+      },
+      {
+        "status": "chaotic_storm",
+        "target": "RANDOM_ENEMIES",
+        "count": 2,
+        "magnitude_percent": 20,
+        "rounds": 2,
+        "status_id": "status:chaotic_storm"
+      },
+      {
+        "status": "heal_reduction",
+        "target": "RANDOM_ENEMIES",
+        "count": 2,
+        "magnitude_percent": 70,
+        "rounds": 2,
+        "status_id": "status:heal_forbid"
+      }
+    ],
+    "dispel": {
+      "target": "ALL_ENEMIES",
+      "kind": "BUFFS"
+    },
+    "fury": {
+      "self": 68,
+      "allies": 30
+    }
+  },
+  "normal_skill_status": "NOT_DOCUMENTED_IN_ACQUIRED_SOURCES",
+  "assets": {
+    "portrait": "ninjas/Vanguard/Hidan-Kakuzu/portrait/Hidan-Kakuzu-portrait.png",
+    "stats_card": "ninjas/Vanguard/Hidan-Kakuzu/sources/stats-card.png",
+    "skill_preview": "ninjas/Vanguard/Hidan-Kakuzu/skill/hkzombie.gif"
+  },
+  "review_items": []
+}

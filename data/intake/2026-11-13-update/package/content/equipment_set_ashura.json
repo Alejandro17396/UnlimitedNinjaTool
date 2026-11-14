@@ -1,0 +1,260 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:ashura",
+  "name": "Ashura",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:ashura_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 45000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:ashura_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 45000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:ashura_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 44000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:ashura_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 44000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:ashura_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 45000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:ashura_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 44000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:ashura_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 45000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:ashura_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 460000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Agility +10000, Strategy/Physical DEF +30%",
+      "display_text": "Agility +10000, Defense +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_ashura:084a74e2970b957f:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 10000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +10000, Strategy/Physical DEF +30%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +18000, Avoid-Injury Rate +30%, Reduce CC Rate +30%",
+      "display_text": "Agility +18000, Avoid Injury Rate +30%, CC Resistance +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_ashura:8db0d8a409968ff8:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 18000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +18000, Avoid-Injury Rate +30%, Reduce CC Rate +30%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +24000, Avoid-Injury Rate +40%, After receiving attack, restore own HP by 40%",
+      "display_text": "Agility +24000, Avoid Injury Rate +40%, After receiving attack, restore own HP by 40%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_ashura:ceaec0e495fe6336:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 24000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +24000, Avoid-Injury Rate +40%, After receiving attack, restore own HP by 40%"
+        },
+        {
+          "id": "effect:intake:equipment_set_ashura:220eb5c3015bf3a8:1",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACKED",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL",
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "HEAL",
+              "basis": "PRIMARY_ATTACK",
+              "coefficient": 40
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After receiving attack, restore own HP by 40%"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"HEAL\", \"raw_text\": \"After receiving attack, restore own HP by 40%\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_ATTACKED\", \"trigger\": \"AFTER_ATTACKED\", \"target\": {\"side\": \"SELF\", \"selection\": \"ALL\", \"include_wearer\": true}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": null, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"heal_basis\", \"percent_basis\", \"coefficient_percent\", \"attack_basis\", \"confirmed_occurrence_scope\"], \"resolved_review_ids\": [\"EQ-RQ-019\"]}], \"heal_percent\": 40, \"raw_percent_wording\": \"restore own HP by 40%\", \"heal_basis\": \"SOURCE_PRIMARY_ATTACK\", \"percent_basis\": \"SOURCE_PRIMARY_ATTACK\", \"coefficient_percent\": 40, \"attack_basis\": {\"type\": \"SOURCE_PRIMARY_ATTACK\", \"actor\": \"WEARER\", \"resolution_policy\": \"PREFER_EXPLICIT_NINJA_PRIMARY_ATTACK_OR_OFFENSIVE_BASIS; DO_NOT_INFER_ONLY_FROM_ROLE_WHEN_MORE_PRECISE_DATA_EXISTS\", \"physical_based_wearer\": \"stat:physical_attack\", \"strategy_based_wearer\": \"stat:strategy_attack\", \"hp_basis\": false}, \"confirmed_occurrence_scope\": \"ashura\", \"normalization_status\": \"USER_CONFIRMED\", \"resolved_review_ids\": [\"EQ-RQ-019\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +24000, Avoid-Injury Rate +40%, After receiving attack, restore own HP by 40%"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

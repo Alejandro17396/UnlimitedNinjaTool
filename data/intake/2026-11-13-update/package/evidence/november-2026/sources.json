@@ -1,0 +1,186 @@
+{
+  "capture_date": "2026-11-13",
+  "source_server": "Ninja World online",
+  "server_id": "606786856411201566",
+  "method": "Authenticated read-only Discord UI/DOM and original attachment downloads; manual English transcription. Later reconciled with user-supplied in-game MP4, decoded PNG frames, Belt photo, and direct user clarifications.",
+  "text_transcription_note": "Discord list-separator commas and empty lines removed; English wording and numeric values retained. Image text is manually transcribed.",
+  "original_files": [
+    {
+      "path": "ninjas/Vanguard/Hidan-Kakuzu/sources/stats-card.png",
+      "thread_id": "1560725954488172585",
+      "message_id": "1560726088500518944",
+      "attachment_id": "1560726088546648094",
+      "original_filename": "image.png",
+      "message_url": "https://discord.com/channels/606786856411201566/1560725954488172585/1560726088500518944",
+      "attachment_url": "https://cdn.discordapp.com/attachments/1560725954488172585/1560726088546648094/image.png",
+      "sha256": "36069ab919f6721aad2f6065dd3b78750898ab6441547a49706da608fa64e8c5",
+      "bytes": 146591,
+      "purpose": "STATS_CARD",
+      "original_intact": true
+    },
+    {
+      "path": "ninjas/Vanguard/Hidan-Kakuzu/skill/hkzombie.gif",
+      "thread_id": "1560725954488172585",
+      "message_id": "1560726165562331156",
+      "attachment_id": "1560726165226917908",
+      "original_filename": "hkzombie.gif",
+      "message_url": "https://discord.com/channels/606786856411201566/1560725954488172585/1560726165562331156",
+      "attachment_url": "https://cdn.discordapp.com/attachments/1560725954488172585/1560726165226917908/hkzombie.gif",
+      "sha256": "88eff68130fcb9752cdad187d71fedbdf48979e590c5245406329894bd36cc22",
+      "bytes": 16740805,
+      "purpose": "SKILL_PREVIEW",
+      "original_intact": true
+    },
+    {
+      "path": "ninjas/Assaulter/Sesshomaru/sources/stats-card.png",
+      "thread_id": "1570387175424528445",
+      "message_id": "1570833990808510657",
+      "attachment_id": "1570833990510841856",
+      "original_filename": "image.png",
+      "message_url": "https://discord.com/channels/606786856411201566/1570387175424528445/1570833990808510657",
+      "attachment_url": "https://cdn.discordapp.com/attachments/1570387175424528445/1570833990510841856/image.png",
+      "sha256": "b4e17097ca61faeae1d29301b8da177c4cfd4a13c4ffbd40868e961a2fa65af9",
+      "bytes": 137799,
+      "purpose": "STATS_CARD",
+      "original_intact": true
+    },
+    {
+      "path": "ninjas/Assaulter/Sesshomaru/skill/sesshooooo.gif",
+      "thread_id": "1570387175424528445",
+      "message_id": "1570834065886810276",
+      "attachment_id": "1570834065265786970",
+      "original_filename": "sesshooooo.gif",
+      "message_url": "https://discord.com/channels/606786856411201566/1570387175424528445/1570834065886810276",
+      "attachment_url": "https://cdn.discordapp.com/attachments/1570387175424528445/1570834065265786970/sesshooooo.gif",
+      "sha256": "6b0aaa5f8bfdfbf19b2078341d9fc0f0b95a84d9a68ea72d3b7b8b044238cc6e",
+      "bytes": 13811360,
+      "purpose": "SKILL_PREVIEW",
+      "original_intact": true
+    },
+    {
+      "path": "equipment/legendary/sources/equipment-base.png",
+      "thread_id": "1484867389597286532",
+      "message_id": "1569450871757082706",
+      "attachment_id": "1569450871413022880",
+      "original_filename": "image.png",
+      "message_url": "https://discord.com/channels/606786856411201566/1484867389597286532/1569450871757082706",
+      "attachment_url": "https://cdn.discordapp.com/attachments/1484867389597286532/1569450871413022880/image.png",
+      "sha256": "45061bab4e14e2da9cfbf8af52aabeb23e9d893102c55148ab4c57a63e4a21e7",
+      "bytes": 266262,
+      "purpose": "EQUIPMENT_BASE_STATS_AND_BONUSES",
+      "original_intact": true
+    },
+    {
+      "path": "equipment/legendary/sources/equipment-r2.png",
+      "thread_id": "1484867389597286532",
+      "message_id": "1569450947489300622",
+      "attachment_id": "1569450947007086762",
+      "original_filename": "r2legend.png",
+      "message_url": "https://discord.com/channels/606786856411201566/1484867389597286532/1569450947489300622",
+      "attachment_url": "https://cdn.discordapp.com/attachments/1484867389597286532/1569450947007086762/r2legend.png",
+      "sha256": "79bb9984ea0083ff59932583bd457a471078682ee1b038354eb81b6aea762e19",
+      "bytes": 269111,
+      "purpose": "EQUIPMENT_R2_STATS_AND_BONUSES",
+      "original_intact": true
+    },
+    {
+      "path": "accessories/legendary/sources/accessories-base.png",
+      "thread_id": "1484867389597286532",
+      "message_id": "1570079406557364440",
+      "attachment_id": "1570079406536261722",
+      "original_filename": "image.png",
+      "message_url": "https://discord.com/channels/606786856411201566/1484867389597286532/1570079406557364440",
+      "attachment_url": "https://cdn.discordapp.com/attachments/1484867389597286532/1570079406536261722/image.png",
+      "sha256": "3c4b72c54de13b84f8a4a6f0c8ed3bd677eae58bacc37949344b7a9fd1c2c4bc",
+      "bytes": 278320,
+      "purpose": "ACCESSORY_BASE_STATS_AND_BONUSES",
+      "original_intact": true
+    },
+    {
+      "path": "accessories/legendary/sources/accessories-r1.png",
+      "thread_id": "1484867389597286532",
+      "message_id": "1570079468863754260",
+      "attachment_id": "1570079468481945691",
+      "original_filename": "r1.png",
+      "message_url": "https://discord.com/channels/606786856411201566/1484867389597286532/1570079468863754260",
+      "attachment_url": "https://cdn.discordapp.com/attachments/1484867389597286532/1570079468481945691/r1.png",
+      "sha256": "2dc25aefe0504a88193f94e2484c4790217a8e8559f1c9e4c29ff856a0bab24c",
+      "bytes": 254238,
+      "purpose": "ACCESSORY_R1_STATS_AND_BONUSES",
+      "original_intact": true
+    },
+    {
+      "path": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "thread_id": "1370360032075452496",
+      "message_id": "1370360077667536896",
+      "attachment_id": "1370360077134987385",
+      "original_filename": "Warlord.png",
+      "message_url": "https://discord.com/channels/606786856411201566/1370360032075452496/1370360077667536896",
+      "attachment_url": "https://cdn.discordapp.com/attachments/1370360032075452496/1370360077134987385/Warlord.png",
+      "sha256": "b598eebd70bdfd0291d464637bbb543efcc9f07a8dcd0e2ff4724bc00360019d",
+      "bytes": 4849595,
+      "purpose": "EQUIPMENT_HEADER_AND_BASE_SSR5_BONUSES",
+      "original_intact": true
+    },
+    {
+      "path": "accessories/warlord/sources/accessories-r1.png",
+      "thread_id": "1370360032075452496",
+      "message_id": "1381182142255730728",
+      "attachment_id": "1381182142037364806",
+      "original_filename": "wl_1.png",
+      "message_url": "https://discord.com/channels/606786856411201566/1370360032075452496/1381182142255730728",
+      "attachment_url": "https://cdn.discordapp.com/attachments/1370360032075452496/1381182142037364806/wl_1.png",
+      "sha256": "390fe2f41f98df5ce180613457f114ed5dbef15b5f5fb1db92a9b51663982466",
+      "bytes": 416016,
+      "purpose": "ACCESSORY_R1_STATS_AND_BONUSES",
+      "original_intact": true
+    },
+    {
+      "path": "accessories/warlord/sources/accessories-r2.png",
+      "thread_id": "1370360032075452496",
+      "message_id": "1381182252507070564",
+      "attachment_id": "1381182252276252762",
+      "original_filename": "wl_2.png",
+      "message_url": "https://discord.com/channels/606786856411201566/1370360032075452496/1381182252507070564",
+      "attachment_url": "https://cdn.discordapp.com/attachments/1370360032075452496/1381182252276252762/wl_2.png",
+      "sha256": "bf6e9b088bc4845aec5dd0b1803a94f364f392f780893d3825b8fcc1b93217a4",
+      "bytes": 400499,
+      "purpose": "ACCESSORY_R2_STATS_AND_BONUSES",
+      "original_intact": true
+    }
+  ],
+  "excluded_cost_attachments": [
+    "warlordup.png",
+    "nwwl1.png",
+    "nwwl.png"
+  ],
+  "release_evidence": [
+    {
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "line": "Hidan-Kakuzu (October 2026)"
+    },
+    {
+      "channel_id": "1058103959115546755",
+      "message_id": "1570833914984005727",
+      "line": "Sesshomaru (November 2026)"
+    }
+  ],
+  "user_supplied_files": [
+    {
+      "path": "user-evidence/warlord-accessories-base.mp4",
+      "sha256": "b84ac21870aeb8fefe6ae22505890249786772ce3a722331edf746a30dce4c85",
+      "bytes": 16673637,
+      "width": 954,
+      "height": 620,
+      "fps": 30,
+      "duration_seconds": 50.8,
+      "purpose": "CURRENT_WARLORD_BASE_ACCESSORY_EVIDENCE"
+    },
+    {
+      "path": "user-evidence/warlord-belt-base.png",
+      "sha256": "b276ccc2267509378dc9b22d50e0a4db8e68e844485a74f299a1d60042d31815",
+      "purpose": "CURRENT_WARLORD_BASE_BELT_EVIDENCE"
+    }
+  ]
+}

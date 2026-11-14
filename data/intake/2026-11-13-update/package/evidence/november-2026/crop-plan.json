@@ -1,0 +1,801 @@
+{
+  "operation": "LOSSLESS_PIXEL_CROP",
+  "coordinate_system": "Zero-based native pixels; left/top plus width/height. No resampling.",
+  "frame_preserved": true,
+  "resized": false,
+  "background_removed": false,
+  "crops": [
+    {
+      "source": "ninjas/Vanguard/Hidan-Kakuzu/sources/stats-card.png",
+      "output": "ninjas/Vanguard/Hidan-Kakuzu/portrait/Hidan-Kakuzu-portrait.png",
+      "box": {
+        "left": 27,
+        "top": 27,
+        "width": 79,
+        "height": 69
+      },
+      "identity": "PORTRAIT",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "ninjas/Assaulter/Sesshomaru/sources/stats-card.png",
+      "output": "ninjas/Assaulter/Sesshomaru/portrait/Sesshomaru-portrait.png",
+      "box": {
+        "left": 27,
+        "top": 27,
+        "width": 79,
+        "height": 69
+      },
+      "identity": "PORTRAIT",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "output": "equipment/legendary/assets/pieces/BASE/Kunai.png",
+      "box": {
+        "left": 165,
+        "top": 32,
+        "width": 90,
+        "height": 90
+      },
+      "identity": "KUNAI",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "output": "equipment/legendary/assets/pieces/BASE/Shuriken.png",
+      "box": {
+        "left": 271,
+        "top": 32,
+        "width": 90,
+        "height": 90
+      },
+      "identity": "SHURIKEN",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "output": "equipment/legendary/assets/pieces/BASE/Armor.png",
+      "box": {
+        "left": 699,
+        "top": 32,
+        "width": 88,
+        "height": 88
+      },
+      "identity": "ARMOR",
+      "assignment_note": "Assigned by visible artwork: armor is left and headband right in the Physical Defense cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "output": "equipment/legendary/assets/pieces/BASE/Headband.png",
+      "box": {
+        "left": 798,
+        "top": 32,
+        "width": 89,
+        "height": 88
+      },
+      "identity": "HEADBAND",
+      "assignment_note": "Assigned by visible artwork: armor is left and headband right in the Physical Defense cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "output": "equipment/legendary/assets/pieces/BASE/Scroll.png",
+      "box": {
+        "left": 220,
+        "top": 244,
+        "width": 88,
+        "height": 88
+      },
+      "identity": "SCROLL",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "output": "equipment/legendary/assets/pieces/BASE/Cloak.png",
+      "box": {
+        "left": 748,
+        "top": 244,
+        "width": 89,
+        "height": 88
+      },
+      "identity": "CLOAK",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "output": "equipment/legendary/assets/pieces/BASE/Boots.png",
+      "box": {
+        "left": 220,
+        "top": 453,
+        "width": 89,
+        "height": 89
+      },
+      "identity": "BOOTS",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-base.png",
+      "output": "equipment/legendary/assets/pieces/BASE/Belt.png",
+      "box": {
+        "left": 748,
+        "top": 453,
+        "width": 89,
+        "height": 89
+      },
+      "identity": "BELT",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "output": "equipment/legendary/assets/pieces/R2/Kunai.png",
+      "box": {
+        "left": 167,
+        "top": 32,
+        "width": 90,
+        "height": 90
+      },
+      "identity": "KUNAI",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "output": "equipment/legendary/assets/pieces/R2/Shuriken.png",
+      "box": {
+        "left": 273,
+        "top": 32,
+        "width": 90,
+        "height": 90
+      },
+      "identity": "SHURIKEN",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "output": "equipment/legendary/assets/pieces/R2/Armor.png",
+      "box": {
+        "left": 701,
+        "top": 32,
+        "width": 88,
+        "height": 88
+      },
+      "identity": "ARMOR",
+      "assignment_note": "Assigned by visible artwork: armor is left and headband right in the Physical Defense cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "output": "equipment/legendary/assets/pieces/R2/Headband.png",
+      "box": {
+        "left": 800,
+        "top": 32,
+        "width": 89,
+        "height": 88
+      },
+      "identity": "HEADBAND",
+      "assignment_note": "Assigned by visible artwork: armor is left and headband right in the Physical Defense cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "output": "equipment/legendary/assets/pieces/R2/Scroll.png",
+      "box": {
+        "left": 222,
+        "top": 244,
+        "width": 88,
+        "height": 88
+      },
+      "identity": "SCROLL",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "output": "equipment/legendary/assets/pieces/R2/Cloak.png",
+      "box": {
+        "left": 750,
+        "top": 244,
+        "width": 89,
+        "height": 88
+      },
+      "identity": "CLOAK",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "output": "equipment/legendary/assets/pieces/R2/Boots.png",
+      "box": {
+        "left": 222,
+        "top": 453,
+        "width": 89,
+        "height": 89
+      },
+      "identity": "BOOTS",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "equipment/legendary/sources/equipment-r2.png",
+      "output": "equipment/legendary/assets/pieces/R2/Belt.png",
+      "box": {
+        "left": 750,
+        "top": 453,
+        "width": 89,
+        "height": 89
+      },
+      "identity": "BELT",
+      "assignment_note": "Assigned by visible artwork and stat cell."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "output": "accessories/legendary/assets/pieces/BASE/Headband.png",
+      "box": {
+        "left": 185,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "identity": "HEADBAND",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "output": "accessories/legendary/assets/pieces/BASE/Necklace.png",
+      "box": {
+        "left": 277,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "identity": "NECKLACE",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "output": "accessories/legendary/assets/pieces/BASE/Pendant.png",
+      "box": {
+        "left": 720,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "identity": "PENDANT",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "output": "accessories/legendary/assets/pieces/BASE/Amulet.png",
+      "box": {
+        "left": 812,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "identity": "AMULET",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "output": "accessories/legendary/assets/pieces/BASE/Bangle.png",
+      "box": {
+        "left": 185,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "identity": "BANGLE",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "output": "accessories/legendary/assets/pieces/BASE/Bracelet.png",
+      "box": {
+        "left": 277,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "identity": "BRACELET",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "output": "accessories/legendary/assets/pieces/BASE/Gloves.png",
+      "box": {
+        "left": 720,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "identity": "GLOVES",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-base.png",
+      "output": "accessories/legendary/assets/pieces/BASE/Ring.png",
+      "box": {
+        "left": 812,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "identity": "RING",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "output": "accessories/legendary/assets/pieces/R1/Headband.png",
+      "box": {
+        "left": 185,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "identity": "HEADBAND",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "output": "accessories/legendary/assets/pieces/R1/Necklace.png",
+      "box": {
+        "left": 277,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "identity": "NECKLACE",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "output": "accessories/legendary/assets/pieces/R1/Pendant.png",
+      "box": {
+        "left": 720,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "identity": "PENDANT",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "output": "accessories/legendary/assets/pieces/R1/Amulet.png",
+      "box": {
+        "left": 812,
+        "top": 32,
+        "width": 77,
+        "height": 78
+      },
+      "identity": "AMULET",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "output": "accessories/legendary/assets/pieces/R1/Bangle.png",
+      "box": {
+        "left": 185,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "identity": "BANGLE",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "output": "accessories/legendary/assets/pieces/R1/Bracelet.png",
+      "box": {
+        "left": 277,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "identity": "BRACELET",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "output": "accessories/legendary/assets/pieces/R1/Gloves.png",
+      "box": {
+        "left": 720,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "identity": "GLOVES",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/legendary/sources/accessories-r1.png",
+      "output": "accessories/legendary/assets/pieces/R1/Ring.png",
+      "box": {
+        "left": 812,
+        "top": 635,
+        "width": 77,
+        "height": 77
+      },
+      "identity": "RING",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "output": "equipment/warlord/assets/pieces/SOURCE/Shuriken.png",
+      "box": {
+        "left": 156,
+        "top": 31,
+        "width": 90,
+        "height": 90
+      },
+      "identity": "SHURIKEN",
+      "assignment_note": "USER_CONFIRMED: left Shuriken, right Kunai; Scroll beneath them. See WE-02 in user-clarifications.json."
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "output": "equipment/warlord/assets/pieces/SOURCE/Kunai.png",
+      "box": {
+        "left": 257,
+        "top": 31,
+        "width": 90,
+        "height": 90
+      },
+      "identity": "KUNAI",
+      "assignment_note": "USER_CONFIRMED: left Shuriken, right Kunai; Scroll beneath them. See WE-02 in user-clarifications.json."
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "output": "equipment/warlord/assets/pieces/SOURCE/Headband.png",
+      "box": {
+        "left": 655,
+        "top": 31,
+        "width": 90,
+        "height": 90
+      },
+      "identity": "HEADBAND",
+      "assignment_note": "Canonical slot by visible artwork/stat cell; shared source artwork retained."
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "output": "equipment/warlord/assets/pieces/SOURCE/Armor.png",
+      "box": {
+        "left": 756,
+        "top": 31,
+        "width": 90,
+        "height": 90
+      },
+      "identity": "ARMOR",
+      "assignment_note": "Canonical slot by visible artwork/stat cell; shared source artwork retained."
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "output": "equipment/warlord/assets/pieces/SOURCE/Scroll.png",
+      "box": {
+        "left": 206,
+        "top": 237,
+        "width": 90,
+        "height": 90
+      },
+      "identity": "SCROLL",
+      "assignment_note": "USER_CONFIRMED: left Shuriken, right Kunai; Scroll beneath them. See WE-02 in user-clarifications.json."
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "output": "equipment/warlord/assets/pieces/SOURCE/Cloak.png",
+      "box": {
+        "left": 705,
+        "top": 237,
+        "width": 90,
+        "height": 90
+      },
+      "identity": "CLOAK",
+      "assignment_note": "Canonical slot by visible artwork/stat cell; shared source artwork retained."
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "output": "equipment/warlord/assets/pieces/SOURCE/Boots.png",
+      "box": {
+        "left": 206,
+        "top": 443,
+        "width": 90,
+        "height": 91
+      },
+      "identity": "BOOTS",
+      "assignment_note": "Canonical slot by visible artwork/stat cell; shared source artwork retained."
+    },
+    {
+      "source": "equipment/warlord/sources/equipment-base-and-ssr5.png",
+      "output": "equipment/warlord/assets/pieces/SOURCE/Belt.png",
+      "box": {
+        "left": 705,
+        "top": 443,
+        "width": 90,
+        "height": 91
+      },
+      "identity": "BELT",
+      "assignment_note": "Canonical slot by visible artwork/stat cell; shared source artwork retained."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "output": "accessories/warlord/assets/pieces/R1/Headband.png",
+      "box": {
+        "left": 73,
+        "top": 21,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "HEADBAND",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "output": "accessories/warlord/assets/pieces/R1/Necklace.png",
+      "box": {
+        "left": 144,
+        "top": 21,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "NECKLACE",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "output": "accessories/warlord/assets/pieces/R1/Pendant.png",
+      "box": {
+        "left": 336,
+        "top": 20,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "PENDANT",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "output": "accessories/warlord/assets/pieces/R1/Amulet.png",
+      "box": {
+        "left": 406,
+        "top": 20,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "AMULET",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "output": "accessories/warlord/assets/pieces/R1/Bangle.png",
+      "box": {
+        "left": 74,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "BANGLE",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "output": "accessories/warlord/assets/pieces/R1/Bracelet.png",
+      "box": {
+        "left": 143,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "BRACELET",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "output": "accessories/warlord/assets/pieces/R1/Gloves.png",
+      "box": {
+        "left": 336,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "GLOVES",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r1.png",
+      "output": "accessories/warlord/assets/pieces/R1/Ring.png",
+      "box": {
+        "left": 406,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "RING",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "output": "accessories/warlord/assets/pieces/R2/Headband.png",
+      "box": {
+        "left": 73,
+        "top": 21,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "HEADBAND",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "output": "accessories/warlord/assets/pieces/R2/Necklace.png",
+      "box": {
+        "left": 144,
+        "top": 21,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "NECKLACE",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "output": "accessories/warlord/assets/pieces/R2/Pendant.png",
+      "box": {
+        "left": 336,
+        "top": 20,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "PENDANT",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "output": "accessories/warlord/assets/pieces/R2/Amulet.png",
+      "box": {
+        "left": 406,
+        "top": 20,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "AMULET",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "output": "accessories/warlord/assets/pieces/R2/Bangle.png",
+      "box": {
+        "left": 74,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "BANGLE",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "output": "accessories/warlord/assets/pieces/R2/Bracelet.png",
+      "box": {
+        "left": 143,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "BRACELET",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "output": "accessories/warlord/assets/pieces/R2/Gloves.png",
+      "box": {
+        "left": 336,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "GLOVES",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "accessories/warlord/sources/accessories-r2.png",
+      "output": "accessories/warlord/assets/pieces/R2/Ring.png",
+      "box": {
+        "left": 406,
+        "top": 410,
+        "width": 54,
+        "height": 55
+      },
+      "identity": "RING",
+      "assignment_note": "Canonical slot name; not an observed full item name."
+    },
+    {
+      "source": "user-evidence/frames/frame-001.png",
+      "output": "accessories/warlord/assets/pieces/BASE/Headband.png",
+      "box": {
+        "left": 121,
+        "top": 137,
+        "width": 55,
+        "height": 55
+      },
+      "identity": "HEADBAND",
+      "assignment_note": "BASE Warlord Headband; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused."
+    },
+    {
+      "source": "user-evidence/frames/frame-001.png",
+      "output": "accessories/warlord/assets/pieces/BASE/Necklace.png",
+      "box": {
+        "left": 121,
+        "top": 385,
+        "width": 55,
+        "height": 55
+      },
+      "identity": "NECKLACE",
+      "assignment_note": "BASE Warlord Necklace; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused."
+    },
+    {
+      "source": "user-evidence/frames/frame-001.png",
+      "output": "accessories/warlord/assets/pieces/BASE/Pendant.png",
+      "box": {
+        "left": 121,
+        "top": 199,
+        "width": 55,
+        "height": 55
+      },
+      "identity": "PENDANT",
+      "assignment_note": "BASE Warlord Pendant; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused."
+    },
+    {
+      "source": "user-evidence/frames/frame-017.png",
+      "output": "accessories/warlord/assets/pieces/BASE/Amulet.png",
+      "box": {
+        "left": 121,
+        "top": 278,
+        "width": 55,
+        "height": 55
+      },
+      "identity": "AMULET",
+      "assignment_note": "BASE Warlord Amulet; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused."
+    },
+    {
+      "source": "user-evidence/frames/frame-001.png",
+      "output": "accessories/warlord/assets/pieces/BASE/Bangle.png",
+      "box": {
+        "left": 121,
+        "top": 261,
+        "width": 55,
+        "height": 55
+      },
+      "identity": "BANGLE",
+      "assignment_note": "BASE Warlord Bangle; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused."
+    },
+    {
+      "source": "user-evidence/frames/frame-017.png",
+      "output": "accessories/warlord/assets/pieces/BASE/Bracelet.png",
+      "box": {
+        "left": 121,
+        "top": 340,
+        "width": 55,
+        "height": 55
+      },
+      "identity": "BRACELET",
+      "assignment_note": "BASE Warlord Bracelet; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused."
+    },
+    {
+      "source": "user-evidence/frames/frame-001.png",
+      "output": "accessories/warlord/assets/pieces/BASE/Gloves.png",
+      "box": {
+        "left": 121,
+        "top": 323,
+        "width": 55,
+        "height": 55
+      },
+      "identity": "GLOVES",
+      "assignment_note": "BASE Warlord Gloves; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused."
+    },
+    {
+      "source": "user-evidence/frames/frame-017.png",
+      "output": "accessories/warlord/assets/pieces/BASE/Ring.png",
+      "box": {
+        "left": 121,
+        "top": 402,
+        "width": 55,
+        "height": 55
+      },
+      "identity": "RING",
+      "assignment_note": "BASE Warlord Ring; visible named in-game list row. Native decoded video pixels, no R1/R2 artwork reused."
+    }
+  ]
+}
