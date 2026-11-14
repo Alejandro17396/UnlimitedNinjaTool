@@ -305,6 +305,19 @@ fn ninja_parity_and_conditional_awakening_removal() {
         let raw = application::ninja_build::evaluate_build(&repository, build)
             .unwrap()
             .raw;
+        let library = application::desktop::catalogue_detail(
+            &repository,
+            ContentKind::NinjaDefinition,
+            &build.profile.character_id.0,
+        )
+        .unwrap()
+        .unwrap();
+        assert_eq!(json!(item.recorded_prose), json!(library.player.prose));
+        assert!(
+            item.recorded_prose
+                .iter()
+                .any(|p| p.heading == "Skill" && p.original.is_some())
+        );
         for row in &raw.summary {
             let expected: f64 = raw
                 .summary
@@ -913,5 +926,102 @@ fn changing_a_recorded_stage_can_modify_effects_even_when_catalogue_effect_ids_c
             .effects
             .iter()
             .any(|e| e.change == Change::Modified)
+    );
+}
+
+#[test]
+fn stat_direction_hints_follow_the_existing_classifier_for_the_recipient() {
+    use engine::strategic::Direction;
+    let s = catalogue();
+    let request = Request {
+        a: Some(capture_recipe(&s, set("BASE"))),
+        b: Some(capture_recipe(&s, set("R1"))),
+    };
+    let result = compare(&s, &request).unwrap();
+    let hint = result.stat_directions.get("stat:agility").unwrap();
+    assert_eq!(hint.friendly, Some(Direction::Benefit));
+    assert_eq!(hint.enemy, Some(Direction::Penalty));
+    assert!(
+        result
+            .stat_directions
+            .values()
+            .all(|h| h.friendly.is_some() || h.enemy.is_some())
+    );
+}
+
+#[test]
+fn arcane_numbers_and_unregistered_charm_remain_separate_in_the_player_response() {
+    use engine::strategic::Direction;
+    let package =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/intake/package");
+    let catalogue = load_catalogue(&package, &package.join("catalogue.json")).unwrap();
+    let s = catalogue.snapshot();
+    let selection = |name: &str| {
+        capture_recipe(
+            s,
+            Recipe::EquipmentSet {
+                set_id: format!("equipment_set:{name}").as_str().into(),
+                stage: Stage("BASE".into()),
+                weapon: Some(format!("equipment_piece:{name}_kunai").as_str().into()),
+                choices: Default::default(),
+            },
+        )
+    };
+    let result = compare(
+        s,
+        &Request {
+            a: Some(selection("arcane")),
+            b: Some(selection("amenonuhoko")),
+        },
+    )
+    .unwrap();
+    let diffs = result.differences.unwrap();
+    for (stat, value) in [("stat:crit_rate", 20.0), ("stat:s_attack", 35.0)] {
+        let row = diffs
+            .profiles
+            .iter()
+            .find(|r| {
+                r.key.stat_id.0 == stat
+                    && r.projection.as_ref().is_some_and(|p| {
+                        p.audience == engine::comparison::Audience::SelfOnly
+                            && p.status == engine::comparison::Comparability::Comparable
+                    })
+            })
+            .unwrap();
+        assert_eq!((row.a.state, row.a.value), (State::Applied, Some(value)));
+        assert_eq!((row.b.state, row.b.value), (State::Absent, Some(0.0)));
+        assert_eq!(row.delta, Some(-value));
+        assert_eq!(
+            result.stat_directions[stat].friendly,
+            Some(Direction::Benefit)
+        );
+    }
+    let bonus = diffs
+        .bonuses
+        .iter()
+        .filter_map(|r| r.a.as_ref())
+        .find(|f| f.lineage.ends_with("equipment_set:arcane/6"))
+        .unwrap();
+    let source: Value = serde_json::from_str(
+        bonus.semantics["active"]["documented_mechanics_json"]
+            .as_str()
+            .unwrap(),
+    )
+    .unwrap();
+    let charm = source["effects"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|e| e["status_identity"] == "CHARM")
+        .unwrap();
+    assert_eq!(charm["application_mapping"], "NOT_REGISTERED");
+    assert_eq!(charm["chance_percent"], 50);
+    assert_eq!(charm["duration_rounds"], 2);
+    assert!(
+        diffs
+            .effects
+            .iter()
+            .filter_map(|r| r.a.as_ref())
+            .all(|e| e.semantics["trigger"] == "ALWAYS")
     );
 }

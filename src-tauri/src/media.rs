@@ -1,5 +1,7 @@
 //! Resolve registered IDs only; no filename inference or arbitrary file API.
+#[cfg(test)]
 use application::catalogue::CatalogueRepository;
+use application::catalogue::CatalogueSnapshot;
 use domain::AssetId;
 #[cfg(test)]
 use std::path::Path;
@@ -18,16 +20,25 @@ pub fn read(
     read_from_roots(repository, &[root.to_owned()], id)
 }
 
+#[cfg(test)]
 pub fn read_from_roots(
     repository: &impl CatalogueRepository,
     roots: &[PathBuf],
     id: &str,
 ) -> Result<(Vec<u8>, &'static str), String> {
-    let id = AssetId::try_from(id.to_owned())?;
     let snapshot = repository
         .snapshot()
         .map_err(|e| e.to_string())?
         .ok_or("Catalogue unavailable")?;
+    read_from_snapshot(&snapshot, roots, id)
+}
+
+pub fn read_from_snapshot(
+    snapshot: &CatalogueSnapshot,
+    roots: &[PathBuf],
+    id: &str,
+) -> Result<(Vec<u8>, &'static str), String> {
+    let id = AssetId::try_from(id.to_owned())?;
     let asset = snapshot
         .assets
         .assets

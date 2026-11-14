@@ -79,7 +79,7 @@ pub(crate) fn stat_name(id: &StatId, stats: &StatCatalogue) -> String {
         .map(|s| s.display_name.clone())
         .unwrap_or_else(|| id.0.clone())
 }
-pub(crate) fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<EquipmentOptionDto>> {
+pub fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<EquipmentOptionDto>> {
     options_for(snapshot, None)
 }
 pub(crate) fn selected_options(

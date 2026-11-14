@@ -3,6 +3,11 @@ import { mechanicalSpanish } from "./es-mechanical";
 
 /** Display labels only. Never use these strings as query values, identities or sort keys. */
 const labels: Record<string, string> = {
+  "On Attacked": "Al recibir un ataque",
+  "On Skill": "Al usar la habilidad",
+  "After Skill": "Después de usar la habilidad",
+  "per activation": "por activación",
+  "per target": "por destinatario",
   Force: "Fuerza",
   Chakra: "Chakra",
   Agility: "Agilidad",
@@ -165,6 +170,14 @@ const labels: Record<string, string> = {
 export function displayLabel(value: string, language: Locale = locale): string {
   if (language !== "es") return value;
   if (Object.hasOwn(labels, value)) return labels[value];
+  const rounds = value.match(/^(\d+) rounds?$/i);
+  if (rounds) return rounds[1] + (rounds[1] === "1" ? " ronda" : " rondas");
+  const enemies = value.match(/^(\d+) random enem(?:y|ies)$/i);
+  if (enemies)
+    return (
+      enemies[1] +
+      (enemies[1] === "1" ? " enemigo aleatorio" : " enemigos aleatorios")
+    );
   const pair = value.match(/^(Force|Chakra|Agility|Power) pair$/);
   if (pair) return `Pareja de ${displayLabel(pair[1], language).toLowerCase()}`;
   const pieces = value.match(/^(\d+)-piece( bonus)?$/);

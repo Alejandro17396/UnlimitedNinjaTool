@@ -5,6 +5,45 @@ use application::{
     comparison::{self, Request, Response, SelectionSnapshot, Source},
     user_data::{InMemoryUserData, now_utc},
 };
+
+// The comparison picker only needs selectable pieces. Builder previews and semantic
+// filter indices are not part of this list.
+#[tauri::command]
+pub async fn list_comparison_pieces(
+    catalogue: tauri::State<'_, DesktopState>,
+    snapshots: tauri::State<'_, SharedSnapshot>,
+    domain: PieceDomain,
+) -> Result<PieceOptions, ApiError> {
+    let catalogue = catalogue.inner().clone();
+    let snapshots = snapshots.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let snapshot = snapshots.get_active(&catalogue)?;
+        match domain {
+            PieceDomain::Equipment => {
+                application::equipment_build::options(&snapshot).map(PieceOptions::Equipment)
+            }
+            PieceDomain::Accessory => {
+                application::accessory_build::options(&snapshot).map(PieceOptions::Accessory)
+            }
+        }
+        .map_err(ApiError::from_read)
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum PieceDomain {
+    Equipment,
+    Accessory,
+}
+#[derive(serde::Serialize)]
+#[serde(untagged)]
+pub enum PieceOptions {
+    Equipment(Vec<application::equipment_build::EquipmentOptionDto>),
+    Accessory(Vec<application::accessory_build::AccessoryOptionDto>),
+}
 #[tauri::command]
 pub async fn capture_comparison(
     catalogue: tauri::State<'_, DesktopState>,

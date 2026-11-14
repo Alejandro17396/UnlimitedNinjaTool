@@ -1461,10 +1461,15 @@ export interface NinjaBuild {
 export const ninjaBuilderApi = {
   options: (characterId: string) =>
     invoke<NinjaOptions>("get_ninja_options", { characterId }),
-  resolved: (characterId: string, awakeningStage: string) =>
+  resolved: (
+    characterId: string,
+    awakeningStage: string,
+    expectedRevision?: number,
+  ) =>
     invoke<ResolvedNinja>("get_resolved_ninja", {
       characterId,
       awakeningStage,
+      ...(expectedRevision !== undefined ? { expectedRevision } : {}),
     }),
   evaluate: (build: NinjaBuildDraft) =>
     invoke<NinjaBuild>("evaluate_ninja_build", { build }),

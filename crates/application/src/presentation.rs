@@ -404,6 +404,59 @@ fn prose(
             .map(str::to_owned),
     }
 }
+/// The recorded descriptions in catalogue display order. Reading them requires no effect tables.
+pub fn ninja_prose(ninja: &NinjaDefinition) -> Vec<ProseDto> {
+    let mut result = Vec::new();
+    let mut append = |kind: &str,
+                      name: &str,
+                      text: &Option<OriginalText>,
+                      extra: &Extensions,
+                      awakenings: &[Awakening]| {
+        result.push(prose(kind.into(), name.into(), text, extra));
+        let heading = if kind == "Talent" {
+            "Talent Awakening".to_owned()
+        } else {
+            format!("{kind} Awakening · {name}")
+        };
+        for aw in awakenings {
+            let label = aw
+                .extra
+                .get("name")
+                .and_then(Value::as_str)
+                .map(|name| format!("{} · {name}", aw.stage.0))
+                .unwrap_or_else(|| aw.stage.0.clone());
+            result.push(prose(heading.clone(), label, &aw.original_text, &aw.extra));
+        }
+    };
+    let talent = &ninja.talent;
+    append(
+        "Talent",
+        &talent.name,
+        &talent.original_text,
+        &talent.extra,
+        &ninja.talent_awakenings,
+    );
+    if let Some(attack) = &ninja.normal_attack {
+        append(
+            "Normal Attack",
+            &attack.name,
+            &attack.original_text,
+            &attack.extra,
+            &attack.awakenings,
+        );
+    }
+    for skill in &ninja.skills {
+        append(
+            "Skill",
+            &skill.name,
+            &skill.original_text,
+            &skill.extra,
+            &skill.awakenings,
+        );
+    }
+    result
+}
+
 fn awakenings(
     result: &mut PlayerDto,
     awakenings: &[Awakening],
@@ -412,16 +465,6 @@ fn awakenings(
 ) -> AppResult<()> {
     for aw in awakenings {
         let source = format!("{heading} · {}", aw.stage.0);
-        result.prose.push(prose(
-            heading.into(),
-            aw.extra
-                .get("name")
-                .and_then(Value::as_str)
-                .map(|name| format!("{} · {name}", aw.stage.0))
-                .unwrap_or_else(|| aw.stage.0.clone()),
-            &aw.original_text,
-            &aw.extra,
-        ));
         for (index, op) in aw.operations.iter().enumerate() {
             match op {
                 AwakeningOperation::AddEffectGroup { effects, .. } => {
@@ -501,23 +544,12 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
             if let Some(year) = d.release_year {
                 result.facts.push(fact("Release Year", year.to_string()));
             }
-            result.prose.push(prose(
-                "Talent".into(),
-                d.talent.name.clone(),
-                &d.talent.original_text,
-                &d.talent.extra,
-            ));
+            result.prose = ninja_prose(d);
             result
                 .effects
                 .extend(rows(&d.talent.effects, "Talent · Base", stats)?);
             awakenings(&mut result, &d.talent_awakenings, "Talent Awakening", stats)?;
             if let Some(a) = &d.normal_attack {
-                result.prose.push(prose(
-                    "Normal Attack".into(),
-                    a.name.clone(),
-                    &a.original_text,
-                    &a.extra,
-                ));
                 result.effects.extend(rows(
                     &a.effects,
                     &format!("Normal Attack · {} · Base", a.name),
@@ -531,12 +563,6 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
                 )?;
             }
             for s in &d.skills {
-                result.prose.push(prose(
-                    "Skill".into(),
-                    s.name.clone(),
-                    &s.original_text,
-                    &s.extra,
-                ));
                 result.effects.extend(rows(
                     &s.effects,
                     &format!("Skill · {} · Base", s.name),

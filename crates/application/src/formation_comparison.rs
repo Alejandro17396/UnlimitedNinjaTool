@@ -193,6 +193,7 @@ pub fn evaluate(
         metadata: json!({"members":visual_members,"scope":"TALENTS_ONLY","main":"NOT_EVALUATED"}),
         attributes: Value::Null,
         documentary: vec![],
+        recorded_prose: vec![],
         effect_rows,
         bonus_rows: Default::default(),
         effect_reasons: Default::default(),

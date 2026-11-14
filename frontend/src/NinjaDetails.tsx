@@ -16,46 +16,67 @@ function Ability({ ability }: { ability: AbilityEffects }) {
   return (
     <section className="resolved-group">
       <h4>{displayLabel(ability.label)}</h4>
-      <EffectTable rows={ability.rows} />
+      {ability.rows.length ? (
+        <EffectTable rows={ability.rows} />
+      ) : (
+        <p className="muted">{t("cmpNoSectionRules")}</p>
+      )}
     </section>
   );
 }
 
-function Resolved({ resolved }: { resolved: ResolvedNinja }) {
+export type AbilitySection = "Talent" | "Skill" | "Normal Attack" | "Awakening";
+
+export function ResolvedNinjaEffects({
+  resolved,
+  section = "Awakening",
+}: {
+  resolved: ResolvedNinja;
+  section?: AbilitySection;
+}) {
+  const full = section === "Awakening";
+  const talent = full || section === "Talent";
+  const normal =
+    (full || section === "Normal Attack") && resolved.normal_attack;
+  const skills = full || section === "Skill" ? resolved.skills : [];
   return (
     <>
-      <p className="notice">{t("nbResolvedHint")}</p>
-      {resolved.talent.map((group, i) => (
-        <section
-          className="resolved-group"
-          key={`${displayLabel(group.label)}-${i}`}
-        >
-          <h4>{displayLabel(group.label)}</h4>
-          <EffectTable rows={group.rows} />
-        </section>
-      ))}
-      {resolved.removed_groups.map((r) => (
-        <p className="muted" key={r.group_id}>
-          {r.label}
-        </p>
-      ))}
-      {resolved.pending_patches > 0 && (
+      {talent && <p className="notice">{t("nbResolvedHint")}</p>}
+      {talent &&
+        resolved.talent.map((group, i) => (
+          <section
+            className="resolved-group"
+            key={`${displayLabel(group.label)}-${i}`}
+          >
+            <h4>{displayLabel(group.label)}</h4>
+            <EffectTable rows={group.rows} />
+          </section>
+        ))}
+      {talent &&
+        resolved.removed_groups.map((r) => (
+          <p className="muted" key={r.group_id}>
+            {r.label}
+          </p>
+        ))}
+      {full && resolved.pending_patches > 0 && (
         <p className="muted">
           {tf("nbPendingPatches", { count: resolved.pending_patches })}
         </p>
       )}
-      {(resolved.normal_attack || resolved.skills.length > 0) && (
+      {(normal || skills.length > 0) && (
         <>
-          <h3>{t("nbActions")}</h3>
+          {full && <h3>{t("nbActions")}</h3>}
           <p className="muted">{t("nbActionsHint")}</p>
-          {resolved.normal_attack && (
-            <Ability ability={resolved.normal_attack} />
-          )}
-          {resolved.skills.map((s) => (
+          {normal && <Ability ability={normal} />}
+          {skills.map((s) => (
             <Ability key={s.skill_id} ability={s} />
           ))}
         </>
       )}
+      {!full &&
+        !(talent && resolved.talent.length) &&
+        !normal &&
+        !skills.length && <p className="muted">{t("cmpNoSectionRules")}</p>}
     </>
   );
 }
@@ -110,7 +131,9 @@ export function NinjaDetails({
                 {!resolved.result && !resolved.error && (
                   <p role="status">{t("loadingDetail")}</p>
                 )}
-                {resolved.result && <Resolved resolved={resolved.result} />}
+                {resolved.result && (
+                  <ResolvedNinjaEffects resolved={resolved.result} />
+                )}
               </>
             ),
           },

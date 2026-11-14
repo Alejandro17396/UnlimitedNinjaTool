@@ -17,6 +17,7 @@ import { emptyLoadout } from "./EquipmentBuilder";
 import { emptyAccessoryLoadout } from "./AccessoryBuilder";
 import { setLocale } from "./i18n";
 import type { BonusProgress, PiecePreview } from "./api";
+import { ComparisonReader } from "./ComparisonReader";
 import type {
   ComparisonDomain,
   ComparisonItem,
@@ -65,24 +66,17 @@ beforeEach(() => {
     if (command === "list_accessory_sets") return list("ACCESSORY");
     if (command === "get_ninja_options")
       return { awakening_stages: [{ stage: "BASE" }, { stage: "AW2" }] };
-    if (
-      command === "get_equipment_builder_options" ||
-      command === "get_accessory_builder_options"
-    ) {
-      const domain =
-        command === "get_equipment_builder_options" ? "EQUIPMENT" : "ACCESSORY";
-      return {
-        sets: [],
-        pieces: list(domain).flatMap((item) =>
-          ["BASE", "R1", "R2"].map((stage) => ({
-            set_id: item.id,
-            piece_id: `${item.id}:piece`,
-            name: "Piece",
-            slot: domain === "EQUIPMENT" ? "WEAPON" : "HEADBAND",
-            stage,
-          })),
-        ),
-      };
+    if (command === "list_comparison_pieces") {
+      const { domain } = args as { domain: "EQUIPMENT" | "ACCESSORY" };
+      return list(domain).flatMap((item) =>
+        ["BASE", "R1", "R2"].map((stage) => ({
+          set_id: item.id,
+          piece_id: `${item.id}:piece`,
+          name: "Piece",
+          slot: domain === "EQUIPMENT" ? "WEAPON" : "HEADBAND",
+          stage,
+        })),
+      );
     }
     if (String(command).startsWith("list_saved_"))
       return [
@@ -116,7 +110,7 @@ async function picker(
   domain: ComparisonDomain = "NINJA",
 ) {
   render(<Harness />);
-  await user.click(screen.getByRole("button", { name: "Choose an item A" }));
+  await user.click(screen.getByRole("button", { name: "Choose an item Left" }));
   const dialog = within(screen.getByRole("dialog"));
   if (domain !== "NINJA")
     await user.selectOptions(
@@ -128,6 +122,160 @@ async function picker(
   );
   return dialog;
 }
+it("uses the stages supplied by the catalogue without loading the Ninja Builder", async () => {
+  const original = call.getMockImplementation()!;
+  call.mockImplementation(async (command, args, opts) =>
+    command === "list_ninjas"
+      ? list("NINJA").map((row) => ({
+          ...row,
+          awakening_stages: ["BASE", "AW1"],
+        }))
+      : original(command, args, opts),
+  );
+  const user = userEvent.setup();
+  const dialog = await picker(user);
+  await user.click(dialog.getByRole("option", { name: "Uchiha Hikari" }));
+  await user.selectOptions(
+    dialog.getByRole("combobox", { name: "Variant / awakening" }),
+    "AW1",
+  );
+  expect(
+    dialog.getByRole("button", { name: "Capture selections" }),
+  ).toBeEnabled();
+  expect(
+    call.mock.calls.some(([command]) => command === "get_ninja_options"),
+  ).toBe(false);
+});
+
+it("reads recorded text immediately and only mounts the requested side and ability at its captured revision", async () => {
+  const item = (name: string): ComparisonItem => {
+    const recipe: Recipe = {
+      type: "NINJA_BUILD",
+      build: {
+        profile: { character_id: name, awakening_stage: "AW1", nature: "NONE" },
+        equipment: emptyLoadout(),
+        accessories: emptyAccessoryLoadout(),
+      },
+    };
+    const selection = {
+      name,
+      origin: "LIBRARY",
+      captured_at: "",
+      catalogue_recipe: null,
+      recipe,
+    };
+    return {
+      ...previewItem(selection, "ACCESSORY", "BASE"),
+      domain: "NINJA",
+      visual_name: name,
+      recorded_prose: [
+        {
+          heading: "Skill",
+          name: name + " skill",
+          original: {
+            text: "Original " + name,
+            provenance: "catalogue",
+            language: "en",
+          },
+          note: null,
+        },
+      ],
+    };
+  };
+  let finish: (() => void) | undefined;
+  call.mockImplementation(async (command) => {
+    if (command !== "get_resolved_ninja") throw Error(String(command));
+    await new Promise<void>((r) => {
+      finish = r;
+    });
+    return {
+      talent: [{ label: "Talent group", rows: [] }],
+      removed_groups: [],
+      pending_patches: 0,
+      skills: [{ skill_id: "s", label: "Selected skill", rows: [] }],
+      normal_attack: { label: "Selected attack", rows: [] },
+    };
+  });
+  const user = userEvent.setup();
+  render(
+    <ComparisonReader
+      a={item("Mitsuki")}
+      b={item("Susano")}
+      cache={new Map()}
+    />,
+  );
+  expect(screen.getByText("Original Mitsuki")).toBeVisible();
+  expect(screen.getByText("Original Susano")).toBeVisible();
+  expect(call).not.toHaveBeenCalled();
+  const left = () => within(screen.getAllByRole("article")[0]);
+  const right = () => within(screen.getAllByRole("article")[1]);
+  const toggle = () => right().getByRole("button", { name: /effects · AW1/i });
+  await user.click(toggle());
+  expect(call).toHaveBeenCalledWith("get_resolved_ninja", {
+    characterId: "Susano",
+    awakeningStage: "AW1",
+    expectedRevision: 1,
+  });
+  await user.click(screen.getByRole("button", { name: "Talent" }));
+  finish!();
+  expect(toggle()).toHaveAttribute("aria-expanded", "false");
+  await user.click(toggle());
+  expect(
+    await right().findByRole("heading", { name: "Talent group" }),
+  ).toBeVisible();
+  expect(right().queryByRole("heading", { name: "Selected skill" })).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Skill" }));
+  await user.click(toggle());
+  expect(
+    await right().findByRole("heading", { name: "Selected skill" }),
+  ).toBeVisible();
+  expect(right().queryByRole("heading", { name: "Talent group" })).toBeNull();
+  expect(
+    right().queryByRole("heading", { name: "Selected attack" }),
+  ).toBeNull();
+  expect(left().queryByRole("heading", { name: "Selected skill" })).toBeNull();
+  await user.click(right().getByRole("button", { name: "Close effects" }));
+  expect(toggle()).toHaveFocus();
+  expect(toggle()).toHaveAttribute("aria-expanded", "false");
+  expect(call).toHaveBeenCalledTimes(1);
+});
+
+it("captures the chosen single piece at the displayed refinement with unavailable artwork", async () => {
+  const user = userEvent.setup(),
+    dialog = await picker(user, "EQUIPMENT");
+  await user.click(dialog.getByRole("option", { name: "Black Feather" }));
+  await user.selectOptions(
+    dialog.getByRole("combobox", { name: "Variant / awakening" }),
+    "R1",
+  );
+  await user.click(
+    dialog.getByRole("checkbox", { name: "Select an individual piece" }),
+  );
+  expect(
+    dialog.getByRole("button", { name: "Capture selections" }),
+  ).toBeDisabled();
+  await user.click(
+    within(
+      dialog.getByRole("group", { name: "Select an individual piece" }),
+    ).getByRole("button"),
+  );
+  await user.click(dialog.getByRole("button", { name: "Capture selections" }));
+  expect(call).toHaveBeenCalledWith("capture_comparison", {
+    source: {
+      kind: "RECIPE",
+      origin: "LIBRARY",
+      name: null,
+      recipe: {
+        type: "EQUIPMENT_PIECE",
+        selection: {
+          set_id: "EQUIPMENT:1",
+          piece_id: "EQUIPMENT:1:piece",
+          stage: "R1",
+        },
+      },
+    },
+  });
+});
 it.each([
   ["NINJA", "oRo", ["Orochimaru (Akatsuki)", "Orochimaru (Sannin)"]],
   ["EQUIPMENT", "bLaCk", ["Black Feather"]],
@@ -143,7 +291,7 @@ it.each([
       dialog
         .getAllByRole("option")
         .filter((e) => e.closest('[role="listbox"]'))
-        .map((e) => e.textContent),
+        .map((e) => e.getAttribute("aria-label")),
     ).toEqual(expected);
     await user.click(dialog.getByRole("option", { name: expected[0] }));
     await waitFor(() =>
@@ -187,7 +335,7 @@ it("offers alphabetical Library names with keyboard navigation and Enter; editin
   expect(
     within(dialog.getByRole("listbox"))
       .getAllByRole("option")
-      .map((e) => e.textContent),
+      .map((e) => e.getAttribute("aria-label")),
   ).toEqual(["Azure", "Black Feather", "Susanoo"]);
   await user.keyboard("{End}{ArrowUp}{Enter}");
   expect(input).toHaveValue("Black Feather");
@@ -244,7 +392,7 @@ it("clears query and selection across Domain/Source changes, preserving Saved's 
   expect(
     within(dialog.getByRole("listbox"))
       .getAllByRole("option")
-      .map((e) => e.textContent),
+      .map((e) => e.getAttribute("aria-label")),
   ).toEqual(["Recent setup", "Alpha setup"]);
   await user.type(saved, "ALPHA");
   expect(
@@ -432,6 +580,7 @@ it.each(["BASE", "R1", "R2"])(
       call.mock.calls.some(
         ([c]) =>
           c === "get_equipment_builder_options" ||
+          c === "list_comparison_pieces" ||
           c === "evaluate_equipment_build",
       ),
     ).toBe(false);
@@ -506,9 +655,7 @@ it("does not open a preview belonging to a different captured piece or stage", a
     <Harness recipe={{ type: "EQUIPMENT_BUILD", loadout: emptyLoadout() }} />,
   );
   await user.click(screen.getByRole("button", { name: "Add to Compare" }));
-  const card = within(
-    await screen.findByRole("article", { name: "A Reference" }),
-  );
+  const card = within(await screen.findByRole("article", { name: /^Left ·/ }));
   await screen.findByRole("heading", { name: "Black Feather" });
   expect(
     card.queryByRole("button", { name: /weapon — Loadout preview/ }),

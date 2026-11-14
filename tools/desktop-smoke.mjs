@@ -426,7 +426,7 @@ test(
       const before = await readFile(join(data, "catalogue.sqlite"));
       const userBefore = await readFile(join(data, "user-data.sqlite"));
       await page.getByRole("button", { name: "Compare", exact: true }).click();
-      await page.getByRole("button", { name: "Choose an item A" }).click();
+      await page.getByRole("button", { name: "Choose an item Left" }).click();
       let dialog = page.getByRole("dialog");
       let item = dialog.getByRole("combobox", { name: "Item", exact: true });
       await item.fill("no such Ninja 123");
@@ -460,7 +460,7 @@ test(
         path: join(suite, "comparison-search-picker.png"),
       });
       await dialog.getByRole("button", { name: "Capture selections" }).click();
-      const card = page.getByRole("article", { name: "A Reference" });
+      const card = page.getByRole("article", { name: /^Left ·/ });
       const miniatures = card.locator(
         ".comparison-mini-pieces .preview-trigger",
       );
@@ -469,8 +469,8 @@ test(
         has: page.getByRole("img", { name: /Scroll/ }),
       });
       const imageBox = await equipment.locator(".piece-image").boundingBox();
-      assert.equal(imageBox.width, 34);
-      assert.equal(imageBox.height, 34);
+      assert.equal(imageBox.width, 30);
+      assert.equal(imageBox.height, 28);
       await equipment.hover();
       let panel = page.getByRole("region", {
         name: await equipment.getAttribute("aria-label"),
@@ -488,7 +488,7 @@ test(
       await page
         .getByRole("button", { name: "Clear both", exact: true })
         .click();
-      await page.getByRole("button", { name: "Choose an item A" }).click();
+      await page.getByRole("button", { name: "Choose an item Left" }).click();
       dialog = page.getByRole("dialog");
       await dialog
         .getByRole("combobox", { name: "Domain", exact: true })
@@ -663,7 +663,7 @@ test(
       await expect(
         page.getByRole("heading", { name: "Compare", exact: true }),
       ).toBeVisible();
-      await page.getByRole("button", { name: "Choose an item B" }).click();
+      await page.getByRole("button", { name: "Choose an item Right" }).click();
       dialog = page.getByRole("dialog");
       await dialog
         .getByRole("combobox", { name: "Item", exact: true })
@@ -678,6 +678,15 @@ test(
         .getByRole("combobox", { name: "Weapon alternative" })
         .selectOption("equipment_piece:izanami_kunai");
       await dialog.getByRole("button", { name: "Capture selections" }).click();
+      await expect(
+        page.getByRole("tab", { name: "Summary", exact: true }),
+      ).toHaveAttribute("aria-selected", "true");
+      await expect(
+        page.getByRole("checkbox", { name: "Only differences" }),
+      ).not.toBeChecked();
+      await page
+        .getByRole("tab", { name: "Technical detail", exact: true })
+        .click();
       await expect(
         page.getByRole("tab", { name: "Stats", exact: true }),
       ).toBeVisible();
@@ -694,6 +703,9 @@ test(
         .click();
       await page.getByRole("checkbox", { name: "Only differences" }).uncheck();
       await page.screenshot({ path: join(suite, "comparison-effects.png") });
+      await page
+        .getByRole("tab", { name: "Technical detail", exact: true })
+        .click();
       await page
         .getByRole("tab", { name: "Loadout & Bonuses", exact: true })
         .click();
@@ -722,11 +734,11 @@ test(
         await clear.getByRole("button", { name: /Clear/ }).click();
       await page.getByRole("button", { name: "Compare", exact: true }).click();
       await expect(
-        page.getByRole("article", { name: "A Reference" }),
+        page.getByRole("article", { name: /^Left ·/ }),
       ).toContainText("Library selection");
       await expect(
         page
-          .getByRole("article", { name: "A Reference" })
+          .getByRole("article", { name: /^Left ·/ })
           .locator(".comparison-mini-pieces > *"),
       ).toHaveCount(6);
       await page.getByRole("button", { name: "Español", exact: true }).click();
@@ -797,7 +809,7 @@ test(
       const before = await readFile(join(data, "catalogue.sqlite"));
       const userBefore = await readFile(join(data, "user-data.sqlite"));
       await page.getByRole("button", { name: "Compare", exact: true }).click();
-      await page.getByRole("button", { name: "Choose an item A" }).click();
+      await page.getByRole("button", { name: "Choose an item Left" }).click();
       let dialog = page.getByRole("dialog");
       await dialog
         .getByRole("combobox", { name: "Item", exact: true })
@@ -809,12 +821,12 @@ test(
         .getByRole("combobox", { name: "Variant / awakening" })
         .selectOption("AW2");
       await dialog.getByRole("button", { name: "Capture selections" }).click();
-      const reference = page.getByRole("article", { name: "A Reference" });
+      const reference = page.getByRole("article", { name: /^Left ·/ });
       await expect(reference).toContainText(
         "Base Ninja · no Equipment or Accessories",
       );
       await expect(reference).not.toContainText("Incomplete");
-      await page.getByRole("button", { name: "Choose an item B" }).click();
+      await page.getByRole("button", { name: "Choose an item Right" }).click();
       dialog = page.getByRole("dialog");
       await dialog
         .getByRole("combobox", { name: "Source", exact: true })
@@ -826,7 +838,7 @@ test(
         .getByRole("option", { name: "Visual comparison fixture", exact: true })
         .click();
       await dialog.getByRole("button", { name: "Capture selections" }).click();
-      const alternative = page.getByRole("article", { name: "B Alternative" });
+      const alternative = page.getByRole("article", { name: /^Right ·/ });
       await expect(alternative).toContainText("14/14");
       await expect(alternative).toContainText("Nature: Earth");
       await expect(
@@ -835,6 +847,9 @@ test(
       await page.screenshot({
         path: join(suite, "comparison-ninja-changes.png"),
       });
+      await page
+        .getByRole("tab", { name: "Technical detail", exact: true })
+        .click();
       await page
         .getByRole("tab", { name: "Loadout & Bonuses", exact: true })
         .click();
@@ -864,7 +879,7 @@ test(
         .click();
       await page
         .getByRole("dialog")
-        .getByRole("button", { name: "Replace A" })
+        .getByRole("button", { name: /^Replace .* · Left$/ })
         .click();
       await expect(reference).toContainText("14/14");
       await expect(reference).toContainText("Nature: Fire");
@@ -919,7 +934,9 @@ test(
         ["B", "Uchiha Hikari"],
       ]) {
         await page
-          .getByRole("button", { name: `Choose an item ${side}` })
+          .getByRole("button", {
+            name: `Choose an item ${side === "A" ? "Left" : "Right"}`,
+          })
           .click();
         const dialog = page.getByRole("dialog");
         await dialog
@@ -933,6 +950,9 @@ test(
           .getByRole("button", { name: "Capture selections" })
           .click();
       }
+      await page
+        .getByRole("tab", { name: "Technical detail", exact: true })
+        .click();
       await page.getByRole("tab", { name: "Stats", exact: true }).click();
       const panel = page.getByRole("tabpanel", { name: "Stats", exact: true });
       const row = panel
@@ -1012,11 +1032,23 @@ test(
       await page
         .getByRole("tab", { name: "Effects & Actions", exact: true })
         .click();
-      await expect(
-        page
-          .getByRole("tabpanel", { name: "Effects & Actions", exact: true })
-          .getByText("Source of the defensive CC equivalent", { exact: true }),
-      ).toBeVisible();
+      const effectsPanel = page.getByRole("tabpanel", {
+        name: "Effects & Actions",
+        exact: true,
+      });
+      const equivalent = effectsPanel
+        .getByText("Source of the defensive CC equivalent", { exact: true })
+        .first();
+      const next = effectsPanel
+        .getByRole("navigation", { name: "Effects & Actions", exact: true })
+        .getByRole("button", { name: "Next" });
+      while (
+        !(await equivalent.isVisible()) &&
+        (await next.count()) &&
+        (await next.isEnabled())
+      )
+        await next.click();
+      await expect(equivalent).toBeVisible();
       assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
       assert.deepEqual(
         await readFile(join(data, "user-data.sqlite")),

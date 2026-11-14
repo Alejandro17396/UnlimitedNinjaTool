@@ -1,4 +1,4 @@
-import { render, screen, within, waitFor } from "@testing-library/react";
+import { act, render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
 import { invoke } from "@tauri-apps/api/core";
@@ -135,20 +135,16 @@ beforeEach(() => {
       );
     if (command === "list_equipment_sets")
       return [{ id: "equipment_set:a", name: "Set A" }];
-    if (command === "get_equipment_builder_options")
-      return {
-        pieces: ["BASE", "R2"].flatMap((stage) =>
-          ["kunai", "scroll"].map((weapon) => ({
-            set_id: "equipment_set:a",
-            piece_id: `piece:${weapon}`,
-            stage,
-            slot: "WEAPON",
-            name: weapon,
-          })),
-        ),
-        sets: [],
-        semantic: {},
-      };
+    if (command === "list_comparison_pieces")
+      return ["BASE", "R2"].flatMap((stage) =>
+        ["kunai", "scroll"].map((weapon) => ({
+          set_id: "equipment_set:a",
+          piece_id: `piece:${weapon}`,
+          stage,
+          slot: "WEAPON",
+          name: weapon,
+        })),
+      );
     return [];
   });
 });
@@ -193,7 +189,9 @@ async function addPair(user: ReturnType<typeof userEvent.setup>) {
   await user.click(
     screen.getAllByRole("button", { name: "Add to Compare" })[1],
   );
-  await screen.findByRole("tab", { name: "Stats" });
+  await user.click(
+    await screen.findByRole("tab", { name: "Technical detail" }),
+  );
 }
 it("captures before await and stays independent of later builder edits", async () => {
   const user = userEvent.setup();
@@ -260,9 +258,40 @@ it("uses B minus A, defaults to differences, swaps snapshots and clears independ
     ).request;
     expect(request.a.name).toBe("Other");
   });
-  await user.click(screen.getByRole("button", { name: "Clear A" }));
+  await user.click(screen.getByRole("button", { name: "Clear Left" }));
   expect(screen.queryByRole("tab", { name: "Stats" })).not.toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Source" })).toBeInTheDocument();
+});
+it("ignores a delayed swap response after the pair is swapped back", async () => {
+  const user = userEvent.setup();
+  render(<Harness />);
+  await addPair(user);
+  await user.click(screen.getByRole("tab", { name: "Summary" }));
+  const original = call.getMockImplementation()!;
+  const pending: Array<() => void> = [];
+  call.mockImplementation((cmd, args, opts) => {
+    if (cmd !== "evaluate_comparison") return original(cmd, args, opts);
+    const { request } = args as {
+      request: { a: SelectionSnapshot; b: SelectionSnapshot };
+    };
+    return new Promise((resolve) =>
+      pending.push(() => resolve(answer(request))),
+    );
+  });
+  const swap = screen.getByRole("button", { name: "Swap" });
+  await user.click(swap);
+  await waitFor(() => expect(pending).toHaveLength(1));
+  await user.click(swap);
+  await waitFor(() => expect(pending).toHaveLength(2));
+  expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  await act(async () => pending[1]());
+  const headers = () =>
+    within(screen.getByRole("table"))
+      .getAllByRole("columnheader")
+      .map((h) => h.textContent);
+  expect(headers()).toEqual(["Stat", "Source", "Other", "Difference"]);
+  await act(async () => pending[0]());
+  expect(headers()).toEqual(["Stat", "Source", "Other", "Difference"]);
 });
 it("requires explicit replacement when the two snapshots are occupied", async () => {
   const user = userEvent.setup();
@@ -273,7 +302,7 @@ it("requires explicit replacement when the two snapshots are occupied", async ()
   );
   const dialog = within(await screen.findByRole("dialog"));
   expect(dialog.getByText(/Both positions are occupied/)).toBeInTheDocument();
-  await user.click(dialog.getByRole("button", { name: "Replace B" }));
+  await user.click(dialog.getByRole("button", { name: /Replace Other/ }));
   await screen.findByRole("heading", { name: "Saved copy" });
   expect(
     call.mock.calls.some(
@@ -515,8 +544,8 @@ it("makes the portrait and game identity primary and distinguishes Base Ninja fr
   const user = userEvent.setup();
   render(<NinjaHarness />);
   await addPair(user);
-  const a = within(screen.getByRole("article", { name: "A Reference" }));
-  const b = within(screen.getByRole("article", { name: "B Alternative" }));
+  const a = within(screen.getByRole("article", { name: /^Left ·/ }));
+  const b = within(screen.getByRole("article", { name: /^Right ·/ }));
   expect(a.getByRole("heading", { name: "Orochimaru" })).toBeVisible();
   expect(a.getByRole("img", { name: "Orochimaru" })).toHaveAttribute(
     "src",
@@ -560,8 +589,8 @@ it("labels only real builds as partial and keeps a Library piece out of incomple
   const user = userEvent.setup();
   render(<Harness />);
   await addPair(user);
-  const a = within(screen.getByRole("article", { name: "A Reference" }));
-  const b = within(screen.getByRole("article", { name: "B Alternative" }));
+  const a = within(screen.getByRole("article", { name: /^Left ·/ }));
+  const b = within(screen.getByRole("article", { name: /^Right ·/ }));
   expect(a.getByText(/Partial build/)).toBeVisible();
   expect(a.getByText("1/6")).toBeVisible();
   expect(b.getByText("Library selection")).toBeVisible();
@@ -636,7 +665,8 @@ it("uses compact effect summaries, preserves expanded rules and hides empty cate
   expect(
     panel.queryByText("No entries for this view."),
   ).not.toBeInTheDocument();
-  const card = panel.getByText("Speed +93%").closest("article")!;
+  const card = panel.getByRole("article");
+  expect(within(card).getByText("Speed +93%")).toBeVisible();
   expect(within(card).getAllByText("40%")[0]).toBeVisible();
   expect(within(card).getAllByText("2 rounds")[0]).toBeVisible();
   const details = card.querySelector("details")!;
@@ -724,8 +754,8 @@ it("shows known magnitude and Nature coverage in Changes and Stats instead of re
   expect(panel.getByText("Unknown")).not.toBeVisible();
   await user.click(panel.getAllByText("Sources & breakdown")[0]);
   expect(panel.getByText("Shared")).toBeVisible();
-  expect(panel.getByText("A only")).toBeVisible();
-  expect(panel.getByText("B only")).toBeVisible();
+  expect(panel.getByText(/^Only (Source|.*Left)/)).toBeVisible();
+  expect(panel.getByText(/^Only (Other|.*Right)/)).toBeVisible();
   await user.click(panel.getByText("Received by the selected Ninja / wearer"));
   expect(panel.getByText("Unknown")).toBeVisible();
 });

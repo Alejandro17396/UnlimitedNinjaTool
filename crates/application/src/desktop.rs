@@ -109,17 +109,23 @@ pub fn list_catalogue(
     let snapshot = repository
         .snapshot()?
         .ok_or("Catalogue has not been imported")?;
+    Ok(list_catalogue_snapshot(&snapshot, kind))
+}
+
+pub fn list_catalogue_snapshot(snapshot: &CatalogueSnapshot, kind: ContentKind) -> Vec<SummaryDto> {
     let mut result: Vec<_> = snapshot
         .contents
         .iter()
-        .map(entry)
-        .filter(|e| e.kind == kind)
-        .map(|e| {
-            let ninja = snapshot.contents.iter().find_map(|c| match c {
-                Content::NinjaDefinition(n) if n.id == e.id => Some(n),
+        .filter_map(|content| {
+            let e = entry(content);
+            if e.kind != kind {
+                return None;
+            }
+            let ninja = match content {
+                Content::NinjaDefinition(n) => Some(n),
                 _ => None,
-            });
-            SummaryDto {
+            };
+            Some(SummaryDto {
                 portrait_id: snapshot
                     .assets
                     .entity_assets
@@ -148,11 +154,11 @@ pub fn list_catalogue(
                     .unwrap_or_default(),
                 id: e.id.0,
                 name: e.name,
-            }
+            })
         })
         .collect();
     result.sort_by(|a, b| a.name.cmp(&b.name).then(a.id.cmp(&b.id)));
-    Ok(result)
+    result
 }
 pub fn catalogue_detail(
     repository: &impl CatalogueRepository,

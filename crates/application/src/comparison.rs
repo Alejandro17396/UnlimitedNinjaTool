@@ -104,6 +104,8 @@ pub struct Item {
     pub metadata: Value,
     pub attributes: Value,
     pub documentary: Vec<presentation::ProseDto>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub recorded_prose: Vec<presentation::ProseDto>,
     pub effect_rows: BTreeMap<String, Vec<presentation::EffectRowDto>>,
     pub bonus_rows: BTreeMap<String, Vec<presentation::EffectRowDto>>,
     pub effect_reasons: BTreeMap<String, Vec<crate::ninja_build::ReasonDto>>,
@@ -182,6 +184,18 @@ pub struct Request {
     pub a: Option<SelectionSnapshot>,
     pub b: Option<SelectionSnapshot>,
 }
+/// Presentation hint for an increase, using the existing strategic vocabulary.
+#[derive(Debug, Serialize)]
+pub struct StatDirection {
+    pub friendly: Option<engine::strategic::Direction>,
+    pub enemy: Option<engine::strategic::Direction>,
+}
+
+fn direction_for_increase(id: &str, enemy: bool) -> Option<engine::strategic::Direction> {
+    let (axis, direction) = engine::strategic::classify_stat(id, enemy, true);
+    (axis != engine::strategic::Axis::Unclassified).then_some(direction)
+}
+
 #[derive(Debug, Serialize)]
 pub struct Response {
     pub formation: Option<crate::formation_comparison::FormationDifferences>,
@@ -190,6 +204,8 @@ pub struct Response {
     pub b: Option<Item>,
     pub differences: Option<Differences>,
     pub stat_labels: BTreeMap<String, String>,
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub stat_directions: BTreeMap<String, StatDirection>,
 }
 fn equipment<'a>(s: &'a CatalogueSnapshot, id: &ContentId) -> Option<&'a EquipmentSetDefinition> {
     s.contents.iter().find_map(|c| match c {
@@ -538,6 +554,7 @@ pub fn evaluate_item(s: &CatalogueSnapshot, selection: &SelectionSnapshot) -> Ap
     let mut metadata = json!({});
     let mut attributes = Value::Null;
     let mut documentary = vec![];
+    let mut recorded_prose = vec![];
     let mut can_open = true;
     let mut piece_previews = BTreeMap::new();
     let recipe = match materialize(s, &selection.recipe) {
@@ -659,6 +676,7 @@ pub fn evaluate_item(s: &CatalogueSnapshot, selection: &SelectionSnapshot) -> Ap
                 can_open = crate::saved_ninja_builds::blocking(&problems).is_empty();
                 issues = problems.iter().map(|i| i.message.clone()).collect();
                 if let Some(n) = ninja(s, &build.profile.character_id) {
+                    recorded_prose = presentation::ninja_prose(n);
                     let e = build.equipment.describe(s);
                     let a = build.accessories.describe(s);
                     let valid_e = e.slots.iter().all(|x| x.issue.is_none());
@@ -826,6 +844,7 @@ pub fn evaluate_item(s: &CatalogueSnapshot, selection: &SelectionSnapshot) -> Ap
         metadata,
         attributes,
         documentary,
+        recorded_prose,
         effect_rows,
         bonus_rows,
         effect_reasons,
@@ -882,6 +901,9 @@ pub fn compare_with_query(
             }
         }
     }
+    let a_non_formation = a
+        .as_ref()
+        .is_some_and(|item| item.domain != Domain::Formation);
     Ok(Response {
         formation: a
             .as_ref()
@@ -892,6 +914,21 @@ pub fn compare_with_query(
         catalogue: s.identity(),
         a,
         b,
+        stat_directions: differences
+            .as_ref()
+            .filter(|_| a_non_formation)
+            .into_iter()
+            .flat_map(|d| d.profiles.iter().chain(&d.numeric))
+            .map(|r| r.key.stat_id.to_string())
+            .collect::<std::collections::BTreeSet<_>>()
+            .into_iter()
+            .filter_map(|id| {
+                let friendly = direction_for_increase(&id, false);
+                let enemy = direction_for_increase(&id, true);
+                (friendly.is_some() || enemy.is_some())
+                    .then_some((id, StatDirection { friendly, enemy }))
+            })
+            .collect(),
         differences,
         stat_labels: {
             let mut labels: BTreeMap<String, String> = s

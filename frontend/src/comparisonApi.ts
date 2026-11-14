@@ -1,6 +1,8 @@
 import { invoke } from "@tauri-apps/api/core";
 import type {
   AccessoryLoadout,
+  AccessoryOption,
+  EquipmentOption,
   EquipmentLoadout,
   EquipmentSelection,
   NinjaBuildDraft,
@@ -8,6 +10,7 @@ import type {
   PiecePreview,
   ManualFormation,
   NinjaProfile,
+  Prose,
 } from "./api";
 export type ComparisonDomain =
   "NINJA" | "EQUIPMENT" | "ACCESSORY" | "FORMATION";
@@ -152,6 +155,7 @@ export interface ComparisonItem {
   metadata: Record<string, unknown>;
   attributes: unknown;
   documentary: { heading: string; name: string; note: string | null }[];
+  recorded_prose?: Prose[];
   bonus_rows: Record<string, EffectRow[]>;
   effect_rows: Record<string, EffectRow[]>;
 }
@@ -169,7 +173,15 @@ export interface CatalogueIdentity {
   pack_version: string;
   revision: number;
 }
+export type StatDirections = Record<
+  string,
+  {
+    friendly: "BENEFIT" | "PENALTY" | null;
+    enemy: "BENEFIT" | "PENALTY" | null;
+  }
+>;
 export interface ComparisonResponse {
+  stat_directions?: StatDirections;
   formation?: FormationDifferences | null;
   catalogue: CatalogueIdentity;
   a: ComparisonItem | null;
@@ -199,6 +211,10 @@ export const recipeSource = (
   origin = "BUILDER",
 ): ComparisonSource => ({ kind: "RECIPE", recipe, name, origin });
 export const comparisonApi = {
+  pieces: (domain: "EQUIPMENT" | "ACCESSORY") =>
+    invoke<(EquipmentOption | AccessoryOption)[]>("list_comparison_pieces", {
+      domain,
+    }),
   capture: (source: ComparisonSource) =>
     invoke<SelectionSnapshot>("capture_comparison", {
       source: structuredClone(source),

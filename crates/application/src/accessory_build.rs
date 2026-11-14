@@ -56,7 +56,7 @@ pub(crate) fn sets(snapshot: &CatalogueSnapshot) -> Vec<&AccessorySetDefinition>
         })
         .collect()
 }
-pub(crate) fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<AccessoryOptionDto>> {
+pub fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<AccessoryOptionDto>> {
     options_for(snapshot, None)
 }
 pub(crate) fn selected_options(

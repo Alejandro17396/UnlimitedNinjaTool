@@ -19,26 +19,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import {
-  api,
-  equipmentBuilderApi,
-  accessoryBuilderApi,
-  ninjaBuilderApi,
-  savedEquipmentApi,
-  savedAccessoryApi,
-  savedNinjaApi,
-  savedFormationApi,
-  type ManualFormation,
-  errorMessage,
-  type EquipmentLoadout,
-  type AccessoryLoadout,
-  type NinjaBuildDraft,
-  type Category,
-} from "./api";
+import { errorMessage } from "./api";
 import {
   comparisonApi,
   domainOfRecipe,
-  recipeSource,
   type Recipe,
   type SelectionSnapshot,
   type ComparisonSource,
@@ -59,7 +43,16 @@ import { Media } from "./Media";
 import { LoadoutPreview, StatusBadge } from "./PiecePreview";
 import { DetailsPopover } from "./ItemDetailsPopover";
 import { PopoverProvider } from "./PopoverProvider";
-import { SearchableCombobox } from "./SearchableCombobox";
+import { ComparisonPagination } from "./ComparisonPagination";
+import { ComparisonPicker, type Drafts, categoryOf } from "./ComparisonPicker";
+import {
+  actorName,
+  pairNames,
+  quantity,
+  sideLabel,
+} from "./comparisonPresentation";
+import { ComparisonOverview, CombatNotes } from "./ComparisonOverview";
+import { ComparisonReader, type ReaderCache } from "./ComparisonReader";
 import { Tabs } from "./Tabs";
 import { t, tf } from "./i18n";
 import { displayLabel } from "./i18n/presentation";
@@ -70,12 +63,6 @@ import {
   visualMembers,
 } from "./FormationComparison";
 
-interface Drafts {
-  equipment: EquipmentLoadout;
-  accessories: AccessoryLoadout;
-  ninja?: NinjaBuildDraft;
-  formation?: ManualFormation;
-}
 const SessionContext = createContext<{
   a: SelectionSnapshot | null;
   b: SelectionSnapshot | null;
@@ -131,7 +118,7 @@ export function ComparisonProvider({
   const [a, setA] = useState<SelectionSnapshot | null>(null);
   const [b, setB] = useState<SelectionSnapshot | null>(null);
   const [only, setOnly] = useState(true);
-  const [active, setActive] = useState("changes");
+  const [active, setActive] = useState("summary");
   const [picker, setPicker] = useState<Picker>();
   const [candidate, setCandidate] = useState<SelectionSnapshot>();
   const [busy, setBusy] = useState(false);
@@ -208,6 +195,7 @@ export function ComparisonProvider({
           clear: () => {
             setA(null);
             setB(null);
+            setActive("summary");
             setMembers({ a: null, b: null });
           },
           open: setOpenItem,
@@ -224,6 +212,7 @@ export function ComparisonProvider({
         )}
         {picker && (
           <ComparisonPicker
+            key={revision}
             picker={picker}
             drafts={drafts}
             currentDomain={
@@ -271,7 +260,8 @@ export function ComparisonProvider({
                       setCandidate(undefined);
                     }}
                   >
-                    {t("cmpReplace")} {side.toUpperCase()}
+                    {t("cmpReplace")} {(side === "a" ? a : b)?.name} ·{" "}
+                    {sideLabel(side)}
                   </button>
                 ))
               )}
@@ -298,11 +288,6 @@ export function ComparisonProvider({
     </ActionsContext.Provider>
   );
 }
-const categoryOf: Record<Exclude<ComparisonDomain, "FORMATION">, Category> = {
-  NINJA: "Ninjas",
-  EQUIPMENT: "Equipment",
-  ACCESSORY: "Accessories",
-};
 function sourceText(source: Record<string, unknown>) {
   const domain = source.origin as Exclude<ComparisonDomain, "FORMATION">;
   return [
@@ -311,310 +296,6 @@ function sourceText(source: Record<string, unknown>) {
   ]
     .filter(Boolean)
     .join(" · ");
-}
-function ComparisonPicker({
-  picker,
-  drafts,
-  currentDomain,
-  busy,
-  error,
-  onCancel,
-  onCapture,
-}: {
-  picker: Picker;
-  drafts: Drafts;
-  currentDomain?: ComparisonDomain;
-  busy: boolean;
-  error: string;
-  onCancel: () => void;
-  onCapture: (s: ComparisonSource) => void;
-}) {
-  const [domain, setDomain] = useState<ComparisonDomain>(
-    picker.domain ?? currentDomain ?? "NINJA",
-  );
-  const [source, setSource] = useState<"library" | "draft" | "saved">(
-    (picker.domain ?? currentDomain) === "FORMATION" ? "draft" : "library",
-  );
-  const [id, setId] = useState(picker.id ?? "");
-  const [stage, setStage] = useState(picker.stage ?? "");
-  const [weapon, setWeapon] = useState("");
-  const [choices, setChoices] = useState<Record<string, string>>({});
-  const catalogue = useEvaluation(
-    source === "library" && domain !== "FORMATION" ? domain : undefined,
-    (d) => api.list(categoryOf[d]),
-  );
-  const saved = useEvaluation(
-    source === "saved" ? domain : undefined,
-    async (d) =>
-      d === "FORMATION"
-        ? savedFormationApi.list()
-        : d === "NINJA"
-          ? savedNinjaApi.list()
-          : d === "EQUIPMENT"
-            ? savedEquipmentApi.list()
-            : savedAccessoryApi.list(),
-  );
-  const list = source === "saved" ? saved : catalogue;
-  // Library ids are not a useful presentation order. Saved lists deliberately use recent edits.
-  const items = list.pending ? [] : (list.result ?? []);
-  const itemOptions = items.map((row) => ({
-    value: String(row.id),
-    label: row.name,
-  }));
-  if (source === "library")
-    itemOptions.sort((a, b) =>
-      a.label.localeCompare(b.label, undefined, {
-        sensitivity: "base",
-        numeric: true,
-      }),
-    );
-  const validItem =
-    !list.pending && !list.error && itemOptions.some((row) => row.value === id);
-  const options = useEvaluation(
-    source === "library" && validItem ? `${domain}|${id}` : undefined,
-    async () => {
-      if (domain === "NINJA") {
-        const o = await ninjaBuilderApi.options(id);
-        return {
-          stages: o.awakening_stages.map((s) => s.stage),
-          weapons: [] as { piece_id: string; stage: string; name: string }[],
-          pieces: [] as {
-            piece_id: string;
-            stage: string;
-            name: string;
-            slot: string;
-          }[],
-        };
-      }
-      const o =
-        domain === "EQUIPMENT"
-          ? await equipmentBuilderApi.options()
-          : await accessoryBuilderApi.options();
-      const pieces = o.pieces.filter((p) => p.set_id === id);
-      return {
-        stages: [...new Set(pieces.map((p) => p.stage))],
-        pieces: pieces.map((p) => ({
-          piece_id: p.piece_id,
-          stage: p.stage,
-          name: p.name,
-          slot: p.slot,
-        })),
-        weapons: pieces
-          .filter((p) => p.slot === "WEAPON")
-          .map((p) => ({ piece_id: p.piece_id, stage: p.stage, name: p.name })),
-      };
-    },
-  );
-  const effectiveStage = options.result?.stages.includes(stage)
-    ? stage
-    : (options.result?.stages[0] ?? "");
-  const weapons =
-    options.result?.weapons.filter((w) => w.stage === effectiveStage) ?? [];
-  const effectiveWeapon = weapons.some((w) => w.piece_id === weapon)
-    ? weapon
-    : weapons.length === 1
-      ? weapons[0].piece_id
-      : "";
-  const stagePieces =
-    options.result?.pieces.filter((p) => p.stage === effectiveStage) ?? [];
-  const alternativeSlots = [...new Set(stagePieces.map((p) => p.slot))]
-    .filter((slot) => slot !== "WEAPON")
-    .map((slot) => ({
-      slot,
-      pieces: stagePieces.filter((p) => p.slot === slot),
-    }))
-    .filter((s) => s.pieces.length > 1);
-  const ready =
-    source === "draft"
-      ? domain === "FORMATION"
-        ? !!drafts.formation
-        : domain !== "NINJA" || !!drafts.ninja
-      : source === "saved"
-        ? validItem
-        : validItem &&
-          !!effectiveStage &&
-          !options.pending &&
-          (domain !== "EQUIPMENT" ||
-            (!!effectiveWeapon &&
-              alternativeSlots.every((slot) =>
-                slot.pieces.some((p) => p.piece_id === choices[slot.slot]),
-              )));
-  const capture = () => {
-    if (busy || !ready) return;
-    if (source === "saved")
-      return onCapture({ kind: "SAVED", domain, id: Number(id) });
-    let recipe: Recipe;
-    if (source === "draft")
-      recipe =
-        domain === "FORMATION"
-          ? { type: "FORMATION_BUILD", formation: drafts.formation! }
-          : domain === "NINJA"
-            ? { type: "NINJA_BUILD", build: drafts.ninja! }
-            : domain === "EQUIPMENT"
-              ? { type: "EQUIPMENT_BUILD", loadout: drafts.equipment }
-              : { type: "ACCESSORY_BUILD", loadout: drafts.accessories };
-    else
-      recipe =
-        domain === "NINJA"
-          ? {
-              type: "NINJA_BASE",
-              character_id: id,
-              awakening_stage: effectiveStage,
-            }
-          : domain === "EQUIPMENT"
-            ? {
-                type: "EQUIPMENT_SET",
-                set_id: id,
-                stage: effectiveStage,
-                weapon: effectiveWeapon,
-                ...(Object.keys(choices).length ? { choices } : {}),
-              }
-            : { type: "ACCESSORY_SET", set_id: id, stage: effectiveStage };
-    onCapture(
-      recipeSource(recipe, null, source === "draft" ? "BUILDER" : "LIBRARY"),
-    );
-  };
-  return (
-    <Modal
-      title={`${t("Compare")}${picker.side ? ` · ${t("cmpReplace")} ${picker.side.toUpperCase()}` : ""}`}
-      role="dialog"
-      onCancel={onCancel}
-    >
-      <p>{t("cmpCaptureHint")}</p>
-      <div className="comparison-picker">
-        <label>
-          {t("cmpDomain")}
-          <select
-            value={domain}
-            disabled={!!picker.domain || !!currentDomain}
-            onChange={(e) => {
-              setDomain(e.target.value as ComparisonDomain);
-              if (e.target.value === "FORMATION") setSource("draft");
-              setId("");
-              setStage("");
-              setWeapon("");
-              setChoices({});
-            }}
-          >
-            <option value="FORMATION">{t("FormationBuilder")}</option>
-            {Object.entries(categoryOf).map(([d, c]) => (
-              <option key={d} value={d}>
-                {t(c)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {t("cmpSource")}
-          <select
-            value={source}
-            onChange={(e) => {
-              setSource(e.target.value as typeof source);
-              setId("");
-              setStage("");
-              setWeapon("");
-              setChoices({});
-            }}
-          >
-            {domain !== "FORMATION" && (
-              <option value="library">{t("cmpLibrary")}</option>
-            )}
-            <option value="draft">{t("cmpDraft")}</option>
-            <option value="saved">{t("cmpSaved")}</option>
-          </select>
-        </label>
-        {source !== "draft" && (
-          <SearchableCombobox
-            key={`${domain}/${source}`}
-            label={t("cmpItem")}
-            placeholder={t("cmpSearchItem")}
-            options={itemOptions}
-            value={id}
-            disabled={busy || list.pending}
-            onChange={(value) => {
-              setId(value);
-              setStage("");
-              setWeapon("");
-              setChoices({});
-            }}
-          />
-        )}
-        {source === "library" && validItem && (
-          <>
-            <label>
-              {t("cmpStage")}
-              <select
-                value={effectiveStage}
-                onChange={(e) => {
-                  setStage(e.target.value);
-                  setWeapon("");
-                  setChoices({});
-                }}
-              >
-                {options.result?.stages.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {domain === "EQUIPMENT" && (
-              <label>
-                {t("cmpWeapon")}
-                <select
-                  value={effectiveWeapon}
-                  onChange={(e) => setWeapon(e.target.value)}
-                >
-                  <option value="">{t("cmpChooseWeapon")}</option>
-                  {weapons.map((w) => (
-                    <option key={w.piece_id} value={w.piece_id}>
-                      {w.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-            {domain === "EQUIPMENT" &&
-              alternativeSlots.map((slot) => (
-                <label key={slot.slot}>
-                  {tf("cmpPieceAlternative", { slot: displayLabel(slot.slot) })}
-                  <select
-                    value={choices[slot.slot] ?? ""}
-                    onChange={(e) =>
-                      setChoices((c) => ({ ...c, [slot.slot]: e.target.value }))
-                    }
-                  >
-                    <option value="">{t("cmpChooseItem")}</option>
-                    {slot.pieces.map((p) => (
-                      <option key={p.piece_id} value={p.piece_id}>
-                        {p.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ))}
-          </>
-        )}
-      </div>
-      {source === "draft" && domain === "NINJA" && !drafts.ninja && (
-        <p>{t("cmpNoDraft")}</p>
-      )}
-      {(error || options.error || catalogue.error || saved.error) && (
-        <p role="alert" className="error">
-          {error || options.error || catalogue.error || saved.error}
-        </p>
-      )}
-      {(options.pending || catalogue.pending || saved.pending) && (
-        <p role="status">{t("loading")}</p>
-      )}
-      <div className="modal-actions">
-        <button onClick={onCancel}>{t("svCancel")}</button>
-        <button className="primary" disabled={busy || !ready} onClick={capture}>
-          {t("cmpConfirmCapture")}
-        </button>
-      </div>
-    </Modal>
-  );
 }
 const changeKey: Record<
   Change,
@@ -625,14 +306,6 @@ const changeKey: Record<
   MODIFIED: "cmpModified",
   UNCHANGED: "cmpUnchanged",
 };
-const number = (n: number) =>
-  new Intl.NumberFormat(undefined, { maximumFractionDigits: 6 }).format(
-    Object.is(n, -0) ? 0 : n,
-  );
-function quantity(n: number | null, operation: string, delta = false) {
-  if (n === null) return "—";
-  return `${delta && n > 0 ? "+" : ""}${operation === "MULTIPLY_CURRENT" ? "×" : ""}${number(n)}${operation.includes("PERCENT_POINTS") ? (delta ? " pp" : "%") : ""}`;
-}
 function OriginalEffectEvidence({
   source,
   labels,
@@ -672,7 +345,13 @@ function coveragePolicy(coverage: Record<string, unknown>) {
       .join(" · ") || t("cmpAnyCoverage")
   );
 }
-function CoverageDetails({ projection: p }: { projection: Projection }) {
+function CoverageDetails({
+  projection: p,
+  names,
+}: {
+  projection: Projection;
+  names: { a: string; b: string };
+}) {
   const values = (v: unknown[]) =>
     v
       .map((v) =>
@@ -685,13 +364,13 @@ function CoverageDetails({ projection: p }: { projection: Projection }) {
       <h4>{t("cmpCoverage")}</h4>
       <div className="comparison-columns">
         <div>
-          <b>A</b>
+          <b>{names.a}</b>
           {p.coverage.a.map((v, i) => (
             <p key={i}>{policy(v)}</p>
           ))}
         </div>
         <div>
-          <b>B</b>
+          <b>{names.b}</b>
           {p.coverage.b.map((v, i) => (
             <p key={i}>{policy(v)}</p>
           ))}
@@ -706,14 +385,14 @@ function CoverageDetails({ projection: p }: { projection: Projection }) {
               <dd>{values(axis.shared)}</dd>
             </div>
             <div>
-              <dt>{t("cmpAOnly")}</dt>
+              <dt>{tf("cmpSameOnly", { name: names.a })}</dt>
               <dd>
                 {values(axis.a_only)}
                 {axis.a_unrestricted && ` · ${t("cmpUnrestricted")}`}
               </dd>
             </div>
             <div>
-              <dt>{t("cmpBOnly")}</dt>
+              <dt>{tf("cmpSameOnly", { name: names.b })}</dt>
               <dd>
                 {values(axis.b_only)}
                 {axis.b_unrestricted && ` · ${t("cmpUnrestricted")}`}
@@ -733,9 +412,6 @@ function CoverageDetails({ projection: p }: { projection: Projection }) {
       <p>{t("cmpProfileHelp")}</p>
     </section>
   );
-}
-function actorName(item: ComparisonItem) {
-  return item.visual_name ?? item.selection.name;
 }
 function rankingMetric(selector: Record<string, unknown>) {
   const metric = String(selector.ranking_key ?? "");
@@ -965,15 +641,9 @@ function NumericTable({
         <thead>
           <tr>
             <th>{t(grouped ? "cmpScenarioRecipient" : "cmpStat")}</th>
-            <th>A</th>
-            <th>B</th>
-            <th>
-              {t(
-                rows.some((r) => r.projection)
-                  ? "cmpMagnitudeDelta"
-                  : "cmpDelta",
-              )}
-            </th>
+            <th>{names.a}</th>
+            <th>{names.b}</th>
+            <th>{tf("cmpThan", { right: names.b, left: names.a })}</th>
           </tr>
         </thead>
         <tbody>
@@ -1089,7 +759,7 @@ function NumericTable({
                 <details>
                   <summary>{t("cmpBreakdown")}</summary>
                   {r.projection && (
-                    <CoverageDetails projection={r.projection} />
+                    <CoverageDetails projection={r.projection} names={names} />
                   )}
                   {r.projection && (
                     <details>
@@ -1105,7 +775,7 @@ function NumericTable({
                   <div className="comparison-columns">
                     {(["a", "b"] as const).map((side) => (
                       <div key={side}>
-                        <b>{side.toUpperCase()}</b>
+                        <b>{names[side]}</b>
                         {r[side].parts.map((p, j) => (
                           <p key={j}>
                             {sourceText(p.source)} ·{" "}
@@ -1239,6 +909,7 @@ export function SemanticRows({
   b: ComparisonItem;
   effects?: boolean;
 }) {
+  const names = a.domain === "FORMATION" ? { a: "A", b: "B" } : pairNames(a, b);
   return rows.length ? (
     <div className="comparison-differences">
       {rows.map((r, i) => (
@@ -1272,6 +943,11 @@ export function SemanticRows({
             <span className={`tag comparison-${r.change.toLowerCase()}`}>
               {t(changeKey[r.change])}
             </span>
+            {a.domain !== "FORMATION" && (
+              <small className="cmp-fact-owner">
+                {r.a && r.b ? t("cmpInBoth") : names[r.a ? "a" : "b"]}
+              </small>
+            )}
             <strong>
               {r.change === "MODIFIED" && r.a?.label !== r.b?.label ? (
                 <>
@@ -1295,9 +971,7 @@ export function SemanticRows({
                 return (
                   <div key={side}>
                     {r.change === "MODIFIED" && (
-                      <span className="comparison-side">
-                        {side.toUpperCase()}
-                      </span>
+                      <span className="comparison-side">{names[side]}</span>
                     )}
                     <span className="muted">
                       {(side === "a" ? a : b).domain === "FORMATION" ? (
@@ -1378,7 +1052,7 @@ export function SemanticRows({
                 );
               })}
           </div>
-          <SemanticDisclosure formation={a.domain === "FORMATION"}>
+          <Disclosure className="comparison-disclosure" label={t("cmpDetails")}>
             {!!r.changed_fields.length && (
               <p className="muted">
                 {t("cmpChangedFields")}:{" "}
@@ -1390,7 +1064,7 @@ export function SemanticRows({
                 const f = r[side];
                 return (
                   <section key={side}>
-                    <h4>{side.toUpperCase()}</h4>
+                    <h4>{names[side]}</h4>
                     {f ? (
                       <>
                         <p className="muted">{sourceText(f.source)}</p>
@@ -1523,30 +1197,12 @@ export function SemanticRows({
                 );
               })}
             </div>
-          </SemanticDisclosure>
+          </Disclosure>
         </article>
       ))}
     </div>
   ) : (
     <p>{t("cmpNoRows")}</p>
-  );
-}
-function SemanticDisclosure({
-  formation,
-  children,
-}: {
-  formation: boolean;
-  children: ReactNode;
-}) {
-  return formation ? (
-    <Disclosure className="comparison-disclosure" label={t("cmpDetails")}>
-      {children}
-    </Disclosure>
-  ) : (
-    <details className="comparison-disclosure">
-      <summary>{t("cmpDetails")}</summary>
-      {children}
-    </details>
   );
 }
 function SemanticValue({ value }: { value: Record<string, unknown> | null }) {
@@ -1678,31 +1334,67 @@ function SnapshotIdentity({
         .filter(Boolean),
     ),
   ];
+  const formation =
+    item?.domain === "FORMATION" ||
+    (!!capture && domainOfRecipe(capture.recipe) === "FORMATION");
+  const position = formation ? side.toUpperCase() : sideLabel(side);
+  const source = capture?.origin;
+  const sourceLabel =
+    source === "LIBRARY"
+      ? t("cmpLibraryShort")
+      : source === "BUILDER"
+        ? t("cmpDraftShort")
+        : source?.startsWith("SAVED")
+          ? t("cmpSavedShort")
+          : source === "GENERATOR"
+            ? t("cmpGenerator")
+            : source;
   return (
     <article
-      aria-label={`${side.toUpperCase()} ${t(side === "a" ? "cmpReference" : "cmpAlternative")}`}
+      aria-label={
+        formation
+          ? position + " " + t(side === "a" ? "cmpReference" : "cmpAlternative")
+          : position + " · " + name
+      }
     >
-      <span className="comparison-role">
-        {side.toUpperCase()} ·{" "}
-        {t(side === "a" ? "cmpReference" : "cmpAlternative")}
-      </span>
       <div className="comparison-identity">
-        {item?.domain !== "FORMATION" && (
-          <Media
-            id={item?.asset_id}
-            name={name}
-            className="portrait comparison-portrait"
-          />
+        {!formation &&
+          (!item ||
+            item.domain === "NINJA" ||
+            !Object.values(item.visual_slots ?? {}).some((s) => s.set_id)) && (
+            <Media
+              id={item?.asset_id}
+              name={name}
+              className="portrait comparison-portrait"
+            />
+          )}
+        {item && item.domain !== "NINJA" && item.domain !== "FORMATION" && (
+          <div className="comparison-mini-pieces">
+            {Object.entries(item.visual_slots ?? {})
+              .filter(([, s]) => s.set_id)
+              .map(([key]) => (
+                <SnapshotPiece key={key} item={item} lineage={key} />
+              ))}
+          </div>
         )}
         <div>
+          <span className="comparison-role">
+            {formation
+              ? position +
+                " · " +
+                t(side === "a" ? "cmpReference" : "cmpAlternative")
+              : [position, sourceLabel].filter(Boolean).join(" · ")}
+          </span>
           <h2>{name}</h2>
           {capture && (
             <div className="comparison-badges">
-              <span className="tag">
-                {item?.domain === "FORMATION"
-                  ? t("fcTalentsOnly")
-                  : t(base ? "cmpBase" : "cmpBuild")}
-              </span>
+              {(!base || profile || formation) && (
+                <span className="tag">
+                  {item?.domain === "FORMATION"
+                    ? t("fcTalentsOnly")
+                    : t(base ? "cmpBase" : "cmpBuild")}
+                </span>
+              )}
               {profile && (
                 <span className="tag">{profile.awakening_stage}</span>
               )}
@@ -1724,7 +1416,16 @@ function SnapshotIdentity({
             </div>
           )}
           {item && (
-            <p className="comparison-completeness">
+            <p
+              className={
+                base &&
+                item.domain !== "NINJA" &&
+                !formation &&
+                source === "LIBRARY"
+                  ? "cmp-sr"
+                  : "comparison-completeness"
+              }
+            >
               {base ? (
                 t(item.domain === "NINJA" ? "cmpBaseNinja" : "cmpBaseSelection")
               ) : (
@@ -1744,21 +1445,23 @@ function SnapshotIdentity({
               )}
             </p>
           )}
+          {item?.domain === "EQUIPMENT" &&
+            item.visual_slots?.["EQUIPMENT/WEAPON"]?.name && (
+              <small>
+                {[
+                  item.visual_slots["EQUIPMENT/WEAPON"].name,
+                  base ? item.equipped + "/" + item.total : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </small>
+            )}
           {capture?.name && capture.name !== name && (
             <small>{capture.name}</small>
           )}
         </div>
       </div>
       {item?.domain === "FORMATION" && <FormationRoster item={item} />}
-      {item && item.domain !== "NINJA" && item.domain !== "FORMATION" && (
-        <div className="comparison-mini-pieces">
-          {Object.entries(item.visual_slots ?? {})
-            .filter(([, s]) => s.set_id)
-            .map(([key]) => (
-              <SnapshotPiece key={key} item={item} lineage={key} />
-            ))}
-        </div>
-      )}
       <div className="builder-actions comparison-card-actions">
         <button
           disabled={actions.busy}
@@ -1769,14 +1472,15 @@ function SnapshotIdentity({
             })
           }
         >
-          {t(capture ? "cmpReplace" : "cmpChooseItem")} {side.toUpperCase()}
+          {t(capture ? "cmpReplace" : "cmpChooseItem")}{" "}
+          <span className="cmp-sr">{position}</span>
         </button>
         {capture && (
           <button
             disabled={actions.busy}
             onClick={() => session.setSide(side, null)}
           >
-            {t("cmpClear")} {side.toUpperCase()}
+            {t("cmpClear")} <span className="cmp-sr">{position}</span>
           </button>
         )}
         {item && (
@@ -1814,6 +1518,7 @@ function LoadoutChanges({
   a: ComparisonItem;
   b: ComparisonItem;
 }) {
+  const names = a.domain === "FORMATION" ? { a: "A", b: "B" } : pairNames(a, b);
   const slots = rows.filter(
     (r) =>
       (r.a ?? r.b)?.lineage.startsWith("EQUIPMENT/") ||
@@ -1853,7 +1558,7 @@ function LoadoutChanges({
                         return (
                           <div key={side}>
                             <span className="comparison-side">
-                              {side.toUpperCase()}
+                              {names[side]}
                             </span>
                             <SnapshotPiece
                               item={side === "a" ? a : b}
@@ -1935,11 +1640,7 @@ function ChangesSummary({
       {!!stats.length && (
         <section>
           <h3>{t("cmpStatsChanged")}</h3>
-          <NumericRows
-            rows={stats}
-            labels={labels}
-            names={{ a: actorName(a), b: actorName(b) }}
-          />
+          <NumericRows rows={stats} labels={labels} names={pairNames(a, b)} />
         </section>
       )}
       {(["ADDED", "REMOVED", "MODIFIED"] as const).map((change, i) => {
@@ -1987,33 +1688,55 @@ export function ComparisonView() {
   const actions = useContext(ActionsContext)!;
   const { a, b, only, setOnly, evaluation } = session;
   const result = evaluation.pending ? undefined : evaluation.result;
+  const readerCache = useMemo<ReaderCache>(() => new Map(), [result]);
   const [effectFilter, setEffectFilter] = useState("all");
   const differences = result?.differences;
+  const domain = (a ?? b) ? domainOfRecipe((a ?? b)!.recipe) : undefined;
+  const active = [
+    "technical",
+    "effects",
+    ...(domain === "NINJA" ? ["reader"] : []),
+  ].includes(session.active)
+    ? session.active
+    : "summary";
+  const names =
+    result?.a && result.b ? pairNames(result.a, result.b) : undefined;
+  const [technical, setTechnical] = useState("changes");
   const visible = <T extends { change: Change }>(rows: T[]) =>
     only ? rows.filter((r) => r.change !== "UNCHANGED") : rows;
-  const effects = visible(differences?.effects ?? []).filter((r) => {
-    const f = r.b ?? r.a;
-    const trigger = f?.semantics?.trigger;
-    return (
+  const effects = visible(differences?.effects ?? []).filter(
+    (r) =>
       effectFilter === "all" ||
-      (effectFilter === "events" && trigger !== "ALWAYS") ||
-      (effectFilter === "pending" &&
-        !!(r.a?.reasons.length || r.b?.reasons.length)) ||
-      (effectFilter === "static" &&
-        trigger === "ALWAYS" &&
-        !r.a?.reasons.length &&
-        !r.b?.reasons.length)
-    );
-  });
+      [r.a, r.b].some(
+        (f) =>
+          f &&
+          (effectFilter === "events"
+            ? f.semantics?.trigger !== "ALWAYS"
+            : effectFilter === "pending"
+              ? f.reasons.length > 0
+              : f.semantics?.trigger === "ALWAYS" && !f.reasons.length),
+      ),
+  );
   return (
     <PopoverProvider
       scope={JSON.stringify([a, b, result?.catalogue, evaluation.pending])}
     >
-      <section className="comparison-view" aria-label={t("Compare")}>
+      <section
+        className={
+          domain === "FORMATION"
+            ? "comparison-view"
+            : "comparison-view comparison-player"
+        }
+        aria-label={t("Compare")}
+      >
         <header className="builder-heading">
           <div>
             <h1>{t("Compare")}</h1>
-            <p>{t("cmpIntro")}</p>
+            {domain === "FORMATION" ? (
+              <p>{t("cmpIntro")}</p>
+            ) : (
+              domain && <small>{t(categoryOf[domain])}</small>
+            )}
           </div>
           <div className="builder-actions">
             <button disabled={!a || !b || actions.busy} onClick={session.swap}>
@@ -2046,8 +1769,13 @@ export function ComparisonView() {
         )}
         {result && (
           <details className="comparison-revision">
-            <summary>{t("cmpRevision")}</summary>
+            <summary>
+              {t(
+                domain === "FORMATION" ? "cmpRevision" : "cmpCatalogueRevision",
+              )}
+            </summary>
             <p>
+              {domain !== "FORMATION" && t("cmpRevision")}
               {result.catalogue.pack_id}@{result.catalogue.pack_version} · r
               {result.catalogue.revision}
             </p>
@@ -2064,22 +1792,43 @@ export function ComparisonView() {
               {t("cmpRecalculated")}
             </p>
           )}
-        {!a && !b && <p>{t("cmpEmpty")}</p>}
-        {a && !b && (
+        {!a && !b && (
+          <section className="cmp-start">
+            <h3>{t("cmpChooseMode")}</h3>
+            {Object.entries(categoryOf).map(([domain, category]) => (
+              <button
+                key={domain}
+                onClick={() =>
+                  actions.library({
+                    side: "a",
+                    domain: domain as ComparisonDomain,
+                  })
+                }
+              >
+                {t(category)}
+              </button>
+            ))}
+          </section>
+        )}
+        {a && !b && domain === "FORMATION" && (
           <button onClick={() => actions.library({ side: "b" })}>
             {t("cmpSelectB")}
           </button>
         )}
         {differences && result.a && result.b && (
           <>
-            <label className="comparison-only">
-              <input
-                type="checkbox"
-                checked={only}
-                onChange={(e) => setOnly(e.target.checked)}
-              />
-              {t("cmpOnly")}
-            </label>
+            {(result.formation ||
+              active === "technical" ||
+              active === "effects") && (
+              <label className="comparison-only">
+                <input
+                  type="checkbox"
+                  checked={only}
+                  onChange={(e) => setOnly(e.target.checked)}
+                />
+                {t("cmpOnly")}
+              </label>
+            )}
             {result.formation ? (
               <FormationComparison
                 result={result}
@@ -2094,64 +1843,61 @@ export function ComparisonView() {
             ) : (
               <Tabs
                 label={t("Compare")}
-                active={session.active}
+                active={active}
                 onActive={session.setActive}
                 tabs={[
                   {
-                    id: "changes",
-                    label: t("cmpChanges"),
-                    content: (
-                      <ChangesSummary
-                        differences={differences}
+                    id: "summary",
+                    label: t("cmpSummary"),
+                    content: active === "summary" && (
+                      <ComparisonOverview
+                        d={differences}
                         a={result.a}
                         b={result.b}
                         labels={result.stat_labels}
+                        directions={result.stat_directions}
+                        scenario={(r) =>
+                          r.projection
+                            ? scenarioTitle(r.projection, names!)
+                            : displayLabel(r.key.recipient)
+                        }
+                        onEffects={() => session.setActive("effects")}
+                        detail={(row) => (
+                          <NumericRows
+                            rows={[row]}
+                            labels={result.stat_labels}
+                            names={names}
+                          />
+                        )}
                       />
                     ),
                   },
-                  {
-                    id: "stats",
-                    label: t("cmpStats"),
-                    content: (
-                      <>
-                        {differences.profiles && (
-                          <p className="comparison-profile-help">
-                            {t("cmpProfileHelp")}
-                          </p>
-                        )}
-                        <SelfNatureCoverage
-                          a={result.a}
-                          b={result.b}
-                          labels={result.stat_labels}
-                        />
-                        <NumericRows
-                          rows={visible(
-                            differences.profiles ?? differences.numeric,
-                          )}
-                          labels={result.stat_labels}
-                          names={{
-                            a: actorName(result.a),
-                            b: actorName(result.b),
-                          }}
-                        />
-                        {differences.profiles && (
-                          <details className="comparison-received">
-                            <summary>{t("cmpReceivedLedger")}</summary>
-                            <p>{t("cmpReceivedHelp")}</p>
-                            <NumericRows
-                              rows={visible(differences.numeric)}
-                              labels={result.stat_labels}
+                  ...(domain === "NINJA"
+                    ? [
+                        {
+                          id: "reader",
+                          label: t("cmpReader"),
+                          content: active === "reader" && (
+                            <ComparisonReader
+                              a={result.a}
+                              b={result.b}
+                              cache={readerCache}
                             />
-                          </details>
-                        )}
-                      </>
-                    ),
-                  },
+                          ),
+                        },
+                      ]
+                    : []),
                   {
                     id: "effects",
                     label: t("cmpEffects"),
-                    content: (
+                    content: active === "effects" && (
                       <>
+                        <CombatNotes
+                          a={result.a}
+                          b={result.b}
+                          d={differences}
+                          full
+                        />
                         <label className="comparison-effect-filter">
                           {t("cmpEffects")}
                           <select
@@ -2181,12 +1927,20 @@ export function ComparisonView() {
                           </>
                         )}
                         {!!effects.length && (
-                          <SemanticRows
-                            rows={effects}
-                            a={result.a}
-                            b={result.b}
-                            effects
-                          />
+                          <ComparisonPagination
+                            items={effects}
+                            reset={effectFilter + only}
+                            label={t("cmpEffects")}
+                          >
+                            {(page) => (
+                              <SemanticRows
+                                rows={page}
+                                a={result.a!}
+                                b={result.b!}
+                                effects
+                              />
+                            )}
+                          </ComparisonPagination>
                         )}
                         {!!visible(differences.documentation).length && (
                           <>
@@ -2202,31 +1956,92 @@ export function ComparisonView() {
                     ),
                   },
                   {
-                    id: "loadout",
-                    label: t("cmpLoadout"),
-                    content: (
-                      <>
-                        {!!visible(differences.components).length && (
-                          <>
-                            <h3>{t("cmpLoadoutChanges")}</h3>
-                            <LoadoutChanges
-                              rows={visible(differences.components)}
-                              a={result.a}
-                              b={result.b}
-                            />
-                          </>
-                        )}
-                        {!!visible(differences.bonuses).length && (
-                          <>
-                            <h3>{t("cmpBonuses")}</h3>
-                            <SemanticRows
-                              rows={visible(differences.bonuses)}
-                              a={result.a}
-                              b={result.b}
-                            />
-                          </>
-                        )}
-                      </>
+                    id: "technical",
+                    label: t("cmpTechnical"),
+                    content: active === "technical" && (
+                      <Tabs
+                        label={t("cmpTechnical")}
+                        active={technical}
+                        onActive={setTechnical}
+                        tabs={[
+                          {
+                            id: "changes",
+                            label: t("cmpChanges"),
+                            content: (
+                              <ChangesSummary
+                                differences={differences}
+                                a={result.a}
+                                b={result.b}
+                                labels={result.stat_labels}
+                              />
+                            ),
+                          },
+                          {
+                            id: "stats",
+                            label: t("cmpStats"),
+                            content: (
+                              <>
+                                {differences.profiles && (
+                                  <p className="comparison-profile-help">
+                                    {t("cmpProfileHelp")}
+                                  </p>
+                                )}
+                                <SelfNatureCoverage
+                                  a={result.a}
+                                  b={result.b}
+                                  labels={result.stat_labels}
+                                />
+                                <NumericRows
+                                  rows={visible(
+                                    differences.profiles ?? differences.numeric,
+                                  )}
+                                  labels={result.stat_labels}
+                                  names={names}
+                                />
+                                {differences.profiles && (
+                                  <details className="comparison-received">
+                                    <summary>{t("cmpReceivedLedger")}</summary>
+                                    <p>{t("cmpReceivedHelp")}</p>
+                                    <NumericRows
+                                      names={names}
+                                      rows={visible(differences.numeric)}
+                                      labels={result.stat_labels}
+                                    />
+                                  </details>
+                                )}
+                              </>
+                            ),
+                          },
+                          {
+                            id: "loadout",
+                            label: t("cmpLoadout"),
+                            content: (
+                              <>
+                                {!!visible(differences.components).length && (
+                                  <>
+                                    <h3>{t("cmpLoadoutChanges")}</h3>
+                                    <LoadoutChanges
+                                      rows={visible(differences.components)}
+                                      a={result.a}
+                                      b={result.b}
+                                    />
+                                  </>
+                                )}
+                                {!!visible(differences.bonuses).length && (
+                                  <>
+                                    <h3>{t("cmpBonuses")}</h3>
+                                    <SemanticRows
+                                      rows={visible(differences.bonuses)}
+                                      a={result.a}
+                                      b={result.b}
+                                    />
+                                  </>
+                                )}
+                              </>
+                            ),
+                          },
+                        ]}
+                      />
                     ),
                   },
                 ]}

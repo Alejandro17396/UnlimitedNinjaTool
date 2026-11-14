@@ -267,7 +267,15 @@ pub fn resolved_ninja(
     let snapshot = repository
         .snapshot()?
         .ok_or("Catalogue has not been imported")?;
-    let ninja = ninja_of(&snapshot, character_id)?;
+    resolved_ninja_in(&snapshot, character_id, stage)
+}
+
+pub fn resolved_ninja_in(
+    snapshot: &CatalogueSnapshot,
+    character_id: &ContentId,
+    stage: &Stage,
+) -> AppResult<ResolvedNinjaDto> {
+    let ninja = ninja_of(snapshot, character_id)?;
     let resolved = engine::resolve_ninja(ninja, stage)?;
     let mut talent: Vec<ResolvedGroupDto> = vec![];
     for (effect, ability) in resolved.effects.iter().zip(&resolved.effect_origins) {

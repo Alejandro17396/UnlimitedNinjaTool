@@ -257,6 +257,7 @@ async fn blocking<T: Send + 'static>(
         .map_err(ApiError::unavailable)?
 }
 /// The Library lists: archived definitions are not listed (they still open by ID: `detail`).
+#[cfg(test)]
 fn list(repository: &SqliteCatalogue, kind: ContentKind) -> Result<Vec<SummaryDto>, ApiError> {
     list_catalogue(&ActiveCatalogue(repository), kind).map_err(ApiError::from_read)
 }
@@ -275,8 +276,18 @@ fn detail(
 macro_rules! catalogue_commands {
     ($list:ident, $get:ident, $kind:ident) => {
         #[tauri::command]
-        async fn $list(state: tauri::State<'_, DesktopState>) -> Result<Vec<SummaryDto>, ApiError> {
-            blocking(state.inner().clone(), |r| list(r, ContentKind::$kind)).await
+        async fn $list(
+            state: tauri::State<'_, DesktopState>,
+            snapshots: tauri::State<'_, snapshot::SharedSnapshot>,
+        ) -> Result<Vec<SummaryDto>, ApiError> {
+            let state = state.inner().clone();
+            let snapshots = snapshots.inner().clone();
+            tauri::async_runtime::spawn_blocking(move || {
+                let snapshot = snapshots.get_active(&state)?;
+                Ok(list_catalogue_snapshot(&snapshot, ContentKind::$kind))
+            })
+            .await
+            .map_err(ApiError::unavailable)?
         }
         #[tauri::command]
         async fn $get(
@@ -365,18 +376,30 @@ async fn get_ninja_options(
 #[tauri::command]
 async fn get_resolved_ninja(
     state: tauri::State<'_, DesktopState>,
+    snapshots: tauri::State<'_, snapshot::SharedSnapshot>,
     character_id: String,
     awakening_stage: String,
+    expected_revision: Option<u64>,
 ) -> Result<application::ninja_build::ResolvedNinjaDto, ApiError> {
-    blocking(state.inner().clone(), move |r| {
-        application::ninja_build::resolved_ninja(
-            r,
+    let state = state.inner().clone();
+    let snapshots = snapshots.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let snapshot = snapshots.get(&state)?;
+        if expected_revision.is_some_and(|revision| revision != snapshot.revision) {
+            return Err(ApiError {
+                code: "CATALOGUE_CHANGED",
+                message: "Catalogue changed since this comparison was evaluated".into(),
+            });
+        }
+        application::ninja_build::resolved_ninja_in(
+            &snapshot,
             &domain::ContentId(character_id),
             &domain::Stage(awakening_stage),
         )
         .map_err(ApiError::from_read)
     })
     .await
+    .map_err(ApiError::unavailable)?
 }
 #[tauri::command]
 async fn evaluate_ninja_build(
@@ -674,6 +697,11 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .register_asynchronous_uri_scheme_protocol("catalogue-asset", |ctx, request, responder| {
             let state = ctx.app_handle().state::<DesktopState>().inner().clone();
+            let snapshots = ctx
+                .app_handle()
+                .state::<snapshot::SharedSnapshot>()
+                .inner()
+                .clone();
             let root = ctx.app_handle().state::<media::MediaRoot>().0.clone();
             let staging = ctx
                 .app_handle()
@@ -690,12 +718,8 @@ pub fn run() {
                     Some(name) => staging.read_staged(name),
                     None => root.and_then(|root| {
                         id.map_err(|e| e.to_string()).and_then(|id| {
-                            state
-                                .with(|repo| {
-                                    media::read_from_roots(repo, &root, &id)
-                                        .map_err(ApiError::invalid)
-                                })
-                                .map_err(|e| e.message)
+                            let snapshot = snapshots.get(&state).map_err(|e| e.message)?;
+                            media::read_from_snapshot(&snapshot, &root, &id)
                         })
                     }),
                 };
@@ -806,6 +830,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             comparison::capture_comparison,
+            comparison::list_comparison_pieces,
             comparison::evaluate_comparison,
             formation::evaluate_formation,
             formation::inspect_formation_member,

@@ -1,6 +1,40 @@
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { t } from "./i18n";
 import "./searchableCombobox.css";
+
+/** Catalogue artwork is served by the desktop backend. Only request icons inside the open list. */
+function VisiblePreview({ children }: { children: ReactNode }) {
+  const anchor = useRef<HTMLSpanElement>(null);
+  const [visible, setVisible] = useState(
+    typeof IntersectionObserver === "undefined",
+  );
+  useEffect(() => {
+    if (visible || !anchor.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { root: anchor.current.closest(".searchable-combobox-popup") },
+    );
+    observer.observe(anchor.current);
+    return () => observer.disconnect();
+  }, [visible]);
+  return (
+    <span className="cmp-option-art" ref={anchor} aria-hidden="true">
+      {visible && children}
+    </span>
+  );
+}
 
 /** Editable single selection. Names are searchable; identifiers only identify the chosen row. */
 export function SearchableCombobox({
@@ -11,6 +45,7 @@ export function SearchableCombobox({
   placeholder,
   disabled = false,
   queryResetKey,
+  renderPreview,
 }: {
   label: string;
   options: { value: string; label: string }[];
@@ -20,13 +55,15 @@ export function SearchableCombobox({
   disabled?: boolean;
   /** Optional external navigation identity; changing it discards an unfinished search. */
   queryResetKey?: string;
+  /** An initially visible visual library using the same search and keyboard selection. */
+  renderPreview?: (value: string) => ReactNode;
 }) {
   const id = useId();
   const [query, setQuery] = useState<string>();
   useLayoutEffect(() => {
     if (queryResetKey !== undefined) setQuery(undefined);
   }, [queryResetKey]);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(!!renderPreview);
   const [active, setActive] = useState(0);
   const composing = useRef(false);
   const selected = options.find((option) => option.value === value);
@@ -53,7 +90,8 @@ export function SearchableCombobox({
     <div
       className="searchable-combobox"
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+        if (!renderPreview && !e.currentTarget.contains(e.relatedTarget))
+          setOpen(false);
       }}
     >
       <label htmlFor={id}>{label}</label>
@@ -114,24 +152,36 @@ export function SearchableCombobox({
         }}
       />
       {open && (
-        <div className="searchable-combobox-popup">
+        <div
+          className={
+            renderPreview
+              ? "searchable-combobox-popup cmp-visual-options"
+              : "searchable-combobox-popup"
+          }
+        >
           <ul id={`${id}-list`} role="listbox" aria-label={label}>
             {visible.map((option, i) => (
               <li
                 key={option.value}
                 id={optionId(i)}
                 role="option"
+                aria-label={option.label}
                 aria-selected={option.value === value}
                 data-active={index === i}
                 onPointerDown={(e) => e.preventDefault()}
-                onMouseMove={() => setActive(i)}
+                onMouseMove={renderPreview ? undefined : () => setActive(i)}
                 onClick={() => choose(option)}
               >
+                {renderPreview && (
+                  <VisiblePreview>{renderPreview(option.value)}</VisiblePreview>
+                )}
                 {option.label}
               </li>
             ))}
           </ul>
-          {!visible.length && <p role="status">{t("cmpNoMatches")}</p>}
+          {!disabled && !visible.length && (
+            <p role="status">{t("cmpNoMatches")}</p>
+          )}
         </div>
       )}
     </div>
