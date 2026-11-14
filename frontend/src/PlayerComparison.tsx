@@ -3,6 +3,7 @@ import { t, tf, locale, type MessageKey } from "./i18n";
 import { displayLabel } from "./i18n/presentation";
 import { Modal } from "./SavedDialogs";
 import { ComparisonPagination } from "./ComparisonPagination";
+import { layerSummary } from "./playerLayerSummary";
 import { DetailsPopover } from "./ItemDetailsPopover";
 import {
   usePlayerTableSettings,
@@ -46,7 +47,6 @@ const themes = {
 const modes = {
   individual: "cmpIndividual",
   accumulated: "cmpAccumulated",
-  impact: "cmpImpactMode",
 } as const;
 const scopes = {
   ALL: "cmpAllTargets",
@@ -329,7 +329,7 @@ export function PlayerComparison({
   pageSize?: number;
 }) {
   const { state, update, owners } = usePlayerTableSettings();
-  const { mode, scope, potential, only, theme } = state;
+  const { mode, scope, potential, only, theme, layersOnly } = state;
   const board = useRef<HTMLElement>(null);
   const nextFocus = useRef<number | null>(null);
   const [detail, setDetail] = useState<Entry>();
@@ -337,9 +337,12 @@ export function PlayerComparison({
   const names = pairNames(a, b),
     items = { a, b },
     ninja = a.domain === "NINJA",
-    impact = mode === "impact";
+    damageLayers = mode === "accumulated" && state.damageLayers;
   const policy = potential && ninja;
-  const bucket = mode + (policy && mode !== "individual" ? "/potential" : "");
+  const bucket =
+    mode +
+    (damageLayers ? "/layers" : "") +
+    (policy && mode !== "individual" ? "/potential" : "");
   const hidden = state.hidden[bucket] ?? new Set<string>();
   function clearHidden() {
     update({ hidden: { ...state.hidden, [bucket]: new Set() } });
@@ -350,6 +353,7 @@ export function PlayerComparison({
       theme: "all",
       scope: "ALL",
       only: false,
+      ...(damageLayers ? { layersOnly: false } : {}),
       hidden: { ...state.hidden, [bucket]: new Set() },
     });
     board.current?.querySelector<HTMLSelectElement>(".cmp-theme")?.focus();
@@ -371,13 +375,22 @@ export function PlayerComparison({
   const pool =
     mode === "individual"
       ? views.individual
-      : impact
-        ? policy
-          ? views.impact_potential
-          : views.impact_captured
-        : policy
-          ? views.potential
-          : views.captured;
+      : policy
+        ? views.potential
+        : views.captured;
+  const mixed = useMemo(
+    () =>
+      damageLayers
+        ? layerSummary(
+            pool,
+            policy ? views.impact_potential : views.impact_captured,
+            (policy ? views.potential_links : views.captured_links) ?? [],
+            scope,
+            layersOnly,
+          )
+        : undefined,
+    [damageLayers, pool, views, policy, scope, layersOnly],
+  );
   const summary = useMemo(
     () =>
       mode === "individual"
@@ -387,8 +400,8 @@ export function PlayerComparison({
               .map(singleScenario),
             empty: [],
           }
-        : summarizeScenarios(pool, scope, false),
-    [mode, pool, scope],
+        : (mixed ?? summarizeScenarios(pool, scope, false)),
+    [mode, pool, scope, mixed],
   );
   const identifiedRows = useMemo(() => {
     const rows: TableEntry[] = [...summary.rows];
@@ -412,7 +425,8 @@ export function PlayerComparison({
           : !entry.a || !entry.b || entry.a.value !== entry.b.value),
     )
     .filter((r) => !hidden.has(r.id));
-  const filtersActive = theme !== "all" || scope !== "ALL" || only;
+  const filtersActive =
+    theme !== "all" || scope !== "ALL" || only || (damageLayers && layersOnly);
   const filtered = filtersActive || hidden.size > 0;
   function hideButton(
     id: string,
@@ -451,6 +465,13 @@ export function PlayerComparison({
       stat: label(g.rank_stat, labels),
     });
   const row = detail?.row;
+  const related = row && mixed ? mixed.related(row) : [];
+  const partialLayers =
+    mixed?.partial.filter(
+      (g) =>
+        matchesTheme(g.cases[0].stat, false, theme) &&
+        (!only || scenarioVerdict(g) !== "TIE"),
+    ) ?? [];
   const openGroup = (group: ScenarioGroup) =>
     setDetail({ group, row: group.cases[0] });
   const evidence = sides.map((s) => {
@@ -506,13 +527,16 @@ export function PlayerComparison({
                           {
                             individual: "cmpIndividualHelp",
                             accumulated: "cmpAccumulatedHelp",
-                            impact: "cmpImpactHelp",
                           } as const
                         )[m],
                       )}
                     </dd>
                   </div>
                 ))}
+                <div>
+                  <dt>{t("cmpDamageLayers")}</dt>
+                  <dd>{t("cmpLayerReadingHelp")}</dd>
+                </div>
                 {ninja && (
                   <>
                     <div>
@@ -552,6 +576,18 @@ export function PlayerComparison({
             </button>
           ))}
         </div>
+        {mode === "accumulated" && (
+          <select
+            aria-label={t("cmpReading")}
+            value={damageLayers ? "layers" : "stats"}
+            onChange={(e) =>
+              update({ damageLayers: e.target.value === "layers" })
+            }
+          >
+            <option value="stats">{t("cmpStats")}</option>
+            <option value="layers">{t("cmpDamageLayers")}</option>
+          </select>
+        )}
         {mode !== "individual" && ninja && (
           <select
             aria-label={t("cmpNaturePolicy")}
@@ -583,6 +619,17 @@ export function PlayerComparison({
             </button>
           ))}
         </div>
+        {damageLayers && (
+          <label className="cmp-theme-label">
+            <input
+              type="checkbox"
+              checked={layersOnly && scope !== "ENEMIES"}
+              disabled={scope === "ENEMIES"}
+              onChange={(e) => update({ layersOnly: e.target.checked })}
+            />
+            {t("cmpOnlyLayers")}
+          </label>
+        )}
         <label className="cmp-theme-label">
           {t("cmpTheme")}{" "}
           <select
@@ -621,18 +668,29 @@ export function PlayerComparison({
         ninja &&
         !policy &&
         (scope === "ALL" || scope === "ALLIES") &&
-        pool.some(
+        (damageLayers
+          ? (policy ? views.impact_potential : views.impact_captured).concat(
+              pool,
+            )
+          : pool
+        ).some(
           (r) =>
             r.audience === "ALLIES" &&
             [...r.context.included, ...r.context.excluded].some(
               (p) => !p.opponent && p.target.natures.length,
             ),
         ) && <small>{t("cmpCapturedRecipients")}</small>}
-      {impact && <small>{t("cmpLayerHint")}</small>}
+      {damageLayers && (
+        <small>
+          {t(scope === "ENEMIES" ? "cmpEnemyLayerHint" : "cmpLayerHint")}
+        </small>
+      )}
       {visible.length ? (
         <ComparisonPagination
           reset={[
             mode,
+            damageLayers,
+            damageLayers && layersOnly,
             scope,
             only,
             theme,
@@ -691,6 +749,7 @@ export function PlayerComparison({
                     );
                   }
                   const r = entry.cases[0],
+                    impact = !!layers[r.stat],
                     name = label(r.stat, labels);
                   const { text, outcome } = groupReading(entry, names, impact);
                   const varying = entry.cases.some(
@@ -825,6 +884,28 @@ export function PlayerComparison({
           ))}
         </details>
       )}
+      {partialLayers.length > 0 && (
+        <details className="cmp-additions">
+          <summary>{t("cmpPartialLayers")}</summary>
+          {partialLayers.map((g) => (
+            <button
+              className="cmp-read"
+              key={g.cases[0].stat + g.audience}
+              onClick={() => openGroup(g)}
+            >
+              {label(g.cases[0].stat, labels)} ·{" "}
+              {scopeLabel(
+                g.cases[0],
+                "accumulated",
+                views,
+                ninja,
+                g.audience,
+                false,
+              )}
+            </button>
+          ))}
+        </details>
+      )}
       {mode === "accumulated" &&
         (scope === "ALL" || scope === "ALLIES" || scope === "OWN") &&
         grants.some((g) => g.length > 0) && (
@@ -911,10 +992,12 @@ export function PlayerComparison({
                   >
                     <strong>{scopeLabel(c, mode, views, ninja)}</strong>
                     <span>
-                      {names.a} {amount(c.a.value, c.operation, impact)} ·{" "}
-                      {names.b} {amount(c.b.value, c.operation, impact)}
+                      {names.a}{" "}
+                      {amount(c.a.value, c.operation, !!layers[c.stat])} ·{" "}
+                      {names.b}{" "}
+                      {amount(c.b.value, c.operation, !!layers[c.stat])}
                     </span>
-                    <span>{conclusion(c, names, impact)}</span>
+                    <span>{conclusion(c, names, !!layers[c.stat])}</span>
                   </button>
                 ))}
               </section>
@@ -1020,6 +1103,46 @@ export function PlayerComparison({
               );
             })}
             {layers[row.stat] && <small>{t("cmpLimitsNote")}</small>}
+            {related.length > 0 && (
+              <section className="cmp-case-picker">
+                <h3>
+                  {t(
+                    layers[row.stat]
+                      ? "cmpOriginalComparisons"
+                      : "cmpRelatedLayers",
+                  )}
+                </h3>
+                {related.map((other, i) => (
+                  <button
+                    type="button"
+                    key={i}
+                    onClick={() => openGroup(singleScenario(other))}
+                  >
+                    <strong>
+                      {label(other.stat, labels)} ·{" "}
+                      {scopeLabel(other, "accumulated", views, ninja)}
+                    </strong>
+                    <span>
+                      {names.a}{" "}
+                      {amount(
+                        other.a.value,
+                        other.operation,
+                        !!layers[other.stat],
+                      )}{" "}
+                      · {names.b}{" "}
+                      {amount(
+                        other.b.value,
+                        other.operation,
+                        !!layers[other.stat],
+                      )}
+                    </span>
+                    <span>
+                      {conclusion(other, names, !!layers[other.stat])}
+                    </span>
+                  </button>
+                ))}
+              </section>
+            )}
           </div>
         </Modal>
       )}

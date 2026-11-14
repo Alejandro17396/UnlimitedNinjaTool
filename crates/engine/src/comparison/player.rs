@@ -3,8 +3,10 @@
 use super::*;
 use crate::strategic::{self, Axis, Direction, ImpactMetric};
 use std::collections::BTreeMap;
+mod layer_coverage;
+use layer_coverage::{LayerLink, layer_links};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum Audience {
     Own,
@@ -82,6 +84,8 @@ pub struct Views {
     pub potential: Vec<Row>,
     pub impact_captured: Vec<Row>,
     pub impact_potential: Vec<Row>,
+    pub captured_links: Vec<LayerLink>,
+    pub potential_links: Vec<LayerLink>,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct RecordedRankedGrant {
@@ -377,6 +381,17 @@ struct Key {
     enemy: bool,
 }
 
+fn damage_layer(stat: &str, enemy: bool, value: f64) -> Option<(&'static str, f64)> {
+    let (_, points, metric) = strategic::nominal_components(stat, enemy, value, None)?;
+    let basis = match metric {
+        ImpactMetric::DrAirDefensive => "basis:DAMAGE_AVOID_DEFENSE",
+        ImpactMetric::DrAirOffensive => "basis:DAMAGE_AVOID_OFFENSE",
+        ImpactMetric::FinalDamageDefensive => "basis:FINAL_DAMAGE_DEFENSE",
+        ImpactMetric::FinalDamageOffensive => "basis:FINAL_DAMAGE_OFFENSE",
+        _ => return None,
+    };
+    Some((basis, points))
+}
 fn effective_terms<'a>(ts: [&'a [Term]; 2], impact: bool) -> BTreeMap<Key, Entries<'a>> {
     let mut groups = BTreeMap::<Key, Entries>::new();
     for (s, terms) in ts.iter().enumerate() {
@@ -401,19 +416,10 @@ fn effective_terms<'a>(ts: [&'a [Term]; 2], impact: bool) -> BTreeMap<Key, Entri
                 if op != Operation::AddPercentPoints {
                     continue;
                 }
-                let Some((_, points, metric)) =
-                    strategic::nominal_components(&stat, enemy, value, None)
-                else {
+                let Some((basis, points)) = damage_layer(&stat, enemy, value) else {
                     continue;
                 };
-                let basis = match metric {
-                    ImpactMetric::DrAirDefensive => "DAMAGE_AVOID_DEFENSE",
-                    ImpactMetric::DrAirOffensive => "DAMAGE_AVOID_OFFENSE",
-                    ImpactMetric::FinalDamageDefensive => "FINAL_DAMAGE_DEFENSE",
-                    ImpactMetric::FinalDamageOffensive => "FINAL_DAMAGE_OFFENSE",
-                    _ => continue,
-                };
-                stat = format!("basis:{basis}");
+                stat = basis.into();
                 value = points;
                 policy.clear();
             } else if let (Some(id), Some(receiver)) = (&t.received_stat, &t.received_target) {
@@ -652,16 +658,21 @@ fn opposite_allowed(f: &Facts, actor: &Actor, selectors: &[TargetSelector]) -> b
                 || q.gender.is_none_or(|g| Some(g) == actor.gender))
     })
 }
-fn totals(ts: [&[Term]; 2], fs: [&Facts; 2], impact: bool, potential: bool) -> Vec<Row> {
+fn totals(
+    groups: &BTreeMap<Key, Entries>,
+    fs: [&Facts; 2],
+    impact: bool,
+    potential: bool,
+) -> Vec<Row> {
     let mut rows = vec![];
-    for (group_id, (key, es)) in effective_terms(ts, impact).into_iter().enumerate() {
+    for (group_id, (key, es)) in groups.iter().enumerate() {
         let shared_recipient_scope = es.iter().flatten().all(|e| match e.target.side {
             Side::Ally => e.target.include_self && !selector_traits(e.target),
             Side::Enemy => true,
             Side::Self_ => false,
         });
-        let ally_selectors = selectors(&es, false);
-        let enemy_selectors = selectors(&es, true);
+        let ally_selectors = selectors(es, false);
+        let enemy_selectors = selectors(es, true);
         let enemies = classes(&enemy_selectors, true, &fs.map(|f| f.opponent));
         let allies = classes(&ally_selectors, false, &[]);
         let dir = if impact {
@@ -801,12 +812,20 @@ pub fn compare(a: &Facts, b: &Facts) -> Views {
     let b_terms = terms(b);
     let ts = [a_terms.as_slice(), b_terms.as_slice()];
     let fs = [a, b];
+    let originals = effective_terms(ts, false);
+    let layers = effective_terms(ts, true);
+    let captured = totals(&originals, fs, false, false);
+    let potential = totals(&originals, fs, false, true);
+    let impact_captured = totals(&layers, fs, true, false);
+    let impact_potential = totals(&layers, fs, true, true);
     Views {
         individual: individual(ts, fs),
-        captured: totals(ts, fs, false, false),
-        potential: totals(ts, fs, false, true),
-        impact_captured: totals(ts, fs, true, false),
-        impact_potential: totals(ts, fs, true, true),
+        captured_links: layer_links(&originals, &captured, &impact_captured, fs),
+        potential_links: layer_links(&originals, &potential, &impact_potential, fs),
+        captured,
+        potential,
+        impact_captured,
+        impact_potential,
         a: a_terms,
         b: b_terms,
     }

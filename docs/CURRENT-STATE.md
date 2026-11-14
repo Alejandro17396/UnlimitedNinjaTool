@@ -1,5 +1,16 @@
 # Current state — start here
 
+**2026-11-15 · Impacto en Acumulado, aceptado y cerrado**
+
+Acumulado ofrece las lecturas Estadísticas y Capas de daño. La tabla mixta sustituye
+una comparación original cuando la capa explica sus aportaciones y su cobertura.
+El desglose permite volver a las cifras originales. Solo capas de daño recupera
+la tabla breve y Enemigos muestra los efectos aplicados al rival.
+
+Pasaron 739 pruebas de interfaz, 42 pruebas Rust de comparación y dos pruebas de
+escritorio con Mitsuki y Susano en AW1 y con Naruto (6-tails mode) y Sesshomaru.
+El ejecutable optimizado de esta entrega es `target/release/unlimited-ninja-damage-layers.exe`.
+
 **2026-11-14 · Cierre de la fase de comparadores**
 
 Individual, Acumulado e Impacto en combate están disponibles para ninjas, equipamiento

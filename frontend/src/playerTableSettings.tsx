@@ -9,7 +9,7 @@ import type { SelectionSnapshot } from "./comparisonApi";
 import type { Scope } from "./playerScenarioSummary";
 import type { StatTheme } from "./playerStatThemes";
 
-export type TableMode = "individual" | "accumulated" | "impact";
+export type TableMode = "individual" | "accumulated";
 function defaults() {
   return {
     mode: "individual" as TableMode,
@@ -17,6 +17,8 @@ function defaults() {
     theme: "all" as StatTheme,
     only: false,
     potential: false,
+    damageLayers: false,
+    layersOnly: false,
     hidden: {} as Record<string, ReadonlySet<string>>,
   };
 }

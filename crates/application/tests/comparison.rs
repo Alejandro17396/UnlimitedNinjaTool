@@ -70,6 +70,33 @@ fn player_views_keep_real_aw1_auras_roles_and_nominal_sources_separate() {
     };
     let result = run(a.clone(), b.clone());
     let p = result.player.unwrap();
+    for (links, stats, layers) in [
+        (&p.captured_links, &p.captured, &p.impact_captured),
+        (&p.potential_links, &p.potential, &p.impact_potential),
+    ] {
+        for (stat, origin, beneficiary) in [
+            ("stat:avoid_injury", Audience::Own, Audience::Own),
+            ("stat:avoid_injury", Audience::Allies, Audience::Allies),
+            ("stat:damage_rate", Audience::Enemies, Audience::Own),
+            ("stat:damage_rate", Audience::Enemies, Audience::Allies),
+        ] {
+            let link = links
+                .iter()
+                .find(|l| {
+                    l.audience == origin
+                        && l.beneficiary == beneficiary
+                        && l.layer == "basis:DAMAGE_AVOID_DEFENSE"
+                        && l.cases.iter().any(|&[i, _]| stats[i].stat == stat)
+                })
+                .unwrap();
+            assert!(link.complete, "{stat} {origin:?} {beneficiary:?} {link:?}");
+            for &[i, j] in &link.cases {
+                assert_eq!(stats[i].audience, origin);
+                assert_eq!(layers[j].audience, beneficiary);
+                assert_eq!(layers[j].stat, link.layer);
+            }
+        }
+    }
     fn only<'a>(rows: &'a [Row], id: &str, aud: Audience) -> &'a Row {
         let mut rs = rows.iter().filter(|r| r.stat == id && r.audience == aud);
         let r = rs.next().unwrap();

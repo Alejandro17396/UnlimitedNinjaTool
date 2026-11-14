@@ -528,6 +528,35 @@ fn player_final_damage_keeps_both_directions_and_activation_separate() {
     );
 }
 
+#[test]
+fn mixed_layers_require_evaluable_cells_and_keep_distinct_policies_and_witnesses() {
+    use engine::comparison::player::{self, Audience};
+    let mut a = with_actor(one(40., target("ALL", None, &["FIRE"])));
+    let b = with_actor(Facts::new(Domain::Ninja));
+    let mut extra = effect(35., target("ALL", None, &["EARTH"]));
+    if let EffectAction::ModifyStat { cap_policy, .. } = &mut extra.actions[0] {
+        *cap_policy = Some(CapPolicy::CanExceedCap);
+    }
+    add(&mut a, extra, "separate cap");
+    let v = player::compare(&a, &b);
+    let own: Vec<_> = v
+        .potential_links
+        .iter()
+        .filter(|l| l.audience == Audience::Own)
+        .collect();
+    assert_eq!(own.len(), 2);
+    assert!(own.iter().all(|l| !l.complete && l.cases.len() == 1));
+    assert_eq!(v.impact_potential[own[0].cases[0][1]].a.value, Some(40.));
+    assert!(
+        own.iter()
+            .any(|l| v.potential[l.cases[0][0]].a.natures == [Nature::Earth])
+    );
+    let mut unavailable = b;
+    unavailable.evaluable = false;
+    let v = player::compare(&a, &unavailable);
+    assert!(v.captured_links.iter().all(|l| !l.complete));
+}
+
 fn cc_reduction(value: f64, op: Operation) -> Effect {
     let mut e = effect(value, target("ALL", None, &[]));
     e.target.side = Side::Enemy;

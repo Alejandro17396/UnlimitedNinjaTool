@@ -1,8 +1,9 @@
 # Start Here â€” Next Implementation Session
 
-**2026-11-14 · Fase de comparadores cerrada.** Los tres modos, la personalización de
-filas y los filtros temáticos están validados. El próximo caso queda a elección del
-usuario. El [registro de cierre](docs/CURRENT-STATE.md) recoge las pruebas y el ejecutable.
+**2026-11-15 · Integración de Impacto en Acumulado aceptada y cerrada.** Individual
+es la vista inicial. Acumulado permite elegir Estadísticas o Capas de daño y recuperar
+la vista breve con Solo capas de daño. El [registro de cierre](docs/CURRENT-STATE.md)
+recoge las pruebas y el ejecutable de esta versión.
 
 **2026-10-17: Formation Comparison V1 manually accepted and closed for now.**
 

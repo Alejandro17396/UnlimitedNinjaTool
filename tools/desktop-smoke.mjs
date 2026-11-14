@@ -1019,7 +1019,21 @@ test(
       await expect(help).toBeFocused();
       await button("Reset filters").click();
       await expect(focus).toHaveValue("all");
-      await button("Combat impact").click();
+      await board
+        .getByRole("combobox", { name: "Accumulated view" })
+        .selectOption("layers");
+      await focus.selectOption("offense");
+      await expect(
+        board
+          .getByRole("rowheader")
+          .filter({ hasText: "amplification" })
+          .first(),
+      ).toBeVisible();
+      await expect(
+        board.getByRole("rowheader").filter({ hasText: "Attack" }).first(),
+      ).toBeVisible();
+      await board.screenshot({ path: join(suite, "mixed-offense-narrow.png") });
+      await board.getByRole("checkbox", { name: "Damage layers only" }).check();
       await focus.selectOption("defense");
       await expect(board.getByRole("rowheader").first()).toContainText(
         /protection/i,
@@ -1089,7 +1103,20 @@ test(
         cases.getByRole("button", { name: /Except.*0%.*0%.*Tie/ }),
       ).toBeVisible();
       await page.keyboard.press("Escape");
-      await button("Combat impact").click();
+      const reading = board.getByRole("combobox", { name: "Accumulated view" });
+      const layersOnly = board.getByRole("checkbox", {
+        name: "Damage layers only",
+      });
+      await reading.selectOption("layers");
+      await button("Self").click();
+      await expect(statRow(/^DR\/AIR protection/, /Self/)).toContainText(
+        "125 nominal pts",
+      );
+      await expect(statRow(/^Avoid Injury Rate/, /Self/)).toHaveCount(0);
+      await expect(statRow(/^AttackSelf/, /Self/)).toContainText("25%");
+      await board.screenshot({ path: join(suite, "mixed-damage-layers.png") });
+      await button("All").click();
+      await layersOnly.check();
       const allies = statRow(/^DR\/AIR protection/, /Other allies/);
       await expect(allies).toHaveCount(1);
       await expect(allies).toContainText("0 or 40 nominal pts");
@@ -1115,7 +1142,7 @@ test(
         await expect(board.getByRole("columnheader").nth(1)).toHaveText(
           swap ? "Awakened Mitsuki" : "Susano Itachi&Sasuke",
         );
-        await button("Combat impact").click();
+        await expect(reading).toHaveValue("layers");
         const amounts = allies.getByRole("cell");
         await expect(amounts.nth(swap)).toHaveText("0 or 40 nominal pts");
         await expect(amounts.nth(1 - swap)).toHaveText("50 nominal pts");
@@ -1123,7 +1150,7 @@ test(
           "Awakened Mitsuki contributes more in every case",
         );
       }
-      await button("Accumulated").click();
+      await reading.selectOption("stats");
       await button("Self").click();
       await board
         .getByRole("combobox", { name: "Conditions" })
@@ -1133,7 +1160,7 @@ test(
         .filter({ hasText: "Avoid Injury Rate" });
       await expect(air).toContainText("75%");
       await expect(air).toContainText("115%");
-      await button("Combat impact").click();
+      await reading.selectOption("layers");
       const protection = board
         .getByRole("row")
         .filter({ hasText: "DR/AIR protection" });
@@ -1148,6 +1175,12 @@ test(
       await expect(panel).toContainText("50 nominal pts");
       await expect(panel).toContainText("40 nominal pts");
       await expect(panel).toContainText("Damage Rate");
+      const original = panel.getByRole("button", {
+        name: /Avoid Injury Rate.*75%.*115%/,
+      });
+      await expect(original).toContainText("Susano Itachi&Sasuke +40 pp");
+      await original.click();
+      await expect(panel).toContainText("115%");
       const bounds = await panel.boundingBox();
       assert.ok(bounds && bounds.x > 0 && bounds.x + bounds.width >= 1438);
       await page.keyboard.press("Escape");

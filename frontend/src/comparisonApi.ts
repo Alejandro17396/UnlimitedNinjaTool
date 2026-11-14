@@ -269,6 +269,16 @@ export interface PlayerViews {
   potential: PlayerRow[];
   impact_captured: PlayerRow[];
   impact_potential: PlayerRow[];
+  captured_links?: LayerLink[];
+  potential_links?: LayerLink[];
+}
+export interface LayerLink {
+  original_group: number;
+  audience: PlayerRow["audience"];
+  layer: string;
+  beneficiary: PlayerRow["audience"];
+  complete: boolean;
+  cases: [number, number][];
 }
 export const domainOfRecipe = (r: Recipe): ComparisonDomain =>
   r.type === "FORMATION_BUILD"

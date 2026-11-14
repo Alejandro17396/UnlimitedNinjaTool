@@ -18,6 +18,7 @@ import { setLocale } from "./i18n";
 import { PopoverProvider } from "./PopoverProvider";
 import { PlayerTableSession } from "./playerTableSettings";
 import { matchesTheme, tableRows } from "./playerStatThemes";
+import { layerSummary } from "./playerLayerSummary";
 import type { ComponentProps } from "react";
 
 const target = {
@@ -92,6 +93,238 @@ const views: PlayerViews = {
   impact_captured: [row(layer, 125, 75, [0, 1], [0], [75, 50], [75])],
   impact_potential: [row(layer, 125, 115, [0, 1], [0, 1], [75, 50], [75, 40])],
 };
+async function showLayers(
+  user: ReturnType<typeof userEvent.setup>,
+  only = true,
+) {
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Lectura de Acumulado" }),
+    "layers",
+  );
+  if (only)
+    await user.click(
+      screen.getByRole("checkbox", { name: "Solo capas de daño" }),
+    );
+}
+
+function layerFixture(): PlayerViews {
+  const own = { ...views.potential[0], comparison_group: 0 };
+  const enemy: PlayerRow = {
+    ...row("stat:damage_rate", -50, 0, [1], [], [-50], []),
+    comparison_group: 1,
+    audience: "ENEMIES",
+    outcome: "A",
+  };
+  const extra = ["stat:attack", "stat:crit_rate", "stat:speed"].map(
+    (id, i) => ({
+      ...row(id, 10, 10, [i + 2], [i + 2], [10], [10]),
+      comparison_group: i + 2,
+    }),
+  );
+  const projected = { ...views.impact_potential[0], comparison_group: 0 };
+  const other: PlayerRow = {
+    ...row(layer, 50, 0, [1], [], [50], []),
+    comparison_group: 0,
+    audience: "ALLIES",
+  };
+  const links: NonNullable<PlayerViews["potential_links"]> = [
+    {
+      original_group: 0,
+      audience: "OWN",
+      layer,
+      beneficiary: "OWN",
+      complete: true,
+      cases: [[0, 0]],
+    },
+    {
+      original_group: 1,
+      audience: "ENEMIES",
+      layer,
+      beneficiary: "OWN",
+      complete: true,
+      cases: [[1, 0]],
+    },
+    {
+      original_group: 1,
+      audience: "ENEMIES",
+      layer,
+      beneficiary: "ALLIES",
+      complete: true,
+      cases: [[1, 1]],
+    },
+  ];
+  return {
+    ...views,
+    a: [...views.a, ...extra.map((r) => term(r.stat, 10, "SELF"))],
+    b: [...views.b, ...extra.map((r) => term(r.stat, 10, "SELF"))],
+    potential: [own, enemy, ...extra],
+    impact_potential: [projected, other],
+    potential_links: links,
+  };
+}
+
+it("retains originals when a layer is partial; the layer-only view preserves the engine scenarios", () => {
+  const data = layerFixture();
+  const links = data.potential_links!.map((l, i) =>
+    i === 0 ? { ...l, complete: false } : l,
+  );
+  const mixed = layerSummary(
+    data.potential,
+    data.impact_potential,
+    links,
+    "ALL",
+    false,
+  );
+  const main = mixed.rows.flatMap((g) => g.cases);
+  expect(main).toContain(data.potential[0]);
+  expect(main).toContain(data.potential[1]);
+  expect(main).not.toContain(data.impact_potential[0]);
+  expect(mixed.partial[0].cases).toContain(data.impact_potential[0]);
+  expect(mixed.related(data.potential[0])).toEqual([data.impact_potential[0]]);
+  const brief = layerSummary(
+    data.potential,
+    data.impact_potential,
+    links,
+    "ALL",
+    true,
+  );
+  expect(brief.rows).toEqual(
+    summarizeScenarios(data.impact_potential, "ALL", false).rows,
+  );
+  expect(
+    layerSummary(data.potential, data.impact_potential, [], "ALL", false).rows,
+  ).toEqual(summarizeScenarios(data.potential, "ALL", false).rows);
+});
+
+it("splits a shared original only when replacement differs between wearer and teammates", () => {
+  const data = layerFixture();
+  const own = { ...data.potential[0], shared_recipient_scope: true };
+  const ally: PlayerRow = { ...own, audience: "ALLIES" };
+  const l0 = data.potential_links![0];
+  const l1 = {
+    ...l0,
+    audience: ally.audience,
+    beneficiary: ally.audience,
+    complete: false,
+    cases: [[1, 1] as [number, number]],
+  };
+  const summary = layerSummary(
+    [own, ally],
+    data.impact_potential,
+    [l0, l1],
+    "ALL",
+    false,
+  );
+  expect(summary.rows.map((g) => [g.cases[0].stat, g.audience])).toEqual([
+    [layer, "OWN"],
+    [air, "ALLIES"],
+  ]);
+});
+
+it("compares differences in the selected reading when equal layers have different sources", async () => {
+  const user = userEvent.setup();
+  const data = layerFixture();
+  data.impact_potential = [
+    row(layer, 115, 115, [0, 1], [0, 1], [75, 40], [75, 40]),
+  ];
+  data.a[1] = term("stat:damage_rate", -40, "ENEMY");
+  data.potential[1] = {
+    ...data.potential[1],
+    a: { ...data.potential[1].a, value: -40 },
+    component_values: [[-40], []],
+  };
+  data.potential_links = data.potential_links!.slice(0, 2);
+  render(<ComparisonUnderTest {...filterFixture()} views={data} />);
+  await user.click(screen.getByRole("button", { name: "Acumulado" }));
+  await user.click(screen.getByRole("button", { name: "Propio" }));
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Condiciones" }),
+    "potential",
+  );
+  await showLayers(user, false);
+  const layerRow = screen.getByRole("row", { name: /Protección DR/ });
+  expect(within(layerRow).getAllByText("115 ptos. nominales")).toHaveLength(2);
+  await user.click(
+    within(layerRow).getByRole("button", { name: /Empate.*Procedencia/ }),
+  );
+  expect(
+    within(screen.getByRole("dialog")).getByRole("button", {
+      name: /75%.*115%.*40 pp/,
+    }),
+  ).toBeVisible();
+  await user.keyboard("{Escape}");
+  await user.click(screen.getByRole("checkbox", { name: "Solo diferencias" }));
+  expect(screen.queryByRole("table")).toBeNull();
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Lectura de Acumulado" }),
+    "stats",
+  );
+  expect(screen.getByRole("table")).toHaveTextContent("115%");
+});
+
+it("mixes units once, opens original comparisons, suspends layer-only for enemies and paginates after filtering", async () => {
+  const user = userEvent.setup(),
+    data = layerFixture();
+  render(
+    <ComparisonUnderTest
+      {...filterFixture()}
+      views={data}
+      labels={{
+        [air]: "AIR",
+        "stat:damage_rate": "DR",
+        "stat:attack": "Attack",
+        "stat:crit_rate": "Crit",
+      }}
+    />,
+  );
+  const btn = (name: string) => screen.getByRole("button", { name });
+  const checkbox = (name: string) => screen.getByRole("checkbox", { name });
+  await user.click(btn("Acumulado"));
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Condiciones" }),
+    "potential",
+  );
+  await showLayers(user, false);
+  await user.click(btn("Propio"));
+  const table = () => within(screen.getByRole("table"));
+  expect(table().getAllByRole("rowheader")).toHaveLength(2);
+  expect(table().getByText("125 ptos. nominales")).toBeVisible();
+  expect(table().getAllByText("10%")).toHaveLength(2);
+  const breakdown = table().getByRole("button", {
+    name: /Protección DR.*Procedencia/,
+  });
+  await user.click(breakdown);
+  const panel = () => within(screen.getByRole("dialog"));
+  const original = panel().getByRole("button", { name: /AIR.*75%.*115%/ });
+  expect(original).toHaveTextContent(/Sesshomaru \+40 pp/);
+  await user.click(original);
+  expect(panel().getByText(/115%/, { selector: "strong" })).toBeVisible();
+  await user.keyboard("{Escape}");
+  expect(breakdown).toHaveFocus();
+  await user.click(checkbox("Solo diferencias"));
+  expect(table().getAllByRole("rowheader")).toHaveLength(1);
+  await user.click(checkbox("Solo capas de daño"));
+  await user.click(btn("Enemigos"));
+  expect(checkbox("Solo capas de daño")).toBeDisabled();
+  expect(table().getByText("-50%")).toBeVisible();
+  await user.click(table().getByRole("button", { name: /DR.*Procedencia/ }));
+  expect(
+    panel().getAllByRole("button", { name: /Protección DR/ }),
+  ).toHaveLength(2);
+  await user.keyboard("{Escape}");
+  await user.click(btn("Propio"));
+  expect(checkbox("Solo capas de daño")).toBeChecked();
+  await user.click(table().getByRole("button", { name: /Ocultar Protección/ }));
+  expect(screen.getByRole("status")).toBeVisible();
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Lectura de Acumulado" }),
+    "stats",
+  );
+  expect(table().getByText("115%")).toBeVisible();
+  expect(
+    screen.queryByRole("button", { name: /Mostrar filas ocultas/ }),
+  ).toBeNull();
+});
 function item(name: string): ComparisonItem {
   return {
     visual_name: name,
@@ -296,7 +529,7 @@ it("keeps hides local to mode and condition, follows a swap and resets on a new 
   expect(screen.getByRole("button", { name: /^Ocultar attack/ })).toBeVisible();
   await user.selectOptions(conditions, "captured");
   expect(button("Mostrar filas ocultas (1)")).toBeVisible();
-  await user.click(button("Impacto en combate"));
+  await showLayers(user);
   expect(screen.getByRole("status")).toBeVisible();
   await user.selectOptions(
     screen.getByRole("combobox", { name: "Tema" }),
@@ -359,14 +592,14 @@ it.each(["es", "en"] as const)(
       ? [
           "Individual",
           "Acumulado",
-          "Impacto en combate",
+          "Capas de daño",
           "Tal como está",
           "Con requisitos cumplidos",
         ]
       : [
           "Individual",
           "Accumulated",
-          "Combat impact",
+          "Damage layers",
           "As configured",
           "With requirements met",
         ])
@@ -575,7 +808,7 @@ it("shows one conditional conclusion with both differences and retains empty AIR
   await user.click(empty);
   expect(panel().getAllByText("Sin aportación")).toHaveLength(2);
   await user.keyboard("{Escape}");
-  await user.click(screen.getByRole("button", { name: "Impacto en combate" }));
+  await showLayers(user);
   expect(screen.getByText(/La captura fija la naturaleza/)).toBeVisible();
   expect(table.getAllByRole("row")).toHaveLength(2);
   expect(table.getByText("0 o 40 ptos. nominales")).toBeVisible();
@@ -658,7 +891,7 @@ it("starts with individual sources, switches coherent policies and opens composi
     "potential",
   );
   expect(within(screen.getByRole("table")).getByText("115%")).toBeVisible();
-  await user.click(button("Impacto en combate"));
+  await showLayers(user);
   const table = screen.getByRole("table");
   expect(within(table).getAllByRole("row")).toHaveLength(2);
   const opener = within(table).getByRole("button", {

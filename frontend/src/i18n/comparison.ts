@@ -17,7 +17,16 @@ export const comparison = {
   cmpLowestAlly: "Ally with the lowest {stat}",
   cmpIndividual: "Individual",
   cmpAccumulated: "Accumulated",
-  cmpImpactMode: "Combat impact",
+  cmpReading: "Accumulated view",
+  cmpDamageLayers: "Damage layers",
+  cmpOnlyLayers: "Damage layers only",
+  cmpLayerReadingHelp:
+    "Shows nominal damage layers alongside other stats. Open a layer to compare its original stats. Select Damage layers only for a shorter table.",
+  cmpEnemyLayerHint:
+    "Enemies shows the original effects on the opponent. Open an effect to inspect its related damage layers.",
+  cmpOriginalComparisons: "Original stat comparisons",
+  cmpRelatedLayers: "Related damage layers",
+  cmpPartialLayers: "Damage layers with incomplete correspondence",
   cmpAllTargets: "All",
   cmpOtherAllies: "Other allies",
   cmpCapturedPolicy: "As configured",
@@ -31,8 +40,6 @@ export const comparison = {
   cmpIndividualHelp: "Shows each recorded contribution separately.",
   cmpAccumulatedHelp:
     "Shows how much of one stat a recipient gets from compatible contributions.",
-  cmpImpactHelp:
-    "Combines equivalent contributions to one damage layer. The points measure that contribution. Actual damage depends on the matchup.",
   cmpTheme: "Focus",
   cmpThemeAll: "All stats",
   cmpThemeOffense: "Offense",
@@ -418,7 +425,16 @@ export const comparisonEs: Partial<Record<keyof typeof comparison, string>> = {
   cmpLowestAlly: "Aliado con menor {stat}",
   cmpIndividual: "Individual",
   cmpAccumulated: "Acumulado",
-  cmpImpactMode: "Impacto en combate",
+  cmpReading: "Lectura de Acumulado",
+  cmpDamageLayers: "Capas de daño",
+  cmpOnlyLayers: "Solo capas de daño",
+  cmpLayerReadingHelp:
+    "Muestra las capas nominales de daño junto a las demás estadísticas. Abre una capa para comparar sus estadísticas originales. Activa Solo capas de daño para ver la tabla breve.",
+  cmpEnemyLayerHint:
+    "Enemigos muestra los efectos originales sobre el rival. Abre un efecto para consultar sus capas de daño relacionadas.",
+  cmpOriginalComparisons: "Comparaciones de estadísticas originales",
+  cmpRelatedLayers: "Capas de daño relacionadas",
+  cmpPartialLayers: "Capas de daño con correspondencia incompleta",
   cmpAllTargets: "Todos",
   cmpOtherAllies: "Otros aliados",
   cmpCapturedPolicy: "Tal como está",
@@ -432,8 +448,6 @@ export const comparisonEs: Partial<Record<keyof typeof comparison, string>> = {
   cmpIndividualHelp: "Muestra cada aportación registrada por separado.",
   cmpAccumulatedHelp:
     "Muestra cuánto recibe un destinatario al combinar aportaciones compatibles de una misma estadística.",
-  cmpImpactHelp:
-    "Combina aportaciones equivalentes en una capa del daño. Los puntos miden esa aportación. El daño de una batalla depende del enfrentamiento.",
   cmpTheme: "Tema",
   cmpThemeAll: "Todas",
   cmpThemeOffense: "Ofensiva",

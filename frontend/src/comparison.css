@@ -1172,6 +1172,10 @@ main:has(.comparison-player) > .topbar {
   font-size: 0.78rem;
   color: var(--muted);
 }
+.cmp-theme-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
 .cmp-theme-label select,
 .cmp-mode-bar select {
   width: auto;
