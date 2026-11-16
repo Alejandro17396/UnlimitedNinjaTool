@@ -1060,7 +1060,7 @@ export function PlayerComparison({
                         <li key={index}>
                           <b>
                             {amount(
-                              row.component_values[si][j],
+                              row.component_values[si][j] ?? term.value,
                               row.operation,
                               nominal,
                             )}

@@ -189,7 +189,7 @@ pub(super) fn from_effect(
             let mut qualifiers=json!({"action_metadata":{},"unsupported_effect_metadata":{}});
             if !universal {qualifiers["enemy_qualification"]=json!(effect.target);qualifiers["opponent"]=json!(opponent);}
             return Some(ProfileContribution {key:NumericComparisonKey {recipient:"FRIENDLY".into(),stat_id:"stat:control_resistance".into(),operation:Operation::AddPercentPoints,stacking_rule:Some("ADDITIVE".into()),cap_policy:None,qualifiers},
-                selector:json!({"side":"ALLY","selection":"ALL","include_self":true,"quantity":null,"ranking_key":null}),coverage:json!({}),part:Part{value:amount,source},supported:covered});
+                selector:json!({"side":"ALLY","selection":"ALL","include_self":true,"quantity":null,"ranking_key":null}),coverage:json!({}),part:Part{value:Some(amount),source},supported:covered});
         }
         source["comparison_basis"]=json!("DIRECT");
         Some(ProfileContribution {
@@ -198,7 +198,7 @@ pub(super) fn from_effect(
                 stat_id: canonical_stat_id(&stat_id.0).into(), operation: *operation,
                 stacking_rule: stacking_rule.clone(), cap_policy: *cap_policy,
                 qualifiers: json!({"action_metadata":extra, "unsupported_effect_metadata":effect.extra}),
-            }, selector: selector.clone(), coverage: coverage.clone(), part: Part {value:*value, source}, supported,
+            }, selector: selector.clone(), coverage: coverage.clone(), part: Part {value:Some(*value), source}, supported,
         })
     }).collect()
 }
@@ -266,10 +266,11 @@ pub(super) fn contributions(f: &Facts) -> Vec<ProfileContribution> {
                 q.entry("action_metadata").or_insert(json!({}));
                 q.entry("unsupported_effect_metadata").or_insert(json!({}));
             }
-            let supported = key
-                .qualifiers
-                .pointer("/action_metadata/ambiguous_action_metadata")
-                .is_none();
+            let supported = part.value.is_some()
+                && key
+                    .qualifiers
+                    .pointer("/action_metadata/ambiguous_action_metadata")
+                    .is_none();
             out.push(ProfileContribution {
                 key,
                 selector,
@@ -582,9 +583,9 @@ fn profile_cell(
     let value = if state == State::Unavailable || missing_context {
         None
     } else if additive && values.iter().all(|c| c.supported) {
-        Some(values.iter().map(|c| c.part.value).sum())
+        values.iter().map(|c| c.part.value).sum()
     } else if values.len() == 1 {
-        Some(values[0].part.value)
+        values[0].part.value
     } else {
         None
     };
@@ -713,11 +714,13 @@ pub fn self_nature_options(facts: &Facts) -> Vec<SelfNatureOption> {
             contributions: profiles
                 .iter()
                 .filter(|p| p.supported && self_matches(actor, nature, &p.selector, &p.coverage))
-                .map(|p| SelfNatureContribution {
-                    key: p.key.clone(),
-                    value: p.part.value,
-                    selection_dependent: !all(&p.selector),
-                    source: p.part.source.clone(),
+                .filter_map(|p| {
+                    Some(SelfNatureContribution {
+                        key: p.key.clone(),
+                        value: p.part.value?,
+                        selection_dependent: !all(&p.selector),
+                        source: p.part.source.clone(),
+                    })
                 })
                 .collect(),
         })

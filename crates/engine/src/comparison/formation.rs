@@ -747,7 +747,7 @@ pub fn package_diff_for(
         }
         for (cell, profile, uncertain) in [(&mut r.a, a, blocked_a), (&mut r.b, b, blocked_b)] {
             if profile.valid && !profile.complete && !cell.parts.is_empty() {
-                cell.value = Some(cell.parts.iter().map(|p| p.value).sum());
+                cell.value = cell.parts.iter().map(|p| p.value).sum();
                 cell.state = State::Unknown;
             }
             if profile.valid
@@ -781,7 +781,7 @@ fn residual_signature(profile: &PackageProfile, key: &NumericComparisonKey) -> V
         .filter(|t| t.key.as_ref() == Some(key))
         .map(|t| {
             let parts = parts_signature(&[Part {
-                value: t.known_value.unwrap_or(0.),
+                value: Some(t.known_value.unwrap_or(0.)),
                 source: t.source.clone(),
             }]);
             json!({"source":parts,"availability":t.availability,"restrictions":t.restrictions})

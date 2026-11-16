@@ -719,7 +719,7 @@
       "name": "Susanoo",
       "file": "content/accessory_set_susano.json",
       "manifest": "accessories/sets/Susano/manifest.json",
-      "sha256": "56a705f287c39716c600ff5f58fcab289a8e79c2fd5f0664f480091a426f1d8c",
+      "sha256": "2149be92dfc4dfd7fd4fe48616d8d17b3a13246f3afcacac85b130d8fdffb314",
       "occurrences": [
         {
           "statusId": "status:strong",
@@ -1015,7 +1015,7 @@
       "name": "Crystalys",
       "file": "content/equipment_set_crystalys.json",
       "manifest": "equipment/sets/crystalys/manifest.json",
-      "sha256": "e9ba3e22040bd44ec0c4043d99a2cb5e8afc4b7a29de4e62a14027ccdeb121e6",
+      "sha256": "e1cc9e118fa374fe7d73d04aa828ef3cc616c17feaaf314024f9b1fdac698359",
       "occurrences": [
         {
           "statusId": "status:strong",
@@ -1753,7 +1753,7 @@
       "name": "Kamado Nezuko",
       "file": "content/ninja_kamado_nezuko.json",
       "manifest": "ninjas/Supporter/Kamado Nezuko/manifest.json",
-      "sha256": "2d3067fccfcc1acd701689f2ead50ada8f46df19c595503f01401b704cfa7cd5",
+      "sha256": "a9713e568467ef351ceddbf707b6f67cd76c6a57607d4193d922379fa980b619",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -1850,7 +1850,7 @@
       "name": "Natsu Dragneel",
       "file": "content/ninja_natsu_dragneel.json",
       "manifest": "ninjas/Supporter/Natsu Dragneel/manifest.json",
-      "sha256": "235b8bb1c5c426d913107cab82f9cfbe800a4087ec7801341532eff05a9588df",
+      "sha256": "838f1a5439d433057349616eaef555e4570561e5d1aaa67c78f04f834c993f55",
       "occurrences": [
         {
           "statusId": "guide:disable-petrification",
@@ -1940,7 +1940,7 @@
       "name": "Otsutsuki Jigen",
       "file": "content/ninja_otsutsuki_jigen.json",
       "manifest": "ninjas/Assaulter/Ōtsutsuki Jigen/manifest.json",
-      "sha256": "a1301cc7130b42f69bd2a3cc2bb9f8dc85f4c039ef9525f75da6a4d2cef7e5c4",
+      "sha256": "040c3e77cbb992a8ef354a038eec92ae9aa5a2b0a2ded7d42875f379a53eb685",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -2054,7 +2054,7 @@
       "name": "Shodai Hokage",
       "file": "content/ninja_shodai_hokage.json",
       "manifest": "ninjas/Assaulter/First Hokage/manifest.json",
-      "sha256": "504a0d7c049c8396ba1e769f1a42833f308677258ad62a1f71c4f0a76c6a90fb",
+      "sha256": "90b24ca6c8984ba5e08307208a1affae31e83b7cff40c5efa947563b49e8aadf",
       "occurrences": [
         {
           "statusId": "status:freeze",
@@ -2313,7 +2313,7 @@
       "name": "4-Tail Roshi",
       "file": "content/ninja_source_1351930912606261249.json",
       "manifest": "ninjas/Assaulter/4-Tail Roshi/manifest.json",
-      "sha256": "142a42a1793561ee4ae9f84843c9d7040cb6b5177b770f5a5060c4a586e872ae",
+      "sha256": "91dadfb911ab62c0d48c5131f77e194ab53368bcabe3dc7fcb5b5174500f9698",
       "occurrences": [
         {
           "statusId": "status:freeze",
@@ -2371,7 +2371,7 @@
       "name": "Sage Dragon Kabuto",
       "file": "content/ninja_source_1351931160669720666.json",
       "manifest": "ninjas/Supporter/Sage Dragon Kabuto/manifest.json",
-      "sha256": "eb1a9f4f4afce1da02dec5b069d8154eadb056f6c02cfce9f946c3da428ec367",
+      "sha256": "9eb2a6a5a4dae6701933ffbb80814726e8a2b46bb0339bb24702bcc8517e14d9",
       "occurrences": [
         {
           "statusId": "status:imprison",
@@ -2422,7 +2422,7 @@
       "name": "Jugo Sage",
       "file": "content/ninja_source_1351931641114656798.json",
       "manifest": "ninjas/Vanguard/Jugo Sage/manifest.json",
-      "sha256": "248ec32100e9f626fa2fe35931ac399f88e30be23e7d044a18571f1e3a477eed",
+      "sha256": "a85687f70c6acf28f996ec63c0666e613cf8eebbe8da8c73ebd2de0807b67c7e",
       "occurrences": [
         {
           "statusId": "status:seal",
@@ -2526,7 +2526,7 @@
       "name": "Boa Hancock",
       "file": "content/ninja_source_1351931845633245286.json",
       "manifest": "ninjas/Vanguard/Boa Hancock/manifest.json",
-      "sha256": "5802ee0bca00e15e71ed45e88f113dda89f645b7b274a15ca96891536a34574f",
+      "sha256": "301db6bad1d9ef659bccf7e1f5018e6ca85339f1eb02f38f2e6c3e576320e859",
       "occurrences": [
         {
           "statusId": "status:imprison",
@@ -2586,7 +2586,7 @@
       "name": "Armored Jiraiya",
       "file": "content/ninja_source_1351932391379439738.json",
       "manifest": "ninjas/Assaulter/Armored Jiraiya/manifest.json",
-      "sha256": "a2e3119bfd3031975cef66ecefa422ed4d2088d46e4c89583238d2db1bb1c641",
+      "sha256": "b3f2970fe47405c3e486737ea7057a7bdb39a83f51e4ed1af93dc0ff45915bc3",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -2630,7 +2630,7 @@
       "name": "Shizuka",
       "file": "content/ninja_source_1351932709391437925.json",
       "manifest": "ninjas/Assaulter/Shizuka/manifest.json",
-      "sha256": "cd08b92500c98b4673ff85f97591e7af154d2a8f9c268c51c9ebc7816302826d",
+      "sha256": "b747d98b990373c8018a4714660a6d3bd9195b3739bd8d50a905929e07a0fc8e",
       "occurrences": [
         {
           "statusId": "status:blind",
@@ -2688,7 +2688,7 @@
       "name": "Mitsuki",
       "file": "content/ninja_source_1351932901050159244.json",
       "manifest": "ninjas/Supporter/Mitsuki/manifest.json",
-      "sha256": "b9a923dd0731cc42703a34ab8d49587bf074c48bfda3c474a26728e9873f7c83",
+      "sha256": "0c595116a41dcf3f2e429130a79f72cf0baea37f3bf6d02eb5b90ab71cdbc3f5",
       "occurrences": [
         {
           "statusId": "status:wind_bound",
@@ -2733,7 +2733,7 @@
       "name": "Kimono Kurenai",
       "file": "content/ninja_source_1351933290550136873.json",
       "manifest": "ninjas/Supporter/Kimono Kurenai/manifest.json",
-      "sha256": "554e0b2bfe7cf9338bc6663386731a8150eb7fcdef720659e081f1bfb7fcdfa9",
+      "sha256": "578bc734a3eb3dbcc810ce374a5870055430acdeb356487bdcfbbc6b756f6066",
       "occurrences": [
         {
           "statusId": "status:imprison",
@@ -2791,7 +2791,7 @@
       "name": "7th hokage & shadow",
       "file": "content/ninja_source_1351933791827922944.json",
       "manifest": "ninjas/Vanguard/7th hokage & shadow/manifest.json",
-      "sha256": "331228584e17074334bfa9e5ca98cad5514e004849066386818987dd35808ec3",
+      "sha256": "a4d8bee3c3472dda9687421467ba41f60f9ee6e1379b23c0e42c3a571066e349",
       "occurrences": [
         {
           "statusId": "status:imprison",
@@ -2857,7 +2857,7 @@
       "name": "Uzumaki Naruko",
       "file": "content/ninja_source_1351933968085418096.json",
       "manifest": "ninjas/Supporter/Uzumaki Naruko/manifest.json",
-      "sha256": "882640d263d115d1f0c80d843e074af1f087cf3567987510c88c3f0c2da3aa67",
+      "sha256": "a15921b9e8bb7a96e0d09aedd826c3e1d0f45e6075d30c3fa3214ec44ece3043",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -2932,7 +2932,7 @@
       "name": "Uchiha Mikoto",
       "file": "content/ninja_source_1351934881961082971.json",
       "manifest": "ninjas/Assaulter/Uchiha Mikoto/manifest.json",
-      "sha256": "eac84b450e99db562785a822093beac63bec063be3929db4c163c0c7e08a6540",
+      "sha256": "7625a96a2d1e200ac6462ed651ab9ba38ef61909f6cf36594bda6ac660d1eecd",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -2980,7 +2980,7 @@
       "name": "Yugao Uzuki",
       "file": "content/ninja_source_1351935068695826466.json",
       "manifest": "ninjas/Supporter/Yugao Uzuki/manifest.json",
-      "sha256": "ad8ad2de3246ec904bab6d23121968e9582370e11f0621be38bc9ce3bbca0ee2",
+      "sha256": "e5025f95f0def4154286866aae0abf6ed866275723a1a6bc9be85f1a14e457c3",
       "occurrences": [
         {
           "statusId": "status:freeze",
@@ -3111,7 +3111,7 @@
       "name": "Sakon Ukon",
       "file": "content/ninja_source_1351935529788379219.json",
       "manifest": "ninjas/Supporter/Sakon Ukon/manifest.json",
-      "sha256": "8f45dc936334bc63500e4e71ff0aecd8683090030904b72a6c42639c37c22120",
+      "sha256": "c48e8ffca70d3855af126ae928ef14fa6e6f9ff75eeae299cd20a8622a9c87ad",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -3175,7 +3175,7 @@
       "name": "Jiongu Kakuzu",
       "file": "content/ninja_source_1351935954864046214.json",
       "manifest": "ninjas/Vanguard/Jiongu Kakuzu/manifest.json",
-      "sha256": "d46238c508d8a4b7cd07a96af59c42405ad15cd92ab0e1e0aa845e511420e48f",
+      "sha256": "f36d02a0fd2d4d1277f131be8f7b5ca81f4b9cf5439e587477e1acdb334ebcdf",
       "occurrences": [
         {
           "statusId": "status:seal",
@@ -3249,7 +3249,7 @@
       "name": "Daiguren Toshiro",
       "file": "content/ninja_source_1351936227234025584.json",
       "manifest": "ninjas/Assaulter/Daiguren Toshiro/manifest.json",
-      "sha256": "f0adccb8d9d4ee33be4ab13db8bbebcebb944138b45c722d9eff89113c6207cf",
+      "sha256": "7db0fd3acee55cbe0513397a1e7d74f84cc77b1e0942a67b38ed80649a684c9c",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -3304,7 +3304,7 @@
       "name": "Hotaru",
       "file": "content/ninja_source_1351936885945012224.json",
       "manifest": "ninjas/Assaulter/Hotaru/manifest.json",
-      "sha256": "508f71ea6085f3bcf50d26a7bd224caf04175933279923f44065e49e00c488d7",
+      "sha256": "9971b28789735bbc1ce2a069cd1c12c3f28a2ff59d22c13db089fe1a88cae440",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -3466,7 +3466,7 @@
       "name": "Reanimated Hidan",
       "file": "content/ninja_source_1351937905966448660.json",
       "manifest": "ninjas/Supporter/Reanimated Hidan/manifest.json",
-      "sha256": "b16a18024d50e61ca0df5d3d42bee1dface190bfaa0544938f4c35a8f0157b01",
+      "sha256": "0c14cf63cb847c77554dbb60814a5719dce3f823c700798fc1a62b07dc15eced",
       "occurrences": [
         {
           "statusId": "status:seal",
@@ -3605,7 +3605,7 @@
       "name": "Pain Animal Path",
       "file": "content/ninja_source_1351939089397710938.json",
       "manifest": "ninjas/Vanguard/Pain Animal Path/manifest.json",
-      "sha256": "7639e03cdaf6a67a6449b2cba5c0e291eb9c294de2ad03daccf7b95f74292806",
+      "sha256": "f1e92ff00f1f3e209c6c81ba276a8a6d1bc4c3610823958b1441b07d67198e4d",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -3736,7 +3736,7 @@
       "name": "Reanimated Hanzo",
       "file": "content/ninja_source_1351939429043798128.json",
       "manifest": "ninjas/Vanguard/Reanimated Hanzo/manifest.json",
-      "sha256": "718c829cfc678c0d6b748eec3cb60fe8932bebcd6a12c8ac350691c1913e127d",
+      "sha256": "9873679a95bf4c5d2d0cb0a6ba454e6485ee09be0c1959e5c3a7accbff51c732",
       "occurrences": [
         {
           "statusId": "status:freeze",
@@ -3816,7 +3816,7 @@
       "name": "Uzumaki Boruto",
       "file": "content/ninja_source_1351939668798734396.json",
       "manifest": "ninjas/Vanguard/Uzumaki Boruto/manifest.json",
-      "sha256": "29561bf85e71b201c5cf20b099eacb3e883a727bcfb4fd06b5e102740ea27f21",
+      "sha256": "2fff126146494f75332f950d10be2838bb30897ed546633af49905698e2afe62",
       "occurrences": [
         {
           "statusId": "status:wind_bound",
@@ -3880,7 +3880,7 @@
       "name": "5-tail Han",
       "file": "content/ninja_source_1351940010458218598.json",
       "manifest": "ninjas/Vanguard/5-tail Han/manifest.json",
-      "sha256": "e67271c0fc2ab09527ff81c2fe8267ad1e85cfe7a5e575f5320e36f38cd7991c",
+      "sha256": "06fa13509e86bc5ed3617f036ff24d3105fa27cd063ebda1797b8a6212a0915f",
       "occurrences": [
         {
           "statusId": "guide:disable-petrification",
@@ -3956,7 +3956,7 @@
       "name": "Warrior Sakura",
       "file": "content/ninja_source_1351940289958383636.json",
       "manifest": "ninjas/Vanguard/Warrior Sakura/manifest.json",
-      "sha256": "421ee6e810baea42b5d7f2ef23e469dce8eee252f6576df2ae7e4e96f645f99d",
+      "sha256": "0d4b86100221bf9e5e55d1aaba6f47c602ee767b767a053ef6e6f190bc85f647",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -4056,7 +4056,7 @@
       "name": "Kashin Koji",
       "file": "content/ninja_source_1351940546137948191.json",
       "manifest": "ninjas/Vanguard/Kashin Koji/manifest.json",
-      "sha256": "d22068d9bfcfc5d60e86ad03b2f317337c3c477ecf86130df3f069200b4079fc",
+      "sha256": "5b7cfbc1fa91e52fa1c4f60af7f31d3e13767e047a098fffebb75b9a01007aef",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -4130,7 +4130,7 @@
       "name": "Warlord Sakura",
       "file": "content/ninja_source_1351940933733715979.json",
       "manifest": "ninjas/Assaulter/Warlord Sakura/manifest.json",
-      "sha256": "abdaafb08065f4a27ff06824ca5de57ed9823e3240296459c8105765c47d1476",
+      "sha256": "1ab0485d7ec4b39b934d3838eced2f0b532755b9f65b418b9196035414d6a2ba",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -4196,7 +4196,7 @@
       "name": "6th Mizukage Chojuro",
       "file": "content/ninja_source_1351941695708594207.json",
       "manifest": "ninjas/Assaulter/6th Mizukage Chojuro/manifest.json",
-      "sha256": "84d438ccc4bb1299086bf90962f77751d14d49ba402414a6b7e2854d20eeb0fb",
+      "sha256": "d3858dd51707162ec371348b7ef73ec3065409794df508edf0e1864b41cc723a",
       "occurrences": [
         {
           "statusId": "status:freeze",
@@ -4318,7 +4318,7 @@
       "name": "Hades",
       "file": "content/ninja_source_1351941918854090752.json",
       "manifest": "ninjas/Assaulter/Hades/manifest.json",
-      "sha256": "17a1248b3f79ffadab1161441a0b5a01a5cc6879af06a0ee79c39756f958c891",
+      "sha256": "d224c73b37854bee3af5c092518d67d2277fbad385aae30cb98fb9dad3e07ad9",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -4418,7 +4418,7 @@
       "name": "Kawaki",
       "file": "content/ninja_source_1351942057715044382.json",
       "manifest": "ninjas/Assaulter/Kawaki/manifest.json",
-      "sha256": "b58a712b0068e2c3b83403d552ef54f45d47fc30f17bc2c6e0d3d018f018f916",
+      "sha256": "e493c82056e7d36e1cac383daafafd140d5667bb60ff801989272f8d388c8b15",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -4579,7 +4579,7 @@
       "name": "Uzumaki Kushina (Summer)",
       "file": "content/ninja_source_1351943094152597567.json",
       "manifest": "ninjas/Assaulter/Uzumaki Kushina (Summer)/manifest.json",
-      "sha256": "2dbf62320659df73f4d1a1a7168131d67f478d30abaa1928011a8e00b4302363",
+      "sha256": "d8e23d271fe77c0cd9a8a8dd66d6e0713e2cbe6f012efd112a6a169214fd4285",
       "occurrences": [
         {
           "statusId": "guide:chaos",
@@ -4710,7 +4710,7 @@
       "name": "Hashirama-Madara",
       "file": "content/ninja_source_1351943486869344297.json",
       "manifest": "ninjas/Assaulter/Hashirama-Madara/manifest.json",
-      "sha256": "7e5064afdcb72dd84cc1e148de0b4b98edc63a9e9abc0caa993645ab5573f23a",
+      "sha256": "54c3b8c0674c2df1c4fb0e8bca61d5eb813b1d1b33afdf580b523f47ba9e18f8",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -4800,7 +4800,7 @@
       "name": "Human Path Pain",
       "file": "content/ninja_source_1351944401437462682.json",
       "manifest": "ninjas/Assaulter/Human Path Pain/manifest.json",
-      "sha256": "1afd3a97ffeeb74ec9239a91ae51f2e080fd76ff93bf457024b54e66432f507a",
+      "sha256": "65705806eb35273e4ac8afb459117f5ce4d481d7c9182fab4c51eac80643c3a4",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -4883,7 +4883,7 @@
       "name": "Reanimated Deidara",
       "file": "content/ninja_source_1351944766249500713.json",
       "manifest": "ninjas/Assaulter/Reanimated Deidara/manifest.json",
-      "sha256": "8fac662f2b4f3f3c7d0194a6baaf514caff72a62abf960aeecd5a15a59a4e42f",
+      "sha256": "fae73f9b303639b60046003790300fd66eb5e9e7b66a04f5fb36d299186ef192",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -4957,7 +4957,7 @@
       "name": "Kusanagi Kyo",
       "file": "content/ninja_source_1351945358875557960.json",
       "manifest": "ninjas/Assaulter/Kusanagi Kyo/manifest.json",
-      "sha256": "689ebe1e26b7eef7f80dcfaa67c220aa3153fd574749fe7aafb90e3a0e6300ba",
+      "sha256": "3217da8e21b385f3dd0ffbecca87f2ec0c036661dd3e12b76d2430e6c8bc6748",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -5032,7 +5032,7 @@
       "name": "Hayate&Yugao",
       "file": "content/ninja_source_1351945614606205018.json",
       "manifest": "ninjas/Assaulter/Hayate&Yugao/manifest.json",
-      "sha256": "fd1e25f29e7837dbcdace321df8ca8eb1b538888f48bf0121fa36f3679abe647",
+      "sha256": "2ef8f4f7ce4e1ee6941650c646062ad082bb1f46ca09f7a35c667efda1a003cd",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -5106,7 +5106,7 @@
       "name": "7-tail Fuu",
       "file": "content/ninja_source_1351945792109412412.json",
       "manifest": "ninjas/Assaulter/7-tail Fuu/manifest.json",
-      "sha256": "07e39f9976f2ccd4b34c59fb2b8420403de76d475a9eb0d270355917eafb7a94",
+      "sha256": "a14ef974c6cf69ed54e72bee2019c27c3060d4cfdb4e96ade478f723e59e7774",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -5189,7 +5189,7 @@
       "name": "Hyakki Sasori",
       "file": "content/ninja_source_1351946562183364729.json",
       "manifest": "ninjas/Supporter/Hyakki Sasori/manifest.json",
-      "sha256": "222cb2637cafba9106e4ee7aa3537885964e5ad8131b0b3b5a83332d76bcb057",
+      "sha256": "f11f907f7cce6b91fe9acc37945e46731b66996f436af136d25e28ef915b1127",
       "occurrences": [
         {
           "statusId": "guide:disable-petrification",
@@ -5396,7 +5396,7 @@
       "name": "Kurotsuchi",
       "file": "content/ninja_source_1351946726608736328.json",
       "manifest": "ninjas/Supporter/Kurotsuchi/manifest.json",
-      "sha256": "f864510aae7f8cbb1febd427389c5ab34b89b26bd3fac8cc3e3ef902563555b0",
+      "sha256": "087031f89939aa53438247ec07281436431930a549297c6db873d4c1dd33d4dc",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -5486,7 +5486,7 @@
       "name": "Utakata",
       "file": "content/ninja_source_1351946999146217552.json",
       "manifest": "ninjas/Supporter/Utakata/manifest.json",
-      "sha256": "9707f27427cc2ae85a2d4a08b512829d642eea80eebf53e7b7b08d92f689427f",
+      "sha256": "30ed40ce334c66bc7779ffee92bdeeebb4fd108223d1f9c8e4699fd23338223c",
       "occurrences": [
         {
           "statusId": "status:wind_bound",
@@ -5576,7 +5576,7 @@
       "name": "Terumi Mei",
       "file": "content/ninja_source_1351947244949078026.json",
       "manifest": "ninjas/Supporter/Terumi Mei/manifest.json",
-      "sha256": "698d50c9325de7d9f5c65f200e16c43318a39e43ab6abd96b9b4aa22841fca1b",
+      "sha256": "48b7e6100c5595be00c6c1830fa4d8aa6c5ee906d4e18ac1e48ee3da7bb3bab8",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -5656,7 +5656,7 @@
       "name": "Baryon Naruto",
       "file": "content/ninja_source_1351947392764743731.json",
       "manifest": "ninjas/Supporter/Baryon Naruto/manifest.json",
-      "sha256": "c3896a84b3344391307e5cf76dacb5c6bc7f874b4067bb2b8576ced70257b055",
+      "sha256": "13bd2da690ecc6cc466e26bc29fd3e0aae65129c55981b2861f237bdcedfb5c9",
       "occurrences": [
         {
           "statusId": "status:wind_bound",
@@ -5738,7 +5738,7 @@
       "name": "Snow Sakura",
       "file": "content/ninja_source_1351947548633333840.json",
       "manifest": "ninjas/Supporter/Snow Sakura/manifest.json",
-      "sha256": "0cc01a5fe499226709194809c1d61a2d05b625dacd1abfdde30371cc3c8024a0",
+      "sha256": "05856c86eff11b8fe30942c8e1c0df1c3bd540408715e9851156b29bbd0652df",
       "occurrences": [
         {
           "statusId": "status:freeze",
@@ -5810,7 +5810,7 @@
       "name": "Hyūga Neji",
       "file": "content/ninja_source_1351947773494296671.json",
       "manifest": "ninjas/Supporter/Hyūga Neji/manifest.json",
-      "sha256": "c3e65e743d2e3b72812fdafd83f26ba572f45ac177b78179f0bfc654c882a7fd",
+      "sha256": "3ccba55ff904b95f258be9e48de8d48c84c8ca1a3a5b387fe68319b7785d58dc",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -5900,7 +5900,7 @@
       "name": "Uzumaki Menma",
       "file": "content/ninja_source_1351948016864722954.json",
       "manifest": "ninjas/Supporter/Uzumaki Menma/manifest.json",
-      "sha256": "56e241fb4b55943a4911d8fb5c6b7cab3a1d1f83df9e804c54f09c41dee0e829",
+      "sha256": "f2a5d83886ed5accb19d50caeed6d1017c9b3e518cefc31494ce16e86947e5e5",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -5974,7 +5974,7 @@
       "name": "Summer Pain",
       "file": "content/ninja_source_1351948300554735719.json",
       "manifest": "ninjas/Supporter/Summer Pain/manifest.json",
-      "sha256": "3cdf1f603bc283fc02a3009d3e0e6c359a8d04bf78688e5a73a4c9ce09773047",
+      "sha256": "170dd6bd7b23b7c3945c7c30f5b578a2b5e5d23484a1ab79cdea85f251aaf06e",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -6048,7 +6048,7 @@
       "name": "Kyūbi Minato",
       "file": "content/ninja_source_1351949231635693700.json",
       "manifest": "ninjas/Supporter/Kyūbi Minato/manifest.json",
-      "sha256": "812f1b062598da78d4877e6e6f0ab3b66a056becc077c4f84546c82345bc3536",
+      "sha256": "8121199321b3a9608ce51e2a8c81688488bf818cd17c3c7d6c0288303ea14133",
       "occurrences": [
         {
           "statusId": "guide:disable-petrification",
@@ -6128,7 +6128,7 @@
       "name": "Orochimaru from Boruto",
       "file": "content/ninja_source_1351950523980316724.json",
       "manifest": "ninjas/Supporter/Orochimaru from Boruto/manifest.json",
-      "sha256": "9b71294b1172a70325d4cda5604435523999c0d2d95620a2f140a6aabdbb2bf7",
+      "sha256": "e8e253aa6f57d7708339910f0dea4bd83a7b37cda77ec3eed7ada87db40dcbfa",
       "occurrences": [
         {
           "statusId": "status:wind_bound",
@@ -6225,7 +6225,7 @@
       "name": "Uchiha Hikari",
       "file": "content/ninja_source_1351950795557568573.json",
       "manifest": "ninjas/Supporter/Uchiha Hikari/manifest.json",
-      "sha256": "76ac543233488e58b9485b664c0c5066bd03910e1df70dc0f5d9032831332daa",
+      "sha256": "7d8baf8817ff859fd51bd70b966c7bf8dde7d1e750eaf5c4b5e2752bb46df9bb",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -6300,7 +6300,7 @@
       "name": "Ōtsutsuki Isshiki",
       "file": "content/ninja_source_1351951647026319371.json",
       "manifest": "ninjas/Supporter/Ōtsutsuki Isshiki/manifest.json",
-      "sha256": "3f37cad491baad18071d89112ca36b741852338f1d6d35997ddf3533381c4ab8",
+      "sha256": "9f2e01fe4c935e261f1a3c7f425723ca60264bb60f149e83a5411930d716298d",
       "occurrences": [
         {
           "statusId": "guide:disable-petrification",
@@ -6365,7 +6365,7 @@
       "name": "Indra&Ashura",
       "file": "content/ninja_source_1351952318282731550.json",
       "manifest": "ninjas/Supporter/Indra&Ashura/manifest.json",
-      "sha256": "3134668798d5ccf05934a1f0340740db83058791b6e5d9b6a31e510ca4bd2823",
+      "sha256": "d233dcb1e4f38ed594b96c22aa80a398778e4a12b425871a8ba9b30b122c5e45",
       "occurrences": [
         {
           "statusId": "guide:disable-petrification",
@@ -6437,7 +6437,7 @@
       "name": "Hinata the Last",
       "file": "content/ninja_source_1351952803161047125.json",
       "manifest": "ninjas/Supporter/Hinata the Last/manifest.json",
-      "sha256": "d428ffa69e54753a774be235a1abbc205c1e42a8718f1c5fbd190cec8ef3996d",
+      "sha256": "3f0a6ca9dd413848ad660c628f7c88f17395732fefe991e7e8669dd7985b96e8",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -6494,7 +6494,7 @@
       "name": "Susano Itachi&Sasuke",
       "file": "content/ninja_source_1351953128878112869.json",
       "manifest": "ninjas/Supporter/Susano Itachi&Sasuke/manifest.json",
-      "sha256": "a279e298d219b3b56c0532891f92c5c871854540c3ecdb9011782295694d06c1",
+      "sha256": "68a500f47a1b61ed1d0d3903cb8dec0a9bba19e406e71c2709f66c98645535f2",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -6569,7 +6569,7 @@
       "name": "Mitarashi Anko",
       "file": "content/ninja_source_1351953362115100805.json",
       "manifest": "ninjas/Supporter/Mitarashi Anko/manifest.json",
-      "sha256": "9b12650ffd7ae8b0fa46f683835247b6b955b5b30b62cab62c4539d5332b7746",
+      "sha256": "2d052978ee96e2591bf8b5727e31cd322c36b4a47fa7fecf8ef3a7b364065760",
       "occurrences": [
         {
           "statusId": "status:freeze",
@@ -6642,7 +6642,7 @@
       "name": "Uchiha Sarada",
       "file": "content/ninja_source_1351953526049472674.json",
       "manifest": "ninjas/Supporter/Uchiha Sarada/manifest.json",
-      "sha256": "abcea5e53e7984a411df5030e0179127763c71d5d938fdf9b142d94a63f87238",
+      "sha256": "8ec8bb88b9a150dcdedc39fcef3d72ed85b9d3d3d889b8e49becc20222928414",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -6706,7 +6706,7 @@
       "name": "Legend Madara",
       "file": "content/ninja_source_1363867265832980490.json",
       "manifest": "ninjas/Supporter/Legend Madara/manifest.json",
-      "sha256": "15895a97dce66f6d3dd3753ea6496daf8c1130bfc5ca77977ccc4fa77faf464d",
+      "sha256": "b33b88ee3612e9ebb30727b3e322d7f682d4c4924339e1dc7da6f9375d760b0f",
       "occurrences": [
         {
           "statusId": "guide:disable-petrification",
@@ -6786,7 +6786,7 @@
       "name": "Awakened Mitsuki",
       "file": "content/ninja_source_1373338905251938404.json",
       "manifest": "ninjas/Supporter/Awakened Mitsuki/manifest.json",
-      "sha256": "92ee3df06569b1a97d3eec1232d2c7bfd8d1a488beb562754706cea2935e20fc",
+      "sha256": "f55d78ef7b1a23d90e7a9fe6e54c2df2de94ecd477d46241b941b1274c2e0d2d",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -6845,7 +6845,7 @@
       "name": "Hiruko Sasori",
       "file": "content/ninja_source_1383018124906860677.json",
       "manifest": "ninjas/Assaulter/Hiruko Sasori/manifest.json",
-      "sha256": "48d23e6ec597c7eceb30692d413a4ff864e3f3e695db11805a708be2c17f32a8",
+      "sha256": "e79764ad306d8f011f2a19a7fed0bca5af0f47dcb8450f45debfb476ec1418f8",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -6917,7 +6917,7 @@
       "name": "Hokage Candidate Danzo",
       "file": "content/ninja_source_1394654274012840076.json",
       "manifest": "ninjas/Assaulter/Hokage Candidate Danzo/manifest.json",
-      "sha256": "c6efa98355735a29d866d05de13ebb0493a6eced32a3e1aff70a80998471ab4a",
+      "sha256": "bf3f86b9df240e016821d055b2ad497bea11b2c7a6919187da50dfcded714ea3",
       "occurrences": [
         {
           "statusId": "status:freeze",
@@ -6990,7 +6990,7 @@
       "name": "Sai (Errant Knight)",
       "file": "content/ninja_source_1407337625219764324.json",
       "manifest": "ninjas/Vanguard/Sai (Errant Knight)/manifest.json",
-      "sha256": "ceb1242e4fe3fdb8d977c62c5df8b9d74ac616f91f2d087e0ffefd300113afd2",
+      "sha256": "cb169a7c1083778c2f5857350a2ec253348c85e0ead58ff9d1e52faadecc7341",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -7065,7 +7065,7 @@
       "name": "Karin (Guyver)",
       "file": "content/ninja_source_1416489052500136048.json",
       "manifest": "ninjas/Vanguard/Karin (Guyver)/manifest.json",
-      "sha256": "33fa0181aab0404fdb601b4ab390da7bba3b6e08f056343fbeb086c5d1e414a4",
+      "sha256": "67053338982b8e44cbe0a7e86cda83ea4ea58c941241cd53ee7fa87671910d29",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -7146,7 +7146,7 @@
       "name": "Awakened Kawaki",
       "file": "content/ninja_source_1428447856230006797.json",
       "manifest": "ninjas/Assaulter/Awakened Kawaki/manifest.json",
-      "sha256": "02dade053ef10bc5a2a9dce8164d03e3979c7e1d56f68eb0d49180d32af8057a",
+      "sha256": "6f7056ac30d15aa83ad0afe75ed5b0724102a7c4b227b997daf78f54bc9dc4a2",
       "occurrences": [
         {
           "statusId": "status:freeze",
@@ -7218,7 +7218,7 @@
       "name": "Xmas Temari",
       "file": "content/ninja_source_1450502498853851228.json",
       "manifest": "ninjas/Supporter/Xmas Temari/manifest.json",
-      "sha256": "801eb2b41a2e476a01f3c1021556d57b3eaffe1112bea43ed818c2ac99d7c016",
+      "sha256": "1d025c98a26a57dcd2c26c5b6a00979ad6b4f7dc22320b4fa758ed4c03b8d531",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -7290,7 +7290,7 @@
       "name": "Shikamaru Nara",
       "file": "content/ninja_source_1459202198096580812.json",
       "manifest": "ninjas/Supporter/Shikamaru Nara/manifest.json",
-      "sha256": "551d5e4674f1ea029ec7e4d3f0b6ebb9bab03d65e1e5447ca443d552415acaf3",
+      "sha256": "7cedc0cfed8ef62bcca26b0f09c97214efbfdc7a223f07bd961a6f25a1e91ca2",
       "occurrences": [
         {
           "statusId": "status:freeze",
@@ -7363,7 +7363,7 @@
       "name": "Might Gai (Gate of Death)",
       "file": "content/ninja_source_1469306520519970848.json",
       "manifest": "ninjas/Assaulter/Might Gai (Gate of Death)/manifest.json",
-      "sha256": "8683dbfe52e1f4caa418c402be0d6c24fe7a410e6bb3f910b94ecb4024ffbb23",
+      "sha256": "b887ce8defab476d8cabe4296edc08cd339108ee4c82f9283432c4daed272b64",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -7444,7 +7444,7 @@
       "name": "Uchiha Madara (Moon's Eye)",
       "file": "content/ninja_source_1481677300767658074.json",
       "manifest": "ninjas/Supporter/Uchiha Madara (Moon's Eye)/manifest.json",
-      "sha256": "1841234ddce617a68ee228f7030cdf8247845ad7043bdc5585527cd79b764ea7",
+      "sha256": "ea938750eb52b6f85f3a306ac65a29e9f30359bc3c383ad0fe88e50d561bfdc1",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -7501,7 +7501,7 @@
       "name": "Kakashi (Kamui)",
       "file": "content/ninja_source_1494300025134518292.json",
       "manifest": "ninjas/Assaulter/Kakashi (Kamui)/manifest.json",
-      "sha256": "7d6af5c3a63f9b3d5032efb962f34fa0416ef2197ba48627f2cb2919708e17f8",
+      "sha256": "967feca5a8009721c85783a074dbf303ba160683ee6469a92f9ca5baae813417",
       "occurrences": [
         {
           "statusId": "status:imprison",
@@ -7581,7 +7581,7 @@
       "name": "Naruto (6-tails mode)",
       "file": "content/ninja_source_1503359563213050017.json",
       "manifest": "ninjas/Assaulter/Naruto (6-tails mode)/manifest.json",
-      "sha256": "bf6679f047bbb4e57ae835fd702196ee7ed8f70f9c74abd9f3111d359dc0e365",
+      "sha256": "bcf71fe5390314798b5e42692a02157d556c00cf1e5c8218794618b8082f1eab",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -7741,7 +7741,7 @@
       "name": "Tsunade-Sakura (Summer)",
       "file": "content/ninja_source_1526990927174832210.json",
       "manifest": "ninjas/Supporter/Tsunade-Sakura (Summer)/manifest.json",
-      "sha256": "4dbd20e985a9c71a42ea17c68e75dba31654f0372ae641a82d178bc5b24eb8d3",
+      "sha256": "af13528d184dc0913c655deddeea8b5beb864bc748ed7a135894364ddcdc33ee",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -7829,7 +7829,7 @@
       "name": "Orochimaru (Akatsuki)",
       "file": "content/ninja_source_1535242673688944792.json",
       "manifest": "ninjas/Supporter/Orochimaru (Akatsuki)/manifest.json",
-      "sha256": "e24dd50bb0826c14f6449196fbbe3b588b3fe75ab460201b8e05902673b88337",
+      "sha256": "a9932cd1b9c87f40f828bc25b8eda9030fd6cea2c70ef662b90e4386b198d372",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -7910,7 +7910,7 @@
       "name": "Sasuke (Taka)",
       "file": "content/ninja_source_1546481101789208637.json",
       "manifest": "ninjas/Assaulter/Sasuke (Taka)/manifest.json",
-      "sha256": "08291fa2691981f3b9123d9cfaf45eb0f85859363e39f549e1f37d423089b78a",
+      "sha256": "1551588a76aed508c06433f61170e3420f5805a97f63cae765a3caf024344f2d",
       "occurrences": [
         {
           "statusId": "status:imprison",

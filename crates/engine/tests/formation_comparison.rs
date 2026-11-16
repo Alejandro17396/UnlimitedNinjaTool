@@ -80,7 +80,7 @@ fn value(f: &Facts, id: &str) -> f64 {
     f.numeric
         .iter()
         .filter(|r| r.key.stat_id.0 == id)
-        .map(|r| r.value)
+        .map(|r| r.value.unwrap())
         .sum()
 }
 fn package(c: &FormationContext, nature: Nature) -> &PackageProfile {
@@ -473,7 +473,7 @@ fn incompatible_caps_and_operations_are_not_merged_and_floors_do_not_clamp() {
             .facts
             .numeric
             .iter()
-            .all(|r| r.value == 400.)
+            .all(|r| r.value == Some(400.))
     );
     assert!(
         c.source_registry[0].terms[0]

@@ -174,6 +174,8 @@ pub struct RemovedGroup {
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct ResolvedNinja {
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub unquantified_self_attributes: Vec<StatId>,
     pub effects: Vec<Effect>,
     /// `NinjaAbility` of each entry of `effects`, in the same order (same length).
     pub effect_origins: Vec<NinjaAbility>,
@@ -341,6 +343,7 @@ pub fn resolve_ninja(definition: &NinjaDefinition, stage: &Stage) -> Result<Reso
         }
     }
     Ok(ResolvedNinja {
+        unquantified_self_attributes: definition.talent.unquantified_self_attributes.clone(),
         effects,
         effect_origins,
         removed_groups,

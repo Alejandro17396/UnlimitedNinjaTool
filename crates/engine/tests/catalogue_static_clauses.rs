@@ -164,8 +164,9 @@ fn in_battle_auras_reach_every_ally_while_the_ninja_is_active() {
 fn born_with_values_are_the_ninjas_own() {
     let ally = actor("Mitsuki", "actor:ally");
     let (own, out) = evaluate(&ninja("Uzumaki Menma"), "BASE", std::slice::from_ref(&ally));
-    // Menma: own +60 HP (talent) +30 (team aura) +30 (Born with); defenses only for himself.
-    assert_eq!(total(&out, &own, "stat:hp"), 120.0);
+    // The opening talent grants Power. The team aura and Born with each grant 30 HP.
+    assert_eq!(total(&out, &own, "stat:power"), 60.0);
+    assert_eq!(total(&out, &own, "stat:hp"), 60.0);
     assert_eq!(total(&out, &own, "stat:physical_defense"), 30.0);
     assert_eq!(total(&out, &own, "stat:strategy_defense"), 30.0);
     assert_eq!(total(&out, &ally, "stat:hp"), 30.0);

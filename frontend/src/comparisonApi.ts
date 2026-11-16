@@ -65,7 +65,7 @@ export interface NumericKey {
 export interface NumericCell {
   state: "APPLIED" | "ABSENT" | "UNKNOWN" | "UNAVAILABLE";
   value: number | null;
-  parts: { value: number; source: Record<string, unknown> }[];
+  parts: { value: number | null; source: Record<string, unknown> }[];
 }
 export interface NumericDifference {
   key: NumericKey;
@@ -223,7 +223,7 @@ export interface RecordedGrant {
 export interface PlayerTerm {
   stat: string;
   operation: string;
-  value: number;
+  value: number | null;
   target: PlayerTarget;
   source: Record<string, unknown>;
   supported: boolean;
@@ -326,7 +326,7 @@ export interface PackageQuery {
 }
 export interface NumericFact {
   key: NumericKey;
-  value: number;
+  value: number | null;
   parts: NumericCell["parts"];
 }
 export interface FormationFacts {

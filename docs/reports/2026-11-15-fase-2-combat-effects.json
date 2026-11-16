@@ -1,0 +1,4319 @@
+{
+  "accessory": {
+    "combinations": 61,
+    "before": 26,
+    "after": 121,
+    "structured": 26,
+    "documented": 95,
+    "duplicates": 0,
+    "permanent": 0
+  },
+  "equipment": {
+    "combinations": 68,
+    "before": 151,
+    "after": 106,
+    "structured": 59,
+    "documented": 47,
+    "duplicates": 42,
+    "permanent": 3
+  },
+  "partial_configurations": 4,
+  "sets": [
+    {
+      "id": "accessory_set:amegakure",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 1,
+      "after": 5,
+      "structured": 1,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Amegakure · Force pair · 2/2 · BASE",
+          "action": "Cleanse Debuffs",
+          "context": "On Attacked · All allies · Support · Including the wearer · Chance 30%",
+          "gaps": [
+            "Roll scope"
+          ],
+          "parameters": [
+            "Only removable effects"
+          ],
+          "source": [
+            "After be attacked, there has 30% chance to disperse ally Support debuff",
+            "Phy/Str. DEF +20%\nAfter be attacked, there has 30% chance to disperse ally Support debuff"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Amegakure · Agility pair · 2/2 · BASE",
+          "action": "Cleanse Debuffs",
+          "context": "On Attacked · All allies · Assaulter, Vanguard · Including the wearer · Chance 30%",
+          "gaps": [
+            "Roll scope"
+          ],
+          "parameters": [
+            "Only removable effects"
+          ],
+          "source": [
+            "After be attacked, there has 30% chance to disperse ally Assault and Vanguard debuff",
+            "Phy/Str. DEF +20%\nAfter be attacked, there has 30% chance to disperse ally Assault and Vanguard debuff"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Amegakure · Power pair · 2/2 · BASE",
+          "action": "Heal · Coefficient 30% · Primary Attack",
+          "context": "On Attacked · All allies · Assaulter, Vanguard · Including the wearer",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · Immediate",
+            "Based on · Wearer Actual Primary Attack"
+          ],
+          "source": [
+            "After be attacked, recover Assault and Vanguard HP rate by 30%",
+            "HP +20%\nAfter be attacked, recover Assault and Vanguard HP rate by 30%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Amegakure · 8-piece bonus · BASE",
+          "action": "Weakened State · Intensity 20%",
+          "context": "On Attacked · 1 random enemy · Chance 40% · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Removal · Uncleansable",
+            "Intensity source · Guide Default"
+          ],
+          "source": [
+            "After be attacked there has 40% chance to make a random enemy enter Weak State for 2 rounds",
+            "Weaken enemies ATK +20%\nAfter be attacked there has 40% chance to make a random enemy enter Weak State for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:amenonuhoko",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 5,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Amenonuhoko · Force pair · 2/2 · BASE",
+          "action": "Burst · Intensity 50%",
+          "context": "On Skill · All enemies · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After release a skill, makes all enemies enter Burst state(50%) for 2 rounds",
+            "Increase CC Rate +32%\nAfter release a skill, makes all enemies enter Burst state(50%) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Amenonuhoko · Chakra pair · 2/2 · BASE",
+          "action": "Scorching Flame · Intensity 50%",
+          "context": "On Skill · All enemies · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After release a skill, makes all enemies enter Scorching Flame state(50%) for 2 rounds",
+            "Attack +30%\nAfter release a skill, makes all enemies enter Scorching Flame state(50%) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Amenonuhoko · Agility pair · 2/2 · BASE",
+          "action": "Safeguard · Intensity 50%",
+          "context": "On Skill · All enemies · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After release a skill, makes all enemies enter Safeguard state(50%) for 2 rounds",
+            "Decrease CC Rate +32%\nAfter release a skill, makes all enemies enter Safeguard state(50%) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Amenonuhoko · Power pair · 2/2 · BASE",
+          "action": "Unification · Intensity 50%",
+          "context": "On Skill · All enemies · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After release a skill, makes all enemies enter Unification state(50%) for 2 rounds",
+            "Weaken enemies ATK +25%\nAfter release a skill, makes all enemies enter Unification state(50%) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Amenonuhoko · 8-piece bonus · BASE",
+          "action": "Poisonous Wind · Intensity 30%",
+          "context": "On Skill · 1 random enemy · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Uncleansable",
+            "Intensity source · Guide Default"
+          ],
+          "source": [
+            "After release a skill, makes 1 random enemy enter Poisonous Wind state for 2 rounds",
+            "Attack +30%\nAfter release a skill, makes 1 random enemy enter Poisonous Wind state for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:arcane",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:ashura",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 2,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Ashura · Power pair · 2/2 · BASE",
+          "action": "Cleanse Debuffs",
+          "context": "On Skill · All allies · Support · Including the wearer",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Only removable effects"
+          ],
+          "source": [
+            "After skill, clear all supports debuff",
+            "Physical Attack +15%\nAfter skill, clear all supports debuff"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Ashura · 8-piece bonus · BASE",
+          "action": "S Super Dodge",
+          "context": "On Attacked · Self · Chance 30% · 1 round",
+          "gaps": [],
+          "parameters": [
+            "Removal · Uncleansable"
+          ],
+          "source": [
+            "After being hit, 30% chance to trigger S-Super Flash for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:baryon",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Baryon · 8-piece bonus · BASE",
+          "action": "Painful Will",
+          "context": "On Skill · 3 random enemies · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves"
+          ],
+          "source": [
+            "Weaken enemy’s ATK +25%\nBonus damage after attack +30%\nAfter released a skill, makes 3\nrandom enemies enter painful\nwill state for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:black_feather",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Black Feather · Agility pair · 2/2 · BASE",
+          "action": "Shatter Storm · Intensity 15%",
+          "context": "On Skill · 1 random ally · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Uncleansable",
+            "Intensity source · Guide Default"
+          ],
+          "source": [
+            "After released the skill, make 1\nrandom ally enter Shatter Storm\nstate for 2 rounds",
+            "Chakra +30000\nDamage taken reduction +35%\nAfter released the skill, make 1\nrandom ally enter Shatter Storm\nstate for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:bloodfang",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:branded",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 4,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Branded · Force pair · 2/2 · BASE",
+          "action": "Upwind · Intensity 30%",
+          "context": "On Skill · 1 random enemy · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Uncleansable",
+            "Intensity source · Guide Default"
+          ],
+          "source": [
+            "After released a skill, makes 1\nrandom enemy enter Upwind\nstate for 2 rounds",
+            "Attack +30%\nAfter released a skill, makes 1\nrandom enemy enter Upwind\nstate for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Branded · Chakra pair · 2/2 · BASE",
+          "action": "Pyroblast · Intensity 30%",
+          "context": "On Skill · 1 random ally · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Uncleansable",
+            "Intensity source · Guide Default"
+          ],
+          "source": [
+            "After released a skill, makes 1\nrandom ally enter Pyroblast\nstate for 2 rounds",
+            "Bonus damage after attack +35%\nAfter released a skill, makes 1\nrandom ally enter Pyroblast\nstate for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Branded · Agility pair · 2/2 · BASE",
+          "action": "Superarmor",
+          "context": "On Skill · 1 random ally · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Uncleansable"
+          ],
+          "source": [
+            "After released a skill, makes 1\nrandom ally enter Super Armor\nstate for 2 rounds",
+            "Damage Rate +35%\nAfter released a skill, makes 1\nrandom ally enter Super Armor\nstate for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Branded · Power pair · 2/2 · BASE",
+          "action": "Corrosion · Intensity 30%",
+          "context": "On Skill · 1 random enemy · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Uncleansable",
+            "Intensity source · Guide Default"
+          ],
+          "source": [
+            "After released a skill, makes 1\nrandom enemy enter Corrosion\nstate for 2 rounds",
+            "Weaken enemy’s ATK +25%\nAfter released a skill, makes 1\nrandom enemy enter Corrosion\nstate for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:butterfly",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 4,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Butterfly · Force pair · 2/2 · BASE",
+          "action": "Aid Rate -90%",
+          "context": "On Attacked · All allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "No implicit once-per-round limit"
+          ],
+          "source": [
+            "After be attacked, decrease all\nallies 90% assistance rate for 2\nrounds",
+            "Decrease enemy CC Rate +35%\nAvoid injury rate +30%\nAfter be attacked, decrease all\nallies 90% assistance rate for 2\nrounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Butterfly · Chakra pair · 2/2 · BASE",
+          "action": "Recover Fury 30",
+          "context": "On Skill · 2 random allies · Including the wearer",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After released a skill, makes 2\nrandom allies recover 30 fury",
+            "Increase Success rate of CC+30%\nAfter released a skill, makes 2\nrandom allies recover 30 fury"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Butterfly · Agility pair · 2/2 · BASE",
+          "action": "Heal Forbid",
+          "context": "On Skill · 1 random enemy · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Uncleansable"
+          ],
+          "source": [
+            "After released a skill, makes 1\nrandom enemy enter heal\nforbidden state for 2 rounds",
+            "Damage Rate +40%\nAfter released a skill, makes 1\nrandom enemy enter heal\nforbidden state for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Butterfly · Power pair · 2/2 · BASE",
+          "action": "Dispel Buff",
+          "context": "On Attacked · Attacker · Chance 40% · Per Qualifying Received Attack",
+          "gaps": [],
+          "parameters": [
+            "No implicit once-per-round limit",
+            "Removal · All",
+            "Frequency · 1"
+          ],
+          "source": [
+            "After be attacked, has 40%\nchances to dispel attacker's buff",
+            "Weaken enemy's ATK +25%\nAfter be attacked, has 40%\nchances to dispel attacker's buff"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:crystalys",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:crystalys",
+      "stage": "R1",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:cursed",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 3,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Cursed · Force pair · 2/2 · BASE",
+          "action": "Speed 10%",
+          "context": "On Attacked · All allies · Support · Including the wearer · 1 round",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "When attacked, increase SPD of ally support by 10% for 1 round",
+            "Decrease the success rate of enemy's control skills +30%\nWhen attacked, increase SPD of ally support by 10% for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Cursed · Chakra pair · 2/2 · BASE",
+          "action": "Speed 40%",
+          "context": "On Skill · All allies · Vanguard · Including the wearer",
+          "gaps": [
+            "Chance",
+            "Duration"
+          ],
+          "parameters": [],
+          "source": [
+            "After skill increase vanguard's SPD by 40%",
+            "Avoid-Injury Rate +30%\nAfter skill increase vanguard's SPD by 40%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Cursed · Agility pair · 2/2 · BASE",
+          "action": "Speed 40%",
+          "context": "On Skill · All allies · Assaulter · Including the wearer",
+          "gaps": [
+            "Chance",
+            "Duration"
+          ],
+          "parameters": [],
+          "source": [
+            "After skill increase assaulter's SPD by 40%",
+            "Immune to S. Block +15%\nAfter skill increase assaulter's SPD by 40%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:defiance",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:devout",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:flamvell",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Flamvell · 8-piece bonus · BASE",
+          "action": "Shatter Storm · Intensity 15%",
+          "context": "On Attacked · All allies · Assaulter · Chance 35% · 2 rounds",
+          "gaps": [
+            "Roll scope"
+          ],
+          "parameters": [
+            "Removal · Uncleansable",
+            "No implicit once-per-round limit",
+            "Intensity source · Guide Default"
+          ],
+          "source": [
+            "After be attacked, has 35% chances to\nput ally assaulter into Shatter Storm\nstate for 2 rounds",
+            "Weaken enemy’s ATK +5%\nAfter be attacked, has 35% chances to\nput ally assaulter into Shatter Storm\nstate for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:guard",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 5,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Guard · Force pair · 2/2 · BASE",
+          "action": "Avoid Injury 30%",
+          "context": "On Attacked · All allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After being attacked, increase all allies Avoid-Injury Rate +30% for 2 rounds.",
+            "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Avoid-Injury Rate +30% for 2 rounds."
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Guard · Chakra pair · 2/2 · BASE",
+          "action": "Final Damage Reduction 20%",
+          "context": "On Attacked · All allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After being attacked, increase all allies Final Damage decrease +20% for 2 rounds.",
+            "HP +30%\nAfter being attacked, increase all allies Final Damage decrease +20% for 2 rounds."
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Guard · Agility pair · 2/2 · BASE",
+          "action": "Control Resistance 25%",
+          "context": "On Attacked · All allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
+            "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Guard · Power pair · 2/2 · BASE",
+          "action": "Physical Defense 40% · Strategy Defense 40%",
+          "context": "On Attacked · All allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After being attacked, increase all allies Defence +40% for 2 rounds",
+            "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Defence +40% for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Guard · 8-piece bonus · BASE",
+          "action": "Expel / Dispel CC",
+          "context": "On Attacked · Attacker · Enemy · Chance 70% · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After being attacked, 70% chance to make attacker enter Expel State for 2 rounds",
+            "Weaken enemy's ATK +25%\nAfter being attacked, 70% chance to make attacker enter Expel State for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:guren",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 8,
+      "after": 8,
+      "structured": 8,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:heroism",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 3,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Heroism · Chakra pair · 2/2 · BASE",
+          "action": "Speed 20%",
+          "context": "On Attack · 1 random ally · Including the wearer · 1 round",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After attack, increase 1 random ally Speed by 20% for 1 round",
+            "Avoid-Injury Rate +20%\nAfter attack, increase 1 random ally Speed by 20% for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Heroism · Agility pair · 2/2 · BASE",
+          "action": "Cleanse Debuffs",
+          "context": "On Attack · 1 random ally · Including the wearer",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Only removable effects"
+          ],
+          "source": [
+            "After attack, remove debuffs from 1 random ally",
+            "Damage Rate +20%\nAfter attack, remove debuffs from 1 random ally"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Heroism · Power pair · 2/2 · BASE",
+          "action": "Physical Defense 50% · Strategy Defense 50%",
+          "context": "On Attacked · Self · Chance 50% · 1 round",
+          "gaps": [],
+          "parameters": [],
+          "source": [
+            "After attacked has 50% chance to increase Defense by 50% for 1 round",
+            "HP +20%\nAfter attacked has 50% chance to increase Defense by 50% for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:hyuga",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:indora",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:infernity",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Infernity · Chakra pair · 2/2 · BASE",
+          "action": "Pyroblast · Intensity 30%",
+          "context": "On Skill · 1 random ally · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Uncleansable",
+            "Intensity source · Guide Default"
+          ],
+          "source": [
+            "After released a skill, makes 1\nrandom ally ninja enter Pyroblast\nstate for 2 rounds",
+            "Attack +30%\nAfter released a skill, makes 1\nrandom ally ninja enter Pyroblast\nstate for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:iron_will",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 4,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Iron Will · Force pair · 2/2 · BASE",
+          "action": "Bond · Intensity 10%",
+          "context": "On Skill · 2 random allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves",
+            "Removal · Uncleansable"
+          ],
+          "source": [
+            "Decrease enemy CC Rate +30%\nHP +20%\nAfter released a skill, puts 2\nrandom allies into Bond\nState(10%) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Iron Will · Chakra pair · 2/2 · BASE",
+          "action": "Strong · Intensity 10%",
+          "context": "On Skill · 2 random allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves",
+            "Removal · Uncleansable"
+          ],
+          "source": [
+            "Decrease enemy CC Rate +30%\nStrat Def +20%\nPhys Def +20%\nAfter released a skill, puts 2\nrandom allies into Strong\nState(10%) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Iron Will · Agility pair · 2/2 · BASE",
+          "action": "Final Damage Reduction 20%",
+          "context": "On Skill · 2 random allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves"
+          ],
+          "source": [
+            "Decrease enemy CC Rate +30%\nAvoid injury rate +17%\nAfter released a skill, puts 2\nrandom allies into Final DMG\nReduction(20%) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Iron Will · 8-piece bonus · BASE",
+          "action": "dispels self debuffs",
+          "context": "On Skill · self",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves",
+            "Removal · All Currently Cleansable Or Dispellable Negative Effects"
+          ],
+          "source": [
+            "Weaken enemy’s ATK +3%\nAfter released a skill, dispels self\ndebuffs"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:iron_will",
+      "stage": "R1",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 4,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Iron Will · Force pair · 2/2 · R1",
+          "action": "Bond · Intensity 10%",
+          "context": "On Skill · 2 random allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves",
+            "Removal · Uncleansable"
+          ],
+          "source": [
+            "Decrease enemy CC Rate +30%\nHP +25%\nAfter released a skill, puts 2\nrandom allies into Bond\nState(10%) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Iron Will · Chakra pair · 2/2 · R1",
+          "action": "Strong · Intensity 10%",
+          "context": "On Skill · 2 random allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves",
+            "Removal · Uncleansable"
+          ],
+          "source": [
+            "Decrease enemy CC Rate +30%\nStrat Def +25%\nPhys Def +20%\nAfter released a skill, puts 2\nrandom allies into Strong\nState(10%) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Iron Will · Agility pair · 2/2 · R1",
+          "action": "Final Damage Reduction 20%",
+          "context": "On Skill · 2 random allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves"
+          ],
+          "source": [
+            "Decrease enemy CC Rate +30%\nAvoid injury rate +20%\nAfter released a skill, puts 2\nrandom allies into Final DMG\nReduction(20%) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Iron Will · 8-piece bonus · R1",
+          "action": "dispels self debuffs",
+          "context": "On Skill · self",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves",
+            "Removal · All Currently Cleansable Or Dispellable Negative Effects"
+          ],
+          "source": [
+            "Weaken enemy’s ATK +5%\nAfter released a skill, dispels self\ndebuffs"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:iron_will",
+      "stage": "R1",
+      "config": "pair",
+      "pieces": 2,
+      "before": 0,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Iron Will · Chakra pair · 2/2 · R1",
+          "action": "Strong · Intensity 10%",
+          "context": "On Skill · 2 random allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves",
+            "Removal · Uncleansable"
+          ],
+          "source": [
+            "Decrease enemy CC Rate +30%\nStrat Def +25%\nPhys Def +20%\nAfter released a skill, puts 2\nrandom allies into Strong\nState(10%) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:iron_will",
+      "stage": "R1",
+      "config": "single",
+      "pieces": 1,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:izanami",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 4,
+      "after": 4,
+      "structured": 4,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:izanami",
+      "stage": "R1",
+      "config": "full",
+      "pieces": 8,
+      "before": 4,
+      "after": 4,
+      "structured": 4,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:kirigakure",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 3,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Kirigakure · Force pair · 2/2 · BASE",
+          "action": "Penetration · Coefficient 20% · Attack",
+          "context": "On Attacked · 1 random enemy · Chance 50%",
+          "gaps": [],
+          "parameters": [
+            "Based on · Attack",
+            "Damage type · Penetration"
+          ],
+          "source": [
+            "After being attack, has 50% chance to deal 20% Penetration damage to random enemy target",
+            "Decrease the success rate of enemies' control skills by 30%\nAfter being attack, has 50% chance to deal 20% Penetration damage to random enemy target"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Kirigakure · Agility pair · 2/2 · BASE",
+          "action": "Punch Rate -30%",
+          "context": "On Attacked · All enemies · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After being attacked, decrease all enemies' Punch Rate by 30% for 2 rounds",
+            "Damage Rate +30%\nAfter being attacked, decrease all enemies' Punch Rate by 30% for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Kirigakure · Power pair · 2/2 · BASE",
+          "action": "Control Rate -20%",
+          "context": "On Attacked · All enemies",
+          "gaps": [
+            "Chance",
+            "Duration"
+          ],
+          "parameters": [],
+          "source": [
+            "After being attacked, decrease all enemies' Control Rates by 20%",
+            "Decrease the success rate of enemies' control skills by 30%\nAfter being attacked, decrease all enemies' Control Rates by 20%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:kumogakure_physical",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 3,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Kumogakure · Physical · Force pair · 2/2 · BASE",
+          "action": "Super Dodge",
+          "context": "On Skill · Self · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After released skill, make self enter Super Dodge State for 2 rounds",
+            "Attack +20%\nAfter released skill, make self enter Super Dodge State for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Kumogakure · Physical · Chakra pair · 2/2 · BASE",
+          "action": "Normal Follow Up · Coefficient 200% · Physical Attack",
+          "context": "On Skill · Lowest Current Absolute HP · 1 · Enemy",
+          "gaps": [
+            "Chance",
+            "Tied targets",
+            "No eligible targets"
+          ],
+          "parameters": [
+            "Based on · Physical Attack",
+            "Damage type · Normal Follow Up",
+            "Tied targets · Unknown",
+            "No eligible targets · Unknown"
+          ],
+          "source": [
+            "After release skill, make a second blow to the lowest HP enemy with 200% (Physical ATK rate)",
+            "Damage Rate +25%\nAfter release skill, make a second blow to the lowest HP enemy with 200% (Physical ATK rate)"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Kumogakure · Physical · Agility pair · 2/2 · BASE",
+          "action": "Normal Follow Up · Coefficient 300% · Physical Attack",
+          "context": "On Skill · Highest Current Absolute HP · 1 · Enemy",
+          "gaps": [
+            "Chance",
+            "Tied targets",
+            "No eligible targets"
+          ],
+          "parameters": [
+            "Based on · Physical Attack",
+            "Damage type · Normal Follow Up",
+            "Tied targets · Unknown",
+            "No eligible targets · Unknown"
+          ],
+          "source": [
+            "After release skill, make a second blow to the highest HP enemy with 300% (Physical ATK rate)",
+            "Damage Rate +25%\nAfter release skill, make a second blow to the highest HP enemy with 300% (Physical ATK rate)"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:kumogakure_strategy",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 3,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Kumogakure · Strategy · Force pair · 2/2 · BASE",
+          "action": "Super Dodge",
+          "context": "On Skill · Self · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After released skill, make self enter Super Dodge State for 2 rounds",
+            "Attack +20%\nAfter released skill, make self enter Super Dodge State for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Kumogakure · Strategy · Chakra pair · 2/2 · BASE",
+          "action": "Normal Follow Up · Coefficient 200% · Strategy Attack",
+          "context": "On Skill · Lowest Current Absolute HP · 1 · Enemy",
+          "gaps": [
+            "Chance",
+            "Tied targets",
+            "No eligible targets"
+          ],
+          "parameters": [
+            "Based on · Strategy Attack",
+            "Damage type · Normal Follow Up",
+            "Tied targets · Unknown",
+            "No eligible targets · Unknown"
+          ],
+          "source": [
+            "After release skill, make a second blow to the lowest HP enemy with 200% (Strategy ATK rate)",
+            "Damage Rate +25%\nAfter release skill, make a second blow to the lowest HP enemy with 200% (Strategy ATK rate)"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Kumogakure · Strategy · Agility pair · 2/2 · BASE",
+          "action": "Normal Follow Up · Coefficient 300% · Strategy Attack",
+          "context": "On Skill · Highest Current Absolute HP · 1 · Enemy",
+          "gaps": [
+            "Chance",
+            "Tied targets",
+            "No eligible targets"
+          ],
+          "parameters": [
+            "Based on · Strategy Attack",
+            "Damage type · Normal Follow Up",
+            "Tied targets · Unknown",
+            "No eligible targets · Unknown"
+          ],
+          "source": [
+            "After release skill, make a second blow to the highest HP enemy with 300% (Strategy ATK rate)",
+            "Damage Rate +25%\nAfter release skill, make a second blow to the highest HP enemy with 300% (Strategy ATK rate)"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:longen",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Longen · Chakra pair · 2/2 · BASE",
+          "action": "Modify Fury -500",
+          "context": "On Attacked · Self",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After being attacked, reduce own fury by 500",
+            "Phy/Str. DEF +35%\nAfter being attacked, reduce own fury by 500"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:mekansm",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Mekansm · 8-piece bonus · BASE",
+          "action": "Weakened State · Intensity 20%",
+          "context": "On Skill · 1 random enemy · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Uncleansable",
+            "Intensity source · Guide Default"
+          ],
+          "source": [
+            "After released the skill, make\nrandom 1 enemy enter weakend\nstate for 2 rounds",
+            "Weaken enemy's ATK +25%\nAttack +15%\nAfter released the skill, make\nrandom 1 enemy enter weakend\nstate for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:moonlit",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:otsutsuki",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Otsutsuki · Force pair · 2/2 · BASE",
+          "action": "Speed 20%",
+          "context": "On Attacked · Self · 1 round",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After receiving attack, increase SPD by 20% for 1 round",
+            "Avoid-Injury Rate +22%\nAfter receiving attack, increase SPD by 20% for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:pain",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:radiance",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 1,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:reanimated",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 5,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Reanimated · Force pair · 2/2 · BASE",
+          "action": "Control Resistance -25%",
+          "context": "On Skill · Source Unspecified Count · Enemy · 2 rounds",
+          "gaps": [
+            "Target or selection",
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After release skill, decrease enemies Immune Control Rate by 25% for 2 rounds",
+            "Increase the success rate of CC +20%\nAfter release skill, decrease enemies Immune Control Rate by 25% for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Reanimated · Chakra pair · 2/2 · BASE",
+          "action": "Final Damage Reduction -20%",
+          "context": "On Skill · Source Unspecified Count · Enemy · 2 rounds",
+          "gaps": [
+            "Target or selection",
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After release skill, decrease enemies Final Damage Reduction Rate by 20% for 2 rounds.",
+            "Attack +25%\nAfter release skill, decrease enemies Final Damage Reduction Rate by 20% for 2 rounds."
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Reanimated · Agility pair · 2/2 · BASE",
+          "action": "Avoid Injury -30%",
+          "context": "On Skill · Source Unspecified Count · Enemy · 2 rounds",
+          "gaps": [
+            "Target or selection",
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After release skill, decrease enemies Avoid-Injury Rate by 30% for 2 rounds.",
+            "Increase the success rate of CC +20%\nAfter release skill, decrease enemies Avoid-Injury Rate by 30% for 2 rounds."
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Reanimated · Power pair · 2/2 · BASE",
+          "action": "Physical Defense -30% · Strategy Defense -30%",
+          "context": "On Skill · Source Unspecified Count · Enemy · 2 rounds",
+          "gaps": [
+            "Target or selection",
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After release skill, decrease enemies Defense by 30% for 2 rounds",
+            "Attack +25%\nAfter release skill, decrease enemies Defense by 30% for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Reanimated · 8-piece bonus · BASE",
+          "action": "Upwind · Intensity 30%",
+          "context": "On Skill · 1 random enemy · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Uncleansable",
+            "Intensity source · Guide Default"
+          ],
+          "source": [
+            "After releasing skill make random enemy ninja enter Upwind State for 2 rounds",
+            "Weaken enemies ATK +25%\nAfter releasing skill make random enemy ninja enter Upwind State for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:saint",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:sakura",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 5,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sakura · Force pair · 2/2 · BASE",
+          "action": "Control Rate -25%",
+          "context": "On Attacked · All enemies · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After getting hit, reduce enemy Control success rate +25% 2 rounds",
+            "Avoid-Injury Rate +20%\nAfter getting hit, reduce enemy Control success rate +25% 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sakura · Chakra pair · 2/2 · BASE",
+          "action": "Attack -25%",
+          "context": "On Attacked · All enemies · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After getting hit, reduce enemy ATK −25% 2 rounds",
+            "HP +25%\nAfter getting hit, reduce enemy ATK −25% 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sakura · Agility pair · 2/2 · BASE",
+          "action": "Damage Rate -20%",
+          "context": "On Attacked · All enemies · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After getting hit, reduce enemy Damage Rate +20% 2 rounds",
+            "Avoid-Injury Rate +20%\nAfter getting hit, reduce enemy Damage Rate +20% 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sakura · Power pair · 2/2 · BASE",
+          "action": "Final Damage Reduction -25%",
+          "context": "On Attacked · All enemies",
+          "gaps": [
+            "Chance",
+            "Duration"
+          ],
+          "parameters": [],
+          "source": [
+            "After getting hit, reduce enemy Final Damage reduction −25%",
+            "HP +25%\nAfter getting hit, reduce enemy Final Damage reduction −25%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sakura · 8-piece bonus · BASE",
+          "action": "CC Free",
+          "context": "On Attacked · Self · Chance 50% · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After getting hit, 50% chance to enter Control-Free State 2 rounds",
+            "Weaken enemy ATK +20%\nAfter getting hit, 50% chance to enter Control-Free State 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:sand_burial",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 4,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sand Burial · Force pair · 2/2 · BASE",
+          "action": "Bond · Intensity 10%",
+          "context": "On Attacked · 2 random allies · Including the wearer · Chance 80% · 2 rounds",
+          "gaps": [
+            "Roll scope"
+          ],
+          "parameters": [
+            "Timing · After Qualifying Received Attack",
+            "Removal · Uncleansable",
+            "Frequency · Every Qualifying Received Attack",
+            "Additional punch attacks can qualify",
+            "No implicit once-per-round limit"
+          ],
+          "source": [
+            "HP +50%\nAfter be attacked, has 80%\nchances to makes 2 random\nallies enter Bond State(10% rate)\nfor 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sand Burial · Chakra pair · 2/2 · BASE",
+          "action": "Dispirited · Intensity 15%",
+          "context": "On Attacked · 2 random enemies · Chance 80% · 2 rounds",
+          "gaps": [
+            "Roll scope"
+          ],
+          "parameters": [
+            "Timing · After Qualifying Received Attack",
+            "Removal · Uncleansable",
+            "Frequency · Every Qualifying Received Attack",
+            "Additional punch attacks can qualify",
+            "No implicit once-per-round limit"
+          ],
+          "source": [
+            "Strat/Phys Defense +50%\nAfter be attacked, has 80%\nchances to makes 2 random\nenemies enter Dispirited\nState(15% rate) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sand Burial · Agility pair · 2/2 · BASE",
+          "action": "Final Damage Reduction 30%",
+          "context": "On Attacked · all allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Qualifying Received Attack",
+            "Frequency · Every Qualifying Received Attack",
+            "Additional punch attacks can qualify",
+            "No implicit once-per-round limit"
+          ],
+          "source": [
+            "Final Damage Reduction +40%\nAfter be attacked, increases all\nallies’ Final Damage Reduction\nby 30% for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sand Burial · Power pair · 2/2 · BASE",
+          "action": "Avoid Injury Rate 30%",
+          "context": "On Attacked · all allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Qualifying Received Attack",
+            "Frequency · Every Qualifying Received Attack",
+            "Additional punch attacks can qualify",
+            "No implicit once-per-round limit"
+          ],
+          "source": [
+            "Avoid injury rate +48%\nAfter be attacked, increases all\nallies’ Avoid injury rate by 30%\nfor 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:sand_burial",
+      "stage": "R1",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 4,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sand Burial · Force pair · 2/2 · R1",
+          "action": "Bond · Intensity 10%",
+          "context": "On Attacked · 2 random allies · Including the wearer · Chance 90% · 2 rounds",
+          "gaps": [
+            "Roll scope"
+          ],
+          "parameters": [
+            "Timing · After Qualifying Received Attack",
+            "Removal · Uncleansable",
+            "Frequency · Every Qualifying Received Attack",
+            "Additional punch attacks can qualify",
+            "No implicit once-per-round limit"
+          ],
+          "source": [
+            "HP +50%\nAfter be attacked, has 90%\nchances to makes 2 random\nallies enter Bond State(10% rate)\nfor 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sand Burial · Chakra pair · 2/2 · R1",
+          "action": "Dispirited · Intensity 15%",
+          "context": "On Attacked · 2 random enemies · Chance 90% · 2 rounds",
+          "gaps": [
+            "Roll scope"
+          ],
+          "parameters": [
+            "Timing · After Qualifying Received Attack",
+            "Removal · Uncleansable",
+            "Frequency · Every Qualifying Received Attack",
+            "Additional punch attacks can qualify",
+            "No implicit once-per-round limit"
+          ],
+          "source": [
+            "Strat/Phys Defense +50%\nAfter be attacked, has 90%\nchances to makes 2 random\nenemies enter Dispirited\nState(15% rate) for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sand Burial · Agility pair · 2/2 · R1",
+          "action": "Final Damage Reduction 32%",
+          "context": "On Attacked · all allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Qualifying Received Attack",
+            "Frequency · Every Qualifying Received Attack",
+            "Additional punch attacks can qualify",
+            "No implicit once-per-round limit"
+          ],
+          "source": [
+            "Final Damage Reduction +43%\nAfter be attacked, increases all\nallies’ Final Damage Reduction\nby 32% for 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sand Burial · Power pair · 2/2 · R1",
+          "action": "Avoid Injury Rate 32%",
+          "context": "On Attacked · all allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Qualifying Received Attack",
+            "Frequency · Every Qualifying Received Attack",
+            "Additional punch attacks can qualify",
+            "No implicit once-per-round limit"
+          ],
+          "source": [
+            "Avoid injury rate +53%\nAfter be attacked, increases all\nallies’ Avoid injury rate by 32%\nfor 2 rounds"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:sange",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:sange",
+      "stage": "R1",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:sarutobi_attack",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 4,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sarutobi · Attack · Force pair · 2/2 · BASE",
+          "action": "Damage Rate 6%",
+          "context": "HP Loss Threshold · Per HP loss threshold 15% · Self · While the condition holds",
+          "gaps": [],
+          "parameters": [
+            "Requires the wearer to be alive",
+            "Per HP loss threshold · 15% · Current Missing HP As Percent Of Max HP",
+            "On healing · Remove Bonuses For Thresholds No Longer Met"
+          ],
+          "source": [
+            "For every 15% HP loss, increase own Damage Rate by 6%",
+            "Damage Rate +25%\nFor every 15% HP loss, increase own Damage Rate by 6%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sarutobi · Attack · Chakra pair · 2/2 · BASE",
+          "action": "Avoid Injury 6%",
+          "context": "HP Loss Threshold · Per HP loss threshold 15% · Self · While the condition holds",
+          "gaps": [],
+          "parameters": [
+            "Requires the wearer to be alive",
+            "Per HP loss threshold · 15% · Current Missing HP As Percent Of Max HP",
+            "On healing · Remove Bonuses For Thresholds No Longer Met"
+          ],
+          "source": [
+            "For every 15% HP loss, increase own Avoid-Injury Rate by 6%",
+            "Attack +25%\nFor every 15% HP loss, increase own Avoid-Injury Rate by 6%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sarutobi · Attack · Agility pair · 2/2 · BASE",
+          "action": "Attack 6%",
+          "context": "HP Loss Threshold · Per HP loss threshold 15% · Self · While the condition holds",
+          "gaps": [],
+          "parameters": [
+            "Requires the wearer to be alive",
+            "Per HP loss threshold · 15% · Current Missing HP As Percent Of Max HP",
+            "On healing · Remove Bonuses For Thresholds No Longer Met"
+          ],
+          "source": [
+            "For every 15% HP loss, increase own Attack by 6%",
+            "Decrease the success rate of enemy's control skills +35%\nFor every 15% HP loss, increase own Attack by 6%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sarutobi · Attack · Power pair · 2/2 · BASE",
+          "action": "Physical Defense 6% · Strategy Defense 6%",
+          "context": "HP Loss Threshold · Per HP loss threshold 15% · Self · While the condition holds",
+          "gaps": [],
+          "parameters": [
+            "Requires the wearer to be alive",
+            "Per HP loss threshold · 15% · Current Missing HP As Percent Of Max HP",
+            "On healing · Remove Bonuses For Thresholds No Longer Met"
+          ],
+          "source": [
+            "For every 15% HP loss, increase own Defense by 6%",
+            "HP +25%\nFor every 15% HP loss, increase own Defense by 6%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:sarutobi_def",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 4,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sarutobi · DEF · Force pair · 2/2 · BASE",
+          "action": "S.Block damage resistance 8%",
+          "context": "HP Loss Threshold · Per HP loss threshold 15% · Self · While the condition holds",
+          "gaps": [],
+          "parameters": [
+            "Requires the wearer to be alive",
+            "Per HP loss threshold · 15% · Current Missing HP As Percent Of Max HP",
+            "On healing · Remove Bonuses For Thresholds No Longer Met"
+          ],
+          "source": [
+            "For every 15% HP loss, S.Block+ dmg taken is reduced by 8%",
+            "Decrease the success rate of enemy control skills +30%\nFor every 15% HP loss, S.Block+ dmg taken is reduced by 8%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sarutobi · DEF · Chakra pair · 2/2 · BASE",
+          "action": "S.Crit incoming-damage reduction 8%",
+          "context": "HP Loss Threshold · Per HP loss threshold 15% · Self · While the condition holds",
+          "gaps": [],
+          "parameters": [
+            "Requires the wearer to be alive",
+            "Per HP loss threshold · 15% · Current Missing HP As Percent Of Max HP",
+            "On healing · Remove Bonuses For Thresholds No Longer Met"
+          ],
+          "source": [
+            "For every 15% HP loss, S.Crit+ dmg reduction is increased by 8%",
+            "Attack +20%\nFor every 15% HP loss, S.Crit+ dmg reduction is increased by 8%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sarutobi · DEF · Agility pair · 2/2 · BASE",
+          "action": "Penetration damage received reduction 8%",
+          "context": "HP Loss Threshold · Per HP loss threshold 15% · Self · While the condition holds",
+          "gaps": [],
+          "parameters": [
+            "Requires the wearer to be alive",
+            "Per HP loss threshold · 15% · Current Missing HP As Percent Of Max HP",
+            "On healing · Remove Bonuses For Thresholds No Longer Met"
+          ],
+          "source": [
+            "For every 15% HP loss, penetration damage received reduced by 8%",
+            "Decrease the success rate of enemy control skills +25%\nFor every 15% HP loss, penetration damage received reduced by 8%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Sarutobi · DEF · Power pair · 2/2 · BASE",
+          "action": "Final Damage Reduction 8%",
+          "context": "HP Loss Threshold · Per HP loss threshold 15% · Self · While the condition holds",
+          "gaps": [],
+          "parameters": [
+            "Requires the wearer to be alive",
+            "Per HP loss threshold · 15% · Current Missing HP As Percent Of Max HP",
+            "On healing · Remove Bonuses For Thresholds No Longer Met"
+          ],
+          "source": [
+            "For every 15% HP loss, Final Damage received is reduced by 8%",
+            "HP +30%\nFor every 15% HP loss, Final Damage received is reduced by 8%"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:senju",
+      "stage": "UNSPECIFIED",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:summoning",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Summoning · 8-piece bonus · BASE",
+          "action": "cleanses self debuffs",
+          "context": "On Attacked · self",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Qualifying Received Attack",
+            "Frequency · Every Qualifying Received Attack",
+            "Additional punch attacks can qualify",
+            "No implicit once-per-round limit",
+            "Removal · All Currently Cleansable Or Dispellable Negative Effects"
+          ],
+          "source": [
+            "Decrease CC Rate +10%\nWeaken enemy’s ATK +20%\nAttack +5%\nAvoid injury rate +15%\nAfter being attacked, cleanses\nself debuffs"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:sunagakure",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:sunfire",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:susano",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 2,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Susanoo · Agility pair · 2/2 · BASE",
+          "action": "Strong · Intensity 15%",
+          "context": "On Skill · ally with the highest damage rate · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After releasing skill, ally with the highest damage rate enter\nStrong state(15%) for 2 rounds",
+            "Final DMG +35%\nAfter releasing skill, ally with the highest damage rate enter\nStrong state(15%) for 2 rounds"
+          ],
+          "reference": []
+        },
+        {
+          "bonus": "Susanoo · 8-piece bonus · BASE",
+          "action": "Pierce/Penetration Damage · Coefficient 55% · Strategy Attack",
+          "context": "On Skill · Ranked · Enemy · Lowest · Current Absolute · HP",
+          "gaps": [
+            "Chance",
+            "Tied targets",
+            "No eligible targets"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves",
+            "Based on · Strategy Attack",
+            "Damage type · Pierce/Penetration Damage",
+            "Selection · After Preceding Skill Fully Resolves",
+            "Tied targets · Unknown",
+            "No eligible targets · Unknown"
+          ],
+          "source": [
+            "Weaken enemy’s DEF +40%\nWeaken enemy’s ATK +25%\nStrategy Attack +15%\nAfter releasing skill, deal 55%\nPierce DMG(S.ATK) to the enemy\nwith the lowest HP"
+          ],
+          "reference": [
+            "$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:susano",
+      "stage": "R1",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 2,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Susanoo · Agility pair · 2/2 · R1",
+          "action": "Strong · Intensity 15%",
+          "context": "On Skill · ally with the highest damage rate · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [],
+          "source": [
+            "After releasing skill, ally with the highest damage rate enter\nStrong state(15%) for 2 rounds",
+            "Final DMG +40%\nAfter releasing skill, ally with the highest damage rate enter\nStrong state(15%) for 2 rounds"
+          ],
+          "reference": []
+        },
+        {
+          "bonus": "Susanoo · 8-piece bonus · R1",
+          "action": "Pierce/Penetration Damage · Coefficient 55% · Strategy Attack",
+          "context": "On Skill · Ranked · Enemy · Lowest · Current Absolute · HP",
+          "gaps": [
+            "Chance",
+            "Tied targets",
+            "No eligible targets"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves",
+            "Based on · Strategy Attack",
+            "Damage type · Pierce/Penetration Damage",
+            "Selection · After Preceding Skill Fully Resolves",
+            "Tied targets · Unknown",
+            "No eligible targets · Unknown"
+          ],
+          "source": [
+            "Weaken enemy’s DEF +60%\nWeaken enemy’s ATK +25%\nStrategy Attack +15%\nAfter releasing skill, deal 55%\nPierce DMG(S.ATK) to the enemy\nwith the lowest HP"
+          ],
+          "reference": [
+            "$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:tarrasque",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:truth_seeking",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Truth-Seeking · 8-piece bonus · BASE",
+          "action": "Physical Damage · Coefficient 60% · Physical Attack",
+          "context": "On Skill · the enemy with the lowest Avoid Injury Rate · Lowest · Current · Avoid Injury Rate",
+          "gaps": [
+            "Chance",
+            "Tied targets",
+            "No eligible targets"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves",
+            "Based on · Physical Attack",
+            "Damage type · Physical Damage",
+            "Selection · After Preceding Skill Fully Resolves",
+            "Tied targets · Unknown",
+            "No eligible targets · Unknown"
+          ],
+          "source": [
+            "Final DMG +30%\nWeaken enemy’s ATK +25%\nPhysical Attack +15%\nAfter a skill, deals Physical\nDMG(60%) to the enemy with the\nlowest Avoid Injury Rate"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:truth_seeking",
+      "stage": "R1",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Truth-Seeking · 8-piece bonus · R1",
+          "action": "Physical Damage · Coefficient 60% · Physical Attack",
+          "context": "On Skill · the enemy with the lowest Avoid Injury Rate · Lowest · Current · Avoid Injury Rate",
+          "gaps": [
+            "Chance",
+            "Tied targets",
+            "No eligible targets"
+          ],
+          "parameters": [
+            "Timing · After Preceding Skill Fully Resolves",
+            "Based on · Physical Attack",
+            "Damage type · Physical Damage",
+            "Selection · After Preceding Skill Fully Resolves",
+            "Tied targets · Unknown",
+            "No eligible targets · Unknown"
+          ],
+          "source": [
+            "Final DMG +40%\nWeaken enemy’s ATK +25%\nPhysical Attack +15%\nAfter a skill, deals Physical\nDMG(60%) to the enemy with the\nlowest Avoid Injury Rate"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:uchiha",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 4,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Uchiha · Force pair · 2/2 · BASE",
+          "action": "Split · Coefficient 50%",
+          "context": "On Attack · Source Unspecified Count · Enemy · 1 round",
+          "gaps": [
+            "Target or selection",
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After attack 50% Split (DOT) enemy for 1 round",
+            "Phy/Str. DEF +25%\nAfter attack 50% Split (DOT) enemy for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Uchiha · Chakra pair · 2/2 · BASE",
+          "action": "Vein Damage · Coefficient 50%",
+          "context": "On Attack · Source Unspecified Count · Enemy · 1 round",
+          "gaps": [
+            "Target or selection",
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After attack 50% Vein Damage (DOT) enemy for 1 round",
+            "Avoid-Injury Rate +30%\nAfter attack 50% Vein Damage (DOT) enemy for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Uchiha · Agility pair · 2/2 · BASE",
+          "action": "Poison · Coefficient 50%",
+          "context": "On Attack · Source Unspecified Count · 1 round",
+          "gaps": [
+            "Target or selection",
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After attack inflict Poison (DOT) 50% for 1 round",
+            "Phy/Str DEF +25%,\nAfter attack inflict Poison (DOT) 50% for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Uchiha · Power pair · 2/2 · BASE",
+          "action": "Bleed · Coefficient 50%",
+          "context": "On Attack · Source Unspecified Count · Enemy · 1 round",
+          "gaps": [
+            "Target or selection",
+            "Chance"
+          ],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After attack 50% Bleed (DOT) enemy for 1 round",
+            "Avoid-Injury Rate +30%,\nAfter attack 50% Bleed (DOT) enemy for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:uzumaki",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 4,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Uzumaki · Force pair · 2/2 · BASE",
+          "action": "Wind Bound",
+          "context": "On Skill · 1 random enemy · Chance 90% · 1 round",
+          "gaps": [],
+          "parameters": [
+            "Removal · Uncleansable"
+          ],
+          "source": [
+            "After using skill, 90% chance to make 1 random enemy to enter Wind Bound for 1 round",
+            "HP +25%\nAfter using skill, 90% chance to make 1 random enemy to enter Wind Bound for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Uzumaki · Chakra pair · 2/2 · BASE",
+          "action": "Imprison",
+          "context": "On Skill · 1 random enemy · Chance 90% · 1 round",
+          "gaps": [],
+          "parameters": [
+            "Removal · Uncleansable"
+          ],
+          "source": [
+            "After using skill, 90% chance to make 1 random enemy to enter Imprison for 1 round",
+            "Damage Rate +25%\nAfter using skill, 90% chance to make 1 random enemy to enter Imprison for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Uzumaki · Agility pair · 2/2 · BASE",
+          "action": "Silence",
+          "context": "On Skill · 1 random enemy · Chance 110% · 1 round",
+          "gaps": [],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After using skill, 110% chance to make 1 random enemy to enter Silence for 1 round",
+            "Attack +25%\nAfter using skill, 110% chance to make 1 random enemy to enter Silence for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        },
+        {
+          "bonus": "Uzumaki · Power pair · 2/2 · BASE",
+          "action": "Chaos",
+          "context": "On Skill · 1 random enemy · Chance 110% · 1 round",
+          "gaps": [],
+          "parameters": [
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After using skill, 110% chance to make 1 random enemy to enter Chaos for 1 round",
+            "Weaken enemy's ATK +25%\nAfter using skill, 110% chance to make 1 random enemy to enter Chaos for 1 round"
+          ],
+          "reference": [
+            "mechanics[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessory_set:vylon",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:yaksa",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:amegakure",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 2,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Amegakure · 4 pieces · BASE",
+          "action": "Freeze",
+          "context": "On Skill · 2 random enemies · Chance 80% · per activation · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · Uncleansable"
+          ],
+          "source": [
+            "After release skill, has 80% chance to make 2 random enemies enter Frozen for 2 rounds",
+            "Damage Rate +20%, Increase the success rate of control skills +40%, After release skill, has 80% chance to make 2 random enemies enter Frozen for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        },
+        {
+          "bonus": "Amegakure · 6 pieces · BASE",
+          "action": "Cleanse Debuffs",
+          "context": "On Skill · 2 random allies · Including the wearer",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · All Cleansable",
+            "Only removable effects"
+          ],
+          "source": [
+            "After release skill, dispel 2 random allies debuff",
+            "Agility +50000, Weaken enemies ATK +30%, After release skill, dispel 2 random allies debuff"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:amenonuhoko",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 6,
+      "after": 3,
+      "structured": 3,
+      "duplicates": 3,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:arcane",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Arcane · 6 pieces · BASE",
+          "action": "Charm",
+          "context": "On Skill · 1 random enemy · Chance 50% · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · Uncleansable",
+            "Forced action · Normal Basic Attack · Own Team",
+            "Charm Forced Attack Only · Damage Rate 220%"
+          ],
+          "source": [
+            "After released a skill, has 50% chance to make 1 random enemy enter Charm State for 2 rounds",
+            "Agility +35000, Final Damage Increase +25%, Weaken enemy's ATK +30%\nAfter released a skill, has 50% chance to make 1 random enemy enter Charm State for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:ashura",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:baryon",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 2,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Baryon · 4 pieces · BASE",
+          "action": "Superarmor",
+          "context": "On Skill · 1 random ally · Including the wearer · Chance 50% · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Skill",
+            "Selection · Subject To The Same Role/Nature Filters As Every Other Ally"
+          ],
+          "source": [
+            "After released a skill, has 50% chance to make 1 random ally enter super armor state for 2 rounds",
+            "Agility +35000, Force +35000, Bonus damage after attack +20%, Weaken enemy’s ATK +30%\nAfter released a skill, has 50% chance to make 1 random ally enter super armor state for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:black_feather",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 2,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Black Feather · 4 pieces · BASE",
+          "action": "Heal · Coefficient 40% · Physical Attack",
+          "context": "On Skill · All allies · Including the wearer",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Based on · Physical Attack",
+            "Selection · Same Role/Nature Filters; Includes Self Unless Except Self"
+          ],
+          "source": [
+            "After released a skill, recover all allies health by 40%(P.ATK)",
+            "Agility +25000, Increase The Success rate of control skills +40%, HP +30%\nAfter released a skill, recover all allies health by 40%(P.ATK)"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        },
+        {
+          "bonus": "Black Feather · 6 pieces · BASE",
+          "action": "Position Interchange",
+          "context": "On Skill · 2 random allies · Including the wearer · Chance 35% · per activation · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Skill",
+            "Selection · Same Role/Nature Filters; Includes Self Unless Except Self"
+          ],
+          "source": [
+            "After released skill, has 35% chances makes 2 random allies enter position interchange state for 2 rounds",
+            "Agility +35000, Increase CC Rate +15%, Weaken enemy's ATK +33%, Damage taken reduction +40%\nAfter released skill, has 35% chances makes 2 random allies enter position interchange state for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:bloodfang",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Bloodfang · 6 pieces · BASE",
+          "action": "Cleanse Debuffs",
+          "context": "On Skill · 2 random allies · Including the wearer",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · All Cleansable",
+            "Only removable effects"
+          ],
+          "source": [
+            "After attack, dispel debuffs from 2 random allies",
+            "Agility +28000, Weaken Enemy DEF +30%, After attack, dispel debuffs from 2 random allies"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:branded",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:butterfly",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 4,
+      "after": 2,
+      "structured": 2,
+      "duplicates": 2,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:corruptor",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 2,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Corruptor · 6 pieces · BASE",
+          "action": "Stun",
+          "context": "On Attacked · Triggering Attacker · 1 · Enemy · Chance 50% · per activation · 1 round",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Attacked",
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After recieving attack 50% chance to Stun enemy for 1 round",
+            "Agility +15000, Avoid-Injury Rate +50%, Crit Damage +50%, After recieving attack 50% chance to Stun enemy for 1 round"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:crystalys",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 2,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Crystalys · 4 pieces · BASE",
+          "action": "Strong · Intensity 10%",
+          "context": "On Skill · All allies · Support · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Selection · Subject To The Same Role/Nature Filters As Every Other Ally"
+          ],
+          "source": [
+            "After releases skill, Put ally Supports into Strong State(10%) for 2 rounds",
+            "Attack +20%, Final DMG +15%\nAfter releases skill, Put ally Supports into Strong State(10%) for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:crystalys",
+      "stage": "R2",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 2,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Crystalys · 4 pieces · R2",
+          "action": "Strong · Intensity 10%",
+          "context": "On Skill · All allies · Support · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Selection · Subject To The Same Role/Nature Filters As Every Other Ally"
+          ],
+          "source": [
+            "After releases skill, Put ally Supports into Strong State(10%) for 2 rounds",
+            "Attack +20%, Final DMG +20%\nAfter releases skill, Put ally Supports into Strong State(10%) for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:cursed",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:darkmantle",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 4,
+      "after": 3,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Darkmantle · 6 pieces · BASE",
+          "action": "Damage Rate 6% · Avoid Injury 6%",
+          "context": "HP Loss Condition · Per HP loss threshold 10% · Self",
+          "gaps": [],
+          "parameters": [
+            "Timing · HP Loss Condition",
+            "Per HP loss threshold · 10% · Current Missing HP Percent Of Max HP",
+            "On healing · Dynamic Current HP Healing Removes Lost Steps"
+          ],
+          "source": [
+            "For every 10% missing HP, increase Damage Rate by 6% and Avoid-Injury Rate by 6%",
+            "Agility +22000, For every 10% missing HP, increase Damage Rate by 6% and Avoid-Injury Rate by 6% After attack clear Debuffs of 2 random allies"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        },
+        {
+          "bonus": "Darkmantle · 6 pieces · BASE",
+          "action": "Cleanse Debuffs",
+          "context": "On Skill · 2 random allies · Including the wearer",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · All Currently Cleansable Debuffs",
+            "Only removable effects"
+          ],
+          "source": [
+            "After attack clear Debuffs of 2 random allies",
+            "Agility +22000, For every 10% missing HP, increase Damage Rate by 6% and Avoid-Injury Rate by 6% After attack clear Debuffs of 2 random allies"
+          ],
+          "reference": [
+            "effects[1]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:deatbone",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Deatbone · 6 pieces · BASE",
+          "action": "Poison · Coefficient 100%",
+          "context": "On Skill · Enemies Hit By Triggering Skill · Enemy · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · Cleansable",
+            "Based on · Source Primary Attack",
+            "Timing · Affected Turn Start"
+          ],
+          "source": [
+            "After attack Poison (100% DOT) enemy for 2 rounds",
+            "Agility +20000, Damage Rate +40%, After attack Poison (100% DOT) enemy for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:defiance",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 2,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Defiance · 6 pieces · BASE",
+          "action": "Position Interchange",
+          "context": "On Skill · 1 random ally · Including the wearer · Chance 35% · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Skill",
+            "Selection · Same Role/Nature Filters; Includes Self Unless Except Self"
+          ],
+          "source": [
+            "After released a skill, put self into Position Interchange state for 2 rounds and has 35% chances to put 1 random ally into Position Interchange state for 2 rounds",
+            "Power +45000, HP +30%, Dodge Rate +30%, Decrease CC Rate +25%\nAfter released a skill, put self into Position Interchange state for 2 rounds and has 35% chances to put 1 random ally into Position Interchange state for 2 rounds"
+          ],
+          "reference": [
+            "effects[1]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:devout",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 2,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Devout · 4 pieces · BASE",
+          "action": "Attack 20%",
+          "context": "On Skill · All allies · Support · Including the wearer · 1 round",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Selection · Yes If Supporter"
+          ],
+          "source": [
+            "After attack increase Support Attack by 20% for 1 round",
+            "Agility +18000, Defense +20%, After attack increase Support Attack by 20% for 1 round"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        },
+        {
+          "bonus": "Devout · 6 pieces · BASE",
+          "action": "Stun",
+          "context": "On Attacked · Triggering Attacker · 1 · Enemy · Chance 50% · per activation · 1 round",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Attacked",
+            "Removal · Cleansable"
+          ],
+          "source": [
+            "After receiving attack, 50% chance to Stun enemy for 1 round",
+            "Damage taken reduction +30%, Agility +26000, After receiving attack, 50% chance to Stun enemy for 1 round"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:flamvell",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:guard",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Guard · 6 pieces · BASE",
+          "action": "Wind Release · Intensity 8%",
+          "context": "On Attacked · 2 random allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Attacked",
+            "Selection · Includes Wearer Unless Except Self, Subject To Same Eligibility Filters"
+          ],
+          "source": [
+            "After being attacked make 2 random ninjas enter Wind Release State (rate 8%) for 2 rounds",
+            "Agility +25000, Power +80000, Weaken enemy ATK +30%\nAfter being attacked make 2 random ninjas enter Wind Release State (rate 8%) for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:guren",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 1,
+      "documented": [
+        {
+          "bonus": "Guren · 6 pieces · BASE",
+          "action": "Shatter Storm · Intensity 15%",
+          "context": "On Attacked · All allies · Water · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Attacked",
+            "Removal · Uncleansable",
+            "Selection · Same Role/Nature Filters; Includes Self Unless Except Self",
+            "Intensity source · User Confirmed Guide Default"
+          ],
+          "source": [
+            "After being attacked make ally Water Chakra ninjas enter Shatter Storm State for 2 rounds",
+            "Agility +25000, HP +30%, Weaken enemy ATK +30%\nAfter being attacked make ally Water Chakra ninjas enter Shatter Storm State for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:hallowed",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:heroism",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:hyuga",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Hyuga · 6 pieces · BASE",
+          "action": "Pierce · Coefficient 40% · Primary Attack",
+          "context": "On Skill · 3 random enemies",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Based on · Source Primary Attack",
+            "Damage type · Pierce"
+          ],
+          "source": [
+            "After skill, deal 40% Penetration Damage to 3 enemies",
+            "Damage Rate +40%, After skill, deal 40% Penetration Damage to 3 enemies"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:indora",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Indora · 6 pieces · BASE",
+          "action": "Poison · Coefficient 80%",
+          "context": "On Skill · All enemies · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · Cleansable",
+            "Based on · Source Primary Attack",
+            "Timing · Affected Turn Start"
+          ],
+          "source": [
+            "After attack Poison (80% DOT) enemy for 2 rounds",
+            "Agility +30000, Increase CC Rate +40%, After attack Poison (80% DOT) enemy for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:infernity",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 2,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Infernity · 4 pieces · BASE",
+          "action": "Fury Forbid",
+          "context": "On Skill · 1 random enemy · Chance 90% · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Skill"
+          ],
+          "source": [
+            "After release skill, has 90% chance to make 1 random enemy enter Forbid Fury State for 2 rounds",
+            "Agility +25000, Increase CC Rate +40%, HP +30%\nAfter release skill, has 90% chance to make 1 random enemy enter Forbid Fury State for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        },
+        {
+          "bonus": "Infernity · 6 pieces · BASE",
+          "action": "Position Interchange",
+          "context": "On Skill · All allies · Support · Including the wearer · Chance 30% · per target · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Skill",
+            "Independent roll per eligible target",
+            "Selection · Same Role/Nature Filters; Includes Self Unless Except Self"
+          ],
+          "source": [
+            "After release skill, 30% chance to make ally support enter Position Interchange State for 2 rounds",
+            "Agility +35000, Increase CC Rate +10%, Weaken enemy's ATK +33%, Avoid Injury Rate +40%\nAfter release skill, 30% chance to make ally support enter Position Interchange State for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:iron_will",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:iron_will",
+      "stage": "R2",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:izanami",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:izanami",
+      "stage": "R1",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:izanami",
+      "stage": "R2",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:kirigakure",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Kirigakure · 6 pieces · BASE",
+          "action": "Petrification",
+          "context": "On Attacked · All enemies · Male · Chance 80% · per target · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Attacked",
+            "Removal · Cleansable",
+            "Independent roll per eligible target"
+          ],
+          "source": [
+            "When attacked, 80% chance to Disable enemy male ninja for 2 rounds",
+            "Force +25000, Agility +25000, Damage Rate +30%, When attacked, 80% chance to Disable enemy male ninja for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:kumogakure",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:longen",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 2,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Longen · 4 pieces · BASE",
+          "action": "Physical Defense 100% · Strategy Defense 100%",
+          "context": "On Attacked · Self",
+          "gaps": [
+            "Chance",
+            "Duration"
+          ],
+          "parameters": [
+            "Timing · After Attacked"
+          ],
+          "source": [
+            "After being attacked increase self DEF by 100%",
+            "Force +20000, Agility +20000, Damage Rate +40%, After being attacked increase self DEF by 100%"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:mekansm",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 1,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:moonlit",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:oblivion",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Oblivion · 6 pieces · BASE",
+          "action": "Speed 15%",
+          "context": "On Skill · All allies · Support · Including the wearer · 1 round",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Selection · Yes If Supporter"
+          ],
+          "source": [
+            "After attack increase Support Speed by 15% for 1 round",
+            "Agility +15000, Avoid-Injury Rate +50%, After attack increase Support Speed by 15% for 1 round"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:otsutsuki",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:pain",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:radiance",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 2,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Radiance · 4 pieces · BASE",
+          "action": "S Super Dodge",
+          "context": "On Skill · 1 random ally · Including the wearer · Chance 50% · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Skill",
+            "Selection · Same Role/Nature Filters; Includes Self Unless Except Self"
+          ],
+          "source": [
+            "After released a skill, has 50% chance to put 1 random ally into S-super dodge state for 2 rounds",
+            "Agility +24000, Attack +10%, Damage Rate +15%\nAfter released a skill, has 50% chance to put 1 random ally into S-super dodge state for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        },
+        {
+          "bonus": "Radiance · 6 pieces · BASE",
+          "action": "Superarmor",
+          "context": "On Skill · 1 random ally · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Selection · Same Role/Nature Filters; Includes Self Unless Except Self"
+          ],
+          "source": [
+            "After released skill, put 1 random ally into Super Armor state for 2 rounds",
+            "Agility +35000, Attack +10%, Damage Rate +20%, Weaken ATK +30%\nAfter released skill, put 1 random ally into Super Armor state for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:reanimated",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 1,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:saint",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 6,
+      "after": 3,
+      "structured": 3,
+      "duplicates": 3,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:sakura",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 9,
+      "after": 5,
+      "structured": 4,
+      "duplicates": 4,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sakura · 4 pieces · BASE",
+          "action": "Incinerate · Coefficient 120%",
+          "context": "On Skill · 2 random enemies · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · Uncleansable",
+            "Based on · Source Primary Attack",
+            "Timing · Affected Turn Start"
+          ],
+          "source": [
+            "After releasing skill Incinerate 2 random enemies (dot-120%) 2 rounds",
+            "Attack +20%, After releasing skill Incinerate 2 random enemies (dot-120%) 2 rounds and increase 2 random ally Crit +40% (break limit)"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:sand_burial",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sand Burial · 6 pieces · BASE",
+          "action": "Physical Strike · Physical Attack",
+          "context": "On Skill · Enemy · Thunder, Fire, Earth · Coefficient 50% / Enemy · Water · Coefficient 100%",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Skill",
+            "Based on · Physical Attack",
+            "Damage type · Physical Strike"
+          ],
+          "source": [
+            "After released a skill, deals second physical strike with 50% rate to enemies with thunder, fire, earth chakra nature, and deals second physical strike with 100% rate to enemies water chakra nature",
+            "Agility +35000, Attack +7%, Weaken enemy’s ATK +32%\nAfter released a skill, deals second physical strike with 50% rate to enemies with thunder, fire, earth chakra nature, and deals second physical strike with 100% rate to enemies water chakra nature"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:sange",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 2,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sange · 4 pieces · BASE",
+          "action": "Chaotic Storm · Intensity 8%",
+          "context": "On Attacked · All enemies · Chance 30% · per target · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Attacked",
+            "Intensity source · Image Explicit"
+          ],
+          "source": [
+            "After be attacked, has 30% chances to makes enemy’s water ninja enter Chaotic Storm (8%) for 2 rounds",
+            "Agility +40000, Strat/Phys Defense +25%, Final DMG reduction +36%\nAfter be attacked, has 30% chances to makes enemy’s water ninja enter Chaotic Storm (8%) for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        },
+        {
+          "bonus": "Sange · 6 pieces · BASE",
+          "action": "Shatter Storm · Intensity 10%",
+          "context": "On Attacked · All allies · Including the wearer · Chance 60% · per target · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Attacked",
+            "Selection · Included If Wearer Chakra Nature Is Earth"
+          ],
+          "source": [
+            "After be attacked, has 60% chances to makes ally’s earth ninja enter Shatter Storm(10%) for 2 rounds",
+            "Power +80000, Strat/Phys Defense +25%, Avoid injury rate +15%, Weaken enemy’s ATK +33%\nAfter be attacked, has 60% chances to makes ally’s earth ninja enter Shatter Storm(10%) for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:sange",
+      "stage": "R2",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 2,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sange · 4 pieces · R2",
+          "action": "Chaotic Storm · Intensity 8%",
+          "context": "On Attacked · All enemies · Chance 30% · per target · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Attacked",
+            "Intensity source · Image Explicit"
+          ],
+          "source": [
+            "After be attacked, has 30% chances to makes enemy’s water ninja enter Chaotic Storm (8%) for 2 rounds",
+            "Agility +40000, Strat/Phys Defense +25%, Final DMG reduction +40%\nAfter be attacked, has 30% chances to makes enemy’s water ninja enter Chaotic Storm (8%) for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        },
+        {
+          "bonus": "Sange · 6 pieces · R2",
+          "action": "Shatter Storm · Intensity 10%",
+          "context": "On Attacked · All allies · Including the wearer · Chance 60% · per target · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Attacked",
+            "Selection · Included If Wearer Chakra Nature Is Earth"
+          ],
+          "source": [
+            "After be attacked, has 60% chances to makes ally’s earth ninja enter Shatter Storm(10%) for 2 rounds",
+            "Power +80000, Strat/Phys Defense +25%, Avoid injury rate +20%, Weaken enemy’s ATK +35%\nAfter be attacked, has 60% chances to makes ally’s earth ninja enter Shatter Storm(10%) for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:sarutobi",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sarutobi · 6 pieces · BASE",
+          "action": "Weaken Enemy Attack 6%",
+          "context": "HP Loss Condition · Per HP loss threshold 10% · Self",
+          "gaps": [],
+          "parameters": [
+            "Timing · HP Loss Condition",
+            "Per HP loss threshold · 10% · Current Missing HP As Percent Of Max HP",
+            "On healing · Recompute From Current HP; Healing Removes Unsatisfied Steps"
+          ],
+          "source": [
+            "Every 10% HP loss will ignore 6% enemy attack power",
+            "Damage Rate +30%, Avoid-Injury Rate +30%, Every 10% HP loss will ignore 6% enemy attack power"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:senju",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 1,
+      "after": 1,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Senju · 6 pieces · BASE",
+          "action": "S Block Secondary Damage · Coefficient 20% · Target Current HP",
+          "context": "After Successful Block · Attacker · Enemy",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Successful Block",
+            "Based on · Target Current HP"
+          ],
+          "source": [
+            "S.Block +20%(After blocking attack, deduct 20% attackers current HP)",
+            "Force +40000, Weaken enemy ATK +35%, S.Block +20%(After blocking attack, deduct 20% attackers current HP)"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:skyshatter",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:stormrage",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:summoning",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 2,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Summoning · 6 pieces · BASE",
+          "action": "Wind Release · Intensity 10%",
+          "context": "On Skill · All allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · Undispellable",
+            "Selection · Subject To The Same Role/Nature Filters As Every Other Ally"
+          ],
+          "source": [
+            "After a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)",
+            "Power +80000, Weaken enemy’s ATK +30%, Decrease CC Rate +20%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:summoning",
+      "stage": "R2",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 2,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Summoning · 6 pieces · R2",
+          "action": "Wind Release · Intensity 10%",
+          "context": "On Skill · All allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · Undispellable",
+            "Selection · Subject To The Same Role/Nature Filters As Every Other Ally"
+          ],
+          "source": [
+            "After a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)",
+            "Power +80000, Weaken enemy’s ATK +30%, Decrease CC Rate +25%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:sunagakure",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 2,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sunagakure · 4 pieces · BASE",
+          "action": "Cleanse Debuffs",
+          "context": "On Attacked · All allies · Fire · Including the wearer · Chance 40% · per activation",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Attacked",
+            "Removal · All Cleansable",
+            "Selection · Same Fire Nature Filter; Wearer Eligible If Fire Unless Except Self",
+            "Only removable effects"
+          ],
+          "source": [
+            "After be attacked 40% chance to disperse ally fire chakra ninjas debuff",
+            "Force +20000, Agility +15000, Power +40000, Attack+20%, After be attacked 40% chance to disperse ally fire chakra ninjas debuff"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:sunfire",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 2,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Sunfire · 4 pieces · BASE",
+          "action": "Physical · Coefficient 200% · Physical Attack",
+          "context": "On Skill · Unknown · Enemy · Earth, Thunder · Chance 40% · Unknown",
+          "gaps": [
+            "Target or selection",
+            "Roll scope"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Based on · Physical Attack",
+            "Damage type · Physical"
+          ],
+          "source": [
+            "After releasing skill 40% chance to deal a Physical 2nd strike with 200% rate to enemy Lightning and Earth ninjas",
+            "Agility +22000, Damage Rate +30%, Weaken enemy ATK +30%\nAfter releasing skill 40% chance to deal a Physical 2nd strike with 200% rate to enemy Lightning and Earth ninjas"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        },
+        {
+          "bonus": "Sunfire · 6 pieces · BASE",
+          "action": "Pierce · Coefficient 80% · Physical Attack",
+          "context": "On Skill · Unknown · Enemy · Fire, Water · Chance 60% · Unknown",
+          "gaps": [
+            "Target or selection",
+            "Roll scope"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Based on · Physical Attack",
+            "Damage type · Pierce"
+          ],
+          "source": [
+            "After releasing skill 60% chance to deal (physical) Penetrating injury with 80% rate to enemy Water and Fire ninjas",
+            "Agility +25000, Damage Rate +30%, Attack +20%\nAfter releasing skill 60% chance to deal (physical) Penetrating injury with 80% rate to enemy Water and Fire ninjas"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:susanoo",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 4,
+      "after": 3,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Susanoo · 6 pieces · BASE",
+          "action": "Shatter Storm · Intensity 10%",
+          "context": "On Skill · All allies · Support · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Selection · Wearer Included Only If Matching Supporter"
+          ],
+          "source": [
+            "After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+            "Agility +40000, Increase CC Rate +15%, Weaken enemy’s ATK +33%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        },
+        {
+          "bonus": "Susanoo · 6 pieces · BASE",
+          "action": "Heal · Coefficient 40% · Primary Attack",
+          "context": "On Skill · All allies · Support · Including the wearer",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Based on · Source Primary Attack",
+            "Selection · Wearer Included Only If Matching Supporter"
+          ],
+          "source": [
+            "After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+            "Agility +40000, Increase CC Rate +15%, Weaken enemy’s ATK +33%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP"
+          ],
+          "reference": [
+            "effects[1]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:susanoo",
+      "stage": "R2",
+      "config": "full",
+      "pieces": 6,
+      "before": 4,
+      "after": 3,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Susanoo · 6 pieces · R2",
+          "action": "Shatter Storm · Intensity 10%",
+          "context": "On Skill · All allies · Support · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Selection · Wearer Included Only If Matching Supporter"
+          ],
+          "source": [
+            "After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+            "Agility +40000, Increase CC Rate +18%, Weaken enemy’s ATK +37%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        },
+        {
+          "bonus": "Susanoo · 6 pieces · R2",
+          "action": "Heal · Coefficient 40% · Primary Attack",
+          "context": "On Skill · All allies · Support · Including the wearer",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Based on · Source Primary Attack",
+            "Selection · Wearer Included Only If Matching Supporter"
+          ],
+          "source": [
+            "After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+            "Agility +40000, Increase CC Rate +18%, Weaken enemy’s ATK +37%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP"
+          ],
+          "reference": [
+            "effects[1]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:tarrasque",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 5,
+      "after": 3,
+      "structured": 2,
+      "duplicates": 2,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Tarrasque · 6 pieces · BASE",
+          "action": "Acceleration · Intensity 15%",
+          "context": "On Skill · All allies · Assaulter · Including the wearer · Chance 60% · per target · 2 rounds",
+          "gaps": [],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · Undispellable",
+            "Independent roll per eligible target",
+            "Selection · Same Role/Nature Filters; Includes Self Unless Except Self"
+          ],
+          "source": [
+            "After released a skill, has 60% chances to make ally assaulter enter 15% acceleration(cannot be dispelled) for 2 rounds",
+            "Agility +30000, Weaken enemy's ATK +30%, Weaken enemy's DEF +35%\nAfter released a skill, has 60% chances to make ally assaulter enter 15% acceleration(cannot be dispelled) for 2 rounds"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:tarrasque",
+      "stage": "BASE",
+      "config": "pair",
+      "pieces": 2,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:tarrasque",
+      "stage": "BASE",
+      "config": "single",
+      "pieces": 1,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:truth_seeking",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:truth_seeking",
+      "stage": "R2",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:uchiha",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:uzumaki",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 1,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:vylon",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 2,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Vylon · 6 pieces · BASE",
+          "action": "Superarmor",
+          "context": "On Skill · All allies · Support · Including the wearer · Chance 70% · per target",
+          "gaps": [
+            "Duration"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Independent roll per eligible target",
+            "Selection · Same Role/Nature Filters; Includes Self Unless Except Self"
+          ],
+          "source": [
+            "After release skill, 70% chance to make ally supports enter Super Armor State",
+            "Agility +25000, Weaken Enemy's ATK +30%, Avoid Injury Rate +30%\nAfter release skill, 70% chance to make ally supports enter Super Armor State"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:yaksa",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 3,
+      "after": 2,
+      "structured": 1,
+      "duplicates": 1,
+      "permanent": 0,
+      "documented": [
+        {
+          "bonus": "Yaksa · 6 pieces · BASE",
+          "action": "Healing Rate -40%",
+          "context": "On Skill · 2 random allies · Including the wearer · 2 rounds",
+          "gaps": [
+            "Chance"
+          ],
+          "parameters": [
+            "Timing · After Skill",
+            "Removal · Undispellable",
+            "Selection · Includes Wearer Unless Except Self, Subject To Same Eligibility Filters"
+          ],
+          "source": [
+            "After release skill, decrease 2 random ninjas 40% Recovery Rate for 2 rounds (can not be dispel)",
+            "Agility +25000, Damage Rate +40%, Weaken enemy ATK +30%\nAfter release skill, decrease 2 random ninjas 40% Recovery Rate for 2 rounds (can not be dispel)"
+          ],
+          "reference": [
+            "effects[0]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment_set:yin_yang",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 4,
+      "after": 4,
+      "structured": 4,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:yin_yang",
+      "stage": "R2",
+      "config": "full",
+      "pieces": 6,
+      "before": 4,
+      "after": 4,
+      "structured": 4,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:legendary",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 2,
+      "structured": 2,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:legendary",
+      "stage": "R2",
+      "config": "full",
+      "pieces": 6,
+      "before": 2,
+      "after": 2,
+      "structured": 2,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:warlord",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 6,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "equipment_set:warlord",
+      "stage": "R5",
+      "config": "full",
+      "pieces": 6,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:legendary",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 4,
+      "after": 4,
+      "structured": 4,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:legendary",
+      "stage": "R1",
+      "config": "full",
+      "pieces": 8,
+      "before": 4,
+      "after": 4,
+      "structured": 4,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:warlord",
+      "stage": "BASE",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:warlord",
+      "stage": "R1",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    },
+    {
+      "id": "accessory_set:warlord",
+      "stage": "R2",
+      "config": "full",
+      "pieces": 8,
+      "before": 0,
+      "after": 0,
+      "structured": 0,
+      "duplicates": 0,
+      "permanent": 0,
+      "documented": []
+    }
+  ]
+}

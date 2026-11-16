@@ -1079,6 +1079,11 @@
               "effects"
             ],
             "properties": {
+              "unquantified_self_attributes": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "enum": ["stat:agility", "stat:force", "stat:chakra", "stat:power"] }
+              },
               "name": {
                 "type": "string"
               },

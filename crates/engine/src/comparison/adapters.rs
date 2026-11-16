@@ -330,6 +330,25 @@ pub fn normalize_ninja(result: &NinjaBuildResult, profile: &ProfileNinja) -> Fac
             f.immunities.push(semantic(format!("NINJA/{}/{}/{}",i.provenance.ninja_id,i.provenance.effect_id,i.mechanic_id),i.mechanic_id.clone(),json!({"mechanic_id":i.mechanic_id,"value":i.value,"recipient":"SELF"}),json!({"origin":"NINJA","ninja_id":i.provenance.ninja_id,"effect_id":i.provenance.effect_id})));
         }
         let indexed = crate::ninja_build::indexed_effects(&n.resolved);
+        if !n.resolved.unquantified_self_attributes.is_empty() {
+            let target: TargetSelector =
+                serde_json::from_value(json!({"side":"SELF","selection":"ALL"}))
+                    .expect("valid self selector");
+            for stat in &n.resolved.unquantified_self_attributes {
+                let key = NumericComparisonKey {
+                    recipient: "SELF".into(),
+                    stat_id: stat.clone(),
+                    operation: Operation::AddPercentPoints,
+                    stacking_rule: Some("ADDITIVE".into()),
+                    cap_policy: None,
+                    qualifiers: json!({"target":target,"action_metadata":{}}),
+                };
+                f.contribute_part(key, Part { value: None, source: json!({
+                    "origin":"NINJA", "ability":crate::NinjaAbility::Talent, "ninja_id":profile.character_id,
+                    "target":target, "description":"Base talent · magnitude unspecified in source"
+                }) });
+            }
+        }
         let all: Vec<_> = indexed.iter().map(|(e, _)| (*e).clone()).collect();
         for c in &n.ledger {
             let mut qualifiers = scope(&c.entry, &all);

@@ -148,12 +148,36 @@ fn documented_states_are_counted_without_duplicate_damage_coefficients_or_cc_pro
     let susano = index()
         .explain_gear(&ContentId("accessory_set:susano".into()), &q)
         .unwrap();
-    assert!(
-        susano
-            .states
-            .iter()
-            .any(|s| s.name.contains("Strong") && s.trigger == "ON_SKILL")
-    );
+    let strong: Vec<_> = susano
+        .states
+        .iter()
+        .filter(|s| s.status_id.as_deref() == Some("status:strong"))
+        .collect();
+    assert_eq!(strong.len(), 1);
+    let state = strong[0];
+    assert_eq!(state.trigger, "ON_SKILL");
+    assert_eq!(state.duration_rounds, Some(2));
+    assert_eq!(state.intensity["value"], 15);
+    assert_eq!(state.target["include_self"], true);
+    assert_eq!(state.target["ranking_key"], "Damage Rate");
+    assert_eq!(state.target["tie_break"], "UNKNOWN");
+    assert!(state.locator.ends_with("/documented/mechanic"));
+
+    let crystalys = index()
+        .explain_gear(
+            &ContentId("equipment_set:crystalys".into()),
+            &query(EntityKind::Equipment, vec![GearProfile::StateApplication]),
+        )
+        .unwrap();
+    let strong: Vec<_> = crystalys
+        .states
+        .iter()
+        .filter(|s| s.status_id.as_deref() == Some("status:strong"))
+        .collect();
+    assert_eq!(strong.len(), 1);
+    assert_eq!(strong[0].chance, None);
+    assert_eq!(strong[0].intensity.as_f64(), Some(10.));
+    assert_eq!(strong[0].duration_rounds, Some(2));
 }
 
 #[test]

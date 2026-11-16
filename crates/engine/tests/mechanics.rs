@@ -139,6 +139,7 @@ fn ninja(effects: Vec<Effect>) -> NinjaDefinition {
         role: NinjaRole::Support,
         combat_type: Some(CombatType::Genjutsu),
         talent: Talent {
+            unquantified_self_attributes: vec![],
             name: "Talent".into(),
             original_text: None,
             effects,

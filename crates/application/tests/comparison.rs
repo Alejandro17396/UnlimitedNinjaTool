@@ -31,8 +31,97 @@ fn total(item: &Item, stat: &str, op: Operation) -> f64 {
         .numeric
         .iter()
         .filter(|r| r.key.stat_id.0 == stat && r.key.operation == op)
-        .map(|r| r.value)
+        .map(|r| r.value.unwrap())
         .sum()
+}
+
+#[test]
+fn base_talent_power_keeps_known_hp_and_unknown_percentages_distinct() {
+    use engine::comparison::player::Audience;
+    let package = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../data/intake/2026-11-13-update/package");
+    let catalogue = load_catalogue(&package, &package.join("catalogue.json")).unwrap();
+    let s = catalogue.snapshot();
+    let pick = |id: &str| {
+        capture_recipe(
+            s,
+            Recipe::NinjaBase {
+                character_id: id.into(),
+                awakening_stage: Stage("BASE".into()),
+            },
+        )
+    };
+    for (id, hp, power) in [
+        ("ninja:source_1351943486869344297", 80., Some(60.)),
+        ("ninja:source_1351940546137948191", 150., None),
+    ] {
+        let result = compare(
+            s,
+            &Request {
+                a: Some(pick(id)),
+                b: Some(pick("ninja:source_1560725954488172585")),
+            },
+        )
+        .unwrap();
+        let diffs = result.differences.unwrap();
+        for (stat, expected_a, expected_b) in
+            [("stat:power", power, 60.), ("stat:hp", Some(hp), 50.)]
+        {
+            let row = diffs
+                .numeric
+                .iter()
+                .find(|r| r.key.stat_id.0 == stat && r.key.qualifiers["target"]["side"] == "SELF")
+                .unwrap();
+            assert_eq!((row.a.value, row.b.value), (expected_a, Some(expected_b)));
+            assert_eq!(row.delta, expected_a.map(|v| expected_b - v));
+            let p = result.player.as_ref().unwrap();
+            let individual: Vec<_> = p
+                .individual
+                .iter()
+                .filter(|r| r.audience == Audience::Own && r.stat == stat)
+                .collect();
+            assert_eq!(individual.len(), 1);
+            assert_eq!(
+                (individual[0].a.value, individual[0].b.value),
+                (expected_a, Some(expected_b))
+            );
+            if expected_a.is_none() {
+                for view in [&p.individual, &p.captured, &p.potential] {
+                    let row = view
+                        .iter()
+                        .find(|r| r.stat == stat && r.audience == Audience::Own)
+                        .unwrap();
+                    assert!(row.a.unknown && row.a.value.is_none());
+                    assert_eq!(row.outcome, "UNKNOWN");
+                }
+                let profile = diffs
+                    .profiles
+                    .iter()
+                    .find(|r| r.key.stat_id.0 == stat)
+                    .unwrap();
+                assert_eq!(
+                    (profile.a.state, profile.a.value, profile.delta),
+                    (State::Unknown, None, None)
+                );
+                let talent = &result.a.as_ref().unwrap().recorded_prose[0];
+                assert!(
+                    talent
+                        .note
+                        .as_deref()
+                        .unwrap()
+                        .contains("Power. Percentage unspecified")
+                );
+                assert!(
+                    talent
+                        .original
+                        .as_ref()
+                        .unwrap()
+                        .text
+                        .contains("force, and hp, 86% speed")
+                );
+            }
+        }
+    }
 }
 
 #[test]
@@ -844,7 +933,7 @@ fn real_ninja_coverage_is_known_even_when_the_captured_nature_is_not_eligible() 
         .filter(|r| r.key.stat_id.0 == "stat:control_resistance")
         .collect();
     assert_eq!(received.len(), 1);
-    assert_eq!(received[0].value, 25.);
+    assert_eq!(received[0].value, Some(25.));
     assert!(
         received[0]
             .key

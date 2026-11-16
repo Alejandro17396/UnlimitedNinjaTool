@@ -494,9 +494,9 @@ function Applied({
                                 {displayLabel(m.actor.role)}
                               </small>
                               <strong>
-                                {fact
+                                {fact?.value != null
                                   ? signed(fact.value)
-                                  : incomplete
+                                  : fact || incomplete
                                     ? "—"
                                     : "0"}
                                 {key.stat_id.startsWith("basis:")

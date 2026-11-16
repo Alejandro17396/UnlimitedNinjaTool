@@ -18,7 +18,7 @@ pub enum Audience {
 pub struct Term {
     pub stat: StatId,
     pub operation: Operation,
-    pub value: f64,
+    pub value: Option<f64>,
     pub target: TargetSelector,
     pub source: Value,
     pub conditional: bool,
@@ -171,7 +171,10 @@ fn terms(f: &Facts) -> Vec<Term> {
                 .map(|id| canonical_stat_id(id).into())
                 .unwrap_or_else(|| p.key.stat_id.clone()),
             operation,
-            value: signed(raw["value"].as_f64().unwrap_or(p.part.value), operation),
+            value: raw["value"]
+                .as_f64()
+                .or(p.part.value)
+                .map(|v| signed(v, operation)),
             conditional: target.selection != Selection::All
                 || target.quantity.is_some()
                 || target.ranking_key.is_some(),
@@ -225,7 +228,7 @@ fn terms(f: &Facts) -> Vec<Term> {
             out.push(Term {
                 stat: canonical_stat_id(&stat_id.0).into(),
                 operation,
-                value: signed(value, operation),
+                value: Some(signed(value, operation)),
                 target,
                 source,
                 conditional: true,
@@ -273,7 +276,9 @@ fn blank() -> Context {
 }
 fn single(index: Option<usize>, terms: &[Term], valid: bool) -> Amount {
     Amount {
-        value: valid.then(|| index.map_or(0., |i| terms[i].value)),
+        value: valid
+            .then(|| index.map_or(Some(0.), |i| terms[i].value))
+            .flatten(),
         parts: index.into_iter().collect(),
         natures: vec![],
         unknown: !valid || index.is_some_and(|i| !terms[i].supported),
@@ -309,7 +314,7 @@ fn individual(ts: [&[Term]; 2], fs: [&Facts; 2]) -> Vec<Row> {
         for i in a {
             if let Some(j) = remaining
                 .iter()
-                .position(|j| equal(ts[0][i].value, ts[1][*j].value))
+                .position(|j| equal_amount(ts[0][i].value, ts[1][*j].value))
             {
                 pairs.push((Some(i), Some(remaining.remove(j))));
             } else {
@@ -333,8 +338,8 @@ fn individual(ts: [&[Term]; 2], fs: [&Facts; 2]) -> Vec<Row> {
                 .flatten();
             // An absent multiplier has no numeric zero factor.
             let component_values = [
-                ai.map(|i| ts[0][i].value).into_iter().collect(),
-                bi.map(|i| ts[1][i].value).into_iter().collect(),
+                ai.and_then(|i| ts[0][i].value).into_iter().collect(),
+                bi.and_then(|i| ts[1][i].value).into_iter().collect(),
             ];
             let mut row = Row {
                 comparison_group: None,
@@ -369,7 +374,7 @@ fn individual(ts: [&[Term]; 2], fs: [&Facts; 2]) -> Vec<Row> {
 struct Entry<'a> {
     index: usize,
     target: &'a TargetSelector,
-    value: f64,
+    value: Option<f64>,
     supported: bool,
 }
 type Entries<'a> = [Vec<Entry<'a>>; 2];
@@ -416,16 +421,17 @@ fn effective_terms<'a>(ts: [&'a [Term]; 2], impact: bool) -> BTreeMap<Key, Entri
                 if op != Operation::AddPercentPoints {
                     continue;
                 }
-                let Some((basis, points)) = damage_layer(&stat, enemy, value) else {
+                let Some((basis, points)) = value.and_then(|v| damage_layer(&stat, enemy, v))
+                else {
                     continue;
                 };
                 stat = basis.into();
-                value = points;
+                value = Some(points);
                 policy.clear();
             } else if let (Some(id), Some(receiver)) = (&t.received_stat, &t.received_target) {
                 stat = id.0.clone();
                 target = receiver;
-                value = -value;
+                value = value.map(|v| -v);
                 op = Operation::AddPercentPoints;
             }
             groups
@@ -592,9 +598,9 @@ fn amount(
             continue;
         }
         if matches(e.target, &source, &actor) {
-            if e.supported {
+            if let Some(value) = e.value.filter(|_| e.supported) {
                 cell.parts.push(e.index);
-                *cell.value.as_mut().unwrap() += e.value
+                *cell.value.as_mut().unwrap() += value
             } else {
                 cell.unknown = true
             }
@@ -761,7 +767,7 @@ fn totals(
                         es[i]
                             .iter()
                             .filter(|e| [&a, &b][i].parts.contains(&e.index))
-                            .map(|e| e.value)
+                            .filter_map(|e| e.value)
                             .collect()
                     });
                     rows.push(Row {

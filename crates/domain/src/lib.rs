@@ -279,6 +279,9 @@ pub struct Effect {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Talent {
     pub name: String,
+    /// Own attribute increases named by the BASE talent without a percentage in the source.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unquantified_self_attributes: Vec<StatId>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub original_text: Option<OriginalText>,
     pub effects: Vec<Effect>,

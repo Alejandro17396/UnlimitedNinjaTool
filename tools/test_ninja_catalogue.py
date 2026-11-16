@@ -3,6 +3,8 @@ import json
 import re
 import unittest
 from pathlib import Path
+from copy import deepcopy
+from ninja_semantics import interpret_opening_attributes
 
 ROOT = Path(__file__).resolve().parents[1]/'data/intake/package'
 
@@ -12,6 +14,60 @@ class CatalogueRegressions(unittest.TestCase):
     def setUpClass(cls):
         docs = [json.loads(p.read_text(encoding='utf8')) for p in (ROOT/'content').glob('*.json')]
         cls.ninjas = {d['name']:d for d in docs if d['kind']=='ninja_definition'}
+
+    def test_base_talent_opening_groups_in_both_packages(self):
+        latest = ROOT.parent/'2026-11-13-update/package/content'
+        counts = [0, 0]
+        documentary_groups = 0
+        for p in latest.glob('ninja*.json'):
+            ninja = json.loads(p.read_text(encoding='utf8'))
+            talent = ninja['talent']
+            if ninja['name'] in self.ninjas:
+                self.assertEqual(talent, self.ninjas[ninja['name']]['talent'])
+            normalized = deepcopy(talent)
+            interpret_opening_attributes(normalized)
+            self.assertEqual(normalized, talent, ninja['name'])
+            opening = next(l for l in talent['original_text']['text'].splitlines() if l.startswith('Increases self '))
+            group = re.split(r'\s*\(\d|\s+by |,\s*\d+%', opening, maxsplit=1)[0]
+            if not re.search(r'\bhp\b',group,re.I):
+                continue
+            attributes = re.findall(r'\b(agility|force|chakra|hp)\b',group,re.I)
+            canonical = ['Power' if name.lower() == 'hp' else name.title() for name in attributes]
+            records = json.loads(talent.get('documented_mechanics_json', '[]'))
+            if isinstance(records, list):
+                for record in records:
+                    if record.get('raw_English', '').strip() == opening:
+                        modifier = record['normalized_mechanics'][0]['modifiers'][0]
+                        self.assertEqual(modifier['concepts'], canonical, ninja['name'])
+                        self.assertEqual(modifier['source_percent'], 60 if '(60%)' in opening else None)
+                        self.assertTrue(any(term.get('current_application_identity') == 'stat:power'
+                                            for term in record['recognized_terms']))
+                        documentary_groups += 1
+            own = [a for e in talent['effects'] if e['target']['side']=='SELF' and e['trigger']=='ALWAYS'
+                   for a in e['actions']]
+            power = [a['value'] for a in own if a.get('stat_id')=='stat:power']
+            if '(60%)' in opening or 'by 60%' in opening:
+                counts[0] += 1
+                self.assertEqual(power,[60],ninja['name'])
+                self.assertFalse(any(a.get('stat_id')=='stat:hp' and a['value']==60 for a in own),ninja['name'])
+            else:
+                counts[1] += 1
+                self.assertEqual(power,[],ninja['name'])
+                expected = re.findall(r'\b(agility|force|chakra|hp)\b',group,re.I)
+                self.assertEqual(talent['unquantified_self_attributes'],
+                                 ['stat:'+('power' if a.lower()=='hp' else a.lower()) for a in expected])
+        self.assertEqual(counts,[62,12])
+        self.assertEqual(documentary_groups, 30)
+        self.has('Hashirama-Madara','stat:hp',80,'SELF')
+        for stat in ('stat:physical_defense','stat:strategy_defense'):
+            self.has('Hashirama-Madara',stat,80,'SELF')
+        self.has('Hashirama-Madara','stat:hp',35,'ALLY')
+        self.has('Kashin Koji','stat:hp',150,'SELF')
+        hidan = json.loads((latest/'ninja_source_1560725954488172585.json').read_text(encoding='utf8'))
+        own = [(a.get('stat_id'),a.get('value')) for e in hidan['talent']['effects']
+               if e['target']['side']=='SELF' and e['trigger']=='ALWAYS' for a in e['actions']]
+        self.assertEqual(own.count(('stat:hp',50)),1)
+        self.assertEqual(own.count(('stat:block_rate',60)),1)
 
     def has(self, name, stat, value, side, natures=(), roles=()):
         rows = self.ninjas[name]['talent']['effects']

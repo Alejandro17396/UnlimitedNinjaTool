@@ -25,8 +25,11 @@ class NinjaSemantics(unittest.TestCase):
         self.assertTrue(all(set(r[0]['natures']) == {'WATER','EARTH','FIRE'} for r in rows))
 
     def test_real_chakra_and_unvalued_attributes(self):
-        rows = self.stats('Increases self agility, chakra and HP by 60%, 92% speed.')
-        self.assertEqual({sid:v for _,sid,v in rows}, {'stat:agility':60,'stat:chakra':60,'stat:hp':60,'stat:speed':92})
+        text = 'Increases self agility, HP and chakra by 60%, 92% speed, 60% HP.'
+        talent = {'name':'Talent', 'original_text':{'text':text}, 'effects':self.p.static_line(text, 'ninja:test')}
+        ninja_semantics.interpret_opening_attributes(talent)
+        self.assertEqual([(a['stat_id'],a['value']) for e in talent['effects'] for a in e['actions']],
+                         [('stat:agility',60), ('stat:power',60), ('stat:chakra',60), ('stat:speed',92), ('stat:hp',60)])
         rows = self.stats('Increases self agility, chakra and HP, 92% speed.')
         self.assertEqual([r[1:] for r in rows], [('stat:speed',92)])
         self.assertEqual(self.stats("Increases all allies' s. attack by 35%.")[0][1:], ('stat:s_attack',35))

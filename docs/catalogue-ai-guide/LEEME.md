@@ -58,6 +58,12 @@ tipos de combate, naturalezas, triggers, objetivos, operaciones y demás opcione
 
 Mantén los textos originales en los campos de presentación/evidencia del ejemplo correspondiente
 (talento, skill, awakenings y bonuses). No sustituyas el texto completo por una lista de efectos.
+
+En el grupo inicial de atributos propios del talento BASE, «HP» junto a Force, Agility o
+Chakra significa Power en cualquier posición de la lista. Conserva el inglés original.
+Aplica el porcentaje explícito del grupo a cada atributo enumerado. Si falta la cifra,
+guarda el grupo en `talent.unquantified_self_attributes` y omite las acciones numéricas
+de ese grupo. Las cláusulas independientes de HP propio o aliado conservan su valor.
 Si no conoces un campo opcional, omítelo cuando el esquema lo permita; no inventes un cero o
 `null`. Para los campos obligatorios desconocidos, pregunta antes de generar el archivo final.
 

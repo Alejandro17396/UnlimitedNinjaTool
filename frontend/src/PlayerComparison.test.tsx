@@ -35,7 +35,7 @@ function term(
   stat: string,
   value: number,
   side: "SELF" | "ENEMY" | "ALLY",
-): PlayerTerm {
+): PlayerTerm & { value: number } {
   return {
     stat,
     value,
@@ -413,6 +413,35 @@ function filterFixture() {
     },
   };
 }
+
+it("shows an unspecified BASE Power next to a quantified Power in the table and breakdown", async () => {
+  const user = userEvent.setup();
+  const base = row("stat:power", 0, 60, [0], [0], [], [60]);
+  const opening: PlayerRow = {
+    ...base,
+    a: { ...base.a, value: null, unknown: true },
+    outcome: "UNKNOWN",
+  };
+  render(
+    <ComparisonUnderTest
+      {...filterFixture()}
+      labels={{ "stat:power": "Power" }}
+      views={{
+        ...views,
+        a: [{ ...term("stat:power", 0, "SELF"), value: null, supported: false }],
+        b: [term("stat:power", 60, "SELF")],
+        individual: [opening],
+      }}
+    />,
+  );
+  const table = within(screen.getByRole("table"));
+  expect(table.getByText("60%")).toBeVisible();
+  expect(table.getAllByText("Desconocido").length).toBeGreaterThan(0);
+  await user.click(table.getByRole("button", { name: /Procedencia y desglose/ }));
+  const detail = screen.getByRole("dialog");
+  expect(within(detail).getByText("Desconocido")).toBeVisible();
+  expect(detail).not.toHaveTextContent(/NaN|(?:^|\s)0%/);
+});
 
 it("classifies catalogue mechanics by recipient and nominal layers by purpose", () => {
   for (const [id, enemy, yes, no] of [

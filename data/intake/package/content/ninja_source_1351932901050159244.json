@@ -291,7 +291,12 @@
         "source_text": "Immune to 150% reflect rate, wind bound, imprison, and fury reduction."
       }
     ],
-    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown.",
+    "unquantified_self_attributes": [
+      "stat:agility",
+      "stat:chakra",
+      "stat:power"
+    ]
   },
   "skills": [
     {

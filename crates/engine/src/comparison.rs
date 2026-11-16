@@ -5,8 +5,8 @@ use domain::*;
 use serde::Serialize;
 use serde_json::{Value, json};
 mod adapters;
-pub mod player;
 pub mod formation;
+pub mod player;
 mod profiles;
 pub use adapters::*;
 pub use profiles::*;
@@ -47,13 +47,13 @@ pub struct NumericComparisonKey {
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct Part {
-    pub value: f64,
+    pub value: Option<f64>,
     pub source: Value,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct NumericFact {
     pub key: NumericComparisonKey,
-    pub value: f64,
+    pub value: Option<f64>,
     pub parts: Vec<Part>,
 }
 #[derive(Debug, Clone, Serialize)]
@@ -122,26 +122,28 @@ impl Facts {
             cap_policy: entry.cap_policy,
             qualifiers,
         };
-        let additive = entry.operation != Operation::MultiplyCurrent
-            && entry
-                .stacking_rule
-                .as_deref()
-                .is_none_or(|s| s == "ADDITIVE")
+        self.contribute_part(
+            key,
+            Part {
+                value: Some(entry.value),
+                source,
+            },
+        );
+    }
+    fn contribute_part(&mut self, key: NumericComparisonKey, part: Part) {
+        let additive = key.operation != Operation::MultiplyCurrent
+            && key.stacking_rule.as_deref().is_none_or(|s| s == "ADDITIVE")
             && key
                 .qualifiers
                 .pointer("/action_metadata/ambiguous_action_metadata")
                 .is_none();
-        let part = Part {
-            value: entry.value,
-            source,
-        };
         if let Some(row) = self.numeric.iter_mut().find(|r| additive && r.key == key) {
-            row.value += entry.value;
+            row.value = row.value.zip(part.value).map(|(a, b)| a + b);
             row.parts.push(part);
         } else {
             self.numeric.push(NumericFact {
                 key,
-                value: entry.value,
+                value: part.value,
                 parts: vec![part],
             });
         }
@@ -292,6 +294,8 @@ fn cell(facts: &Facts, fact: Option<&NumericFact>, key: &NumericComparisonKey) -
         .is_some()
     {
         State::Unknown
+    } else if fact.is_some_and(|f| f.value.is_none()) {
+        State::Unknown
     } else if fact.is_some() {
         State::Applied
     } else if facts.unknown_stats.contains(&key.stat_id)
@@ -307,7 +311,7 @@ fn cell(facts: &Facts, fact: Option<&NumericFact>, key: &NumericComparisonKey) -
     Cell {
         state,
         value: match state {
-            State::Applied => fact.map(|f| f.value),
+            State::Applied => fact.and_then(|f| f.value),
             State::Absent => Some(0.0),
             _ => None,
         },
@@ -317,6 +321,13 @@ fn cell(facts: &Facts, fact: Option<&NumericFact>, key: &NumericComparisonKey) -
 fn equal(a: f64, b: f64) -> bool {
     // Tolerate accumulation noise, without erasing whole-unit differences on large flat totals.
     (a - b).abs() <= (64.0 * f64::EPSILON * a.abs().max(b.abs())).max(1e-9)
+}
+fn equal_amount(a: Option<f64>, b: Option<f64>) -> bool {
+    match (a, b) {
+        (Some(x), Some(y)) => equal(x, y),
+        (None, None) => true,
+        _ => false,
+    }
 }
 pub fn diff(a: &Facts, b: &Facts) -> Result<Differences, crate::EvaluationError> {
     if a.domain != b.domain {
@@ -340,7 +351,7 @@ pub fn diff(a: &Facts, b: &Facts) -> Result<Differences, crate::EvaluationError>
             None
         };
         let change = match (af, bf) {
-            (Some(x), Some(y)) if equal(x.value, y.value) => Change::Unchanged,
+            (Some(x), Some(y)) if equal_amount(x.value, y.value) => Change::Unchanged,
             (Some(_), Some(_)) => Change::Modified,
             (None, Some(_)) => Change::Added,
             _ => Change::Removed,

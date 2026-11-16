@@ -454,6 +454,20 @@ pub fn ninja_prose(ninja: &NinjaDefinition) -> Vec<ProseDto> {
             &skill.awakenings,
         );
     }
+    if !talent.unquantified_self_attributes.is_empty() {
+        let names = talent
+            .unquantified_self_attributes
+            .iter()
+            .map(|id| label(id.0.strip_prefix("stat:").unwrap_or(&id.0)))
+            .collect::<Vec<_>>()
+            .join(", ");
+        let note = result[0].note.get_or_insert_with(String::new);
+        *note = format!(
+            "Opening self attributes: {names}. Percentage unspecified in the source. {note}"
+        )
+        .trim_end()
+        .to_owned();
+    }
     result
 }
 

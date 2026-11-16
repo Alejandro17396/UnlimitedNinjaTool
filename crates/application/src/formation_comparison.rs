@@ -307,7 +307,7 @@ pub fn compare(
                         r.reason = Some("KNOWN_SUBTOTAL_BUT_INCOMPLETE".into());
                         for cell in [&mut r.a, &mut r.b] {
                             if !cell.parts.is_empty() {
-                                cell.value = Some(cell.parts.iter().map(|p| p.value).sum());
+                                cell.value = cell.parts.iter().map(|p| p.value).sum();
                                 cell.state = common::State::Unknown;
                             }
                         }

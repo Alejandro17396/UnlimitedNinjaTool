@@ -15,7 +15,7 @@ import shutil
 REPO = Path(__file__).resolve().parents[1]
 PREP = REPO / 'data/intake/2026-11-13-preparation'
 PRIOR = REPO / 'data/intake/package'
-VERSION = '2026.11.13-november-additions'
+VERSION = '2026.11.15-set-mechanics-1'
 PAIRS = dict(FORCE=['HEADBAND','NECKLACE'],CHAKRA=['PENDANT','AMULET'],
              AGILITY=['BANGLE','BRACELET'],POWER=['GLOVES','RING'])
 

@@ -172,6 +172,34 @@
           ],
           "calculation_support": "FULL",
           "source_text": "Attack +20%, Final DMG +15%\nAfter releases skill, Put ally Supports into Strong State(10%) for 2 rounds"
+        },
+        {
+          "id": "effect:intake:equipment_set_crystalys:2d7284633e2fd641:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "roles": [
+              "SUPPORT"
+            ],
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:strong",
+              "duration_rounds": 2,
+              "magnitude": 10
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After releases skill, Put ally Supports into Strong State(10%) for 2 rounds"
         }
       ],
       "required_pieces": 4,
@@ -435,6 +463,34 @@
               ],
               "calculation_support": "FULL",
               "source_text": "Attack +20%, Final DMG +20%\nAfter releases skill, Put ally Supports into Strong State(10%) for 2 rounds"
+            },
+            {
+              "id": "effect:intake:equipment_set_crystalys:2d7284633e2fd641:2",
+              "trigger": "ON_SKILL",
+              "resolution_timing": "AFTER_SKILL",
+              "lifetime": {
+                "type": "TIMED",
+                "duration_rounds": 2
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "roles": [
+                  "SUPPORT"
+                ],
+                "include_self": true
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "APPLY_STATUS",
+                  "status_id": "status:strong",
+                  "duration_rounds": 2,
+                  "magnitude": 10
+                }
+              ],
+              "calculation_support": "NONE",
+              "source_text": "After releases skill, Put ally Supports into Strong State(10%) for 2 rounds"
             }
           ],
           "required_pieces": 4,

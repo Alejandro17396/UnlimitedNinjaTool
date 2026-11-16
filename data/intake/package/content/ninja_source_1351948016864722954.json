@@ -60,7 +60,7 @@
           },
           {
             "type": "MODIFY_STAT",
-            "stat_id": "stat:hp",
+            "stat_id": "stat:power",
             "operation": "ADD_PERCENT_POINTS",
             "value": 60.0,
             "stacking_rule": "ADDITIVE"

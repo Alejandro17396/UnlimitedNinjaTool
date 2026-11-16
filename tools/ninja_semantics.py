@@ -4,8 +4,76 @@ The source is evidence, never rewritten. Unsupported clauses are returned explic
 Confirmed cleanse events and penetration components have separate declarative parsers;
 no combat simulation or coefficients absent from the source are inferred.
 """
+import json
 import re
 import ninja_selectors
+
+_ATTRIBUTE = r'(?:agility|force|chakra|hp|power)\b'
+_OPENING_GROUP = re.compile(
+    rf'^increases?\s+self\s+(?P<group>{_ATTRIBUTE}(?:(?:,\s*(?:and\s+)?|\s+and\s+){_ATTRIBUTE})+)'
+    r'(?:\s*(?:\((?P<parenthesized>\d+(?:\.\d+)?)%\)|by\s+(?P<by>\d+(?:\.\d+)?)%|by percentage))?'
+    r'(?=\s*(?:[,.;]|$))', re.I)
+
+
+def interpret_opening_attributes(talent):
+    """Apply the confirmed HP alias only to the first attribute group of a BASE talent."""
+    lines = [s.strip() for s in (talent.get('original_text') or {}).get('text', '').splitlines()
+             if s.strip()]
+    # Intake may put the talent title on the first line. Never scan later passive clauses.
+    if lines and (lines[0] == talent['name'] or
+                  lines[0].lower() in ('talent', '[talent]') or
+                  (talent['name'].upper() == 'TALENT' and
+                   re.fullmatch(r"[A-Z][\w'’-]*(?: (?:[A-Z][\w'’-]*|of|the|and|at))*", lines[0])) or
+                  lines[0].lower().startswith('talent:')):
+        lines = lines[1:]
+    match = _OPENING_GROUP.match(lines[0]) if lines else None
+    if not match:
+        return
+    names = re.findall(_ATTRIBUTE, match['group'].lower())
+    if 'hp' not in names or not set(names).intersection(('agility', 'force', 'chakra')):
+        return
+    corrected = ['power' if name == 'hp' else name for name in names]
+    number = match['parenthesized'] or match['by']
+    if number is None:
+        talent['unquantified_self_attributes'] = ['stat:' + name for name in corrected]
+    else:
+        # Resolve only the leading occurrences. Some curated talents store one action per effect.
+        actions = [a for e in talent['effects'] if e['trigger'] == 'ALWAYS'
+                   and e['target']['side'] == 'SELF' and not e.get('conditions')
+                   and (not e.get('source_text') or lines[0] in e['source_text'])
+                   for a in e['actions']][:len(names)]
+        labels = [a.get('stat_id', '').removeprefix('stat:') for a in actions]
+        if (labels not in (names, corrected) or
+                any(a.get('type') != 'MODIFY_STAT' or a.get('operation') != 'ADD_PERCENT_POINTS'
+                    or a.get('value') != float(number) for a in actions)):
+            raise ValueError(f"Opening talent actions disagree with source: {lines[0]}")
+        actions[names.index('hp')]['stat_id'] = 'stat:power'
+
+    raw = talent.get('documented_mechanics_json')
+    if not raw:
+        return
+    rows = json.loads(raw)
+    if not isinstance(rows, list):
+        return  # November's authored stat plans already use Power.
+    for row in rows:
+        if row.get('raw_English', '').strip() != lines[0]:
+            continue
+        # Some extracted groups alphabetize the concepts. The first modifier still
+        # belongs to this exact source line; later HP modifiers retain their meaning.
+        opening = next((modifier for mechanic in row.get('normalized_mechanics', [])
+                        for modifier in mechanic.get('modifiers', [])), None)
+        if opening and sorted(s.lower() for s in opening.get('concepts', [])) == sorted(names):
+            opening['concepts'] = [s.title() for s in corrected]
+        for term in list(row.get('recognized_terms', [])):
+            if term.get('raw_term', '').lower() == 'hp' and term.get('canonical_concept') == 'HP':
+                alias = dict(term, canonical_concept='Power', current_application_identity='stat:power',
+                             classification='KNOWN_ALIAS', evidence='User-confirmed BASE talent opening attribute group')
+                if re.search(r'\bhp\b', lines[0][match.end():], re.I):
+                    if alias not in row['recognized_terms']:
+                        row['recognized_terms'].append(alias)
+                else:
+                    term.update(alias)
+    talent['documented_mechanics_json'] = json.dumps(rows, ensure_ascii=False)
 
 CC_ALIASES = ('avoid control rate', 'avoid control', 'control resistance',
               'cc resistance', 'control immunity', 'immunity to cc', 'immune control rate')

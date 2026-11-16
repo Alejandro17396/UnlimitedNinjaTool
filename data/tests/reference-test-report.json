@@ -154,7 +154,13 @@
             "actor_id": "natsu",
             "stat_id": "stat:hp",
             "operation": "ADD_PERCENT_POINTS",
-            "value": 90.0
+            "value": 30.0
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:power",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0
           },
           {
             "actor_id": "natsu",
@@ -221,7 +227,7 @@
           },
           {
             "actor_id": "natsu",
-            "stat_id": "stat:hp",
+            "stat_id": "stat:power",
             "operation": "ADD_PERCENT_POINTS",
             "value": 60,
             "source_effect_id": "effect:natsu:self_core",
@@ -605,7 +611,13 @@
             "actor_id": "nezuko",
             "stat_id": "stat:hp",
             "operation": "ADD_PERCENT_POINTS",
-            "value": 90.0
+            "value": 30.0
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:power",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0
           },
           {
             "actor_id": "nezuko",
@@ -732,7 +744,7 @@
           },
           {
             "actor_id": "nezuko",
-            "stat_id": "stat:hp",
+            "stat_id": "stat:power",
             "operation": "ADD_PERCENT_POINTS",
             "value": 60,
             "source_effect_id": "effect:nezuko:self_core",

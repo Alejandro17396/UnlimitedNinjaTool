@@ -192,7 +192,7 @@ class Pipeline:
         return {'field':'effects','source':'Intake + user import policy, 2026-10-03',
                 'validation':'Source retained; pending mechanics excluded from static totals','note':text}
 
-    def dynamic_mechanic(self, mechanic, owner, source):
+    def dynamic_mechanic(self, mechanic, owner, source, *, crystalys_supports=False):
         """Convert only explicit, supported contracts. These never contribute static totals."""
         m = mechanic
         kind = m.get('type', m.get('kind'))
@@ -204,6 +204,13 @@ class Pipeline:
             return []
         allowed = {'side','selection','selector','count','quantity','role','roles_raw','chakra_natures','natures',
                    'include_wearer','self_eligible_if_matching','tie_break','empty_pool'}
+        # Only the reviewed four-piece Strong grant has been promoted. Its extra
+        # qualifier is exactly the role filter already applied to include_self.
+        if (crystalys_supports and kind == 'APPLY_STATUS' and m.get('status_id') == 'status:strong'
+                and target.get('side') == 'ALLY' and target.get('role') == 'SUPPORTER'
+                and target.get('selection') == 'ALL' and target.get('include_wearer') is True
+                and target.get('wearer_eligibility') == 'Subject to the same role/nature filters as every other ally'):
+            allowed.add('wearer_eligibility')
         if set(target) - allowed: return []
         if target['side'] == 'ALLY' and not any(isinstance(target.get(k), bool) for k in ('include_wearer','self_eligible_if_matching')):
             return []
@@ -369,13 +376,20 @@ class Pipeline:
             result.update(category=category,required_slots=PAIRS[category])
         else: result['required_pieces']=b.get('required_pieces',b.get('required_piece_count',8))
         mechanics=b.get('effects',b.get('mechanics',b.get('other_effects_mechanics',[])))
+        crystalys_supports = (owner == 'equipment_set:crystalys' and stage in ('BASE', 'R2')
+                              and result.get('required_pieces') == 4)
         for mechanic in mechanics:
-            effects.extend(self.dynamic_mechanic(mechanic, owner, raw))
-        documented = {key:copy.deepcopy(b[key]) for key in ('effects','mechanics','other_effects_mechanics',
-                       'normalized_damage','normalized_selector','normalized_trigger','trigger_raw') if key in b}
+            effects.extend(self.dynamic_mechanic(mechanic, owner, raw, crystalys_supports=crystalys_supports))
+        evidence_keys = ['effects','mechanics','mechanic','other_effects_mechanics',
+                         'normalized_damage','normalized_selector','normalized_trigger','trigger_raw']
+        if 'normalized_damage' in b:
+            evidence_keys.extend(('damage_type','damage_basis','damage_basis_raw','basis_owner',
+                                  'basis_independent_of_carrier_attack_orientation','target_raw',
+                                  'target_tie_break','resolution_order'))
+        documented = {key:copy.deepcopy(b[key]) for key in evidence_keys if key in b}
         if documented: result['documented_mechanics_json'] = json.dumps(documented, ensure_ascii=False)
         # Preserve normalized evidence separately; never attach opaque extensions to static effects.
-        dynamic = bool(mechanics or b.get('normalized_damage') or b.get('normalized_selector') or
+        dynamic = bool(mechanics or b.get('mechanic') or b.get('normalized_damage') or b.get('normalized_selector') or
                        b.get('normalized_trigger') or b.get('trigger_raw'))
         if pending or dynamic:
             text='Pending combat mechanics: '+raw if dynamic else ''
@@ -681,6 +695,7 @@ class Pipeline:
             if doc.get('kind') != 'ninja_definition': continue
             manifest, evidence_path = self.ninja_evidence.get(doc['id'], ({}, 'content/'+slug(doc['id'])+'.json'))
             cc_semantics.migrate_ninja(doc, manifest, self.stats, evidence_path)
+            ninja_semantics.interpret_opening_attributes(doc['talent'])
         write(self.output/'cc-inventory.json', cc_semantics.inventory(
             [d for d in self.docs.values() if d.get('kind') == 'ninja_definition'], self.stats))
         write(self.output/'cc-semantic-decisions.json', read(REPO/'data/intake/cc-semantic-decisions.json'))

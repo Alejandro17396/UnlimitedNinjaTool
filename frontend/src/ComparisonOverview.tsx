@@ -18,6 +18,7 @@ import { ComparisonPagination } from "./ComparisonPagination";
 import { PlayerComparison } from "./PlayerComparison";
 import type { PlayerViews, RecordedGrant } from "./comparisonApi";
 import { Modal } from "./SavedDialogs";
+import { setCombatEffects, type CombatEntry } from "./setCombatEffects";
 
 const scopes = {
   self: "cmpWearer",
@@ -25,16 +26,14 @@ const scopes = {
   enemy: "cmpEnemies",
 } as const;
 type Scope = keyof typeof scopes;
-type EventNote = {
-  text: string;
-  context: string;
-  evidence?: "cmpSeeSource" | "cmpRecordedOnly" | "cmpConditional";
-};
+type EventNote = CombatEntry;
 function eventNotes(
   d: Differences,
   side: "a" | "b",
   item: ComparisonItem,
 ): EventNote[] {
+  if (item.domain === "ACCESSORY" || item.domain === "EQUIPMENT")
+    return setCombatEffects(d, side, item);
   const notes: EventNote[] = [];
   for (const difference of d.effects) {
     const f = difference[side];
@@ -126,6 +125,41 @@ export function CombatNotes({
                   )}
                   {note.text}
                   {note.context && <small>{note.context}</small>}
+                  {note.bonus && <small>{note.bonus}</small>}
+                  {!!note.gaps?.length && (
+                    <small>
+                      {t("ceMissing")} · {note.gaps.join(", ")}
+                    </small>
+                  )}
+                  {(!!note.source?.length || !!note.parameters?.length) && (
+                    <details>
+                      <summary>{t("ceSource")}</summary>
+                      {note.parameters?.map((p) => (
+                        <small key={p}>{p}</small>
+                      ))}
+                      {note.source?.map((s) => (
+                        <p key={s} lang="en" style={{ whiteSpace: "pre-line" }}>
+                          {s}
+                        </p>
+                      ))}
+                      {!!note.references?.length && (
+                        <small>{note.references.join(" · ")}</small>
+                      )}
+                      {note.records && (
+                        <details>
+                          <summary>{t("ceRecords")}</summary>
+                          <pre
+                            style={{
+                              whiteSpace: "pre-wrap",
+                              overflowWrap: "anywhere",
+                            }}
+                          >
+                            {JSON.stringify(note.records, null, 2)}
+                          </pre>
+                        </details>
+                      )}
+                    </details>
+                  )}
                 </div>
               </li>
             ))}

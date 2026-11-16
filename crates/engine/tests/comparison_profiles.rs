@@ -150,7 +150,7 @@ fn all_plus_selected_accumulates_compatible_sources_with_breakdown() {
     assert_eq!(r.a.parts.len(), 2);
     assert_eq!(
         r.a.parts.iter().map(|p| p.value).collect::<Vec<_>>(),
-        vec![20., 15.]
+        vec![Some(20.), Some(15.)]
     );
     let other = rows
         .iter()
@@ -423,7 +423,7 @@ fn player_potential_has_independent_witnesses_and_one_enemy_per_layer() {
         .collect::<Vec<_>>();
     amounts.sort();
     assert_eq!(amounts, vec![40, 60, 70]);
-    assert!(p.a.iter().any(|t| t.conditional && t.value == 99.));
+    assert!(p.a.iter().any(|t| t.conditional && t.value == Some(99.)));
     assert!(
         p.individual
             .iter()
@@ -519,7 +519,12 @@ fn player_final_damage_keeps_both_directions_and_activation_separate() {
         assert_eq!((r.a.value, r.a.parts.len()), (Some(total), parts));
         assert_eq!(r.outcome, "A");
     }
-    assert!(views.a.iter().any(|t| t.conditional && t.value == 100.));
+    assert!(
+        views
+            .a
+            .iter()
+            .any(|t| t.conditional && t.value == Some(100.))
+    );
     assert!(
         views
             .a

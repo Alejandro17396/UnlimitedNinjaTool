@@ -57,6 +57,12 @@ triggers, targets, operations and other current options.
 
 Keep the original text in the corresponding example's presentation/evidence fields
 (talent, skill, awakenings and bonuses). Do not replace the complete text with an effect list.
+
+In the opening self attribute group of a BASE ninja talent, “HP” listed alongside Force,
+Agility or Chakra means Power, regardless of its position in the list. Keep the original
+English. Map an explicit group percentage to each listed attribute. When it is missing,
+record the group in `talent.unquantified_self_attributes` and omit numeric actions for
+that group. Separate self HP bonuses and allied HP bonuses keep their stated values.
 If an optional field is unknown, omit it when the schema permits; do not invent zero or `null`.
 For unknown required fields, ask before generating the final file.
 

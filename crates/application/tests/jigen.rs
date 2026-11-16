@@ -159,7 +159,7 @@ fn pupil_technique_effects() {
         [
             ("stat:agility".to_owned(), 60.0),
             ("stat:force".into(), 60.0),
-            ("stat:hp".into(), 60.0),
+            ("stat:power".into(), 60.0),
             ("stat:speed".into(), 86.0),
             ("stat:damage_rate".into(), 80.0),
             ("stat:avoid_injury".into(), 60.0),

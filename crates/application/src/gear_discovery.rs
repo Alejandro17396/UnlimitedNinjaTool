@@ -461,14 +461,21 @@ fn states(
                     continue;
                 }
             };
-            for (i, row) in document
+            let rows = document
                 .get("effects")
                 .or_else(|| document.get("mechanics"))
                 .and_then(Value::as_array)
                 .into_iter()
                 .flatten()
                 .enumerate()
-            {
+                .map(|(i, row)| (i.to_string(), row))
+                .chain(
+                    document
+                        .get("mechanic")
+                        .filter(|v| v.is_object())
+                        .map(|row| ("mechanic".into(), row)),
+                );
+            for (locator, row) in rows {
                 let explicit = matches!(
                     text(row, &["type", "kind"]).as_deref(),
                     Some("APPLY_STATUS")
@@ -481,11 +488,11 @@ fn states(
                     continue;
                 }
                 let target = row
-                    .get("target")
-                    .or_else(|| row.get("normalized_selector"))
+                    .get("normalized_selector")
+                    .or_else(|| row.get("target"))
                     .cloned()
                     .unwrap_or(Value::Null);
-                let raw_trigger = text(row, &["trigger", "normalized_trigger"])
+                let raw_trigger = text(row, &["normalized_trigger", "trigger"])
                     .unwrap_or_else(|| "UNKNOWN".into());
                 let source = text(
                     row,
@@ -496,6 +503,7 @@ fn states(
                         "status_raw",
                     ],
                 )
+                .filter(|_| locator != "mechanic" || b.source.is_none())
                 .or_else(|| b.source.map(str::to_string))
                 .unwrap_or_default();
                 if let Some(a) = state_row(
@@ -503,7 +511,7 @@ fn states(
                     target,
                     &raw_trigger,
                     registry,
-                    format!("{}@{}/documented/{i}", b.unit, b.stage.0),
+                    format!("{}@{}/documented/{locator}", b.unit, b.stage.0),
                     source.clone(),
                 ) {
                     // Documentation often mirrors a structured action. Deduplicate the application,
