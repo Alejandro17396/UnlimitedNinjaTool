@@ -10,9 +10,9 @@ import type { Scope } from "./playerScenarioSummary";
 import type { StatTheme } from "./playerStatThemes";
 
 export type TableMode = "individual" | "accumulated";
-function defaults() {
+function defaults(formation = false) {
   return {
-    mode: "individual" as TableMode,
+    mode: (formation ? "accumulated" : "individual") as TableMode,
     scope: "ALL" as Scope,
     theme: "all" as StatTheme,
     only: false,
@@ -22,9 +22,9 @@ function defaults() {
     hidden: {} as Record<string, ReadonlySet<string>>,
   };
 }
-function useSettings(pair: string, owners: string[]) {
-  const [state, setState] = useState(() => ({ pair, ...defaults() }));
-  if (state.pair !== pair) setState({ pair, ...defaults() });
+function useSettings(pair: string, owners: string[], formation: boolean) {
+  const [state, setState] = useState(() => ({ pair, ...defaults(formation) }));
+  if (state.pair !== pair) setState({ pair, ...defaults(formation) });
   const update = (values: Partial<ReturnType<typeof defaults>>) =>
     setState((previous) => ({ ...previous, ...values }));
   return { state, update, owners };
@@ -55,7 +55,11 @@ export function PlayerTableSession({
             : ["second", "first"],
     };
   }, [a, b, revision]);
-  const settings = useSettings(pair, owners);
+  const settings = useSettings(
+    pair,
+    owners,
+    (a ?? b)?.recipe.type === "FORMATION_BUILD",
+  );
   return <Context.Provider value={settings}>{children}</Context.Provider>;
 }
 export function usePlayerTableSettings() {

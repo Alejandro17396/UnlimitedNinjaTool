@@ -49,6 +49,23 @@ const members = (formation: ManualFormation): FormationMember[] =>
  */
 export const persistKey = (formation: ManualFormation) =>
   JSON.stringify(formation.members);
+
+export function openFormationSession(
+  previous: FormationSession,
+  formation: ManualFormation,
+  saved?: { id: number; name: string },
+): FormationSession {
+  const next = emptyFormationSession();
+  return {
+    ...next,
+    epoch: previous.epoch + 1,
+    formation,
+    selected: formation.members.find((m) => m !== null)?.member_id ?? null,
+    document: saved
+      ? { id: saved.id, name: saved.name, baseline: persistKey(formation) }
+      : next.document,
+  };
+}
 /**
  * What a re-evaluation depends on: each member's identity and build, not its position. Reordering,
  * selecting, renaming and saving leave it unchanged, so none of them evaluates anything.

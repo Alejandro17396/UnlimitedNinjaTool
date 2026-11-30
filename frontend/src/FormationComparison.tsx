@@ -12,6 +12,9 @@ import type {
   QualifiedTerm,
 } from "./comparisonApi";
 import { Tabs } from "./Tabs";
+import { Media } from "./Media";
+import { FormationBoard, traitLabel } from "./FormationBoard";
+import { FormationPending } from "./FormationPending";
 import { NinjaQuickInspect } from "./NinjaQuickInspect";
 import { ComparisonPagination } from "./ComparisonPagination";
 import {
@@ -31,24 +34,70 @@ import { displayLabel } from "./i18n/presentation";
 
 export const visualMembers = (item: ComparisonItem): FormationVisualMember[] =>
   (item.metadata.members as FormationVisualMember[] | undefined) ?? [];
-export function FormationRoster({ item }: { item: ComparisonItem }) {
+export function FormationRoster({
+  item,
+  selected,
+  onSelect,
+}: {
+  item: ComparisonItem;
+  selected?: number | null;
+  onSelect?: (id: number) => void;
+}) {
+  const members = visualMembers(item);
+  const recipe = item.selection.recipe;
+  const positions = Array.from({ length: 4 }, (_, i) =>
+    members.find(
+      (m, index) =>
+        (m.position ??
+          (recipe.type === "FORMATION_BUILD"
+            ? recipe.formation.members.findIndex(
+                (slot) => slot?.member_id === m.member_id,
+              )
+            : index)) === i,
+    ),
+  );
   return (
-    <div className="formation-comparison-roster">
-      <small>{t("fcMain")}</small>
-      <ul>
-        {visualMembers(item).map((m) => (
-          <li key={m.member_id}>
-            <NinjaQuickInspect member={m} />
-            <span>
-              <small>
-                {displayLabel(m.role ?? "")} · {displayLabel(m.profile.nature)}{" "}
-                · {m.profile.awakening_stage}
-              </small>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="fc-roster">
+      {positions.map((m, i) => (
+        <li key={i}>
+          {m ? (
+            <>
+              <button
+                type="button"
+                className="fc-portrait"
+                disabled={!onSelect}
+                aria-pressed={selected === m.member_id}
+                aria-label={[
+                  t("fcComparisonDetail"),
+                  i + 1,
+                  m.name,
+                  traitLabel(m.profile.nature),
+                ].join(" · ")}
+                onClick={() => onSelect?.(m.member_id)}
+              >
+                <span className="fc-face">
+                  <Media id={m.asset_id} name={m.name} className="portrait" />
+                  <span>{i + 1}</span>
+                </span>
+                <b>{m.name}</b>
+                <small>{traitLabel(m.profile.nature)}</small>
+              </button>
+              <div className="fc-slot-meta">
+                <small>
+                  {traitLabel(m.role ?? "")} · {m.profile.awakening_stage}
+                </small>
+                <NinjaQuickInspect member={m} compact />
+              </div>
+            </>
+          ) : (
+            <div className="fc-empty">
+              <span>{i + 1}</span>
+              <small>{t("fcEmptySlot")}</small>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -89,9 +138,27 @@ function PackageRows({
     controlTerms.a.length > 0 ||
     controlTerms.b.length > 0;
   const baseline = profile.scope === "NATURE_BASELINE";
+  const residualSignature = (terms: QualifiedTerm[]) =>
+    stableKey(
+      terms
+        .map((term) =>
+          stableKey([
+            term.source.ninja_id,
+            term.source.ability,
+            term.source.original_action,
+            term.source.target,
+            term.source.effect_context,
+            term.key,
+            term.known_value,
+            term.availability,
+            [...term.restrictions].sort(),
+          ]),
+        )
+        .sort(),
+    );
   const residualChanged =
-    JSON.stringify(profile.a.residual_terms) !==
-      JSON.stringify(profile.b.residual_terms) ||
+    residualSignature(profile.a.residual_terms) !==
+      residualSignature(profile.b.residual_terms) ||
     !profile.a.valid ||
     !profile.b.valid;
   if (only && !rows.length && !controlRows.length && !residualChanged)
@@ -228,7 +295,7 @@ function ProfileInspector({
         <option value="">{t("fcUnspecified")}</option>
         {values.map((v) => (
           <option key={v} value={v}>
-            {displayLabel(v)}
+            {traitLabel(v)}
           </option>
         ))}
       </select>
@@ -296,7 +363,14 @@ function ProfileInspector({
         </label>
         {(["nature", "role", "gender"] as const).map((key) => (
           <label key={key}>
-            {t("fcOpponent")} · {displayLabel(key)}
+            {t("fcOpponent")} ·{" "}
+            {t(
+              key === "nature"
+                ? "cmpNature"
+                : key === "role"
+                  ? "fcRole"
+                  : "fcGender",
+            )}
             <select
               value={draft.opponent?.[key] ?? ""}
               onChange={(e) =>
@@ -317,16 +391,7 @@ function ProfileInspector({
                   : ["MALE", "FEMALE"]
               ).map((v) => (
                 <option key={v} value={v}>
-                  {t(
-                    (
-                      {
-                        all: "cmpAll",
-                        static: "cmpStatic",
-                        pending: "cmpConditional",
-                        events: "cmpActions",
-                      } as const
-                    )[v as "all"],
-                  )}
+                  {traitLabel(v)}
                 </option>
               ))}
             </select>
@@ -372,14 +437,21 @@ function Applied({
     stableKey(
       item
         .formation!.applied.map((m) => [
-          m.actor,
+          m.actor.character_id,
           rowFor(m, id)?.value,
-          rowFor(m, id)?.parts.map((p) => [
-            p.source.ninja_id,
-            p.source.original_action,
-            p.source.target,
-            p.source.own,
-          ]),
+          rowFor(m, id)
+            ?.parts.map((p) =>
+              stableKey([
+                p.value,
+                p.source.ninja_id,
+                p.source.ability,
+                p.source.effect_context,
+                p.source.original_action,
+                p.source.target,
+                p.source.own,
+              ]),
+            )
+            .sort(),
         ])
         .sort((a, b) => stableKey(a[0]).localeCompare(stableKey(b[0]))),
     );
@@ -613,7 +685,11 @@ export function FormationComparison({
             {[a, b].map((item, i) => (
               <section key={i}>
                 <h3>{item.visual_name}</h3>
-                <FormationRoster item={item} />
+                <small>
+                  {visualMembers(item)
+                    .map((m) => m.name)
+                    .join(" · ")}
+                </small>
                 <p>
                   {t("fcPending")}:{" "}
                   {
@@ -764,7 +840,25 @@ export function FormationComparison({
                   {visualMembers(item)
                     .filter((m) => m.member_id === members[side])
                     .map((m) => (
-                      <NinjaQuickInspect key={m.member_id} member={m} />
+                      <div key={m.member_id}>
+                        <NinjaQuickInspect member={m} />
+                        <small>
+                          {[
+                            traitLabel(m.profile.nature),
+                            traitLabel(m.role ?? ""),
+                            m.profile.awakening_stage,
+                          ].join(" · ")}{" "}
+                          · {t("fcOpponentScope")} ·{" "}
+                          {[
+                            m.profile.opponent?.nature,
+                            m.profile.opponent?.role,
+                            m.profile.opponent?.gender,
+                          ]
+                            .filter((v): v is NonNullable<typeof v> => !!v)
+                            .map(traitLabel)
+                            .join(" · ") || t("fcUnspecified")}
+                        </small>
+                      </div>
                     ))}
                 </section>
               );
@@ -772,43 +866,50 @@ export function FormationComparison({
           </div>
           {pair ? (
             <>
-              <FormationNumericRows
-                rows={visible(pair.differences.numeric)}
-                a={a}
-                b={b}
-                labels={result.stat_labels}
+              <FormationBoard
+                result={result}
+                only={only}
+                members={{ a: pair.a, b: pair.b }}
               />
-              <SemanticRows
-                rows={visible(pair.differences.immunities)}
-                a={a}
-                b={b}
-              />
-              <SemanticRows
-                rows={visible(pair.differences.effects)}
-                a={a}
-                b={b}
-                effects
-              />
-              <div className="comparison-columns">
-                {(["a", "b"] as const).map((side) => {
-                  const item = side === "a" ? a : b;
-                  const m = item.formation!.applied.find(
-                    (m) => m.member_id === members[side],
-                  );
-                  return m ? (
-                    <section key={side}>
-                      <h4>
-                        {side.toUpperCase()} · {t("fcPending")}
-                      </h4>
-                      <QualifiedTerms
-                        terms={m.qualified_terms}
-                        item={item}
-                        labels={result.stat_labels}
-                      />
-                    </section>
-                  ) : null;
-                })}
-              </div>
+              <Disclosure label={t("fcMemberDetails")}>
+                <FormationNumericRows
+                  rows={visible(pair.differences.numeric)}
+                  a={a}
+                  b={b}
+                  labels={result.stat_labels}
+                />
+                <SemanticRows
+                  rows={visible(pair.differences.immunities)}
+                  a={a}
+                  b={b}
+                />
+                <SemanticRows
+                  rows={visible(pair.differences.effects)}
+                  a={a}
+                  b={b}
+                  effects
+                />
+                <div className="comparison-columns">
+                  {(["a", "b"] as const).map((side) => {
+                    const item = side === "a" ? a : b;
+                    const m = item.formation!.applied.find(
+                      (m) => m.member_id === members[side],
+                    );
+                    return m ? (
+                      <section key={side}>
+                        <h4>
+                          {side.toUpperCase()} · {t("fcPending")}
+                        </h4>
+                        <QualifiedTerms
+                          terms={m.qualified_terms}
+                          item={item}
+                          labels={result.stat_labels}
+                        />
+                      </section>
+                    ) : null;
+                  })}
+                </div>
+              </Disclosure>
             </>
           ) : (
             <p>{t("fcChoosePair")}</p>
@@ -818,9 +919,10 @@ export function FormationComparison({
     },
     {
       id: "effects",
-      label: t("cmpEffects"),
+      label: t("fcEffectsConditions"),
       content: (
         <>
+          {active === "effects" && <FormationPending result={result} />}
           <label>
             {t("cmpEffects")}
             <select
@@ -829,7 +931,18 @@ export function FormationComparison({
               onChange={(e) => setEffectFilter(e.target.value)}
             >
               {["all", "static", "pending", "events"].map((v) => (
-                <option key={v}>{v}</option>
+                <option key={v} value={v}>
+                  {t(
+                    (
+                      {
+                        all: "cmpAll",
+                        static: "cmpStatic",
+                        pending: "cmpConditional",
+                        events: "cmpActions",
+                      } as const
+                    )[v as "all"],
+                  )}
+                </option>
               ))}
             </select>
           </label>
@@ -837,20 +950,33 @@ export function FormationComparison({
             items={visible(result.differences?.effects ?? []).filter(
               (r) =>
                 effectFilter === "all" ||
-                (effectFilter === "events" &&
-                  (r.b ?? r.a)?.semantics?.trigger !== "ALWAYS") ||
-                (effectFilter === "pending" &&
-                  !!(r.a?.reasons.length || r.b?.reasons.length)) ||
-                (effectFilter === "static" &&
-                  (r.b ?? r.a)?.semantics?.trigger === "ALWAYS" &&
-                  !r.a?.reasons.length &&
-                  !r.b?.reasons.length),
+                [r.a, r.b].some(
+                  (f) =>
+                    f &&
+                    (effectFilter === "events"
+                      ? f.semantics?.trigger !== "ALWAYS"
+                      : effectFilter === "pending"
+                        ? f.reasons.length > 0
+                        : f.semantics?.trigger === "ALWAYS" &&
+                          f.reasons.length === 0),
+                ),
             )}
             reset={`${reset}/${only}/${effectFilter}`}
             label={t("cmpEffects")}
           >
             {(page) => <SemanticRows rows={page} a={a} b={b} effects />}
           </ComparisonPagination>
+          {!!result.differences?.immunities.length && (
+            <Disclosure label={t("cmpImmunities")}>
+              <ComparisonPagination
+                items={visible(result.differences.immunities)}
+                reset={reset + "/" + only}
+                label={t("cmpImmunities")}
+              >
+                {(page) => <SemanticRows rows={page} a={a} b={b} />}
+              </ComparisonPagination>
+            </Disclosure>
+          )}
           <div className="comparison-columns">
             {[a, b].map((item, i) => (
               <details key={i}>
@@ -896,11 +1022,45 @@ export function FormationComparison({
       ),
     },
   ];
+  const advancedTabs = tabs.slice(0, 3);
+  const advancedOpen = advancedTabs.some((tab) => tab.id === active);
   return (
     <Tabs
       label={t("FormationBuilder")}
-      tabs={tabs}
-      active={tabs.some((t) => t.id === active) ? active : "overview"}
+      tabs={[
+        {
+          id: "team",
+          label: t("fcTeam"),
+          content: (
+            <>
+              <FormationBoard result={result} only={only} />
+              <button className="cmp-read" onClick={() => setActive("effects")}>
+                {t("fcPendingActions")} ›
+              </button>
+              <details className="fc-advanced" open={advancedOpen}>
+                <summary
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActive(advancedOpen ? "team" : "overview");
+                  }}
+                >
+                  {t("fcAdvanced")}
+                </summary>
+                {advancedOpen && (
+                  <Tabs
+                    label={t("fcAdvanced")}
+                    tabs={advancedTabs}
+                    active={active}
+                    onActive={setActive}
+                  />
+                )}
+              </details>
+            </>
+          ),
+        },
+        ...tabs.slice(3),
+      ]}
+      active={active === "effects" || active === "members" ? active : "team"}
       onActive={setActive}
     />
   );

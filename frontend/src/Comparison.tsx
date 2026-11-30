@@ -19,7 +19,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { errorMessage } from "./api";
+import { errorMessage, savedFormationApi } from "./api";
 import {
   comparisonApi,
   domainOfRecipe,
@@ -112,7 +112,10 @@ export function ComparisonProvider({
 }: {
   children: ReactNode;
   onNavigate: () => void;
-  onOpenInBuilder: (recipe: Recipe) => void;
+  onOpenInBuilder: (
+    recipe: Recipe,
+    savedFormation?: { id: number; name: string },
+  ) => void;
   revision: number;
   drafts: Drafts;
 }) {
@@ -125,6 +128,47 @@ export function ComparisonProvider({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [openItem, setOpenItem] = useState<ComparisonItem>();
+  const [openBusy, setOpenBusy] = useState(false);
+  const [openError, setOpenError] = useState("");
+  const openRequest = useRef(0);
+  const savedOrigin =
+    openItem?.domain === "FORMATION"
+      ? /^SAVED_FORMATION:(\d+)$/.exec(openItem.selection.origin)
+      : null;
+  function closeOpenDialog() {
+    ++openRequest.current;
+    setOpenItem(undefined);
+    setOpenBusy(false);
+    setOpenError("");
+  }
+  async function openBuilder() {
+    if (!openItem?.builder_recipe || openBusy) return;
+    if (!savedOrigin) {
+      onOpenInBuilder(structuredClone(openItem.builder_recipe));
+      closeOpenDialog();
+      return;
+    }
+    const request = ++openRequest.current;
+    const id = Number(savedOrigin[1]);
+    setOpenBusy(true);
+    setOpenError("");
+    try {
+      const [saved, formation] = await Promise.all([
+        savedFormationApi.get(id),
+        savedFormationApi.load(id),
+      ]);
+      if (request !== openRequest.current) return;
+      onOpenInBuilder(
+        { type: "FORMATION_BUILD", formation },
+        { id, name: saved.name },
+      );
+      closeOpenDialog();
+    } catch (err) {
+      if (request !== openRequest.current) return;
+      setOpenError(errorMessage(err));
+      setOpenBusy(false);
+    }
+  }
   const captureId = useRef(0);
   const restore = useRef<HTMLElement | null>(null);
   const [members, setMembers] = useState<{
@@ -274,17 +318,15 @@ export function ComparisonProvider({
         {openItem && (
           <ConfirmDialog
             title={t("cmpReplaceDraft")}
-            body={t("cmpReplaceDraftBody")}
+            body={t(
+              savedOrigin ? "cmpOpenSavedFormationBody" : "cmpReplaceDraftBody",
+            )}
             confirm={t("cmpOpen")}
-            busy={false}
-            error=""
+            busy={openBusy}
+            error={openError}
             restore={restore}
-            onCancel={() => setOpenItem(undefined)}
-            onConfirm={() => {
-              if (openItem.builder_recipe)
-                onOpenInBuilder(structuredClone(openItem.builder_recipe));
-              setOpenItem(undefined);
-            }}
+            onCancel={closeOpenDialog}
+            onConfirm={() => void openBuilder()}
           />
         )}
       </SessionContext.Provider>
@@ -940,7 +982,7 @@ export function SemanticRows({
   b: ComparisonItem;
   effects?: boolean;
 }) {
-  const names = a.domain === "FORMATION" ? { a: "A", b: "B" } : pairNames(a, b);
+  const names = pairNames(a, b);
   return rows.length ? (
     <div className="comparison-differences">
       {rows.map((r, i) => (
@@ -1411,9 +1453,7 @@ function SnapshotIdentity({
         <div>
           <span className="comparison-role">
             {formation
-              ? position +
-                " · " +
-                t(side === "a" ? "cmpReference" : "cmpAlternative")
+              ? [position, sourceLabel].filter(Boolean).join(" · ")
               : [position, sourceLabel].filter(Boolean).join(" · ")}
           </span>
           <h2>{name}</h2>
@@ -1492,7 +1532,16 @@ function SnapshotIdentity({
           )}
         </div>
       </div>
-      {item?.domain === "FORMATION" && <FormationRoster item={item} />}
+      {item?.domain === "FORMATION" && (
+        <FormationRoster
+          item={item}
+          selected={session.members[side]}
+          onSelect={(id) => {
+            session.selectMember(side, id);
+            session.setActive("members");
+          }}
+        />
+      )}
       <div className="builder-actions comparison-card-actions">
         <button
           disabled={actions.busy}
@@ -1549,7 +1598,7 @@ function LoadoutChanges({
   a: ComparisonItem;
   b: ComparisonItem;
 }) {
-  const names = a.domain === "FORMATION" ? { a: "A", b: "B" } : pairNames(a, b);
+  const names = pairNames(a, b);
   const slots = rows.filter(
     (r) =>
       (r.a ?? r.b)?.lineage.startsWith("EQUIPMENT/") ||
@@ -1717,12 +1766,15 @@ function ChangesSummary({
 export function ComparisonView() {
   const session = useContext(SessionContext)!;
   const actions = useContext(ActionsContext)!;
-  const { a, b, only, setOnly, evaluation } = session;
+  const { a, b, evaluation } = session;
+  const [formationOnly, setFormationOnly] = useState(false);
   const result = evaluation.pending ? undefined : evaluation.result;
   const readerCache = useMemo<ReaderCache>(() => new Map(), [result]);
   const [effectFilter, setEffectFilter] = useState("all");
   const differences = result?.differences;
   const domain = (a ?? b) ? domainOfRecipe((a ?? b)!.recipe) : undefined;
+  const only = domain === "FORMATION" ? formationOnly : session.only;
+  const setOnly = domain === "FORMATION" ? setFormationOnly : session.setOnly;
   const active = [
     "technical",
     "effects",
@@ -1755,7 +1807,7 @@ export function ComparisonView() {
       <section
         className={
           domain === "FORMATION"
-            ? "comparison-view"
+            ? "comparison-view comparison-player comparison-formations"
             : "comparison-view comparison-player"
         }
         aria-label={t("Compare")}
@@ -1764,7 +1816,7 @@ export function ComparisonView() {
           <div>
             <h1>{t("Compare")}</h1>
             {domain === "FORMATION" ? (
-              <p>{t("cmpIntro")}</p>
+              <small>{t("fcFormations")}</small>
             ) : (
               domain && <small>{t(categoryOf[domain])}</small>
             )}
@@ -1839,6 +1891,13 @@ export function ComparisonView() {
                 {t(category)}
               </button>
             ))}
+            <button
+              onClick={() =>
+                actions.library({ side: "a", domain: "FORMATION" })
+              }
+            >
+              {t("fcFormations")}
+            </button>
           </section>
         )}
         {a && !b && domain === "FORMATION" && (

@@ -291,7 +291,7 @@ it("captures Builder A then edited B without saving and keeps the full immutable
   await user.click(screen.getByRole("button", { name: "Capture a" }));
   await user.click(screen.getByRole("button", { name: "Edit Builder" }));
   await user.click(screen.getByRole("button", { name: "Capture b" }));
-  await screen.findByRole("tab", { name: "Package / Synergy" });
+  await user.click(await screen.findByText("Formation details"));
   const requests = call.mock.calls.filter(([c]) => c === "evaluate_comparison");
   const r = (
     requests.at(-1)![1] as {
@@ -348,7 +348,16 @@ it("requires an explicit pair, allows different roles, swaps choices and invalid
     "Provider",
   );
 });
-it("Saved uses the Formation domain, and Open in Builder sends a protected copy", async () => {
+it("opens the current saved formation by identity even after its name and nature changed", async () => {
+  const latest = formation();
+  latest.members[0]!.build.profile.nature = "EARTH";
+  const base = call.getMockImplementation()!;
+  call.mockImplementation(async (command, args, options) => {
+    if (command === "load_saved_formation") return latest;
+    if (command === "get_saved_formation")
+      return { id: 1, name: "Renamed team" };
+    return base(command, args, options);
+  });
   const user = userEvent.setup();
   render(<Harness />);
   await user.click(screen.getByRole("button", { name: "Add to Compare" }));
@@ -364,21 +373,47 @@ it("Saved uses the Formation domain, and Open in Builder sends a protected copy"
       name: "Open in Builder",
     }),
   );
-  expect(open).toHaveBeenCalledWith({
-    type: "FORMATION_BUILD",
-    formation: formation(),
-  });
+  expect(call).toHaveBeenCalledWith("load_saved_formation", { id: 1 });
+  expect(call).toHaveBeenCalledWith("get_saved_formation", { id: 1 });
+  expect(open).toHaveBeenCalledWith(
+    { type: "FORMATION_BUILD", formation: latest },
+    { id: 1, name: "Renamed team" },
+  );
 });
-it("all five views are available and no roster editing controls are introduced", async () => {
+it("keeps the comparison open if the saved formation has been deleted", async () => {
+  const base = call.getMockImplementation()!;
+  call.mockImplementation(async (command, args, options) => {
+    if (command === "load_saved_formation")
+      throw { code: "NOT_FOUND", message: "Deleted formation" };
+    return base(command, args, options);
+  });
+  const user = userEvent.setup();
+  render(<Harness />);
+  await user.click(screen.getByRole("button", { name: "Add to Compare" }));
+  await user.click(
+    await screen.findByRole("button", { name: "Open in Builder" }),
+  );
+  const dialog = within(screen.getByRole("alertdialog"));
+  await user.click(dialog.getByRole("button", { name: "Open in Builder" }));
+  expect(await dialog.findByRole("alert")).toHaveTextContent(
+    "Deleted formation",
+  );
+  expect(open).not.toHaveBeenCalled();
+  await user.click(dialog.getByRole("button", { name: "Cancel" }));
+  expect(screen.getByRole("heading", { name: "Saved team" })).toBeVisible();
+});
+it("Team, Members and Effects keep the original five formation views accessible", async () => {
   const user = userEvent.setup();
   render(<Harness />);
   await pair(user);
+  await user.click(screen.getByText("Formation details"));
   for (const name of [
+    "Team",
     "Overview",
     "Package / Synergy",
     "Applied Formation",
     "Members",
-    "Effects & Actions",
+    "Effects & conditions",
   ])
     expect(screen.getByRole("tab", { name })).toBeVisible();
   await user.click(screen.getByRole("tab", { name: "Applied Formation" }));
@@ -559,12 +594,55 @@ async function uxPair(
   decorate = transform;
   render(<Harness />);
   await pair(user);
-  await user.click(screen.getByRole("checkbox", { name: "Only differences" }));
-  // Explicitly show all rows regardless of the shared comparator's default preference.
+  await user.click(screen.getByText("Formation details"));
+  // The V1 distribution tests start with all rows visible.
   const only = screen.getByRole("checkbox", { name: "Only differences" });
   if ((only as HTMLInputElement).checked) await user.click(only);
 }
 const panel = (name: string) => screen.getByRole("tabpanel", { name });
+
+it("equivalent snapshots with different local member ids have no false applied differences", async () => {
+  const user = userEvent.setup();
+  await uxPair(user, (r) => {
+    r = uxResponse(r);
+    if (!r.a?.formation || !r.b?.formation || !r.formation) return r;
+    r.b.formation.applied = structuredClone(r.a.formation.applied);
+    const visuals = r.b.metadata.members as FormationVisualMember[];
+    for (const m of r.b.formation.applied) {
+      const old = m.member_id;
+      m.member_id += 100;
+      Object.assign(m.actor, { actor_id: "formation-member:" + m.member_id });
+      const visual = visuals.find((v) => v.member_id === old)!;
+      visual.member_id = m.member_id;
+      for (const fact of m.facts.numeric)
+        for (const p of fact.parts) p.source.source_member_id = 107;
+    }
+    return r;
+  });
+  await user.click(screen.getByRole("tab", { name: "Applied Formation" }));
+  await user.click(screen.getByRole("checkbox", { name: "Only differences" }));
+  expect(
+    within(panel("Applied Formation")).getByText("No entries for this view."),
+  ).toBeVisible();
+});
+it("shows named opponent traits in the shared inspector", async () => {
+  const user = userEvent.setup();
+  await uxPair(user);
+  await user.click(screen.getByRole("tab", { name: "Package / Synergy" }));
+  const pkg = panel("Package / Synergy");
+  await user.click(
+    within(pkg).getByText("Inspect a shared logical profile", {
+      selector: "summary",
+    }),
+  );
+  const options = Array.from(
+    pkg.querySelectorAll(
+      "select option[value=FIRE],select option[value=VANGUARD],select option[value=FEMALE]",
+    ),
+  );
+  expect(options.length).toBeGreaterThanOrEqual(6);
+  for (const option of options) expect(option.textContent?.trim()).toBeTruthy();
+});
 
 it("Applied navigates one canonical key, supports search, Previous/Next and revalidates Only differences", async () => {
   const user = userEvent.setup();
@@ -684,8 +762,8 @@ it("Overview paginates long changes without hiding the summary and resets when O
 it("Effects paginates filtered occurrences and revalidates filters, Only differences and new captures", async () => {
   const user = userEvent.setup();
   await uxPair(user);
-  await user.click(screen.getByRole("tab", { name: "Effects & Actions" }));
-  let effects = panel("Effects & Actions");
+  await user.click(screen.getByRole("tab", { name: "Effects & conditions" }));
+  let effects = panel("Effects & conditions");
   let pages = within(effects).getByRole("navigation", {
     name: "Effects & Actions",
   });
@@ -720,7 +798,7 @@ it("Effects paginates filtered occurrences and revalidates filters, Only differe
   await user.click(screen.getByRole("button", { name: "Capture b" }));
   await waitFor(() =>
     expect(
-      within(panel("Effects & Actions")).getByRole("navigation", {
+      within(panel("Effects & conditions")).getByRole("navigation", {
         name: "Effects & Actions",
       }),
     ).toHaveTextContent("Page 1 of 2"),

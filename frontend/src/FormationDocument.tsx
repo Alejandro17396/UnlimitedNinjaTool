@@ -11,6 +11,7 @@ import {
 import {
   emptyFormationSession,
   isDirty,
+  openFormationSession,
   persistKey,
   type FormationSession,
   type FormationUpdate,
@@ -220,17 +221,7 @@ export function FormationDocumentControls({
   /** Opens another document: a new epoch, so nothing of the previous one can answer into it. */
   function apply(item: SavedFormation, formation: ManualFormation) {
     operation.current += 1;
-    update((s) => ({
-      ...emptyFormationSession(),
-      epoch: s.epoch + 1,
-      formation,
-      selected: formation.members.find((m) => m !== null)?.member_id ?? null,
-      document: {
-        id: item.id,
-        name: item.name,
-        baseline: persistKey(formation),
-      },
-    }));
+    update((s) => openFormationSession(s, formation, item));
     setSaveError("");
     closeDialog();
     setOpen(false);
@@ -394,7 +385,7 @@ export function FormationDocumentControls({
       <div className="saved-controls formation-document">
         <CompareButton
           recipe={{ type: "FORMATION_BUILD", formation: session.formation }}
-          name={session.document.name ?? t("FormationBuilder")}
+          name={session.document.name ?? t("fbUntitled")}
         />
         <span className="formation-document-name">
           <b>{session.document.name ?? t("fbUntitled")}</b>

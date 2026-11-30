@@ -1,5 +1,12 @@
 # Start Here â€” Next Implementation Session
 
+**2026-11-30 · Comparador de formaciones cerrado por petición del usuario.**
+Equipo usa los miembros configurados, Según perfil conserva la exploración de
+receptores hipotéticos y Abrir en Builder mantiene la identidad de la formación
+guardada. El alcance sigue siendo talentos. Consultar el detalle y el ejecutable
+de prueba en [el estado actual](docs/CURRENT-STATE.md).
+El usuario iniciará las siguientes modificaciones en un chat nuevo.
+
 **2026-11-15 · Integración de Impacto en Acumulado aceptada y cerrada.** Individual
 es la vista inicial. Acumulado permite elegir Estadísticas o Capas de daño y recuperar
 la vista breve con Solo capas de daño. El [registro de cierre](docs/CURRENT-STATE.md)

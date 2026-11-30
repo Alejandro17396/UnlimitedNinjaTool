@@ -3,6 +3,7 @@ use crate::{AppResult, catalogue::*, comparison::*, presentation};
 use domain::*;
 pub use engine::comparison::formation::PackageQuery;
 use engine::comparison::{self as common, formation::*};
+mod coverage;
 use serde::Serialize;
 use serde_json::{Value, json};
 
@@ -23,6 +24,7 @@ pub struct MemberComparison {
 }
 #[derive(Debug, Serialize)]
 pub struct FormationDifferences {
+    pub coverage: Option<coverage::Coverage>,
     pub package: Vec<PackageComparison>,
     pub query: Option<PackageComparison>,
     pub members: Vec<MemberComparison>,
@@ -273,6 +275,7 @@ pub fn compare(
     let ai = ids(a);
     let bi = ids(b);
     let mut out = FormationDifferences {
+        coverage: None,
         package: vec![],
         query: None,
         members: vec![],
@@ -282,6 +285,7 @@ pub fn compare(
         applied_changed: false,
     };
     if let (Some(a), Some(b)) = (&a.formation, &b.formation) {
+        out.coverage = Some(coverage::compare_coverage(s, a, b));
         for n in NATURES {
             out.package.push(query_pair(
                 a,

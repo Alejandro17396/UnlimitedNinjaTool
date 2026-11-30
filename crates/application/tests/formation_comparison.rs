@@ -332,6 +332,9 @@ fn reordering_and_local_identity_changes_are_not_roster_or_package_changes() {
     let mut f = draft(&s);
     let a = cap(&s, &f);
     f.members.swap(0, 2);
+    for (i, m) in f.members.iter_mut().flatten().enumerate() {
+        m.member_id = FormationMemberId(10 + i as u64);
+    }
     let b = cap(&s, &f);
     let d = compare(
         &s,
@@ -347,6 +350,211 @@ fn reordering_and_local_identity_changes_are_not_roster_or_package_changes() {
     assert!(d.package_shared);
     assert!(!d.applied_changed);
 }
+#[test]
+fn shared_coverage_intersects_natures_and_roles_on_both_sides_and_keeps_pending_actions() {
+    let mut s = catalogue();
+    let formation = draft(&s);
+    let members: Vec<_> = formation.members.iter().flatten().collect();
+    assert_eq!(members.len(), 2);
+    for (index, m) in members.iter().enumerate() {
+        let n = s
+            .contents
+            .iter_mut()
+            .find_map(|c| match c {
+                Content::NinjaDefinition(n) if n.id == m.build.profile.character_id => Some(n),
+                _ => None,
+            })
+            .unwrap();
+        let effect = |id: &str, target: serde_json::Value, stat: &str, value: f64| {
+            json!({
+                "id":id,"trigger":"ALWAYS","resolution_timing":"IMMEDIATE","lifetime":{"type":"WHILE_SOURCE_ACTIVE"},
+                "target":target,"conditions":[],"calculation_support":"FULL",
+                "actions":[{"type":"MODIFY_STAT","stat_id":stat,"operation":"ADD_PERCENT_POINTS","value":value}]
+            })
+        };
+        let target = if index == 0 {
+            json!({"side":"ALLY","selection":"ALL","quantity":5,"include_self":true,"natures":["FIRE","EARTH","THUNDER"]})
+        } else {
+            json!({"side":"ALLY","selection":"ALL","include_self":true,"natures":["FIRE","EARTH","WATER"],"roles":["SUPPORT"]})
+        };
+        let mut es = vec![effect(
+            "test:shared",
+            target,
+            "stat:damage_rate",
+            if index == 0 { 30. } else { 40. },
+        )];
+        if index == 0 {
+            es.push(effect(
+                "test:exclusive",
+                json!({"side":"SELF","selection":"ALL","include_self":true}),
+                "stat:damage_rate",
+                75.,
+            ));
+            let mut conditional = effect(
+                "test:conditional",
+                json!({"side":"ALLY","selection":"ALL","include_self":true}),
+                "stat:damage_rate",
+                100.,
+            );
+            conditional["trigger"] = json!("AFTER_SKILL");
+            es.push(conditional);
+            es.push(effect(
+                "test:rival",
+                json!({"side":"ENEMY","selection":"ALL","roles":["ASSAULTER"]}),
+                "stat:damage_rate",
+                -40.,
+            ));
+        }
+        n.talent.effects = serde_json::from_value(json!(es)).unwrap();
+    }
+    let mut rival = formation.clone();
+    rival.members[2] = None;
+    let r = compare(
+        &s,
+        &Request {
+            a: Some(cap(&s, &formation)),
+            b: Some(cap(&s, &rival)),
+        },
+    )
+    .unwrap();
+    let report = r.formation.as_ref().unwrap().coverage.as_ref().unwrap();
+    let registry =
+        &r.a.as_ref()
+            .unwrap()
+            .formation
+            .as_ref()
+            .unwrap()
+            .source_registry;
+    let values = |refs: &[String]| {
+        refs.iter()
+            .map(|id| {
+                registry
+                    .iter()
+                    .flat_map(|o| &o.terms)
+                    .find_map(|t| {
+                        if &t.contribution_ref == id {
+                            json!(t.raw_action)["value"].as_f64()
+                        } else {
+                            None
+                        }
+                    })
+                    .unwrap()
+            })
+            .sum::<f64>()
+    };
+    for (nature, role, left, right) in [
+        (Nature::Fire, NinjaRole::Support, 70., 30.),
+        (Nature::Earth, NinjaRole::Support, 70., 30.),
+        (Nature::Water, NinjaRole::Support, 40., 0.),
+        (Nature::Thunder, NinjaRole::Support, 30., 30.),
+        (Nature::Fire, NinjaRole::Vanguard, 30., 30.),
+        (Nature::Wind, NinjaRole::Support, 0., 0.),
+    ] {
+        let group = report
+            .allies
+            .iter()
+            .find(|g| {
+                g.profiles
+                    .iter()
+                    .any(|q| q.nature == Some(nature) && q.role == Some(role))
+            })
+            .unwrap();
+        assert_eq!(
+            (values(&group.a.confirmed), values(&group.b.confirmed)),
+            (left, right)
+        );
+        assert_eq!(group.a.pending.len(), 1);
+        assert!(
+            group.a.pending[0]
+                .restrictions
+                .contains(&"AFTER_SKILL".to_string())
+        );
+    }
+    assert!(report.enemies.iter().any(|g| {
+        g.a.confirmed.len() == 1
+            && g.profiles
+                .iter()
+                .all(|q| q.opponent.unwrap().role == Some(NinjaRole::Assaulter))
+    }));
+    let receiver = &r.a.as_ref().unwrap().formation.as_ref().unwrap().applied[0];
+    let dr = receiver
+        .facts
+        .numeric
+        .iter()
+        .find(|row| row.key.stat_id.0 == "basis:DAMAGE_AVOID_OFFENSE")
+        .unwrap();
+    assert_eq!(dr.value, Some(145.));
+    assert_eq!(dr.parts.len(), 3);
+}
+
+#[test]
+fn collective_identity_witnesses_use_catalogue_traits_and_exclude_the_emitter() {
+    let mut s = catalogue();
+    let f = draft(&s);
+    let ids: Vec<_> = f
+        .members
+        .iter()
+        .flatten()
+        .map(|m| m.build.profile.character_id.clone())
+        .collect();
+    let group: GroupId = "group:test-receivers".into();
+    for n in s.contents.iter_mut().filter_map(|c| match c {
+        Content::NinjaDefinition(n) => Some(n),
+        _ => None,
+    }) {
+        n.talent.effects.clear();
+        if ids.contains(&n.id) {
+            n.gender = Some(Gender::Female);
+            n.combat_type = Some(CombatType::Genjutsu);
+            n.character_group_ids = vec![group.clone()];
+        }
+        if n.id == ids[0] {
+            n.talent.effects=serde_json::from_value(json!([{
+                "id":"test:other","trigger":"ALWAYS","resolution_timing":"IMMEDIATE",
+                "lifetime":{"type":"WHILE_SOURCE_ACTIVE"},"conditions":[],"calculation_support":"FULL",
+                "target":{"side":"ALLY","selection":"ALL","include_self":false,"roles":["SUPPORT"],
+                    "genders":["FEMALE"],"combat_types":["GENJUTSU"],"character_group_ids":[group]},
+                "actions":[{"type":"MODIFY_STAT","stat_id":"stat:speed","operation":"ADD_PERCENT_POINTS","value":15}]
+            }])).unwrap();
+        }
+    }
+    let capture = cap(&s, &f);
+    let r = compare(
+        &s,
+        &Request {
+            a: Some(capture.clone()),
+            b: Some(capture),
+        },
+    )
+    .unwrap();
+    let coverage = r.formation.unwrap().coverage.unwrap();
+    for (i, id) in ids.iter().enumerate() {
+        let g = coverage
+            .allies
+            .iter()
+            .find(|g| {
+                g.profiles
+                    .iter()
+                    .any(|q| q.character_id.as_ref() == Some(id))
+            })
+            .unwrap();
+        assert_eq!(g.a.confirmed.len(), usize::from(i == 1));
+        assert_eq!(g.a.confirmed, g.b.confirmed);
+        assert!(g.a.pending.is_empty());
+    }
+    assert!(
+        coverage
+            .allies
+            .iter()
+            .filter(|g| !g.a.confirmed.is_empty())
+            .flat_map(|g| &g.profiles)
+            .all(|q| q.gender == Some(Gender::Female)
+                && q.combat_type == Some(CombatType::Genjutsu)
+                && q.character_group_ids.as_ref().unwrap().contains(&group)
+                && q.character_id.as_ref() != Some(&ids[0]))
+    );
+}
+
 #[test]
 fn roster_replacement_reports_inventory_without_pairing_slots() {
     let s = catalogue();

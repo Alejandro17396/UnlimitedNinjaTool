@@ -32,6 +32,7 @@ export interface Drafts {
   accessories: AccessoryLoadout;
   ninja?: NinjaBuildDraft;
   formation?: ManualFormation;
+  formationName?: string | null;
 }
 export const categoryOf: Record<
   Exclude<ComparisonDomain, "FORMATION">,
@@ -239,7 +240,13 @@ export function ComparisonPicker({
               }
             : { type: "ACCESSORY_SET", set_id: id, stage: effectiveStage };
     onCapture(
-      recipeSource(recipe, null, source === "draft" ? "BUILDER" : "LIBRARY"),
+      recipeSource(
+        recipe,
+        domain === "FORMATION" && source === "draft"
+          ? (drafts.formationName ?? t("fbUntitled"))
+          : null,
+        source === "draft" ? "BUILDER" : "LIBRARY",
+      ),
     );
   };
   return (
@@ -265,7 +272,7 @@ export function ComparisonPicker({
               setChoices({});
             }}
           >
-            <option value="FORMATION">{t("FormationBuilder")}</option>
+            <option value="FORMATION">{t("fcFormations")}</option>
             {Object.entries(categoryOf).map(([d, c]) => (
               <option key={d} value={d}>
                 {t(c)}
@@ -293,6 +300,13 @@ export function ComparisonPicker({
             <option value="saved">{t("cmpSaved")}</option>
           </select>
         </label>
+        {source === "draft" && domain === "FORMATION" && drafts.formation && (
+          <div className="cmp-draft-preview">
+            <b>{drafts.formationName ?? t("fbUntitled")}</b>{" "}
+            {drafts.formation.members.filter(Boolean).length}/4 ·{" "}
+            {t("fcMembersConfigured")}
+          </div>
+        )}
         {source === "draft" && domain !== "FORMATION" && (
           <div className="cmp-draft-preview">
             {domain === "NINJA" ? (

@@ -255,6 +255,10 @@ test(
         .getByRole("button", { name: "Add to Compare", exact: true })
         .click();
       await expect(
+        page.getByRole("tab", { name: "Team", exact: true }),
+      ).toHaveAttribute("aria-selected", "true");
+      await page.getByText("Formation details", { exact: true }).click();
+      await expect(
         page.getByRole("tab", { name: "Package / Synergy", exact: true }),
       ).toBeVisible();
       await page
@@ -369,12 +373,10 @@ test(
           "Choose both members explicitly to compare their received profiles.",
         ),
       ).toBeVisible();
-      for (const side of ["A", "B"]) {
+      for (const card of ["A Reference", "B Alternative"]) {
         await page
-          .getByRole("combobox", { name: `Select member ${side}` })
-          .click();
-        await page
-          .getByRole("option", { name: "Natsu Dragneel", exact: true })
+          .getByRole("article", { name: card })
+          .getByRole("button", { name: /Compare member.*Natsu Dragneel/ })
           .click();
       }
       await page
@@ -390,7 +392,7 @@ test(
         page.getByRole("combobox", { name: "Select member A" }),
       ).toHaveValue("Natsu Dragneel");
       await page
-        .getByRole("tab", { name: "Effects & Actions", exact: true })
+        .getByRole("tab", { name: "Effects & conditions", exact: true })
         .click();
       await page.screenshot({
         path: join(suite, "formation-comparison-effects.png"),
@@ -403,6 +405,39 @@ test(
         await readFile(join(data, "user-data.sqlite")),
         userBefore,
       );
+      assert.deepEqual(app.errors, []);
+      const reference = page.getByRole("article", { name: "A Reference" });
+      await reference.getByRole("button", { name: /^Replace/ }).click();
+      const picker = page.getByRole("dialog");
+      await picker
+        .getByRole("combobox", { name: "Source" })
+        .selectOption("saved");
+      await picker
+        .getByRole("combobox", { name: "Item", exact: true })
+        .fill(saved.name);
+      await picker
+        .getByRole("option", { name: saved.name, exact: true })
+        .click();
+      await picker.getByRole("button", { name: "Capture selections" }).click();
+      await expect(reference).toContainText(saved.name);
+      await reference.getByRole("button", { name: "Open in Builder" }).click();
+      await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Open in Builder" })
+        .click();
+      const document = page.locator(".formation-document");
+      await expect(document).toContainText(saved.name);
+      await page
+        .getByRole("combobox", { name: "Nature", exact: true })
+        .selectOption("EARTH");
+      await document.getByRole("button", { name: "Save", exact: true }).click();
+      await expect(document).not.toContainText("Unsaved changes");
+      const stored = await ipc("load_saved_formation", { id: saved.id });
+      assert.equal(stored.members[0].build.profile.nature, "EARTH");
+      const savedIds = (await ipc("list_saved_formations", {})).map(
+        (f) => f.id,
+      );
+      assert.deepEqual(savedIds, [saved.id]);
       assert.deepEqual(app.errors, []);
       console.log(`Formation Comparison screenshots: ${suite}`);
     } finally {
@@ -897,6 +932,369 @@ test(
       console.log(`Ninja comparison screenshots: ${suite}`);
     } finally {
       await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
+  "real desktop: formation comparison uses shared receiver profiles and independent portraits",
+  { timeout: 180_000 },
+  async () => {
+    const { app } = await startWithComparisonCatalogue(
+      "formation-receiver-profiles",
+      join(root, "data/intake/2026-11-13-update/package"),
+    );
+    try {
+      const { page } = app;
+      await page.setViewportSize({ width: 1500, height: 1050 });
+      const ipc = (command, args) =>
+        page.evaluate(
+          ({ command, args }) =>
+            window.__TAURI_INTERNALS__.invoke(command, args),
+          { command, args },
+        );
+      const catalogue = await ipc("list_ninjas");
+      const teams = [
+        [
+          ["Hokage Candidate Danzo", "FIRE"],
+          ["7-tail Fuu", "WATER"],
+          ["Natsu Dragneel", "EARTH"],
+          ["Naraka Path Pain", "THUNDER"],
+        ],
+        [
+          ["Kamado Nezuko", "EARTH"],
+          ["Natsu Dragneel", "WATER"],
+          ["7-tail Fuu", "WATER"],
+          ["Sage Dragon Kabuto", "FIRE"],
+        ],
+      ];
+      const names = ["Escuadra de Danzo", "Escuadra de Nezuko"];
+      for (const [index, team] of teams.entries()) {
+        const formation = {
+          next_member_id: 20,
+          members: team.map(([name, nature], slot) => ({
+            member_id: slot + 1 + index * 10,
+            build: {
+              profile: {
+                character_id: catalogue.find((n) => n.name === name).id,
+                nature,
+                awakening_stage: "BASE",
+                opponent: { role: "ASSAULTER", nature: null, gender: null },
+              },
+              equipment: {},
+              accessories: {},
+            },
+          })),
+        };
+        const saved = await ipc("create_saved_formation", {
+          name: names[index],
+          formation,
+        });
+        assert.ok(saved.id);
+      }
+      await page.getByRole("button", { name: "Compare", exact: true }).click();
+      await page
+        .getByRole("button", { name: "Formations", exact: true })
+        .click();
+      for (const [index, name] of names.entries()) {
+        if (index)
+          await page.getByRole("button", { name: "Add alternative B" }).click();
+        const picker = page.getByRole("dialog");
+        await picker
+          .getByRole("combobox", { name: "Source", exact: true })
+          .selectOption("saved");
+        await picker
+          .getByRole("combobox", { name: "Item", exact: true })
+          .fill(name);
+        await picker.getByRole("option", { name, exact: true }).click();
+        await picker
+          .getByRole("button", { name: "Capture selections" })
+          .click();
+      }
+      const team = page.getByRole("tabpanel", { name: "Team", exact: true });
+      const table = team.locator(".fc-table");
+      for (const name of names)
+        await expect(
+          table.getByRole("columnheader", { name, exact: true }),
+        ).toBeVisible();
+      await expect(page.locator(".fc-roster .fc-portrait")).toHaveCount(8);
+      const focus = team.getByRole("combobox", { name: "Focus", exact: true });
+      await focus.selectOption("offense");
+      await team.getByRole("button", { name: "By receiver profile" }).click();
+      await team
+        .getByRole("combobox", { name: "Nature", exact: true })
+        .selectOption("FIRE");
+      await team
+        .getByRole("combobox", { name: "Role", exact: true })
+        .selectOption("SUPPORT");
+      const dr = table.getByRole("row").filter({
+        has: page.getByRole("rowheader", { name: /^Damage Rate .*Allies/ }),
+      });
+      await expect(dr.getByRole("cell").nth(0)).toHaveText("60%");
+      await expect(dr.getByRole("cell").nth(1)).toHaveText("70%");
+      await team
+        .getByRole("combobox", { name: "Role", exact: true })
+        .selectOption("VANGUARD");
+      await expect(dr.getByRole("cell").nth(1)).toHaveText("110%");
+      await team
+        .getByRole("combobox", { name: "Nature", exact: true })
+        .selectOption("");
+      await team
+        .getByRole("combobox", { name: "Role", exact: true })
+        .selectOption("");
+      await dr.getByRole("button", { name: /^Damage Rate/ }).click();
+      const breakdown = table.locator(".fc-breakdown");
+      await expect(
+        breakdown.getByRole("navigation", { name: "Results by scenario" }),
+      ).toBeVisible();
+      await breakdown.getByRole("button", { name: "Next" }).click();
+      await expect(
+        breakdown.getByRole("button", { name: "Previous" }),
+      ).toBeEnabled();
+      await team
+        .getByRole("combobox", { name: "Nature", exact: true })
+        .selectOption("FIRE");
+      await expect(breakdown).toContainText("Fire");
+      await expect(table.locator(".fc-breakdown")).toContainText(
+        "Hokage Candidate Danzo",
+      );
+      await dr
+        .getByRole("button", { name: "Hide Damage Rate", exact: true })
+        .click();
+      await expect(dr).toHaveCount(0);
+      await team.getByRole("button", { name: /Show hidden rows/ }).click();
+      await expect(dr).toBeVisible();
+      await team
+        .getByRole("checkbox", { name: "Group equivalent stats" })
+        .check();
+      await team.getByRole("checkbox", { name: "Damage layers only" }).check();
+      await expect(
+        table.getByRole("button", { name: /^DR\/AIR amplification/ }),
+      ).toBeVisible();
+      await expect(
+        table.getByRole("button", { name: /^Final damage amplification/ }),
+      ).toBeVisible();
+      await focus.selectOption("defense");
+      const protection = table.getByRole("row").filter({
+        has: page.getByRole("button", { name: /^DR\/AIR protection/ }),
+      });
+      const opponent = team.getByRole("combobox", {
+        name: "Opponent · Role",
+        exact: true,
+      });
+      await team
+        .getByRole("combobox", { name: "Role", exact: true })
+        .selectOption("SUPPORT");
+      await opponent.selectOption("ASSAULTER");
+      await expect(protection.getByRole("cell").first()).toHaveText(
+        "100 nominal pts",
+      );
+      await opponent.selectOption("VANGUARD");
+      await expect(protection.getByRole("cell").first()).toHaveText(
+        "70 nominal pts",
+      );
+      await focus.selectOption("offense");
+      await team
+        .getByRole("checkbox", { name: "Damage layers only" })
+        .uncheck();
+      await team
+        .getByRole("checkbox", { name: "Group equivalent stats" })
+        .uncheck();
+      const cards = page.locator(".comparison-snapshots article");
+      await cards
+        .nth(0)
+        .getByRole("button", { name: /Compare member.*Hokage Candidate Danzo/ })
+        .click();
+      await cards
+        .nth(1)
+        .getByRole("button", { name: /Compare member.*7-tail Fuu/ })
+        .click();
+      const members = page.getByRole("tabpanel", {
+        name: "Members",
+        exact: true,
+      });
+      const received = members
+        .locator(".fc-table")
+        .getByRole("row")
+        .filter({
+          has: page.getByRole("rowheader", {
+            name: /^Damage Rate .*Contribution/,
+          }),
+        });
+      await expect(received.getByRole("cell").nth(0)).toHaveText("135%");
+      await received.getByRole("button", { name: /^Damage Rate/ }).click();
+      const sources = members.locator(".fc-breakdown");
+      for (const origin of ["Self only", "Own aura received", "From teammates"])
+        await expect(sources).toContainText(origin);
+      await members
+        .getByRole("combobox", { name: "Source", exact: true })
+        .selectOption("exclusive");
+      await expect(received.getByRole("cell").nth(0)).toHaveText("75%");
+      await members
+        .getByRole("combobox", { name: "Source", exact: true })
+        .selectOption("all");
+      await page.getByRole("button", { name: "Español", exact: true }).click();
+      await page
+        .getByRole("tab", { name: "Miembros", exact: true })
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(suite, "formaciones-miembros.png") });
+      await page.getByRole("tab", { name: "Equipo", exact: true }).click();
+      await page.locator(".comparison-formations h1").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(suite, "formaciones-equipo.png") });
+      await page
+        .getByRole("tab", { name: "Efectos y condiciones", exact: true })
+        .click();
+      const effects = page.getByRole("tabpanel", {
+        name: "Efectos y condiciones",
+      });
+      await effects
+        .locator("summary")
+        .filter({ hasText: /Escuadra de Nezuko.*Acciones fuera del subtotal/ })
+        .click();
+      await expect(effects.locator(".fc-source:visible").first()).toBeVisible();
+      assert.deepEqual(app.errors, []);
+      console.log("Formation profile screenshots: " + suite);
+    } finally {
+      await app.close();
+    }
+  },
+);
+
+test(
+  "real desktop: configured roster defense and hypothetical receiver coverage",
+  { timeout: 150_000 },
+  async () => {
+    const { app } = await startWithComparisonCatalogue(
+      "configured-defense",
+      join(root, "data/intake/2026-11-13-update/package"),
+    );
+    try {
+      const { page } = app;
+      const ipc = (command, args) =>
+        page.evaluate(
+          ({ command, args }) =>
+            window.__TAURI_INTERNALS__.invoke(command, args),
+          { command, args },
+        );
+      const catalogue = await ipc("list_ninjas");
+      const left = [
+        ["Shodai Hokage", "EARTH", "AW1"],
+        ["Orochimaru (Akatsuki)", "EARTH", "BASE"],
+        ["Awakened Mitsuki", "NONE", "BASE"],
+        ["Otsutsuki Jigen", "EARTH", "AW1"],
+      ];
+      const right = [
+        ["Uchiha Madara (Moon's Eye)", "FIRE", "AW1"],
+        ["Hashirama-Madara", "FIRE", "AW1"],
+        ["Shodai Hokage", "EARTH", "AW1"],
+        ["Orochimaru (Akatsuki)", "FIRE", "BASE"],
+      ];
+      const save = async (name, roster) =>
+        ipc("create_saved_formation", {
+          name,
+          formation: {
+            next_member_id: 5,
+            members: roster.map(([name, nature, awakening_stage], i) => ({
+              member_id: i + 1,
+              build: {
+                profile: {
+                  character_id: catalogue.find((n) => n.name === name).id,
+                  nature,
+                  awakening_stage,
+                },
+                equipment: {},
+                accessories: {},
+              },
+            })),
+          },
+        });
+      await save("CC Resist Formation", left);
+      await save("CC Resist Madara", right);
+      for (const nature of ["WIND", "NONE"]) {
+        const mixed = structuredClone(right);
+        mixed[0][1] = nature;
+        await save("Mixed " + nature, mixed);
+      }
+      await page.getByRole("button", { name: "Compare", exact: true }).click();
+      await page
+        .getByRole("button", { name: "Formations", exact: true })
+        .click();
+      const pick = async (name) => {
+        const dialog = page.getByRole("dialog");
+        await dialog
+          .getByRole("combobox", { name: "Source", exact: true })
+          .selectOption("saved");
+        await dialog
+          .getByRole("combobox", { name: "Item", exact: true })
+          .fill(name);
+        await dialog.getByRole("option", { name, exact: true }).click();
+        await dialog
+          .getByRole("button", { name: "Capture selections" })
+          .click();
+      };
+      await pick("CC Resist Formation");
+      await page.getByRole("button", { name: "Add alternative B" }).click();
+      await pick("CC Resist Madara");
+      const team = page.getByRole("tabpanel", { name: "Team", exact: true });
+      const defense = team.getByRole("row").filter({
+        has: page.getByRole("rowheader", {
+          name: /^Physical Defense [▴▾] Allies$/i,
+        }),
+      });
+      async function findDefense() {
+        await team
+          .getByRole("button", { name: "Accumulated", exact: true })
+          .click();
+        await expect(
+          team.getByRole("combobox", { name: "Focus", exact: true }),
+        ).toHaveValue("all");
+        await expect(
+          team.getByRole("combobox", { name: "Recipient", exact: true }),
+        ).toHaveValue("all");
+        const next = team
+          .getByRole("navigation", { name: "Team", exact: true })
+          .getByRole("button", { name: "Next" });
+        while (
+          !(await defense.count()) &&
+          (await next.isVisible()) &&
+          (await next.isEnabled())
+        )
+          await next.click();
+        await expect(defense).toBeVisible();
+      }
+      await findDefense();
+      await expect(defense.getByRole("cell").nth(0)).toHaveText(/50%\s*4 of 4/);
+      await expect(defense.getByRole("cell").nth(1)).toHaveText(
+        /105%\s*4 of 4/,
+      );
+      await expect(defense.getByRole("cell").nth(2)).toContainText("+55 pp");
+      await defense.getByRole("button", { name: /^Physical Defense/i }).click();
+      const details = team.locator(".fc-breakdown");
+      await expect(details).toContainText("Shodai Hokage");
+      await expect(details).toContainText("Uchiha Madara (Moon's Eye)");
+      await team.getByRole("button", { name: "By receiver profile" }).click();
+      await team
+        .getByRole("combobox", { name: "Nature", exact: true })
+        .selectOption("WATER");
+      await findDefense();
+      await expect(defense.getByRole("cell").nth(1)).toHaveText("85%");
+      await team.getByRole("button", { name: "Configured members" }).click();
+      for (const nature of ["WIND", "NONE"]) {
+        const card = page.getByRole("article", { name: "B Alternative" });
+        await card.getByRole("button", { name: /^Replace/ }).click();
+        await pick("Mixed " + nature);
+        await expect(card).toContainText("Mixed " + nature);
+        await findDefense();
+        await expect(defense.getByRole("cell").nth(1)).toHaveText(
+          /105%\s*3 of 4\s*85%\s*1 of 4/,
+        );
+        await expect(defense.getByRole("cell").nth(2)).toContainText(
+          "Varies by member",
+        );
+      }
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
     }
   },
 );

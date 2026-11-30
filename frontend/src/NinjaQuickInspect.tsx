@@ -62,8 +62,10 @@ function Text({ member }: { member: FormationVisualMember }) {
 /** Uses the same catalogue prose and Rust awakening read model as Ninja Details. Lazy on open. */
 export function NinjaQuickInspect({
   member,
+  compact = false,
 }: {
   member: FormationVisualMember;
+  compact?: boolean;
 }) {
   return (
     <DetailsPopover
@@ -74,8 +76,14 @@ export function NinjaQuickInspect({
       panelSize={{ width: 420, height: 440 }}
       content={<Text member={member} />}
     >
-      <Media id={member.asset_id} name={member.name} className="portrait" />
-      <b>{member.name}</b>
+      {compact ? (
+        <span aria-hidden="true">ⓘ</span>
+      ) : (
+        <>
+          <Media id={member.asset_id} name={member.name} className="portrait" />
+          <b>{member.name}</b>
+        </>
+      )}
     </DetailsPopover>
   );
 }

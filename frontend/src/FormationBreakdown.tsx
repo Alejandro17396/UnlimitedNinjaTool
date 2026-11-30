@@ -7,6 +7,7 @@ import type {
   QualifiedTerm,
 } from "./comparisonApi";
 import { NinjaQuickInspect } from "./NinjaQuickInspect";
+import { pairNames } from "./comparisonPresentation";
 import { ComparisonPagination } from "./ComparisonPagination";
 import {
   compareStatKeys,
@@ -235,6 +236,23 @@ function RawMechanism({
     </small>
   ) : null;
 }
+export function SourceRules({
+  source,
+  item,
+  labels,
+}: {
+  source: Record<string, unknown>;
+  item: ComparisonItem;
+  labels: Record<string, string>;
+}) {
+  return (
+    <>
+      <RawMechanism source={source} labels={labels} />
+      <Rules source={source} item={item} />
+      <Technical value={source} />
+    </>
+  );
+}
 export function FactParts({
   fact,
   item,
@@ -253,9 +271,7 @@ export function FactParts({
             <strong>
               {amount(p.value, fact.key)} {statName(fact.key.stat_id, labels)}
             </strong>
-            <RawMechanism source={p.source} labels={labels} />
-            <Rules source={p.source} item={item} />
-            <Technical value={p.source} />
+            <SourceRules source={p.source} item={item} labels={labels} />
           </article>
         );
       })}
@@ -354,8 +370,8 @@ export function FormationNumericRows({
         <thead>
           <tr>
             <th>{t("cmpStat")}</th>
-            <th>A</th>
-            <th>B</th>
+            <th>{pairNames(a, b).a}</th>
+            <th>{pairNames(a, b).b}</th>
             <th>{t("cmpDelta")}</th>
           </tr>
         </thead>

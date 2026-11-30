@@ -40,7 +40,10 @@ import { FormationBuilder } from "./FormationBuilder";
 import { GameDataManager, emptyGameDataSession } from "./GameDataManager";
 import { refreshStatusHelp } from "./status-help/runtime";
 import type { WriteOutcome } from "./gameDataApi";
-import { emptyFormationSession } from "./formationSession";
+import {
+  emptyFormationSession,
+  openFormationSession,
+} from "./formationSession";
 import { NinjaBuilder, emptyNinjaSession } from "./NinjaBuilder";
 import {
   NinjaGenerator,
@@ -545,6 +548,7 @@ export default function App() {
       onNavigate={() => setView("Compare")}
       drafts={{
         formation: formationSession.formation,
+        formationName: formationSession.document.name,
         equipment: loadout,
         accessories: accessoryLoadout,
         ninja: ninjaSession.ninja
@@ -555,13 +559,11 @@ export default function App() {
             }
           : undefined,
       }}
-      onOpenInBuilder={(recipe) => {
+      onOpenInBuilder={(recipe, saved) => {
         if (recipe.type === "FORMATION_BUILD") {
-          setFormationSession((s) => ({
-            ...emptyFormationSession(),
-            formation: structuredClone(recipe.formation),
-            epoch: s.epoch + 1,
-          }));
+          setFormationSession((s) =>
+            openFormationSession(s, recipe.formation, saved),
+          );
           setView("FormationBuilder");
         } else if (recipe.type === "EQUIPMENT_BUILD") {
           setLoadout(recipe.loadout);

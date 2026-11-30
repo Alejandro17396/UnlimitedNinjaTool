@@ -1,5 +1,37 @@
 # Current state — start here
 
+**2026-11-30 · Comparador de formaciones cerrado por petición del usuario**
+
+Formaciones vuelve a Iniciar comparación. La interfaz ofrece Equipo, Miembros y
+Efectos y condiciones, selección independiente por retrato, tablas compactas,
+filtros, paginación, ocultación de filas, fuentes y equivalencias DR/AIR y daño final.
+Package, el inspector de requisitos, Formación aplicada e inmunidades siguen accesibles.
+El alcance del cálculo es talentos y despertares.
+
+Equipo abre en Miembros configurados y agrupa las aportaciones compartidas que
+reciben los miembros reales. Según perfil permite explorar el mismo receptor
+hipotético en ambas formaciones. El caso CC Resist Formation / CC Resist Madara
+da 50 % / 105 % de defensa física compartida para cuatro miembros. Al cambiar
+un receptor de Fuego a Viento o Sin naturaleza, el segundo equipo muestra
+105 % para tres miembros y 85 % para uno. Los efectos condicionados conservan
+sus fuentes fuera del subtotal confirmado.
+
+Abrir una formación guardada en Builder carga su identidad y su versión guardada.
+Guardar actualiza ese documento. La comparación conserva sus capturas hasta
+que se vuelva a seleccionar la formación.
+
+Ejecutable de prueba entregado y comprobado por SHA-256
+`target/pruebas-formaciones/6919D683A861/unlimited-ninja-desktop.exe`.
+Se conservan las pruebas de escritorio para los perfiles compartidos, la selección
+de miembros, la apertura y guardado del mismo documento y el caso de defensa física.
+En el cierre del 30 de noviembre pasaron 111 pruebas de interfaz y 44 pruebas Rust
+de comparación de formaciones, la compilación de producción, la comprobación de
+formato de los archivos de interfaz afectados y la revisión de espacios de Git.
+Las tres pruebas de escritorio pasaron durante la entrega del 17 de noviembre.
+La consulta posterior sobre la suma de equipamiento y accesorios de Sesshomaru
+se resolvió como cálculo y mensaje para el usuario. Esa vista de Builder queda
+como posible trabajo futuro, pendiente de una petición de implementación.
+
 **2026-11-15 · Impacto en Acumulado, aceptado y cerrado**
 
 Acumulado ofrece las lecturas Estadísticas y Capas de daño. La tabla mixta sustituye

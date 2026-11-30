@@ -1,4 +1,46 @@
 export const comparison = {
+  fcFormations: "Formations",
+  fcAdvantageMargin: "{name} leads by {amount}",
+  fcLeadsEveryProfile: "{name} has the advantage in every profile",
+  fcTimingPending: "Requires a later resolution",
+  fcLifetimePending: "Limited duration",
+  fcConditionPending: "Requires an additional condition",
+  fcChancePending: "Depends on a probability",
+  fcProfiles: "profiles",
+  fcDifferentOpponent:
+    "These enemy effects use different captured opponent profiles.",
+  fcRankPending: "Requires the ranked recipient",
+  fcRandomPending: "Requires a random recipient",
+  fcQuantityPending: "Recipient selection is pending",
+  fcUnsupportedAction: "The engine cannot evaluate this action",
+  fcTeam: "Team",
+  fcEffectsConditions: "Effects & conditions",
+  fcAdvanced: "Formation details",
+  fcMemberDetails: "Applied facts, immunities & sources",
+  fcByProfile: "By receiver profile",
+  fcConfiguredTeam: "Configured members",
+  fcConfiguredHelp:
+    "Shared talent bonuses for the members of each formation. Enemy effects use each member’s captured opponent.",
+  fcMemberCount: "{count} of {total}",
+  fcNoReceivers: "No members on one side",
+  fcVariesByMember: "Varies by member",
+  fcSharedHelp:
+    "Shared talents offered to the same ally and opponent profiles.",
+  fcReceivedHelp: "Static contributions received by the two selected members.",
+  fcExclusive: "Self only",
+  fcAura: "Own aura received",
+  fcMates: "From teammates",
+  fcGroupLayers: "Group equivalent stats",
+  fcAllOrigins: "All sources",
+  fcPendingActions: "Actions outside the subtotal",
+  fcEmptySlot: "Empty position",
+  fcAnyProfile: "Any eligible profile",
+  fcOpponentScope: "Captured opponent",
+  fcSourceChanged: "Different sources",
+  fcComparisonDetail: "Compare member",
+  fcMissingCoverage:
+    "Shared profile results are unavailable for this comparison.",
+  fcDeltaBA: "Right − left",
   cmpCapturedRecipients:
     "The capture fixes the wearer's Nature. Other allies are compared by their own Nature.",
   cmpByNature: "By Nature",
@@ -423,6 +465,8 @@ export const comparison = {
   cmpCaptureHint:
     "Captures a copy of these selections. Later Builder edits do not change it.",
   cmpReplaceDraft: "Replace the current Builder draft?",
+  cmpOpenSavedFormationBody:
+    "Open the current saved formation in the Builder. Save updates this formation. To compare your edits, select it again in Compare.",
   cmpReplaceDraftBody:
     "This copies the captured selections into the Builder. Saved builds remain unchanged.",
   cmpRevision:
@@ -441,6 +485,49 @@ export const comparison = {
   cmpNoDraft: "Choose a Ninja in its Builder first.",
 };
 export const comparisonEs: Partial<Record<keyof typeof comparison, string>> = {
+  fcFormations: "Formaciones",
+  fcAdvantageMargin: "Ventaja de {amount} para {name}",
+  fcLeadsEveryProfile: "{name} tiene ventaja en todos los perfiles",
+  fcTimingPending: "Requiere una resolución posterior",
+  fcLifetimePending: "Duración limitada",
+  fcConditionPending: "Requiere una condición adicional",
+  fcChancePending: "Depende de una probabilidad",
+  fcProfiles: "perfiles",
+  fcDifferentOpponent:
+    "Estos efectos enemigos dependen de perfiles de oponente distintos en las capturas.",
+  fcRankPending: "Falta determinar el destinatario por clasificación",
+  fcRandomPending: "Requiere un destinatario aleatorio",
+  fcQuantityPending: "Falta seleccionar el destinatario",
+  fcUnsupportedAction: "El motor no puede evaluar esta acción",
+  fcTeam: "Equipo",
+  fcEffectsConditions: "Efectos y condiciones",
+  fcAdvanced: "Detalles de la formación",
+  fcMemberDetails: "Aportaciones aplicadas, inmunidades y fuentes",
+  fcByProfile: "Según perfil",
+  fcConfiguredTeam: "Miembros configurados",
+  fcConfiguredHelp:
+    "Bonificaciones compartidas de los talentos para los miembros de cada formación. Los efectos sobre enemigos usan el oponente configurado para cada miembro.",
+  fcMemberCount: "{count} de {total}",
+  fcNoReceivers: "Una formación no tiene miembros",
+  fcVariesByMember: "Según el miembro",
+  fcSharedHelp:
+    "Talentos compartidos que se ofrecen a los mismos perfiles de aliado y oponente.",
+  fcReceivedHelp:
+    "Aportaciones estáticas que reciben los dos miembros seleccionados.",
+  fcExclusive: "Exclusivo propio",
+  fcAura: "Aura propia recibida",
+  fcMates: "De compañeros",
+  fcGroupLayers: "Agrupar estadísticas equivalentes",
+  fcAllOrigins: "Todas las fuentes",
+  fcPendingActions: "Acciones fuera del subtotal",
+  fcEmptySlot: "Posición vacía",
+  fcAnyProfile: "Cualquier perfil elegible",
+  fcOpponentScope: "Oponente capturado",
+  fcSourceChanged: "Fuentes distintas",
+  fcComparisonDetail: "Comparar miembro",
+  fcMissingCoverage:
+    "Los resultados por perfil compartido no están disponibles en esta comparación.",
+  fcDeltaBA: "Derecha − izquierda",
   cmpCapturedRecipients:
     "La captura fija la naturaleza del portador. Los demás aliados se comparan según su propia naturaleza.",
   cmpByNature: "Según la naturaleza",
@@ -868,6 +955,8 @@ export const comparisonEs: Partial<Record<keyof typeof comparison, string>> = {
   cmpCaptureHint:
     "Captura una copia de las selecciones. Los cambios posteriores del Builder no la modifican.",
   cmpReplaceDraft: "¿Sustituir el borrador actual del Builder?",
+  cmpOpenSavedFormationBody:
+    "Se abrirá la versión guardada de esta formación. «Guardar» actualizará esa misma formación. Para comparar los cambios, vuelve a seleccionarla en el comparador.",
   cmpReplaceDraftBody:
     "Copia las selecciones capturadas al Builder. Las builds guardadas permanecen intactas.",
   cmpRevision:

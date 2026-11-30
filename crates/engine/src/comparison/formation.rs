@@ -57,6 +57,9 @@ pub struct BasisProjection {
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct PackageTerm {
+    pub canonical_stat: Option<StatId>,
+    /// Related layer retained even when this action's points cannot be certified.
+    pub related_basis: Option<NominalBasis>,
     pub contribution_ref: String,
     pub action_index: usize,
     pub raw_action: EffectAction,
@@ -122,7 +125,11 @@ pub struct FormationContext {
     pub complete: bool,
 }
 
-fn basis(effect: &Effect, action: &EffectAction, stats: &StatCatalogue) -> Option<BasisProjection> {
+fn basis(
+    effect: &Effect,
+    action: &EffectAction,
+    stats: &StatCatalogue,
+) -> Option<(NominalBasis, Option<BasisProjection>)> {
     let EffectAction::ModifyStat {
         stat_id,
         operation,
@@ -134,10 +141,7 @@ fn basis(effect: &Effect, action: &EffectAction, stats: &StatCatalogue) -> Optio
     else {
         return None;
     };
-    if !extra.is_empty()
-        || !value.is_finite()
-        || !stacking_rule.as_deref().is_none_or(|s| s == "ADDITIVE")
-    {
+    if !value.is_finite() {
         return None;
     }
     let change = match operation {
@@ -160,6 +164,9 @@ fn basis(effect: &Effect, action: &EffectAction, stats: &StatCatalogue) -> Optio
         ImpactMetric::AntiControl => NominalBasis::ControlDefense,
         ImpactMetric::HpSurvivability => return None,
     };
+    if !extra.is_empty() || !stacking_rule.as_deref().is_none_or(|s| s == "ADDITIVE") {
+        return Some((id, None));
+    }
     let restrictions = crate::strategic::impact::nominal_restrictions(
         stat_id,
         enemy,
@@ -172,24 +179,27 @@ fn basis(effect: &Effect, action: &EffectAction, stats: &StatCatalogue) -> Optio
             .and_then(|s| s.normal_cap),
         metric,
     );
-    Some(BasisProjection {
-        basis_id: id,
-        rule_id: "strategic::impact/nominal_components",
-        rule_version: 1,
-        mechanism: if enemy {
-            "CERTIFIED_EQUIVALENT"
-        } else {
-            "DIRECT"
-        },
-        signed_nominal_points: points,
-        unit: "NOMINAL_PERCENTAGE_POINTS",
-        channel: if metric == ImpactMetric::AntiControl {
-            "CONTROL"
-        } else {
-            "DIRECT"
-        },
-        restrictions,
-    })
+    Some((
+        id,
+        Some(BasisProjection {
+            basis_id: id,
+            rule_id: "strategic::impact/nominal_components",
+            rule_version: 1,
+            mechanism: if enemy {
+                "CERTIFIED_EQUIVALENT"
+            } else {
+                "DIRECT"
+            },
+            signed_nominal_points: points,
+            unit: "NOMINAL_PERCENTAGE_POINTS",
+            channel: if metric == ImpactMetric::AntiControl {
+                "CONTROL"
+            } else {
+                "DIRECT"
+            },
+            restrictions,
+        }),
+    ))
 }
 fn key_value(term: &PackageTerm, recipient: &str) -> Option<(NumericComparisonKey, f64)> {
     let EffectAction::ModifyStat {
@@ -248,7 +258,11 @@ fn contribute(f: &mut Facts, key: NumericComparisonKey, value: f64, source: Valu
     f.contribute_to(&key.recipient, &e, source, key.qualifiers);
 }
 // Partial profiles never acquire default traits. OR within sets; AND between dimensions.
-fn coverage(o: &SourceOccurrence, q: &PackageQuery, enemy: bool) -> (bool, Vec<String>) {
+pub fn receiver_coverage(
+    o: &SourceOccurrence,
+    q: &PackageQuery,
+    enemy: bool,
+) -> (bool, Vec<String>) {
     let t = &o.effect.target;
     let mut residual = vec![];
     macro_rules! dimension {
@@ -345,11 +359,18 @@ fn activation(o: &SourceOccurrence) -> Option<(&'static str, String)> {
             r.into(),
         ));
     }
-    if o.effect.target.quantity.is_some() {
+    let target = &o.effect.target;
+    // A bounded ALL selection covering the entire allied pool is already certified
+    // by Formation. The opponent roster has no known size in a Package query.
+    if target.quantity.is_some()
+        && (target.side == Side::Enemy
+            || (crate::TargetPolicy { formation: true }).quantity_is_partial(target, 1))
+    {
         return Some(("PENDING_SELECTION", "QUANTITY_SELECTION".into()));
     }
     None
 }
+pub const RAW_ENEMY_POLICY: &str = "raw enemy target; no certified allied basis";
 pub fn query_package(
     registry: &[SourceOccurrence],
     query: PackageQuery,
@@ -362,7 +383,7 @@ pub fn query_package(
     for o in registry {
         for term in &o.terms {
             let enemy = o.effect.target.side == Side::Enemy;
-            let (eligible, mut restrictions) = coverage(o, &query, enemy);
+            let (eligible, mut restrictions) = receiver_coverage(o, &query, enemy);
             if !eligible {
                 continue;
             }
@@ -396,7 +417,7 @@ pub fn query_package(
             });
             let mut availability = "QUALIFIED";
             if enemy && term.projection.is_none() {
-                restrictions.push("raw enemy target; no certified allied basis".into());
+                restrictions.push(RAW_ENEMY_POLICY.into());
             }
             if let Some((state, reason)) = activation(o) {
                 availability = state;
@@ -509,11 +530,22 @@ pub fn normalize_formation(
                 .actions
                 .iter()
                 .enumerate()
-                .map(|(i, a)| PackageTerm {
-                    contribution_ref: format!("{reference}/action:{i}"),
-                    action_index: i,
-                    raw_action: a.clone(),
-                    projection: basis(effect, a, stats),
+                .map(|(i, a)| {
+                    let (related_basis, projection) =
+                        basis(effect, a, stats).map_or((None, None), |(id, p)| (Some(id), p));
+                    PackageTerm {
+                        related_basis,
+                        projection,
+                        canonical_stat: match a {
+                            EffectAction::ModifyStat { stat_id, .. } => {
+                                Some(canonical_stat_id(&stat_id.0).into())
+                            }
+                            _ => None,
+                        },
+                        contribution_ref: format!("{reference}/action:{i}"),
+                        action_index: i,
+                        raw_action: a.clone(),
+                    }
                 })
                 .collect();
             registry.push(SourceOccurrence {
@@ -625,7 +657,7 @@ pub fn normalize_formation(
         // Nominal projections are references to the common raw registry, once per action.
         for o in &registry {
             let enemy = o.effect.target.side == Side::Enemy;
-            let (eligible, residual) = coverage(o, &queried.query, enemy);
+            let (eligible, residual) = receiver_coverage(o, &queried.query, enemy);
             if !eligible || !residual.is_empty() {
                 continue;
             }
@@ -656,7 +688,14 @@ pub fn normalize_formation(
             }
         }
         for i in m.received_immunities.iter().map(|i| &raw.immunities[*i]) {
-            facts.immunities.push(SemanticFact {lineage:format!("{}/{:?}/{}",i.source_member_id,i.source,i.mechanic_id),label:i.mechanic_id.clone(),semantics:json!({"mechanic_id":i.mechanic_id,"value":i.value,"provider":json!(i.source)["ninja_id"],"own":i.source_member_id==m.member_id}),source:json!({"source_member_id":i.source_member_id,"recipient_member_id":m.member_id,"own":i.source_member_id==m.member_id,"source":i.source}),reasons:vec![]});
+            let provider = json!(i.source);
+            facts.immunities.push(SemanticFact {
+                lineage: format!("{:?}/{}", i.source, i.mechanic_id),
+                label: i.mechanic_id.clone(),
+                semantics: json!({"mechanic_id":i.mechanic_id,"value":i.value,"provider":provider["ninja_id"],"own":i.source_member_id==m.member_id}),
+                source: json!({"source_member_id":i.source_member_id,"recipient_member_id":m.member_id,"own":i.source_member_id==m.member_id,"source":provider}),
+                reasons: vec![],
+            });
         }
         let pending_refs = registry
             .iter()

@@ -904,6 +904,7 @@ pub fn compare_with_query(
             }
         }
     }
+    let formation_pair = matches!((&a,&b),(Some(a),Some(b)) if a.domain==Domain::Formation && b.domain==Domain::Formation);
     let a_non_formation = a
         .as_ref()
         .is_some_and(|item| item.domain != Domain::Formation);
@@ -947,6 +948,13 @@ pub fn compare_with_query(
             .into_iter()
             .flat_map(|d| d.profiles.iter().chain(&d.numeric))
             .map(|r| r.key.stat_id.to_string())
+            .chain(
+                s.stats
+                    .stats
+                    .iter()
+                    .filter(|_| formation_pair)
+                    .map(|stat| stat.id.0.clone()),
+            )
             .collect::<std::collections::BTreeSet<_>>()
             .into_iter()
             .filter_map(|id| {

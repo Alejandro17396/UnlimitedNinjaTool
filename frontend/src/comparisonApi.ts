@@ -360,6 +360,7 @@ export interface FormationMemberProfile {
   complete: boolean;
 }
 export interface SourceOccurrence {
+  ability?: Record<string, unknown>;
   occurrence_ref: string;
   source_member_id: number;
   source_actor: { character_id: string };
@@ -367,6 +368,8 @@ export interface SourceOccurrence {
   terms: {
     contribution_ref: string;
     raw_action: Record<string, unknown>;
+    canonical_stat?: string | null;
+    related_basis?: string | null;
     projection: Record<string, unknown> | null;
   }[];
   reasons: string[];
@@ -381,6 +384,7 @@ export interface FormationContext {
   complete: boolean;
 }
 export interface FormationVisualMember {
+  position?: number;
   member_id: number;
   name: string;
   character_id: string;
@@ -397,7 +401,21 @@ export interface PackageComparison {
   differences: Differences;
   control_offense: Differences;
 }
+export interface CoverageTerms {
+  confirmed: string[];
+  pending: { contribution_ref: string; restrictions: string[] }[];
+}
+export interface CoverageGroup {
+  profiles: PackageQuery[];
+  a: CoverageTerms;
+  b: CoverageTerms;
+}
 export interface FormationDifferences {
+  coverage?: {
+    allies: CoverageGroup[];
+    enemies: CoverageGroup[];
+    recipient_names?: Record<string, string>;
+  } | null;
   package: PackageComparison[];
   query: PackageComparison | null;
   members: { a: number; b: number; differences: Differences }[];

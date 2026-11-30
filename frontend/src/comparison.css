@@ -1278,3 +1278,167 @@ main:has(.comparison-player) > .topbar {
   box-sizing: border-box;
   border-radius: 0.65rem 0 0 0.65rem;
 }
+.fc-roster {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding: 0;
+  margin: 6px 0;
+}
+.fc-roster > li {
+  min-width: 0;
+  position: relative;
+}
+.fc-roster .fc-portrait,
+.fc-empty {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  padding: 5px 2px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  text-align: center;
+}
+.fc-portrait[aria-pressed="true"] {
+  border-color: #c59157;
+  background: #302820;
+}
+.fc-portrait:hover {
+  background: var(--panel-hover, #293140);
+}
+.fc-portrait b {
+  font-size: 12px;
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+}
+.fc-face {
+  position: relative;
+}
+.fc-face .portrait {
+  width: 46px;
+  height: 48px;
+  object-fit: cover;
+  display: grid;
+  border-radius: 4px;
+  place-items: center;
+}
+.fc-face > span:last-child:not(.portrait),
+.fc-empty > span {
+  font-size: 10px;
+  background: #202833;
+  color: #fff;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+.fc-face > span:last-child:not(.portrait) {
+  position: absolute;
+  inset: auto auto 0 0;
+}
+.fc-empty {
+  min-height: 72px;
+  opacity: 0.65;
+  border: 1px dashed var(--border);
+}
+.fc-slot-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+}
+.fc-slot-meta .formation-ninja-trigger {
+  padding: 2px 4px;
+  min-height: 20px;
+}
+.fc-roster small,
+.fc-slot-meta small {
+  font-size: 10px;
+  line-height: 1.15;
+}
+.fc-board > p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+.fc-board .cmp-scope,
+.fc-filters,
+.fc-board label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fc-board input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+.fc-profile-filter {
+  font-size: 12px;
+  margin: 6px 0;
+}
+.fc-profile-filter > summary {
+  cursor: pointer;
+}
+.fc-filters {
+  margin: 4px 0 8px;
+  gap: 12px;
+}
+.fc-board label,
+.fc-board select,
+.fc-source,
+.fc-case {
+  font-size: 12px;
+}
+.fc-table th:first-child {
+  width: 28%;
+}
+.fc-table th:last-child {
+  width: 26px;
+}
+.fc-table small,
+.fc-source small {
+  display: block;
+}
+.fc-table .fc-breakdown {
+  padding: 8px;
+  background: var(--panel);
+  text-align: left;
+}
+.fc-case {
+  padding: 8px;
+  border-left: 2px solid #736044;
+  margin-bottom: 6px;
+}
+.fc-profiles {
+  padding-left: 16px;
+  margin: 0 0 5px;
+}
+.fc-case .comparison-columns,
+.fc-source {
+  margin: 6px 0;
+}
+.fc-source {
+  border-top: 1px solid var(--border);
+  padding: 5px 0;
+  display: grid;
+  gap: 2px;
+}
+.fc-advanced {
+  margin: 12px 0;
+}
+.fc-advanced > summary {
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .comparison-formations .comparison-snapshots {
+    grid-template-columns: 1fr;
+  }
+  .fc-case .comparison-columns {
+    grid-template-columns: 1fr;
+  }
+}

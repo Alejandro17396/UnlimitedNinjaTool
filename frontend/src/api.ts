@@ -1720,6 +1720,7 @@ export interface SavedFormation {
   members: SavedFormationMember[];
 }
 export const savedFormationApi = {
+  get: (id: number) => invoke<SavedFormation>("get_saved_formation", { id }),
   list: (query?: string) =>
     invoke<SavedFormation[]>("list_saved_formations", { query }),
   /** "Save" of a new document and "Save As": always a new saved Formation. */
