@@ -1,0 +1,18 @@
+{
+  "files": {
+    "assets/images/accessories/yin-yang-amulet.png": "570c7db843bd3198678ea79271f7fe4b9e16fd2612030dd722127d8b36125de5",
+    "assets/images/accessories/yin-yang-bangle.png": "076bf32af24c4c39d3e7bf2aeb8eec4ee63b250599ceacd770a3dd7521268c5d",
+    "assets/images/accessories/yin-yang-bracelet.png": "19b837853b294b8d2f4b7606062443236fd4263452493dd60c60b6fa39fc73ec",
+    "assets/images/accessories/yin-yang-gloves.png": "5416ade6ce8a29143ba795afaf45dd4b9882123f60d58a985bc6bced8fe6f806",
+    "assets/images/accessories/yin-yang-headband.png": "7a2d01980a821ac76602f50bf375df3aec3760ba0d38d9da20f2c58900ac9aae",
+    "assets/images/accessories/yin-yang-necklace.png": "2cf90dfc58ad10ffca611c3945050e4b8fb864d5f3e1cb657dae80d9d2ebf188",
+    "assets/images/accessories/yin-yang-pendant.png": "568c16325d7d7053a6239ca6bdf5c6e74507b0826604d7b53627cf51014c9129",
+    "assets/images/accessories/yin-yang-ring.png": "26768644b24b7b447dc18f3c5951464f4b19f8ea2c3b02c2fde5c3d4879188c3",
+    "assets.json": "7ff2ddef4abefa9b438f2f090e7b4dd0856ac9a4ffc37b2a252abbb7457714bd",
+    "catalogue.json": "e724ccd112d085475cfc0329a69e157a43bef1748cd812e11d9aab2d4952f6e5",
+    "content/accessory_set_yin_yang.json": "4ec83bf8dab4a57ac8e2cadaad1d09078f33a247d10b581d5368b37e2abc39ce",
+    "evidence/Estadísticas Yin-Yang.txt": "3ab32f33de7b2aa556b9457dec61715ebfb2af5fcb460bf035de48cfe320aaed",
+    "evidence/Guía visual Yin-Yang.png": "3a65c973dafb440dbd6082e6e3f699071f0c4d21eb61d2f337337b575a3607fe",
+    "stats.json": "7c455c667709d17efdef602f79bd5f56427139c9408554bded7186ac2e9855a8"
+  }
+}

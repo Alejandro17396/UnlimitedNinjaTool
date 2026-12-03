@@ -1,0 +1,87 @@
+{
+  "schema_version": "0.1",
+  "assets": [
+    {
+      "id": "asset:accessory:yin_yang:headband",
+      "relative_path": "images/accessories/yin-yang-headband.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:accessory:yin_yang:necklace",
+      "relative_path": "images/accessories/yin-yang-necklace.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:accessory:yin_yang:pendant",
+      "relative_path": "images/accessories/yin-yang-pendant.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:accessory:yin_yang:amulet",
+      "relative_path": "images/accessories/yin-yang-amulet.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:accessory:yin_yang:bangle",
+      "relative_path": "images/accessories/yin-yang-bangle.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:accessory:yin_yang:bracelet",
+      "relative_path": "images/accessories/yin-yang-bracelet.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:accessory:yin_yang:gloves",
+      "relative_path": "images/accessories/yin-yang-gloves.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:accessory:yin_yang:ring",
+      "relative_path": "images/accessories/yin-yang-ring.png",
+      "media_type": "image/png"
+    }
+  ],
+  "entity_assets": [
+    {
+      "entity_id": "accessory_piece:yin_yang_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:yin_yang:headband"
+    },
+    {
+      "entity_id": "accessory_piece:yin_yang_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:yin_yang:necklace"
+    },
+    {
+      "entity_id": "accessory_piece:yin_yang_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:yin_yang:pendant"
+    },
+    {
+      "entity_id": "accessory_piece:yin_yang_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:yin_yang:amulet"
+    },
+    {
+      "entity_id": "accessory_piece:yin_yang_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:yin_yang:bangle"
+    },
+    {
+      "entity_id": "accessory_piece:yin_yang_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:yin_yang:bracelet"
+    },
+    {
+      "entity_id": "accessory_piece:yin_yang_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:yin_yang:gloves"
+    },
+    {
+      "entity_id": "accessory_piece:yin_yang_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:yin_yang:ring"
+    }
+  ]
+}

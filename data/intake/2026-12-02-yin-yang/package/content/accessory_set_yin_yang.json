@@ -1,0 +1,792 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:yin_yang",
+  "name": "Yin-Yang",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:yin_yang_headband",
+      "name": "Yin-Yang Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 68000
+        }
+      ],
+      "gamesla_item_ids": {
+        "BASE": 14855901,
+        "R1": 14855911
+      }
+    },
+    {
+      "id": "accessory_piece:yin_yang_necklace",
+      "name": "Yin-Yang Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 68000
+        }
+      ],
+      "gamesla_item_ids": {
+        "BASE": 14855905,
+        "R1": 14855915
+      }
+    },
+    {
+      "id": "accessory_piece:yin_yang_pendant",
+      "name": "Yin-Yang Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 68000
+        }
+      ],
+      "gamesla_item_ids": {
+        "BASE": 14855902,
+        "R1": 14855912
+      }
+    },
+    {
+      "id": "accessory_piece:yin_yang_amulet",
+      "name": "Yin-Yang Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 68000
+        }
+      ],
+      "gamesla_item_ids": {
+        "BASE": 14855906,
+        "R1": 14855916
+      }
+    },
+    {
+      "id": "accessory_piece:yin_yang_bangle",
+      "name": "Yin-Yang Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 68000
+        }
+      ],
+      "gamesla_item_ids": {
+        "BASE": 14855903,
+        "R1": 14855913
+      }
+    },
+    {
+      "id": "accessory_piece:yin_yang_bracelet",
+      "name": "Yin-Yang Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 68000
+        }
+      ],
+      "gamesla_item_ids": {
+        "BASE": 14855907,
+        "R1": 14855917
+      }
+    },
+    {
+      "id": "accessory_piece:yin_yang_gloves",
+      "name": "Yin-Yang Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 680000
+        }
+      ],
+      "gamesla_item_ids": {
+        "BASE": 14855904,
+        "R1": 14855914
+      }
+    },
+    {
+      "id": "accessory_piece:yin_yang_ring",
+      "name": "Yin-Yang Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 680000
+        }
+      ],
+      "gamesla_item_ids": {
+        "BASE": 14855908,
+        "R1": 14855918
+      }
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "stage": "BASE",
+      "source_text": "HP +40%\nAfter being attacked, makes 2 random allies enter Strong State (20%) for 2 rounds.",
+      "display_text": "Yin-Yang Sniper Set\nHP +40%\nAfter being attacked, makes 2 random allies enter Strong State (20%) for 2 rounds.",
+      "effects": [
+        {
+          "id": "effect:yin_yang_accessories:base:force:static",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:yin_yang_accessories:base:force:on_attacked",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACK",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "RANDOM",
+            "quantity": 2,
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:strong",
+              "magnitude": 20,
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "After being attacked, makes 2 random allies enter Strong State (20%) for 2 rounds."
+        }
+      ],
+      "gamesla_suit_id": 12941
+    },
+    {
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "stage": "BASE",
+      "source_text": "Damage taken reduction +40%\nAfter being attacked, makes 2 random allies enter Super Defense state (20%) for 2 rounds.",
+      "display_text": "Yin-Yang Iron Will Set\nDamage taken reduction +40%\nAfter being attacked, makes 2 random allies enter Super Defense state (20%) for 2 rounds.",
+      "effects": [
+        {
+          "id": "effect:yin_yang_accessories:base:chakra:static",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage_reduction",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:yin_yang_accessories:base:chakra:on_attacked",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACK",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "RANDOM",
+            "quantity": 2,
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:super_defense",
+              "magnitude": 20,
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "After being attacked, makes 2 random allies enter Super Defense state (20%) for 2 rounds."
+        }
+      ],
+      "gamesla_suit_id": 12942
+    },
+    {
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "stage": "BASE",
+      "source_text": "Avoid injury rate +50%\nAfter being attacked, has a 35% chance to dispel buffs from 3 random enemies.",
+      "display_text": "Yin-Yang Upset Set\nAvoid injury rate +50%\nAfter being attacked, has a 35% chance to dispel buffs from 3 random enemies.",
+      "effects": [
+        {
+          "id": "effect:yin_yang_accessories:base:agility:static",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 50,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:yin_yang_accessories:base:agility:on_attacked",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACK",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 3
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "DISPEL_BUFFS",
+              "respect_removal_policy": true
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "After being attacked, has a 35% chance to dispel buffs from 3 random enemies.",
+          "chance": 35,
+          "chance_scope": "PER_ACTIVATION"
+        }
+      ],
+      "gamesla_suit_id": 12943
+    },
+    {
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "stage": "BASE",
+      "source_text": "Strategy Defense +50%, Physical Defense +50%\nAfter being attacked, decreases enemy Assaulters Crit rate by 30% for 2 rounds. (Cannot be dispelled)",
+      "display_text": "Yin-Yang Focus Set\nStrategy Defense +50%, Physical Defense +50%\nAfter being attacked, decreases enemy Assaulters Crit rate by 30% for 2 rounds. (Cannot be dispelled)",
+      "effects": [
+        {
+          "id": "effect:yin_yang_accessories:base:power:static",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 50,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 50,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:yin_yang_accessories:base:power:on_attacked",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACK",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "roles": [
+              "ASSAULTER"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:crit_rate",
+              "operation": "REDUCE_PERCENT_POINTS",
+              "value": 30,
+              "removal_policy": "UNDISPELLABLE"
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "After being attacked, decreases enemy Assaulters Crit rate by 30% for 2 rounds. (Cannot be dispelled)"
+        }
+      ],
+      "gamesla_suit_id": 12944
+    }
+  ],
+  "full_set_bonus": {
+    "required_pieces": 8,
+    "stage": "BASE",
+    "source_text": "Weaken enemy's ATK +32%",
+    "effects": [
+      {
+        "id": "effect:yin_yang_accessories:base:full",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 32,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL"
+      }
+    ],
+    "gamesla_suit_id": 129448
+  },
+  "variants": [
+    {
+      "stage": "R1",
+      "piece_stats": [
+        {
+          "piece_id": "accessory_piece:yin_yang_headband",
+          "stats": [
+            {
+              "stat_id": "stat:force",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:yin_yang_necklace",
+          "stats": [
+            {
+              "stat_id": "stat:force",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:yin_yang_pendant",
+          "stats": [
+            {
+              "stat_id": "stat:chakra",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:yin_yang_amulet",
+          "stats": [
+            {
+              "stat_id": "stat:chakra",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:yin_yang_bangle",
+          "stats": [
+            {
+              "stat_id": "stat:agility",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:yin_yang_bracelet",
+          "stats": [
+            {
+              "stat_id": "stat:agility",
+              "value": 69500
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:yin_yang_gloves",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 695000
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:yin_yang_ring",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 695000
+            }
+          ]
+        }
+      ],
+      "pair_bonuses": [
+        {
+          "category": "FORCE",
+          "required_slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "stage": "R1",
+          "source_text": "HP +50%\nAfter being attacked, makes 2 random allies enter Strong State (20%) for 2 rounds.",
+          "display_text": "Yin-Yang Sniper Set\nHP +50%\nAfter being attacked, makes 2 random allies enter Strong State (20%) for 2 rounds.",
+          "effects": [
+            {
+              "id": "effect:yin_yang_accessories:r1:force:static",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:hp",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 50,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:yin_yang_accessories:r1:force:on_attacked",
+              "trigger": "ON_ATTACKED",
+              "resolution_timing": "AFTER_ATTACK",
+              "lifetime": {
+                "type": "TIMED",
+                "duration_rounds": 2
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "RANDOM",
+                "quantity": 2,
+                "include_self": true
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "APPLY_STATUS",
+                  "status_id": "status:strong",
+                  "magnitude": 20,
+                  "duration_rounds": 2
+                }
+              ],
+              "calculation_support": "PARTIAL",
+              "source_text": "After being attacked, makes 2 random allies enter Strong State (20%) for 2 rounds."
+            }
+          ],
+          "gamesla_suit_id": 12951
+        },
+        {
+          "category": "CHAKRA",
+          "required_slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "stage": "R1",
+          "source_text": "Damage taken reduction +45%\nAfter being attacked, makes 2 random allies enter Super Defense state (20%) for 2 rounds.",
+          "display_text": "Yin-Yang Iron Will Set\nDamage taken reduction +45%\nAfter being attacked, makes 2 random allies enter Super Defense state (20%) for 2 rounds.",
+          "effects": [
+            {
+              "id": "effect:yin_yang_accessories:r1:chakra:static",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:final_damage_reduction",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 45,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:yin_yang_accessories:r1:chakra:on_attacked",
+              "trigger": "ON_ATTACKED",
+              "resolution_timing": "AFTER_ATTACK",
+              "lifetime": {
+                "type": "TIMED",
+                "duration_rounds": 2
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "RANDOM",
+                "quantity": 2,
+                "include_self": true
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "APPLY_STATUS",
+                  "status_id": "status:super_defense",
+                  "magnitude": 20,
+                  "duration_rounds": 2
+                }
+              ],
+              "calculation_support": "PARTIAL",
+              "source_text": "After being attacked, makes 2 random allies enter Super Defense state (20%) for 2 rounds."
+            }
+          ],
+          "gamesla_suit_id": 12952
+        },
+        {
+          "category": "AGILITY",
+          "required_slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "stage": "R1",
+          "source_text": "Avoid injury rate +55%\nAfter being attacked, has a 35% chance to dispel buffs from 3 random enemies.",
+          "display_text": "Yin-Yang Upset Set\nAvoid injury rate +55%\nAfter being attacked, has a 35% chance to dispel buffs from 3 random enemies.",
+          "effects": [
+            {
+              "id": "effect:yin_yang_accessories:r1:agility:static",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 55,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:yin_yang_accessories:r1:agility:on_attacked",
+              "trigger": "ON_ATTACKED",
+              "resolution_timing": "AFTER_ATTACK",
+              "lifetime": {
+                "type": "INSTANT"
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "RANDOM",
+                "quantity": 3
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "DISPEL_BUFFS",
+                  "respect_removal_policy": true
+                }
+              ],
+              "calculation_support": "PARTIAL",
+              "source_text": "After being attacked, has a 35% chance to dispel buffs from 3 random enemies.",
+              "chance": 35,
+              "chance_scope": "PER_ACTIVATION"
+            }
+          ],
+          "gamesla_suit_id": 12953
+        },
+        {
+          "category": "POWER",
+          "required_slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "stage": "R1",
+          "source_text": "Strategy Defense +60%, Physical Defense +60%\nAfter being attacked, decreases enemy Assaulters Crit rate by 30% for 2 rounds. (Cannot be dispelled)",
+          "display_text": "Yin-Yang Focus Set\nStrategy Defense +60%, Physical Defense +60%\nAfter being attacked, decreases enemy Assaulters Crit rate by 30% for 2 rounds. (Cannot be dispelled)",
+          "effects": [
+            {
+              "id": "effect:yin_yang_accessories:r1:power:static",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:strategy_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 60,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:physical_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 60,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:yin_yang_accessories:r1:power:on_attacked",
+              "trigger": "ON_ATTACKED",
+              "resolution_timing": "AFTER_ATTACK",
+              "lifetime": {
+                "type": "TIMED",
+                "duration_rounds": 2
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL",
+                "roles": [
+                  "ASSAULTER"
+                ]
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:crit_rate",
+                  "operation": "REDUCE_PERCENT_POINTS",
+                  "value": 30,
+                  "removal_policy": "UNDISPELLABLE"
+                }
+              ],
+              "calculation_support": "PARTIAL",
+              "source_text": "After being attacked, decreases enemy Assaulters Crit rate by 30% for 2 rounds. (Cannot be dispelled)"
+            }
+          ],
+          "gamesla_suit_id": 12954
+        }
+      ],
+      "full_set_bonus": {
+        "required_pieces": 8,
+        "stage": "R1",
+        "source_text": "Weaken enemy's ATK +35%",
+        "effects": [
+          {
+            "id": "effect:yin_yang_accessories:r1:full",
+            "trigger": "ALWAYS",
+            "resolution_timing": "IMMEDIATE",
+            "lifetime": {
+              "type": "WHILE_SOURCE_ACTIVE"
+            },
+            "target": {
+              "side": "SELF",
+              "selection": "ALL"
+            },
+            "conditions": [],
+            "actions": [
+              {
+                "type": "MODIFY_STAT",
+                "stat_id": "stat:weaken_enemy_attack",
+                "operation": "ADD_PERCENT_POINTS",
+                "value": 35,
+                "stacking_rule": "ADDITIVE"
+              }
+            ],
+            "calculation_support": "FULL"
+          }
+        ],
+        "gamesla_suit_id": 129548
+      }
+    }
+  ]
+}

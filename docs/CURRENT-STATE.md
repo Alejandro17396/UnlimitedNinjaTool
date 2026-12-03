@@ -1,5 +1,11 @@
 # Current state — start here
 
+**2026-12-03 · Combate PvP aceptado y cerrado**
+
+El usuario probó y aceptó la pantalla de combate. El commit `64e8807` recoge el simulador, el motor de estados y la edición de formaciones desde PvP. El catálogo incorpora los ocho accesorios Yin-Yang en Base y R1. Las cuatro parejas reaccionan cuando golpean al portador y el conjunto completo debilita el ataque enemigo contra él. [Motor de estados](52-motor-de-estados-pvp.md) · [Paquete Yin-Yang](../data/intake/2026-12-02-yin-yang/package/catalogue.json)
+
+En el cierre pasaron 19 pruebas del motor y 30 de interfaz y lógica PvP. El validador del catálogo confirmó una definición y ocho imágenes en el paquete. La siguiente revisión de interfaces generales se tratará en otro chat.
+
 **2026-11-30 · Primer golpe PvP entre dos formaciones**
 
 En Formación, **Probar golpe** enfrenta el borrador con una formación guardada y permite atacar desde ambos bandos. La estimación identifica el componente de la habilidad, los datos PvP necesarios y la vida restante cuando se conocen los HP del objetivo. **Equipar set completo** aplica una etapa a las ranuras compatibles en los editores de equipo y accesorios. Las pruebas incluyen el cambio de Danzo a Kakashi como defensor y un encuentro en WebView2 con una base de datos temporal. [Cálculo y alcance](51-calculadora-combate-pvp.md#primer-golpe-de-la-fase-2)

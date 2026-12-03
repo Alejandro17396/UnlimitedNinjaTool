@@ -1,0 +1,48 @@
+﻿ACCESORIOS YIN-YANG · GamesLA
+Parche 2026113016 · 30 de noviembre de 2026
+
+Atributo principal de cada pieza antes de mejoras. Un mismo PNG sirve para base y R1.
+
+Pieza                 Atributo      Base          R1        ID base / R1
+Yin-Yang Headband     Force         68.000      69.500       14855901 / 14855911
+Yin-Yang Necklace     Force         68.000      69.500       14855905 / 14855915
+Yin-Yang Pendant      Chakra        68.000      69.500       14855902 / 14855912
+Yin-Yang Amulet       Chakra        68.000      69.500       14855906 / 14855916
+Yin-Yang Bangle       Agility       68.000      69.500       14855903 / 14855913
+Yin-Yang Bracelet     Agility       68.000      69.500       14855907 / 14855917
+Yin-Yang Gloves       Power        680.000     695.000       14855904 / 14855914
+Yin-Yang Ring         Power        680.000     695.000       14855908 / 14855918
+
+BONOS POR PAREJA
+Se indican los dos rangos completos. El efecto se transcribe tal como aparece en GamesLA.
+
+Yin-Yang Sniper Set · Yin-Yang Headband + Yin-Yang Necklace
+  Base (12941): HP +40%
+  R1 (12951):   HP +50%
+  Efecto: After being attacked, makes 2 random allies enter Strong State (20%) for 2 rounds.
+
+Yin-Yang Iron Will Set · Yin-Yang Pendant + Yin-Yang Amulet
+  Base (12942): Damage taken reduction +40%
+  R1 (12952):   Damage taken reduction +45%
+  Efecto: After being attacked, makes 2 random allies enter Super Defense state (20%) for 2 rounds.
+
+Yin-Yang Upset Set · Yin-Yang Bangle + Yin-Yang Bracelet
+  Base (12943): Avoid injury rate +50%
+  R1 (12953):   Avoid injury rate +55%
+  Efecto: After being attacked, has a 35% chance to dispel buffs from 3 random enemies.
+
+Yin-Yang Focus Set · Yin-Yang Gloves + Yin-Yang Ring
+  Base (12944): Strategy Defense +50%, Physical Defense +50%
+  R1 (12954):   Strategy Defense +60%, Physical Defense +60%
+  Efecto: After being attacked, decreases enemy Assaulters Crit rate by 30% for 2 rounds. (Cannot be dispelled)
+
+OCHO ACCESORIOS
+  Base (129448): Weaken enemy's ATK +32%
+  R1 (129548):   Weaken enemy's ATK +35%
+
+FUENTES
+CombinServer f_0001c2, versión 2026113016, SHA-256 6104c511ae932917ba20d58893998fb84996a93d8e6ef0b379342cabebcfabeb.
+TBaseEquip: MainType, MainValue, SuitId, SuitId1r, EightsuitId y EightsuitId1r.
+TSuit: umbral, atributos porcentuales y texto de activación. Los efectos descritos corresponden a la configuración del cliente.
+Iconos de inventario del catálogo f_0001c0, versión de las texturas 2026071016. Cada archivo original contiene color y transparencia.
+Imágenes de las piezas base y R1: mismos ocho identificadores de textura (14855901–14855908).

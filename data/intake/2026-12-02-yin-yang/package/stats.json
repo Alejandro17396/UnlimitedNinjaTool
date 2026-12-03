@@ -1,0 +1,118 @@
+{
+  "schema_version": "0.3",
+  "kind": "stat_catalog",
+  "stats": [
+    {
+      "id": "stat:force",
+      "display_name": "Force",
+      "kind": "ATTRIBUTE"
+    },
+    {
+      "id": "stat:chakra",
+      "display_name": "Chakra",
+      "kind": "ATTRIBUTE"
+    },
+    {
+      "id": "stat:agility",
+      "display_name": "Agility",
+      "kind": "ATTRIBUTE"
+    },
+    {
+      "id": "stat:power",
+      "display_name": "Power",
+      "kind": "ATTRIBUTE"
+    },
+    {
+      "id": "stat:physical_defense",
+      "display_name": "Physical Defense",
+      "kind": "COMBAT_STAT"
+    },
+    {
+      "id": "stat:strategy_defense",
+      "display_name": "Strategy Defense",
+      "kind": "COMBAT_STAT"
+    },
+    {
+      "id": "stat:hp",
+      "display_name": "HP",
+      "kind": "COMBAT_STAT"
+    },
+    {
+      "id": "stat:final_damage_reduction",
+      "display_name": "Final Damage Reduction",
+      "aliases": [
+        "Damage taken reduction"
+      ],
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:avoid_injury",
+      "display_name": "Avoid Injury Rate",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:crit_rate",
+      "display_name": "Crit Rate",
+      "normal_cap": 90,
+      "kind": "RATE_STAT",
+      "aliases": [
+        "Crit"
+      ]
+    },
+    {
+      "id": "stat:weaken_enemy_attack",
+      "display_name": "Weaken Enemy Attack",
+      "aliases": [
+        "Immune to X% enemy attack"
+      ],
+      "kind": "RATE_STAT"
+    }
+  ],
+  "relationships": [],
+  "display_groups": [],
+  "statuses": [
+    {
+      "id": "status:strong",
+      "display_name": "Strong State",
+      "aliases": [],
+      "removal_policy": "UNCLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "MODIFY_STAT",
+          "stat_id": "stat:avoid_injury",
+          "scale": 1,
+          "cap_policy": null
+        },
+        {
+          "type": "MODIFY_STAT",
+          "stat_id": "stat:final_damage_reduction",
+          "scale": 1,
+          "cap_policy": null
+        }
+      ]
+    },
+    {
+      "id": "status:super_defense",
+      "display_name": "Super Defense",
+      "aliases": [],
+      "removal_policy": "UNCLEANSABLE",
+      "default_magnitude": 20,
+      "mechanics": [
+        {
+          "type": "MODIFY_STAT",
+          "stat_id": "stat:physical_defense",
+          "scale": 1,
+          "cap_policy": null
+        },
+        {
+          "type": "MODIFY_STAT",
+          "stat_id": "stat:strategy_defense",
+          "scale": 1,
+          "cap_policy": null
+        }
+      ]
+    }
+  ],
+  "combat_rules": []
+}
