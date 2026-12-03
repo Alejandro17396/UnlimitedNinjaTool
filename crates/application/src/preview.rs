@@ -145,6 +145,7 @@ pub struct PiecePreviewDto {
     /// Slot code as in the loadout (`ARMOR`, `HEADBAND`, ...).
     pub slot: String,
     pub piece_id: String,
+    pub asset_id: Option<String>,
     pub set_id: String,
     pub set_name: String,
     pub name: String,

@@ -7291,6 +7291,175 @@ test(
 
 // ---- M11: the Formation Builder -----------------------------------------------------------------
 test(
+  "real desktop: preview a PvP hit against a saved opponent without editing either team",
+  { timeout: 150_000 },
+  async () => {
+    const app = await start(join(suite, "pvp-hit"), "pvp-hit");
+    try {
+      const { page } = app;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const ids = await page.evaluate(async () => {
+        const { pieces } = await window.__TAURI_INTERNALS__.invoke(
+          "get_accessory_builder_options",
+        );
+        const accessories = Object.fromEntries(
+          pieces
+            .filter((p) => p.set_name === "Izanami" && p.stage === "BASE")
+            .map(({ slot, set_id, piece_id, stage }) => [
+              slot.toLowerCase(),
+              { set_id, piece_id, stage },
+            ]),
+        );
+        const create = (name, speed, hp) =>
+          window.__TAURI_INTERNALS__.invoke("create_saved_formation", {
+            name,
+            formation: {
+              next_member_id: 2,
+              members: [
+                {
+                  member_id: 1,
+                  build: {
+                    profile: {
+                      character_id: "ninja:natsu_dragneel",
+                      nature: "NONE",
+                      awakening_stage: "BASE",
+                    },
+                    accessories,
+                    pvp: {
+                      speed,
+                      hp,
+                      strategy_attack: 1000,
+                      strategy_defense: 100,
+                      initial_fury: 120,
+                      damage_rate_bps: 50000,
+                      avoid_injury_bps: 1000,
+                    },
+                  },
+                },
+                null,
+                null,
+                null,
+              ],
+            },
+          });
+        const mine = await create("PvP tank", 2000, 10000);
+        const enemy = await create("PvP DPS", 1000, 20000);
+        return [mine.id, enemy.id];
+      });
+      await page
+        .locator("aside")
+        .getByRole("button", { name: "Formation Builder", exact: true })
+        .click();
+      await page.getByRole("button", { name: "Saved Formations" }).click();
+      await page
+        .getByRole("dialog", { name: "Saved Formations" })
+        .getByRole("button", { name: "Load PvP tank" })
+        .click();
+      await page
+        .getByRole("button", { name: "PvP readings · Natsu Dragneel" })
+        .click();
+      const readings = page.getByRole("dialog", {
+        name: "PvP readings · Natsu Dragneel",
+      });
+      await readings.getByLabel("Speed", { exact: true }).fill("2111");
+      await readings.getByRole("button", { name: "Close" }).click();
+      await page.getByRole("button", { name: "Test in combat" }).click();
+      const dialog = page.locator(".combat-workspace");
+      await dialog
+        .getByLabel("Opposing formation")
+        .selectOption(String(ids[1]));
+      const result = dialog.getByRole("table").getByRole("row").nth(1);
+      await expect(result.getByRole("cell").nth(1)).toHaveText(/\d/);
+      const ignoreMode = dialog.getByRole("combobox", { name: /^Ignore Defense/ });
+      await expect(ignoreMode).toHaveValue("capped");
+      await ignoreMode.selectOption("bug");
+      await dialog.getByRole("button", { name: "Hit assumptions" }).click();
+      await expect(result).toContainText("Effective defense");
+      await ignoreMode.selectOption("capped");
+      await dialog.getByRole("button", { name: "Hit assumptions" }).click();
+      const opening = dialog.locator(".combat-opening");
+      await expect(opening.locator("[data-turn]")).toHaveCount(2);
+      await expect(opening.locator(".combat-turn-portrait")).toHaveCount(2);
+      await expect(opening.locator('[data-phase="pinned"]')).toContainText("Pinned hit");
+      await opening.locator("[data-turn]").last().click();
+      await expect(dialog.locator(".combat-turn-editor")).toBeVisible();
+      await expect(result).toBeVisible();
+      await opening.getByRole("button", { name: "Close", exact: true }).click();
+      await opening.locator(".opening-toggle").click();
+      await expect(opening.locator("[data-turn]")).toHaveCount(0);
+      await expect(result).toBeVisible();
+      await result.getByRole("button", { name: /Edit states for/ }).click();
+      const stateEditor = dialog.getByRole("region", { name: /States before hit/ });
+      await expect(stateEditor).toBeVisible();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(stateEditor.getByRole("button", { name: /Next ninja/ })).toBeDisabled();
+      await stateEditor.getByRole("button", { name: "Close", exact: true }).click();
+      const stats = dialog.getByRole("region", { name: "My formation stats" });
+      await stats
+        .getByRole("button", { name: "PvP readings", exact: true })
+        .click();
+      await expect(stats).toContainText("2,111");
+      await stats.getByRole("button", { name: "Loadout", exact: true }).click();
+      await stats
+        .getByRole("button", { name: "Accessories", exact: true })
+        .click();
+      const items = stats.locator(".combat-items button");
+      await expect(items).toHaveCount(8);
+      await items.nth(1).hover();
+      const hover = page.locator(".item-popover .loadout-preview");
+      await expect(hover).toBeVisible();
+      await expect(
+        hover.locator(".bonus-progress.state-active").first(),
+      ).toBeVisible();
+      await page.mouse.move(2, 2);
+      await expect(hover).toHaveCount(0);
+      await stats.getByText("Active set bonuses", { exact: true }).click();
+      await expect(
+        stats.locator(".combat-piece-detail details details").first(),
+      ).toBeVisible();
+      await dialog
+        .locator(".combat-board.rival")
+        .getByRole("button", { name: "Natsu Dragneel" })
+        .click();
+      const enemyStats = dialog.getByRole("region", {
+        name: "Opposing formation stats",
+      });
+      await expect(stats).toContainText("Pinned hit");
+      await enemyStats.getByRole("button", { name: "View hit" }).click();
+      await expect(enemyStats).toContainText("Pinned hit");
+      await dialog
+        .getByLabel("Attack or skill")
+        .selectOption({ label: "Fire Dragon's Roar · AW1" });
+      await result.getByRole("button", { name: /Adjust current HP/ }).click();
+      const hpDialog = page.getByRole("dialog", { name: /HP before this hit/ });
+      await hpDialog.getByLabel("Current HP").fill("10");
+      await hpDialog
+        .getByRole("button", { name: "Apply", exact: true })
+        .click();
+      await expect(result.getByRole("cell").last()).toContainText(/^0 /);
+      await page.screenshot({ path: join(suite, "pvp-hit-result.png") });
+      await page
+        .locator("aside")
+        .getByRole("button", { name: "Formation Builder", exact: true })
+        .click();
+      await expect(
+        page.getByText("Unsaved changes", { exact: true }),
+      ).toBeVisible();
+      const stored = await page.evaluate(
+        (id) =>
+          window.__TAURI_INTERNALS__.invoke("load_saved_formation", { id }),
+        ids[0],
+      );
+      assert.equal(stored.members[0].build.pvp.speed, 2000);
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);
+test(
   "real desktop: Formation Builder composes, evaluates the members together, protects destructive changes, saves and reloads a Formation",
   { timeout: 480_000 },
   async () => {
@@ -7337,6 +7506,33 @@ test(
       await add("Shodai Hokage");
       await add("Kamado Nezuko");
       await add("Otsutsuki Jigen");
+      for (const [position, member] of [
+        [1, "Natsu Dragneel"],
+        [2, "Shodai Hokage"],
+        [1, "Natsu Dragneel"],
+      ]) {
+        await strip
+          .getByRole("button", { name: `Member ${position}: ${member}` })
+          .click();
+        await expect(
+          page.getByRole("button", { name: "Speed with passives" }),
+        ).toHaveCount(1);
+        await expect(
+          page.getByRole("button", { name: /^PvP readings ·/ }),
+        ).toHaveCount(1);
+      }
+      await page
+        .getByRole("button", { name: "PvP readings · Natsu Dragneel" })
+        .click();
+      const card = page.getByRole("dialog", {
+        name: "PvP readings · Natsu Dragneel",
+      });
+      await card.getByLabel("Speed", { exact: true }).fill("1000");
+      await card.getByRole("button", { name: "Close" }).click();
+      await page.getByRole("button", { name: "Speed with passives" }).click();
+      const order = page.getByRole("dialog", { name: "Speed with passives" });
+      await expect(order.getByRole("article")).toHaveCount(4);
+      await order.getByRole("button", { name: "Close" }).click();
       // Natsu starts with no Nature and no awakening (the catalogue source), and every position is taken.
       await strip
         .getByRole("button", { name: "Member 1: Natsu Dragneel" })

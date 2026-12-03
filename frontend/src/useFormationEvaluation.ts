@@ -6,7 +6,7 @@ import {
   type FormationEvaluation,
   type ManualFormation,
 } from "./api";
-import { mechanicalKey, occupied } from "./formationSession";
+import { mechanicalKey } from "./formationSession";
 
 /**
  * Asks Rust to evaluate the WHOLE Formation whenever something mechanical changes: a member's
@@ -28,7 +28,7 @@ export function useFormationEvaluation(
   ) => Promise<FormationEvaluation> = formationApi.evaluate,
 ) {
   const key = mechanicalKey(formation);
-  const empty = occupied(formation) === 0;
+
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<{
     epoch: number;
@@ -41,10 +41,6 @@ export function useFormationEvaluation(
   const call = useRef(evaluate);
   call.current = evaluate;
   useEffect(() => {
-    if (empty) {
-      setState(undefined);
-      return;
-    }
     let current = true;
     call
       .current(latest.current)
@@ -57,7 +53,7 @@ export function useFormationEvaluation(
     return () => {
       current = false;
     };
-  }, [epoch, key, empty, attempt]);
+  }, [epoch, key, attempt]);
   const retry = useCallback(() => {
     setState(undefined);
     setAttempt((a) => a + 1);
@@ -71,7 +67,7 @@ export function useFormationEvaluation(
       fresh && state?.error !== undefined
         ? resolveUiText(state.error)
         : undefined,
-    pending: !empty && !fresh,
+    pending: !fresh,
     retry,
   };
 }

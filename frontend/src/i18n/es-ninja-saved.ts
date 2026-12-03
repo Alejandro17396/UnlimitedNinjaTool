@@ -94,7 +94,7 @@ export const ninjaSaved = {
   snbUpdateHint: "Selecciona un Ninja para actualizar desde él.",
   snbSaveTitle: "Guardar Ninja",
   snbSaveIntro:
-    "Guarda una copia de este Ninja con su naturaleza, despertar, equipamiento ({equipped}/6) y accesorios ({accessories}/8). El catálogo, tus configuraciones guardadas y las piezas no cambian.",
+    "Incluye naturaleza, despertar, equipamiento ({equipped}/6), accesorios ({accessories}/8) y ficha PvP.",
   snbRenameTitle: "Renombrar Ninja guardado",
   snbDuplicateTitle: "Duplicar Ninja guardado",
   snbReplaceTitle: "¿Sustituir la configuración actual del Ninja?",

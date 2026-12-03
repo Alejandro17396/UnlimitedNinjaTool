@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { mainPortraitUrl } from "./mainPortraits";
 import { assetUrl } from "./api";
 import { t } from "./i18n";
 export function Media({
@@ -15,7 +16,7 @@ export function Media({
   return id && !failed ? (
     <img
       className={className}
-      src={assetUrl(id)}
+      src={mainPortraitUrl(id) ?? assetUrl(id)}
       alt={name}
       onError={() => setFailed(true)}
     />

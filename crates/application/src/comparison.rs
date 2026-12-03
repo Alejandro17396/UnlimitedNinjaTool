@@ -310,6 +310,7 @@ pub fn materialize(s: &CatalogueSnapshot, r: &Recipe) -> AppResult<Recipe> {
             awakening_stage,
         } => Recipe::NinjaBuild {
             build: Box::new(ManualNinjaBuild {
+                pvp: None,
                 profile: ProfileNinja {
                     character_id: character_id.clone(),
                     nature: Nature::None,
@@ -742,6 +743,7 @@ pub fn evaluate_item(s: &CatalogueSnapshot, selection: &SelectionSnapshot) -> Ap
                             .not_evaluated
                             .iter()
                             .map(|x| presentation::ProseDto {
+                                awakening_stage: None,
                                 heading: x.location.clone(),
                                 name: format!("{:?}", x.reason),
                                 original: None,

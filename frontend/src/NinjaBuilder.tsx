@@ -20,6 +20,8 @@ import { SavedNinjaControls } from "./SavedNinjaBuilds";
 import { useEvaluation } from "./useEvaluation";
 import { CompareButton } from "./Comparison";
 
+import { PvpEditor, reviewPvp } from "./PvpEditor";
+
 export type { NinjaTab } from "./NinjaBuildEditor";
 /**
  * The Ninja Build draft and its editor state. It is held by the app for the session (it survives
@@ -28,6 +30,8 @@ export type { NinjaTab } from "./NinjaBuildEditor";
  * copying bridge between them. Nothing here is saved.
  */
 export interface NinjaSession {
+  savedId?: number;
+  pvp?: NinjaBuildDraft["pvp"];
   /** Absent until a Ninja is chosen: the builder is for one Ninja. */
   ninja: NinjaProfile | null;
   equipment: EquipmentLoadout;
@@ -67,11 +71,12 @@ export function NinjaBuilder({
       ninja
         ? {
             profile: ninja,
+            pvp: session.pvp,
             equipment: session.equipment,
             accessories: session.accessories,
           }
         : undefined,
-    [ninja, session.equipment, session.accessories],
+    [ninja, session.equipment, session.accessories, session.pvp],
   );
   const evaluation = useEvaluation(draft, ninjaBuilderApi.evaluate);
   const view = useMemo(
@@ -81,10 +86,12 @@ export function NinjaBuilder({
 
   // "Load" copies a saved build over the whole draft (Ninja, Nature, Awakening and both
   // loadouts); the open tab stays. Nothing stays linked to the saved build.
-  const loadBuild = (saved: NinjaBuildDraft) =>
+  const loadBuild = (saved: NinjaBuildDraft, savedId: number) =>
     update((s) => ({
       ...s,
       ninja: saved.profile,
+      savedId,
+      pvp: saved.pvp,
       equipment: saved.equipment,
       accessories: saved.accessories,
     }));
@@ -97,6 +104,8 @@ export function NinjaBuilder({
         ? s
         : {
             ...s,
+            pvp: undefined,
+            savedId: undefined,
             ninja: {
               character_id: next.id,
               nature: "NONE",
@@ -105,7 +114,15 @@ export function NinjaBuilder({
           },
     );
   const patch = (change: Partial<NinjaProfile>) =>
-    update((s) => (s.ninja ? { ...s, ninja: { ...s.ninja, ...change } } : s));
+    update((s) =>
+      s.ninja
+        ? {
+            ...s,
+            pvp: change.awakening_stage ? reviewPvp(s.pvp) : s.pvp,
+            ninja: { ...s.ninja, ...change },
+          }
+        : s,
+    );
   const stageLabel =
     ready?.awakening_stages.find((s) => s.stage === ninja?.awakening_stage)
       ?.label ??
@@ -133,9 +150,18 @@ export function NinjaBuilder({
           <SavedNinjaControls
             api={savedNinjaApi}
             build={draft}
+            savedId={session.savedId}
+            onSaved={(savedId) => update((s) => ({ ...s, savedId }))}
             onLoad={loadBuild}
           />
         </div>
+        {ninja && (
+          <PvpEditor
+            key={ninja.character_id}
+            value={session.pvp}
+            onChange={(pvp) => update((s) => ({ ...s, pvp }))}
+          />
+        )}
         {!ninja ? (
           <section className="ninja-empty" aria-label={t("nbNoNinja")}>
             <span className="seal" aria-hidden="true">
@@ -157,9 +183,11 @@ export function NinjaBuilder({
             equipment={session.equipment}
             accessories={session.accessories}
             onProfile={patch}
-            onEquipment={(equipment) => update((s) => ({ ...s, equipment }))}
+            onEquipment={(equipment) =>
+              update((s) => ({ ...s, equipment, pvp: reviewPvp(s.pvp) }))
+            }
             onAccessories={(accessories) =>
-              update((s) => ({ ...s, accessories }))
+              update((s) => ({ ...s, accessories, pvp: reviewPvp(s.pvp) }))
             }
             tab={session.tab}
             onTab={(tab: NinjaTab) => update((s) => ({ ...s, tab }))}

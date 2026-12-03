@@ -12,6 +12,7 @@ import type { Bonus, Piece } from "./api";
 import { t } from "./i18n";
 import { usePopoverController } from "./PopoverProvider";
 import { EmbeddedStatusHelp, StatusText } from "./StatusHelp";
+import { sakuraPowerText } from "./sakuraPower";
 
 export function DetailsPopover({
   label,
@@ -19,6 +20,7 @@ export function DetailsPopover({
   panelClassName,
   panelSize = { width: 392, height: 380 },
   hoverDelayMs = 0,
+  onSelect,
   children,
   content,
 }: {
@@ -29,6 +31,7 @@ export function DetailsPopover({
   /** Approximate panel size used to keep it inside the viewport. */
   panelSize?: { width: number; height: number };
   hoverDelayMs?: number;
+  onSelect?: () => void;
   children: ReactNode;
   content: ReactNode;
 }) {
@@ -93,7 +96,7 @@ export function DetailsPopover({
   useLayoutEffect(() => {
     if (!open || !panel.current) return;
     const update = () => {
-      const anchor = trigger.current?.getBoundingClientRect();
+      const anchor = (trigger.current?.closest("[data-popover-anchor]") ?? trigger.current)?.getBoundingClientRect();
       const size = panel.current?.getBoundingClientRect();
       if (!anchor || !size) return;
       const width = size.width || panelSize.width;
@@ -195,6 +198,7 @@ export function DetailsPopover({
           }, 150);
         }}
         onClick={() => {
+          if (onSelect) { onSelect(); close(); return; }
           if (pinned) close();
           else {
             show(true);
@@ -310,12 +314,14 @@ export function SetDetailsPopover({
 }
 
 export function BonusText({ bonus }: { bonus: Bonus }) {
+  const text = bonus.display_text ?? bonus.source_text ?? t("sourceMissing");
+  const sakuraPair = bonus.rows.some((row) =>
+    row.id.includes("/effect:intake:accessory_set_sakura:"),
+  );
   return (
     <>
       <p className="original-text">
-        <StatusText
-          text={bonus.display_text ?? bonus.source_text ?? t("sourceMissing")}
-        />
+        <StatusText text={sakuraPair ? sakuraPowerText(text) : text} />
       </p>
       {(Boolean(bonus.display_text) ||
         (bonus.editorial_notes?.length ?? 0) > 0) && (

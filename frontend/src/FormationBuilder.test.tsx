@@ -187,6 +187,12 @@ beforeEach(() => {
         const id = seedNinja(String(a.name), a.build);
         return savedNinjas.get(id)!.row;
       }
+      case "update_saved_ninja_build": {
+        const saved = savedNinjas.get(a.id)!;
+        saved.build = structuredClone(a.build);
+        saved.row = savedNinjaRow(a.id, saved.row.name, saved.build);
+        return saved.row;
+      }
       case "list_saved_formations": {
         const needle = String(a.query ?? "").toLowerCase();
         return [...savedFormations.values()]
@@ -308,19 +314,35 @@ const ids = (f: ManualFormation) =>
   f.members.map((m) => (m ? m.member_id : null));
 
 describe("the strip and the workspace", () => {
-  it("starts empty with the locked Main and four positions, and evaluates nothing", async () => {
+  it("saves a portrait-only edit to a formation created before portraits existed", async () => {
+    const user = userEvent.setup();
+    const formation = formationOf();
+    const id = seedFormation("Portrait team", formation);
+    render(<Harness initial={sessionOf(formation, {
+      selected: 0,
+      document: { id, name: "Portrait team", baseline: persistKey(formation) },
+    })} />);
+    await user.click(screen.getByRole("button", { name: "Main portrait" }));
+    const picker = within(screen.getByRole("dialog", { name: "Main portrait" }));
+    expect(picker.getByRole("button", { name: "Genjutsu · Reincarnated · Male" })).toHaveAttribute("aria-pressed", "true");
+    const portraits = picker.getByRole("table").querySelectorAll("img");
+    expect(new Set(Array.from(portraits, (img) => img.src)).size).toBe(12);
+    const next = picker.getByRole("button", { name: "Ninjutsu · Base · Female" });
+    const url = next.querySelector("img")!.src;
+    await user.click(next);
+    expect(within(strip()).getByRole("img", { name: "Main" })).toHaveProperty("src", url);
+    expect(screen.getByText("Unsaved changes")).toBeInTheDocument();
+    expect(mechanicalKey(session().formation)).toBe(mechanicalKey(formation));
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(savedFormations.get(id)?.formation.main?.portrait).toBe("main:portrait:ninjutsu-mujer-base"));
+  });
+
+  it("starts with an editable Main, optional talent and four free positions", async () => {
     render(<Harness />);
-    expect(within(strip()).getByText("Locked")).toBeInTheDocument();
-    expect(
-      within(strip()).getByText(/not a member: it has no build/i),
-    ).toBeInTheDocument();
-    expect(
-      within(strip()).getAllByRole("button", { name: "+ Add Ninja" }),
-    ).toHaveLength(4);
-    expect(
-      screen.getByText("This Formation has no Ninjas"),
-    ).toBeInTheDocument();
-    expect(calls("evaluate_formation")).toHaveLength(0);
+    expect(within(strip()).getByRole("button",{name:"Main"})).toHaveAttribute("aria-pressed","true");
+    expect(within(strip()).getAllByRole("button", { name: "+ Add Ninja" })).toHaveLength(4);
+    expect(screen.getByRole("button",{name:/Main talent.*No talent/i})).toBeInTheDocument();
+    await waitFor(()=>expect(calls("evaluate_formation")).toHaveLength(1));
   });
 
   it("adds from the catalogue as NONE / BASE / empty and selects the new member at once", async () => {
@@ -341,9 +363,9 @@ describe("the strip and the workspace", () => {
     });
     expect(member.build.equipment).toEqual(blankEquipment());
     expect(member.build.accessories).toEqual(blankAccessories());
-    // One evaluation of the whole Formation, and the editor of that member is shown.
+    // Evaluate the original Main and then the composed team.
     await screen.findByRole("tab", { name: /^Overview/ });
-    expect(calls("evaluate_formation")).toHaveLength(1);
+    expect(calls("evaluate_formation")).toHaveLength(2);
     expect(memberCard("Natsu Dragneel")).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -385,6 +407,40 @@ describe("the strip and the workspace", () => {
     await user.selectOptions(screen.getByLabelText("Nature"), "WATER");
     expect(calls("update_saved_ninja_build")).toHaveLength(0);
     expect(savedNinjas.get(1)!.build.profile.nature).toBe("FIRE");
+    await user.click(screen.getByRole("button", { name: "Save Ninja" }));
+    const dialog = await screen.findByRole("dialog", {
+      name: "Save Ninja Build",
+    });
+    expect(within(dialog).getByLabelText("Save to")).toHaveValue("1");
+    await user.click(within(dialog).getByRole("button", { name: "Update" }));
+    expect(savedNinjas.size).toBe(1);
+    expect(savedNinjas.get(1)!.build.profile.nature).toBe("WATER");
+    expect(session().formation.members[0]?.build.profile.nature).toBe("WATER");
+  });
+
+  it("keeps a single speed control and PvP card after repeated portrait changes", async () => {
+    const user = userEvent.setup();
+    render(
+      <Harness initial={sessionOf(formationOf(ONE("natsu"), ONE("shodai")))} />,
+    );
+    await screen.findByRole("tab", { name: /^Overview/ });
+    for (const name of ["Shodai Hokage", "Natsu Dragneel", "Shodai Hokage"]) {
+      await user.click(memberCard(name));
+      expect(
+        screen.getAllByRole("button", { name: "Speed with passives" }),
+      ).toHaveLength(1);
+      expect(screen.getAllByText(/^PvP readings/)).toHaveLength(1);
+    }
+    await user.click(
+      screen.getByRole("button", { name: "PvP readings · Shodai Hokage" }),
+    );
+    const card = await screen.findByRole("dialog", {
+      name: "PvP readings · Shodai Hokage",
+    });
+    await user.type(within(card).getByLabelText("Speed"), "42");
+    await user.click(within(card).getByRole("button", { name: "Close" }));
+    expect(session().formation.members[1]?.build.pvp?.speed).toBe(42);
+    expect(session().formation.members[0]?.build.pvp).toBeUndefined();
   });
 
   it("selecting a member, changing tabs and opening a chooser evaluate nothing and keep every draft", async () => {
@@ -1124,7 +1180,7 @@ describe("answers that arrive late", () => {
     expect(result.current.result?.warnings).toEqual(["epoch 2"]);
   });
 
-  it("evaluates nothing for the empty workspace and keeps the previous result only for the same member", async () => {
+  it("evaluates the Main alone and keeps the previous result only for the same member", async () => {
     const f = formationOf(ONE("natsu"));
     const evaluate = vi.fn(async (x: ManualFormation) => evaluateFormation(x));
     const { result, rerender } = renderHook(
@@ -1146,7 +1202,7 @@ describe("answers that arrive late", () => {
     await act(async () => slow.resolve(evaluateFormation(replaced)));
     expect(result.current.result!.members.map((m) => m.member_id)).toEqual([2]);
     rerender({ formation: removeMember(replaced, 2).formation! });
-    expect(result.current.pending).toBe(false);
+    await waitFor(()=>expect(result.current.pending).toBe(false));
   });
 });
 

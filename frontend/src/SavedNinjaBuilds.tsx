@@ -19,6 +19,8 @@ import {
 } from "./SavedDialogs";
 import { SlotRow, sameSelections } from "./SavedLoadouts";
 import { CompareButton } from "./Comparison";
+import { SaveNinjaDialog } from "./FormationDialogs";
+import { samePvp } from "./PvpEditor";
 import { DrawerFrame } from "./SemanticFilters";
 import { useEvaluation } from "./useEvaluation";
 
@@ -37,6 +39,7 @@ function sameBuild(a: NinjaBuildDraft, b: NinjaBuildDraft) {
     a.profile.character_id === b.profile.character_id &&
     a.profile.nature === b.profile.nature &&
     a.profile.awakening_stage === b.profile.awakening_stage &&
+    samePvp(a.pvp, b.pvp) &&
     sameSelections(a.equipment, b.equipment) &&
     sameSelections(a.accessories, b.accessories)
   );
@@ -56,13 +59,17 @@ type Dialog =
 export function SavedNinjaControls({
   api,
   build,
+  savedId,
+  onSaved,
   onLoad,
 }: {
   api: SavedNinjaApi;
   /** The draft the Ninja Builder holds now; absent until a Ninja is selected. */
   build: NinjaBuildDraft | undefined;
   /** Receives a copy of the stored build; it replaces the whole draft. */
-  onLoad: (next: NinjaBuildDraft) => void;
+  onLoad: (next: NinjaBuildDraft, savedId: number) => void;
+  savedId?: number;
+  onSaved: (savedId: number) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -116,7 +123,7 @@ export function SavedNinjaControls({
     closeDialog();
   };
   function loadNow(item: SavedNinjaBuild, next: NinjaBuildDraft) {
-    onLoad(next);
+    onLoad(next, item.id);
     closeDialog();
     setOpen(false);
     setNotice(() => tf("snbLoadedNotice", { name: item.name }));
@@ -153,22 +160,22 @@ export function SavedNinjaControls({
     };
     if (dialog.type === "save" && build)
       return (
-        <NameDialog
-          {...common}
+        <SaveNinjaDialog
+          api={api}
+          build={build}
+          preferredId={savedId}
+          restore={returnTo}
+          onCancel={closeDialog}
           title={t("snbSaveTitle")}
           intro={tf("snbSaveIntro", {
             equipped: Object.values(build.equipment).filter(Boolean).length,
             accessories: Object.values(build.accessories).filter(Boolean)
               .length,
           })}
-          initial=""
-          confirm={t("svSave")}
-          onSubmit={(name) =>
-            dialogAction(
-              () => api.create(name, build),
-              (n) => () => tf("snbSavedNotice", { name: n }),
-            )
-          }
+          onSaved={(item) => {
+            onSaved(item.id);
+            changed(() => tf("snbSavedNotice", { name: item.name }));
+          }}
         />
       );
     if (dialog.type === "rename")

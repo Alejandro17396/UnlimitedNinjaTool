@@ -157,6 +157,7 @@ export interface Fact {
   growth: number | null;
 }
 export interface Prose {
+  awakening_stage?: string;
   heading: string;
   name: string;
   original: { text: string; language: string; provenance: string } | null;
@@ -943,6 +944,7 @@ export interface BonusProgress {
 /** Contextual preview of one equipped piece. */
 export interface PiecePreview {
   slot: string;
+  asset_id?: string | null;
   piece_id: string;
   set_id: string;
   set_name: string;
@@ -1302,7 +1304,25 @@ export interface NinjaProfile {
   /** `BASE` is the Ninja without any awakening. */
   awakening_stage: string;
 }
+export interface PvpStats {
+  needs_review?: boolean;
+  speed?: number;
+  hp?: number;
+  physical_attack?: number;
+  strategy_attack?: number;
+  physical_defense?: number;
+  strategy_defense?: number;
+  initial_fury?: number;
+  damage_rate_bps?: number;
+  avoid_injury_bps?: number;
+  aid_rate_bps?: number;
+  counter_rate_bps?: number;
+  crit_rate_bps?: number;
+  punch_rate_bps?: number;
+  control_resistance_bps?: number;
+}
 export interface NinjaBuildDraft {
+  pvp?: PvpStats;
   profile: NinjaProfile;
   equipment: EquipmentLoadout;
   accessories: AccessoryLoadout;
@@ -1516,7 +1536,7 @@ export interface SavedNinjaBuild {
 export const savedNinjaApi = {
   list: (query?: string) =>
     invoke<SavedNinjaBuild[]>("list_saved_ninja_builds", { query }),
-  /** "Save Ninja": always a new saved build. */
+  /** Create a separately named build, including when another row has the same name. */
   create: (name: string, build: NinjaBuildDraft) =>
     invoke<SavedNinjaBuild>("create_saved_ninja_build", { name, build }),
   rename: (id: number, name: string) =>
@@ -1546,7 +1566,13 @@ export interface FormationMember {
   member_id: number;
   build: NinjaBuildDraft;
 }
+export type MainBuild = Partial<Pick<NinjaBuildDraft,"equipment"|"accessories"|"pvp">> & {name?:string;portrait?:string|null;talent?:string|null;skill?:string|null};
+export const chakraNatures = ["WATER", "THUNDER", "FIRE", "EARTH", "WIND"] as const;
+export type ChakraNature = (typeof chakraNatures)[number];
+export type ChakraLevels = Partial<Record<ChakraNature, number>>;
 export interface ManualFormation {
+  chakra_levels?: ChakraLevels;
+  main?: MainBuild;
   /** Exactly four positions (`MEMBER 1`-`MEMBER 4`); a gap is `null`. */
   members: (FormationMember | null)[];
   /** The identity the next member receives; never reused inside the document. */
@@ -1638,7 +1664,10 @@ export interface FormationImmunity {
   recipient_member_id: number;
   scope: "OWN" | "FORMATION";
 }
+export type CardBonuses = Partial<Record<Extract<keyof PvpStats, `${string}_bps`>, [number, number]>>;
 export interface FormationMemberResult {
+  card_bonuses?: CardBonuses;
+  combat_program?: import("./combatRules").CombatProgram;
   defensive_equivalences?: DefensiveEquivalence[];
   member_id: number;
   position: number;
@@ -1664,6 +1693,27 @@ export interface FormationEvaluation {
   pending: FormationPending[];
   warnings: string[];
 }
+export interface OpeningRow {
+  member_id: number;
+  name: string;
+  rival: boolean;
+  pvp_speed: number | null;
+  needs_review: boolean;
+  bonuses: {
+    source: string;
+    rival: boolean;
+    effect: string;
+    points: number | null;
+  }[];
+  speed: number | null;
+}
+export function openingOrder(input: {
+  formation: ManualFormation;
+  opponent?: ManualFormation;
+}) {
+  return invoke<OpeningRow[]>("pvp_opening_order", input);
+}
+
 export const formationApi = {
   evaluate: (formation: ManualFormation) =>
     invoke<FormationEvaluation>("evaluate_formation", { formation }),

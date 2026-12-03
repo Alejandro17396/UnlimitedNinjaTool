@@ -28,6 +28,7 @@ export function CatalogueLibrary<T>({
   pageSize = 8,
   renderItem,
   toolbarExtra,
+  matchedAction,
   belowControls,
   prefilter,
 }: {
@@ -40,6 +41,7 @@ export function CatalogueLibrary<T>({
   pageSize?: number;
   renderItem: (item: T) => ReactNode;
   toolbarExtra?: ReactNode;
+  matchedAction?: (matches: T[]) => ReactNode;
   belowControls?: (visible: number) => ReactNode;
   prefilter?: (item: T) => boolean;
 }) {
@@ -105,6 +107,7 @@ export function CatalogueLibrary<T>({
           </select>
         ))}
         {toolbarExtra}
+        {matchedAction?.(matches)}
       </div>
       {belowControls?.(matches.length)}
       {!matches.length ? (

@@ -467,7 +467,7 @@ export const en = {
   snbUpdateHint: "Select a Ninja to update from it.",
   snbSaveTitle: "Save Ninja",
   snbSaveIntro:
-    "Saves a copy of this Ninja with its Nature, Awakening, Equipment ({equipped}/6) and Accessories ({accessories}/8). The catalogue, your Saved Loadouts and the pieces themselves are not changed.",
+    "Includes Nature, Awakening, Equipment ({equipped}/6), Accessories ({accessories}/8) and PvP readings.",
   snbRenameTitle: "Rename saved Ninja",
   snbDuplicateTitle: "Duplicate saved Ninja",
   snbReplaceTitle: "Replace the current Ninja Build?",

@@ -1244,6 +1244,23 @@ describe("editor state that belongs to a tab", () => {
 });
 
 describe("weapon compatibility", () => {
+  it("equips a whole set with the ninja's compatible weapon even when searching for a different weapon", async () => {
+    const user = userEvent.setup();
+    await start(user);
+    await user.type(
+      within(library("Equipment Library")).getByRole("searchbox"),
+      "Yin-Yang Kunai",
+    );
+    await user.click(screen.getByRole("button", { name: "Equip full set" }));
+    const dialog = await screen.findByRole("dialog", {
+      name: "Equip full set",
+    });
+    await user.click(within(dialog).getByRole("button", { name: "Equip set" }));
+    await waitFor(() =>
+      expect(session().equipment.weapon?.piece_id).toMatch(/scroll$/),
+    );
+    expect(Object.values(session().equipment).filter(Boolean)).toHaveLength(6);
+  });
   it("shows an incompatible weapon, labels it and does not let it be added", async () => {
     const user = userEvent.setup();
     await start(user); // Natsu is Genjutsu: Scroll only.
@@ -1766,6 +1783,63 @@ async function openSaved(user: User) {
 }
 
 describe("Save Ninja", () => {
+  it("loads manual PvP readings and saves edited decimals and zero separately from missing fields", async () => {
+    const user = userEvent.setup();
+    const loadedId = seedNinja("Tank", {
+      ...shodaiDraft(),
+      pvp: { speed: 61393136 },
+    });
+    render(<Harness />);
+    const drawer = await openSaved(user);
+    await user.click(
+      await within(drawer).findByRole("button", { name: "Load Tank" }),
+    );
+    await user.click(await screen.findByText("PvP readings"));
+    expect(screen.getByLabelText("Speed")).toHaveValue(61393136);
+    await user.type(screen.getByLabelText("Aid Rate (%)"), "107.1");
+    await user.type(screen.getByLabelText("Crit Rate (%)"), "130,5");
+    await user.type(screen.getByLabelText("Avoid-Injury Rate (%)"), "485,3");
+    await user.type(screen.getByLabelText("Initial fury"), "0");
+    await user.click(screen.getByRole("button", { name: "Save Ninja" }));
+    const dialog = await screen.findByRole("dialog", { name: "Save Ninja" });
+    expect(within(dialog).getByLabelText("Save to")).toHaveValue(
+      String(loadedId),
+    );
+    await user.click(
+      await within(dialog).findByRole("button", { name: "Update" }),
+    );
+    await waitFor(() =>
+      expect(calls("update_saved_ninja_build")).toHaveLength(1),
+    );
+    const sent = calls("update_saved_ninja_build")[0][1] as {
+      build: NinjaBuildDraft;
+    };
+    expect(sent.build.pvp).toEqual({
+      speed: 61393136,
+      aid_rate_bps: 10710,
+      crit_rate_bps: 13050,
+      avoid_injury_bps: 48530,
+      initial_fury: 0,
+    });
+    expect(savedNinjas.size).toBe(1);
+    await user.click(screen.getByRole("button", { name: "Save Ninja" }));
+    const copy = await screen.findByRole("dialog", { name: "Save Ninja" });
+    await user.selectOptions(within(copy).getByLabelText("Save to"), "");
+    await user.type(within(copy).getByLabelText("Name"), "Tank");
+    await user.click(within(copy).getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(savedNinjas.size).toBe(2));
+    await user.click(screen.getByRole("button", { name: "Save Ninja" }));
+    const choose = await screen.findByRole("dialog", { name: "Save Ninja" });
+    expect(within(choose).getByLabelText("Save to")).toHaveValue("2");
+    await user.selectOptions(
+      within(choose).getByLabelText("Save to"),
+      String(loadedId),
+    );
+    await user.click(within(choose).getByRole("button", { name: "Update" }));
+    expect(calls("update_saved_ninja_build").at(-1)?.[1]).toMatchObject({
+      id: loadedId,
+    });
+  });
   it("is offered beside the Ninja and disabled until one is selected", async () => {
     const user = userEvent.setup();
     render(<Harness />);
@@ -1839,14 +1913,14 @@ describe("Save Ninja", () => {
   it("reports a refusal where the user acted and saves nothing", async () => {
     const user = userEvent.setup();
     await start(user, "Natsu Dragneel", configured());
+    await user.click(screen.getByRole("button", { name: "Save Ninja" }));
+    const dialog = await screen.findByRole("dialog", { name: "Save Ninja" });
     vi.mocked(invoke).mockImplementationOnce(async () => {
       throw {
         code: "INVALID_BUILD",
         message: "Ninja ninja:natsu is no longer in the catalogue",
       };
     });
-    await user.click(screen.getByRole("button", { name: "Save Ninja" }));
-    const dialog = await screen.findByRole("dialog", { name: "Save Ninja" });
     await user.type(within(dialog).getByLabelText("Name"), "Nope");
     await user.click(within(dialog).getByRole("button", { name: "Save" }));
     expect(await within(dialog).findByRole("alert")).toHaveTextContent(

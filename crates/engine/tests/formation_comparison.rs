@@ -44,6 +44,7 @@ fn evaluate(defs: &[NinjaDefinition], natures: &[Nature]) -> FormationContext {
         f.members[i] = Some(FormationMember {
             member_id: FormationMemberId((i + 1) as u64),
             build: ManualNinjaBuild {
+                pvp: None,
                 profile: ProfileNinja {
                     character_id: n.id.clone(),
                     nature: natures[i],

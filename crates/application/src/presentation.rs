@@ -12,6 +12,8 @@ pub struct FactDto {
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct ProseDto {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub awakening_stage: Option<String>,
     pub heading: String,
     pub name: String,
     pub original: Option<OriginalText>,
@@ -395,6 +397,7 @@ fn prose(
     extra: &Extensions,
 ) -> ProseDto {
     ProseDto {
+        awakening_stage: None,
         heading,
         name,
         original: original.clone(),
@@ -425,7 +428,10 @@ pub fn ninja_prose(ninja: &NinjaDefinition) -> Vec<ProseDto> {
                 .and_then(Value::as_str)
                 .map(|name| format!("{} · {name}", aw.stage.0))
                 .unwrap_or_else(|| aw.stage.0.clone());
-            result.push(prose(heading.clone(), label, &aw.original_text, &aw.extra));
+            result.push(ProseDto {
+                awakening_stage: Some(aw.stage.0.clone()),
+                ..prose(heading.clone(), label, &aw.original_text, &aw.extra)
+            });
         }
     };
     let talent = &ninja.talent;

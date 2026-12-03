@@ -11,7 +11,8 @@ import {
 } from "./api";
 import { t, tf, useUiTextState } from "./i18n";
 import { Media } from "./Media";
-import { Modal, NameDialog } from "./SavedDialogs";
+import { Modal, when } from "./SavedDialogs";
+import { useEvaluation } from "./useEvaluation";
 
 /**
  * Saves ONE Ninja as an individual Saved Ninja Build and says what happened, without knowing why:
@@ -22,6 +23,8 @@ import { Modal, NameDialog } from "./SavedDialogs";
  */
 export function SaveNinjaDialog({
   build,
+  title = t("fbSaveNinjaTitle"),
+  preferredId,
   intro,
   restore,
   api = savedNinjaApi,
@@ -31,35 +34,49 @@ export function SaveNinjaDialog({
 }: {
   /** The build captured when the user chose to save: what is stored, whatever happens after. */
   build: NinjaBuildDraft;
+  title?: string;
+  preferredId?: number;
   intro?: string;
   restore: RefObject<HTMLElement | null>;
-  api?: Pick<SavedNinjaApi, "create">;
+  api?: Pick<SavedNinjaApi, "create" | "list" | "update">;
   onSaved: (saved: SavedNinjaBuild) => void;
   onCancel: () => void;
   onLate?: (saved: SavedNinjaBuild) => void;
 }) {
   const [busy, setBusy] = useState(false);
+  const [target, setTarget] = useState(preferredId);
+  const [name, setName] = useState("");
+  const listing = useEvaluation(true, () => api.list());
+  const options =
+    listing.result?.filter(
+      (item) => item.ninja.character_id === build.profile.character_id,
+    ) ?? [];
+  const selected = options.find((item) => item.id === target);
   const [error, setError] = useUiTextState();
   const live = useRef(true);
   const sending = useRef(false);
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    live.current = true;
+    return () => {
       live.current = false;
-    },
-    [],
-  );
+    };
+  }, []);
   const cancel = () => {
     live.current = false;
     onCancel();
   };
-  function submit(name: string) {
+  function submit() {
     // One save at a time: a double submit never creates two copies.
-    if (sending.current) return;
+    if (sending.current || (target === undefined ? !name.trim() : !selected))
+      return;
     sending.current = true;
     setBusy(true);
     setError("");
-    api
-      .create(name, build)
+    const request =
+      target === undefined
+        ? api.create(name.trim(), build)
+        : api.update(target, build);
+    request
       .then((saved) => {
         sending.current = false;
         if (!live.current) {
@@ -77,17 +94,77 @@ export function SaveNinjaDialog({
       });
   }
   return (
-    <NameDialog
-      title={t("fbSaveNinjaTitle")}
-      intro={intro}
-      initial=""
-      confirm={t("svSave")}
-      busy={busy}
-      error={error}
-      restore={restore}
-      onCancel={cancel}
-      onSubmit={submit}
-    />
+    <Modal title={title} role="dialog" restore={restore} onCancel={cancel}>
+      <form
+        className="ninja-save-form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
+        }}
+      >
+        {intro && <p className="muted">{intro}</p>}
+        <label>
+          {t("ninjaSaveTarget")}{" "}
+          <select
+            value={target ?? ""}
+            disabled={busy}
+            onChange={(event) =>
+              setTarget(
+                event.target.value ? Number(event.target.value) : undefined,
+              )
+            }
+          >
+            <option value="">{t("ninjaSaveAs")}</option>
+            {target !== undefined && !selected && (
+              <option value={target} disabled>
+                #{target}
+              </option>
+            )}
+            {options.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name} · #{item.id} · {when(item.updated_at)}
+              </option>
+            ))}
+          </select>
+        </label>
+        {listing.error && (
+          <p role="alert">
+            {listing.error}{" "}
+            <button type="button" onClick={listing.retry}>
+              {t("retry")}
+            </button>
+          </p>
+        )}
+        {target === undefined && (
+          <label>
+            {t("svName")}{" "}
+            <input
+              value={name}
+              maxLength={80}
+              disabled={busy}
+              onChange={(event) => setName(event.target.value)}
+            />
+          </label>
+        )}
+        {error && (
+          <p role="alert" className="error">
+            {error}
+          </p>
+        )}
+        <div className="modal-actions">
+          <button type="button" onClick={cancel}>
+            {t("svCancel")}
+          </button>
+          <button
+            type="submit"
+            className="primary"
+            disabled={busy || (target === undefined ? !name.trim() : !selected)}
+          >
+            {t(target === undefined ? "svSave" : "svUpdateConfirm")}
+          </button>
+        </div>
+      </form>
+    </Modal>
   );
 }
 

@@ -16,9 +16,12 @@ pub mod equipment_maximum;
 pub mod equipment_pool;
 pub mod formation;
 pub mod generator_execution;
+pub mod hit;
 pub mod ninja_build;
 pub mod ninja_filter;
 pub mod ninja_generator;
+pub mod opening;
+pub mod scenario;
 pub mod semantic_filter;
 pub mod sort_order;
 pub mod stat_maximum;
@@ -374,7 +377,8 @@ pub fn target_candidates<'a>(
         })
         .filter(|a| {
             (target.roles.is_empty() || target.roles.contains(&a.role))
-                && (target.natures.is_empty() || target.natures.contains(&a.nature))
+                && (target.natures.is_empty()
+                    || (!a.is_main_character && target.natures.contains(&a.nature)))
                 && (target.genders.is_empty()
                     || a.gender.is_some_and(|g| target.genders.contains(&g)))
                 && (target.combat_types.is_empty()

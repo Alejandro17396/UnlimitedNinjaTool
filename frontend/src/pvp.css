@@ -1,0 +1,107 @@
+.pvp-panel {
+  margin: 0.8rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border, #56606b);
+  border-radius: 0.55rem;
+}
+.pvp-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.pvp-panel[open] > summary {
+  margin-bottom: 0.75rem;
+}
+.pvp-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 0.7rem 1rem;
+}
+.pvp-fields label {
+  display: grid;
+  gap: 0.25rem;
+}
+.pvp-fields input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.pvp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--border, #56606b);
+}
+.pvp-row details {
+  grid-column: 1 / -1;
+  font-size: 0.88em;
+}
+.formation-pvp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+.modal:has(.opening-result),
+.modal:has(.pvp-fields) {
+  width: min(38rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+.opening-result select,
+.ninja-save-form select {
+  max-width: 100%;
+}
+.modal:has(.hit-panel) {
+  width: min(45rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+.hit-panel {
+  display: grid;
+  gap: 0.55rem;
+}
+.hit-panel p,
+.hit-panel label {
+  margin: 0;
+}
+.hit-panel select {
+  max-width: 100%;
+}
+.hit-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.hit-panel th,
+.hit-panel td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid #38404c;
+  text-align: right;
+}
+.hit-panel th:first-child,
+.hit-panel td:first-child {
+  text-align: left;
+}
+.hit-controls,
+.hit-factors {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+}
+.hit-controls strong,
+.hit-controls small {
+  display: block;
+}
+.hit-controls input {
+  max-width: 11rem;
+}
+.hit-description {
+  white-space: pre-line;
+}
+.hit-panel summary {
+  cursor: pointer;
+}
+
+.pvp-review-note { color: #f0ad99; }

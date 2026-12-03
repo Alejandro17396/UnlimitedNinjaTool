@@ -423,6 +423,7 @@ fn oracle_with_stats(
                     };
                     if matched {
                         builds.insert(key(&ManualNinjaBuild {
+                            pvp: None,
                             profile: profile.clone(),
                             equipment: el.clone(),
                             accessories: x.clone(),

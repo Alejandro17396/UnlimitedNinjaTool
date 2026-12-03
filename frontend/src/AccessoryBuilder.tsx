@@ -14,6 +14,7 @@ import { AddToCollectionButton } from "./AddToCollection";
 import { BuilderActions } from "./BuilderActions";
 import { BuildResultTabs } from "./BuildResults";
 import { CatalogueLibrary, StagePicker } from "./CatalogueLibrary";
+import { EquipSet } from "./EquipSet";
 import { CollapsibleSection } from "./CollapsibleSection";
 import { t, tf, type MessageKey } from "./i18n";
 import { BonusText, DetailsPopover } from "./ItemDetailsPopover";
@@ -190,6 +191,14 @@ export function AccessoryEditor({
         searchPlaceholder={t("abSearchPlaceholder")}
         filters={filters}
         pageSize={ACCESSORY_PAGE_SIZE}
+        matchedAction={(matches) => (
+          <EquipSet
+            loadout={loadout}
+            onChange={onChange}
+            options={options}
+            matches={matches.map((p) => p.variants[0].set_id)}
+          />
+        )}
         toolbarExtra={
           <AdvancedFiltersButton
             filter={semantic}

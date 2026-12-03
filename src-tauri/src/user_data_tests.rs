@@ -330,6 +330,7 @@ fn saved_loadout_failures_keep_their_own_codes_across_the_command_boundary() -> 
 
 fn ninja_build(ninja: &str, stage: &str, equipment: ManualEquipmentLoadout) -> ManualNinjaBuild {
     ManualNinjaBuild {
+        pvp: None,
         profile: serde_json::from_value(json!({
             "character_id": format!("ninja:{ninja}"), "nature": "FIRE", "awakening_stage": stage
         }))

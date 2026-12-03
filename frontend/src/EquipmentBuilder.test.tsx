@@ -123,6 +123,33 @@ beforeEach(() => {
     throw new Error(String(command));
   });
 });
+it("equips every compatible slot from a filtered set in one change", async () => {
+  const user = userEvent.setup();
+  render(<Harness />);
+  await ready();
+  await user.type(within(library()).getByRole("searchbox"), "Izanami");
+  await user.click(
+    within(library()).getByRole("button", { name: "Equip full set" }),
+  );
+  const dialog = await screen.findByRole("dialog", { name: "Equip full set" });
+  await user.selectOptions(
+    within(dialog).getByRole("combobox", { name: "Stage" }),
+    "R2",
+  );
+  await user.click(within(dialog).getByRole("button", { name: "Equip set" }));
+  await waitFor(() =>
+    expect(
+      Object.values(lastLoadout()).filter(
+        (p) => p?.stage === "R2" && p.set_id.endsWith(":izanami"),
+      ),
+    ).toHaveLength(6),
+  );
+  expect(
+    vi
+      .mocked(invoke)
+      .mock.calls.filter((c) => c[0] === "evaluate_equipment_build"),
+  ).toHaveLength(2);
+});
 async function ready() {
   await screen.findByRole("region", { name: "Equipment Library" });
   await screen.findByText(/\d \/ 6 equipped · /);

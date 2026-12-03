@@ -832,6 +832,8 @@ pub fn run() {
             comparison::capture_comparison,
             comparison::list_comparison_pieces,
             comparison::evaluate_comparison,
+            formation::pvp_opening_order,
+            formation::pvp_hit,
             formation::evaluate_formation,
             formation::inspect_formation_member,
             formation::add_formation_member,

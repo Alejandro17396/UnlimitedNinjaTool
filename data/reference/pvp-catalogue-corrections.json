@@ -1,0 +1,15 @@
+{
+  "all_enemy_skills": [
+    "skill:ninja_source_1351945358875557960:1",
+    "skill:ninja_source_1351945614606205018:1"
+  ],
+  "stat_aliases": [
+    {
+      "set": "accessory_set:sakura",
+      "part": "Power pair",
+      "phase": "hitGear",
+      "from": "final_damage_reduction",
+      "to": "final_damage"
+    }
+  ]
+}

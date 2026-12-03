@@ -802,6 +802,7 @@ dependencies = [
  "domain",
  "engine",
  "num-bigint",
+ "regex",
  "serde",
  "serde_json",
 ]

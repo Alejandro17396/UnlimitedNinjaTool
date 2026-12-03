@@ -37,11 +37,13 @@ import {
   type FilterSession,
 } from "./libraryFilters";
 import { FormationBuilder } from "./FormationBuilder";
+import { Combat, type CombatSession } from "./Combat";
 import { GameDataManager, emptyGameDataSession } from "./GameDataManager";
 import { refreshStatusHelp } from "./status-help/runtime";
 import type { WriteOutcome } from "./gameDataApi";
 import {
   emptyFormationSession,
+  isDirty,
   openFormationSession,
 } from "./formationSession";
 import { NinjaBuilder, emptyNinjaSession } from "./NinjaBuilder";
@@ -417,6 +419,7 @@ export default function App() {
     | "AccessoryBuilder"
     | "NinjaBuilder"
     | "FormationBuilder"
+    | "Combat"
     | "NinjaGenerator"
     | "EquipmentGenerator"
     | "AccessoryGenerator"
@@ -456,6 +459,7 @@ export default function App() {
   const [formationSession, setFormationSession] = useState(
     emptyFormationSession,
   );
+  const [combat, setCombat] = useState<CombatSession>({ revision: 0 });
   const [ninjaGeneratorSession, setNinjaGeneratorSession] = useState(
     emptyNinjaGeneratorSession,
   );
@@ -554,6 +558,7 @@ export default function App() {
         ninja: ninjaSession.ninja
           ? {
               profile: ninjaSession.ninja,
+              pvp: ninjaSession.pvp,
               equipment: ninjaSession.equipment,
               accessories: ninjaSession.accessories,
             }
@@ -574,6 +579,7 @@ export default function App() {
         } else if (recipe.type === "NINJA_BUILD") {
           setNinjaSession({
             ninja: recipe.build.profile,
+            pvp: recipe.build.pvp,
             equipment: recipe.build.equipment,
             accessories: recipe.build.accessories,
             tab: "equipment",
@@ -632,6 +638,12 @@ export default function App() {
             onClick={() => setView("FormationBuilder")}
           >
             {t("FormationBuilder")}
+          </button>
+          <button
+            aria-current={view === "Combat" ? "page" : undefined}
+            onClick={() => setView("Combat")}
+          >
+            {t("Combat")}
           </button>
           <button
             aria-current={view === "EquipmentBuilder" ? "page" : undefined}
@@ -762,6 +774,7 @@ export default function App() {
                 const next = structuredClone(build);
                 setNinjaSession({
                   ninja: next.profile,
+                  pvp: next.pvp,
                   equipment: next.equipment,
                   accessories: next.accessories,
                   tab: "equipment",
@@ -797,7 +810,28 @@ export default function App() {
             <FormationBuilder
               session={formationSession}
               update={setFormationSession}
+              onCombat={() => {
+                setCombat((previous) => ({
+                  ...previous,
+                  own: "draft",
+                  draft: formationSession.formation,
+                  draftName: formationSession.document.name ?? t("fbUntitled"),
+                  draftSavedId: formationSession.document.id ?? undefined,
+                  preferred: formationSession.selected,
+                  rival: undefined,
+                  options: previous.options
+                    ? { ...previous.options, levels: [{}, {}], current_hp: {}, recipients: {} }
+                    : undefined,
+                  revision: previous.revision + 1,
+                }));
+                setView("Combat");
+              }}
             />
+          ) : view === "Combat" ? (
+            <Combat session={combat} update={setCombat} onFormationSaved={(row, team) =>
+              setFormationSession(old => old.document.id === row.id && !isDirty(old)
+                ? openFormationSession(old, team, row) : old)
+            } />
           ) : view === "EquipmentBuilder" ? (
             <EquipmentBuilder loadout={loadout} onChange={setLoadout} />
           ) : view === "AccessoryBuilder" ? (

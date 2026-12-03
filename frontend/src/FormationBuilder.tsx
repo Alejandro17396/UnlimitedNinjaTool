@@ -31,6 +31,12 @@ import {
   ProtectDialog,
   SaveNinjaDialog,
 } from "./FormationDialogs";
+import { PvpEditor, reviewPvp } from "./PvpEditor";
+import { OpeningPanel } from "./OpeningPanel";
+import { mainMember, changeTalent, mainName } from "./mainBuild";
+import { MainSkillPicker } from "./MainSkillPicker";
+import { MainTalentPicker } from "./MainTalent";
+import { MainPortraitPicker } from "./MainPortraitPicker";
 import { FormationStrip } from "./FormationStrip";
 import {
   memberOf,
@@ -45,6 +51,7 @@ import { NinjaSelector } from "./NinjaSelector";
 import { viewOfFormationMember } from "./ninjaView";
 import { PopoverProvider } from "./PopoverProvider";
 import { Modal } from "./SavedDialogs";
+import { ChakraLevelsEditor } from "./ChakraLevelsEditor";
 import { SavedNinjaPicker } from "./SavedNinjaPicker";
 import { useBuilderOptions } from "./useBuilderOptions";
 import { useEvaluation } from "./useEvaluation";
@@ -64,6 +71,7 @@ interface Protection {
   /** The build as it was when the choice was offered: what a copy saves and what must still match. */
   build: NinjaBuildDraft;
   source?: MemberSource;
+  replacementSavedId?: number;
   epoch: number;
   token: number;
 }
@@ -73,12 +81,21 @@ const editMember = (
   formation: ManualFormation,
   memberId: number,
   change: (build: NinjaBuildDraft) => NinjaBuildDraft,
-): ManualFormation => ({
-  ...formation,
-  members: formation.members.map((m) =>
-    m && m.member_id === memberId ? { ...m, build: change(m.build) } : m,
-  ),
-});
+): ManualFormation => {
+  if (memberId === 0) {
+    const { equipment, accessories, pvp } = change(mainMember(formation).build);
+    return {
+      ...formation,
+      main: { ...formation.main, equipment, accessories, pvp },
+    };
+  }
+  return {
+    ...formation,
+    members: formation.members.map((m) =>
+      m && m.member_id === memberId ? { ...m, build: change(m.build) } : m,
+    ),
+  };
+};
 
 /**
  * The Formation Builder host (M11): the strip of members, one shared Ninja editor for the selected
@@ -95,9 +112,11 @@ const editMember = (
 export function FormationBuilder({
   session,
   update,
+  onCombat,
 }: {
   session: FormationSession;
   update: FormationUpdate;
+  onCombat?: () => void;
 }) {
   const { formation } = session;
   const evaluation = useFormationEvaluation(formation, session.epoch);
@@ -113,6 +132,7 @@ export function FormationBuilder({
   const [capacity, setCapacity] = useState<{
     name: string;
     source: MemberSource;
+    savedId?: number;
     issues: FormationIssue[];
     candidates: ReplaceCandidate[];
     epoch: number;
@@ -122,6 +142,7 @@ export function FormationBuilder({
   const [protectBusy, setProtectBusy] = useState(false);
   const [protectError, setProtectError] = useUiTextState();
   const [details, setDetails] = useState(false);
+  const [showChakra, setShowChakra] = useState(false);
   const [notice, setNotice] = useUiTextState();
   const [error, setError] = useUiTextState();
   const addRef = useRef<HTMLButtonElement>(null);
@@ -134,7 +155,7 @@ export function FormationBuilder({
   const selected =
     memberOf(formation, session.selected)?.member_id ??
     members[0]?.member_id ??
-    null;
+    0;
   useEffect(() => {
     if (selected !== session.selected)
       update((s) => (s.selected === selected ? s : { ...s, selected }));
@@ -163,11 +184,15 @@ export function FormationBuilder({
   const stale = () => setNotice(() => t("fbStaleNotice"));
   /** Takes a Formation Rust accepted; the evaluation that follows is the effect of the change. */
   const adopt = useCallback(
-    (next: ManualFormation, memberId: number | null) =>
+    (next: ManualFormation, memberId: number | null, savedId?: number) =>
       update((s) => ({
         ...s,
         formation: next,
         selected: memberId ?? s.selected,
+        savedNinjaIds:
+          savedId !== undefined && memberId !== null
+            ? { ...s.savedNinjaIds, [memberId]: savedId }
+            : s.savedNinjaIds,
       })),
     [update],
   );
@@ -188,7 +213,12 @@ export function FormationBuilder({
     operation.current += 1;
     setFlow({ step: "source", target: { kind: "add" } });
   }
-  function submitSource(target: Target, source: MemberSource, label: string) {
+  function submitSource(
+    target: Target,
+    source: MemberSource,
+    label: string,
+    savedId?: number,
+  ) {
     setFlow(undefined);
     const base = latest.current.formation;
     const epoch = latest.current.epoch;
@@ -204,7 +234,7 @@ export function FormationBuilder({
           if (token === operation.current) stale();
           return;
         }
-        resolve(target, source, label, outcome, token, epoch);
+        resolve(target, source, label, outcome, token, epoch, savedId);
       })
       .catch((e) => {
         if (token === operation.current) setError(() => errorMessage(e));
@@ -217,12 +247,14 @@ export function FormationBuilder({
     outcome: ChangeOutcome,
     token: number,
     epoch: number,
+    savedId?: number,
   ) {
     setError("");
     if (outcome.status === "REJECTED") {
       setCapacity({
         name: label,
         source,
+        savedId,
         issues: outcome.issues,
         candidates: outcome.replace_candidates,
         epoch,
@@ -230,7 +262,8 @@ export function FormationBuilder({
       return;
     }
     if (target.kind === "add") {
-      if (outcome.formation) adopt(outcome.formation, outcome.member_id);
+      if (outcome.formation)
+        adopt(outcome.formation, outcome.member_id, savedId);
       return;
     }
     if (outcome.status === "UNCHANGED") {
@@ -249,6 +282,7 @@ export function FormationBuilder({
         old.build.profile.character_id,
       build: old.build,
       source,
+      replacementSavedId: savedId,
       epoch,
       token,
     });
@@ -314,6 +348,7 @@ export function FormationBuilder({
         adopt(
           outcome.formation,
           p.kind === "remove" ? null : outcome.member_id,
+          p.replacementSavedId,
         );
       return "done";
     } catch (e) {
@@ -348,15 +383,18 @@ export function FormationBuilder({
   };
 
   const name = (id: number) =>
-    results.get(id)?.ninja.name ??
-    memberOf(formation, id)?.build.profile.character_id ??
-    "";
+    id === 0
+      ? mainName(formation)
+      : (results.get(id)?.ninja.name ??
+        memberOf(formation, id)?.build.profile.character_id ??
+        "");
   const profileOf = (id: number) => memberOf(formation, id)?.build.profile;
   const patch = (memberId: number) => (change: Partial<NinjaProfile>) =>
     update((s) => ({
       ...s,
       formation: editMember(s.formation, memberId, (b) => ({
         ...b,
+        pvp: change.awakening_stage ? reviewPvp(b.pvp) : b.pvp,
         profile: { ...b.profile, ...change },
       })),
     }));
@@ -377,7 +415,21 @@ export function FormationBuilder({
         <p className="notice">{t("fbNotice")}</p>
         <div className="ninja-toolbar">
           <FormationDocumentControls session={session} update={update} />
+          <button onClick={() => setShowChakra(true)}>{t("battleNature")}</button>
         </div>
+        {showChakra && (
+          <Modal role="dialog" title={t("battleNature")} onCancel={() => setShowChakra(false)}>
+            <div className="combat-levels"><fieldset>
+              <legend>{t("FormationBuilder")}</legend>
+              <ChakraLevelsEditor levels={formation.chakra_levels} onChange={(nature, level) =>
+                update(s => ({ ...s, formation: {
+                  ...s.formation, chakra_levels: { ...s.formation.chakra_levels, [nature]: level },
+                } }))
+              } />
+            </fieldset></div>
+            <button onClick={() => setShowChakra(false)}>{t("close")}</button>
+          </Modal>
+        )}
         <FormationStrip
           formation={formation}
           selected={selected}
@@ -431,6 +483,100 @@ export function FormationBuilder({
               </ul>
             </section>
           )}
+        {member && (
+          <div
+            className="formation-pvp-actions"
+            key={`formation-tools-${session.epoch}`}
+          >
+            <OpeningPanel formation={formation} />
+            {onCombat && <button onClick={onCombat}>{t("battleTry")}</button>}
+            <PvpEditor
+              memberName={name(member.member_id)}
+              key={`pvp-${member.member_id}`}
+              value={member.build.pvp}
+              onChange={(pvp) =>
+                update((s) => ({
+                  ...s,
+                  formation: editMember(s.formation, member.member_id, (b) => ({
+                    ...b,
+                    pvp,
+                  })),
+                }))
+              }
+            />
+            {member.member_id === 0 ? (
+              <>
+                <label className="formation-main-name">
+                  {t("fbMainName")}
+                  <input
+                    type="text"
+                    placeholder="Main"
+                    value={formation.main?.name ?? ""}
+                    onChange={(event) => {
+                      const name = event.currentTarget.value;
+                      update((s) => ({
+                        ...s,
+                        formation: {
+                          ...s.formation,
+                          main: { ...s.formation.main, name },
+                        },
+                      }));
+                    }}
+                  />
+                </label>
+                <MainPortraitPicker
+                  value={formation.main?.portrait}
+                  onChange={(portrait) => update((s) => ({
+                    ...s,
+                    formation: { ...s.formation, main: { ...s.formation.main, portrait } },
+                  }))}
+                />
+                <MainSkillPicker
+                  value={formation.main?.skill}
+                  onChange={(skill) =>
+                    update((s) => ({
+                      ...s,
+                      formation: {
+                        ...s.formation,
+                        main: { ...s.formation.main, skill },
+                      },
+                    }))
+                  }
+                />
+                <MainTalentPicker
+                  value={formation.main?.talent}
+                  onChange={(talent) =>
+                    update((s) => ({
+                      ...s,
+                      formation: changeTalent(s.formation, talent),
+                    }))
+                  }
+                />
+              </>
+            ) : (
+              <MemberSaveButton
+                key={`save-${member.member_id}`}
+                build={member.build}
+                savedId={session.savedNinjaIds?.[member.member_id]}
+                onSaved={(id, savedName) => {
+                  update((s) =>
+                    s.epoch === session.epoch &&
+                    memberOf(s.formation, member.member_id)
+                      ? {
+                          ...s,
+                          savedNinjaIds: {
+                            ...s.savedNinjaIds,
+                            [member.member_id]: id,
+                          },
+                        }
+                      : s,
+                  );
+                  setNotice(() => tf("snbSavedNotice", { name: savedName }));
+                }}
+              />
+            )}
+          </div>
+        )}
         {member ? (
           <MemberEditor
             // A different member is a different editor: its choosers, filters and pages start
@@ -459,6 +605,7 @@ export function FormationBuilder({
                 ...s,
                 formation: editMember(s.formation, member.member_id, (b) => ({
                   ...b,
+                  pvp: reviewPvp(b.pvp),
                   equipment,
                 })),
               }))
@@ -468,6 +615,7 @@ export function FormationBuilder({
                 ...s,
                 formation: editMember(s.formation, member.member_id, (b) => ({
                   ...b,
+                  pvp: reviewPvp(b.pvp),
                   accessories,
                 })),
               }))
@@ -547,6 +695,7 @@ export function FormationBuilder({
                 flow.target,
                 { kind: "BUILD", build },
                 saved.ninja.name ?? saved.name,
+                saved.id,
               )
             }
           />
@@ -567,6 +716,7 @@ export function FormationBuilder({
                 { kind: "replace", memberId: candidate.member_id },
                 source,
                 capacity.name,
+                capacity.savedId,
               );
             }}
           />
@@ -589,6 +739,7 @@ export function FormationBuilder({
         {protection && saving && (
           <SaveNinjaDialog
             build={protection.build}
+            preferredId={session.savedNinjaIds?.[protection.memberId]}
             intro={tf("fbSaveNinjaIntro", { name: protection.name })}
             restore={restore}
             onCancel={cancelFlows}
@@ -628,6 +779,42 @@ export function FormationBuilder({
   );
 }
 
+function MemberSaveButton({
+  build,
+  savedId,
+  onSaved,
+}: {
+  build: NinjaBuildDraft;
+  savedId?: number;
+  onSaved: (id: number, name: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  return (
+    <>
+      <button
+        ref={trigger}
+        aria-haspopup="dialog"
+        onClick={() => setOpen(true)}
+      >
+        {t("snbSave")}
+      </button>
+      {open && (
+        <SaveNinjaDialog
+          restore={trigger}
+          build={build}
+          preferredId={savedId}
+          onCancel={() => setOpen(false)}
+          onSaved={(saved) => {
+            setOpen(false);
+            onSaved(saved.id, saved.name);
+          }}
+        />
+      )}
+    </>
+  );
+}
+
 /** One Ninja editor, for the selected member, shared with the Ninja Builder. */
 function MemberEditor({
   build,
@@ -660,7 +847,10 @@ function MemberEditor({
   onDetails: () => void;
 }) {
   const ninjaId = build.profile.character_id;
-  const options = useEvaluation(ninjaId, ninjaBuilderApi.options);
+  const options = useEvaluation(
+    ninjaId.startsWith("main:") ? undefined : ninjaId,
+    ninjaBuilderApi.options,
+  );
   const ready =
     options.result && options.result.character_id === ninjaId
       ? options.result

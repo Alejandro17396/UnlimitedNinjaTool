@@ -63,6 +63,7 @@ fn build(
     gear: ManualEquipmentLoadout,
 ) -> ManualNinjaBuild {
     ManualNinjaBuild {
+        pvp: None,
         profile: ProfileNinja {
             opponent: None,
             character_id: format!("ninja:{ninja}").as_str().into(),
@@ -424,7 +425,8 @@ fn removing_and_moving_keep_gaps_and_identities() {
 fn a_partial_formation_is_valid_and_the_empty_workspace_evaluates() {
     let snapshot = snapshot();
     let empty = formation::evaluate(&snapshot, &ManualFormation::default()).unwrap();
-    assert_eq!((empty.status, empty.members.len()), ("VALID", 0));
+    assert_eq!((empty.status, empty.members.len()), ("VALID", 1));
+    assert_eq!(empty.members[0].member_id, MAIN_MEMBER_ID.0);
     let (formation, _) = add(&snapshot, &ManualFormation::default(), "natsu_dragneel");
     let partial = formation::evaluate(&snapshot, &formation).unwrap();
     assert_eq!(partial.status, "VALID");
@@ -902,4 +904,171 @@ fn member_identities_are_not_reused_after_saving_and_loading() {
         "{} was issued before the save, so it must not be issued again",
         top.0
     );
+}
+
+#[test]
+fn the_two_mains_are_independent_actors_and_a_talent_change_preserves_the_pvp_reading() {
+    let snapshot = snapshot();
+    let mut own = ManualFormation::default();
+    own.main.pvp = Some(Box::new(PvpStats {
+        speed: Some(1000),
+        ..Default::default()
+    }));
+    let mut rival = own.clone();
+    own.main.name = "Indra".into();
+    rival.main.name = "Ulises".into();
+    own.main.talent = Some("alien-mifune".into());
+    let speeds = formation::opening_order(&snapshot, &own, Some(&rival)).unwrap();
+    assert_eq!(speeds.len(), 2);
+    for row in &speeds {
+        assert_eq!(row.member_id, MAIN_MEMBER_ID);
+        assert_eq!(row.pvp_speed, Some(1000));
+        assert_eq!(row.name, if row.rival { "Ulises" } else { "Indra" });
+        assert_eq!(row.speed, Some(if row.rival { 520.0 } else { 1000.0 }));
+    }
+    own.main.talent = Some("neji-hinata".into());
+    let speeds = formation::opening_order(&snapshot, &own, Some(&rival)).unwrap();
+    assert!(speeds.iter().all(|row| row.speed == Some(1000.0)));
+    let report = formation::preview_hit(
+        &snapshot,
+        &own,
+        &rival,
+        MAIN_MEMBER_ID,
+        false,
+        None,
+        Default::default(),
+        None,
+    )
+    .unwrap();
+    assert_eq!(report.defenders.len(), 1);
+    assert_eq!(report.defenders[0].id, MAIN_MEMBER_ID);
+    assert_eq!(report.defenders[0].name, "Ulises");
+    assert!(
+        report
+            .attacker_bonuses
+            .iter()
+            .any(|b| b.stat == "damage_rate" && b.points == Some(30.0))
+    );
+}
+
+#[test]
+fn the_main_receives_general_speed_auras_and_is_ineligible_for_an_elemental_aura() {
+    let mut snapshot = snapshot();
+    let ninja = snapshot
+        .contents
+        .iter_mut()
+        .find_map(|c| match c {
+            Content::NinjaDefinition(n) if n.id.0 == "ninja:natsu_dragneel" => Some(n),
+            _ => None,
+        })
+        .unwrap();
+    let template = json!({
+        "id":"aura", "conditions":[], "trigger":"ALWAYS","lifetime":{"type":"WHILE_SOURCE_ACTIVE"},
+        "resolution_timing":"IMMEDIATE","calculation_support":"FULL",
+        "target":{"side":"ALLY","selection":"ALL","include_self":true},
+        "actions":[{"type":"MODIFY_STAT","stat_id":"stat:speed","operation":"ADD_PERCENT_POINTS","value":20,"stacking_rule":"ADDITIVE"}]
+    });
+    let mut elemental = template.clone();
+    elemental["id"] = json!("water-aura");
+    elemental["target"]["natures"] = json!(["WATER"]);
+    ninja.talent.effects = serde_json::from_value(json!([template, elemental])).unwrap();
+    let (mut team, _) = add(&snapshot, &ManualFormation::default(), "natsu_dragneel");
+    let pvp = Some(Box::new(PvpStats {
+        speed: Some(1000),
+        ..Default::default()
+    }));
+    team.main.pvp = pvp.clone();
+    let n = team.members[0].as_mut().unwrap();
+    n.build.pvp = pvp;
+    n.build.profile.nature = Nature::Water;
+    let speeds = formation::opening_order(&snapshot, &team, None).unwrap();
+    let main = speeds
+        .iter()
+        .find(|r| r.member_id == MAIN_MEMBER_ID)
+        .unwrap();
+    assert_eq!(main.speed, Some(1200.0));
+    assert_eq!(
+        speeds
+            .iter()
+            .find(|r| r.member_id != MAIN_MEMBER_ID)
+            .unwrap()
+            .speed,
+        Some(1400.0)
+    );
+}
+
+#[test]
+fn main_skill_uses_the_selected_formation_and_resolves_one_max_level_area_hit() {
+    let snapshot = snapshot();
+    let mut own = ManualFormation::default();
+    let mut rival = add(&snapshot, &ManualFormation::default(), "otsutsuki_jigen").0;
+    rival.main.skill = Some("roll-of-the-end".into());
+    let options = || formation::BattleOptions {
+        main_attack_basis: [
+            Some(DamageBasis::PhysicalAttack),
+            Some(DamageBasis::StrategyAttack),
+        ],
+        ..Default::default()
+    };
+    for (skill, coefficient) in [
+        ("s-ability-dragon-flame", 280.0),
+        ("sage-art-tree-incarnation", 280.0),
+        ("fire-will", 280.0),
+        ("six-paths-hell-parasite", 300.0),
+        ("coat-of-the-flame-rat", 300.0),
+        ("roll-of-the-end", 300.0),
+    ] {
+        own.main.skill = Some(skill.into());
+        let report = formation::preview_hit(
+            &snapshot,
+            &own,
+            &rival,
+            MAIN_MEMBER_ID,
+            false,
+            None,
+            Default::default(),
+            Some(options()),
+        )
+        .unwrap();
+        assert_eq!(report.skills.len(), 1);
+        assert_eq!(report.skills[0].name, main_skill(skill).unwrap().name);
+        let hit = &report.skills[0].components[0];
+        assert_eq!(hit.coefficient, coefficient);
+        assert_eq!(hit.basis, DamageBasis::PhysicalAttack);
+        assert_eq!(hit.targets.len(), 2);
+    }
+    own.main.skill = None;
+    let report = formation::preview_hit(
+        &snapshot,
+        &own,
+        &rival,
+        MAIN_MEMBER_ID,
+        true,
+        None,
+        Default::default(),
+        Some(options()),
+    )
+    .unwrap();
+    assert_eq!(report.skills[0].name, "Roll of the End");
+    assert_eq!(
+        report.skills[0].components[0].basis,
+        DamageBasis::StrategyAttack
+    );
+    assert!(
+        formation::preview_hit(
+            &snapshot,
+            &own,
+            &rival,
+            MAIN_MEMBER_ID,
+            false,
+            None,
+            Default::default(),
+            None
+        )
+        .unwrap()
+        .skills
+        .is_empty()
+    );
+    own.main.skill = Some("not-in-catalogue".into());
+    assert!(formation::formation_issues(&snapshot, &own).is_err());
 }

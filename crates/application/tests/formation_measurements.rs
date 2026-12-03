@@ -147,6 +147,7 @@ fn measure_the_formation_endpoint() {
     for (i, n) in team.iter().enumerate() {
         let (equipment, accessories) = gear(&snapshot, n, i);
         let build = ManualNinjaBuild {
+            pvp: None,
             profile: ProfileNinja {
                 opponent: None,
                 character_id: n.id.clone(),

@@ -1,5 +1,15 @@
 # Current state — start here
 
+**2026-11-30 · Primer golpe PvP entre dos formaciones**
+
+En Formación, **Probar golpe** enfrenta el borrador con una formación guardada y permite atacar desde ambos bandos. La estimación identifica el componente de la habilidad, los datos PvP necesarios y la vida restante cuando se conocen los HP del objetivo. **Equipar set completo** aplica una etapa a las ranuras compatibles en los editores de equipo y accesorios. Las pruebas incluyen el cambio de Danzo a Kakashi como defensor y un encuentro en WebView2 con una base de datos temporal. [Cálculo y alcance](51-calculadora-combate-pvp.md#primer-golpe-de-la-fase-2)
+
+**2026-11-30 · Primera entrega PvP para revisión**
+
+Los constructores de ninja y formación permiten introducir y guardar la ficha PvP por configuración. El constructor de formación calcula la velocidad de apertura de los miembros presentes, con un rival guardado opcional. La migración 007 conserva las configuraciones antiguas con lecturas vacías. La validación focalizada reproduce 352.396.600,64 de Speed para Danzo con sus cuatro auras y comprueba la persistencia tras reabrir SQLite. El daño y la asistencia forman parte de las siguientes entregas. [Alcance, mecánicas y hoja de ruta](51-calculadora-combate-pvp.md)
+
+El ejecutable de esta revisión está en `target/release/unlimited-ninja-desktop.exe` (SHA-256 `FD2C47C68EF60809E61E59D757F73E43C9FD8FC42331C3D7763CFABCE1F49B89`). Pasaron las pruebas focalizadas de persistencia, velocidad e interfaz. La suite Rust completa dio 1.169 pruebas pasadas, 29 ignoradas y siete fallos. Los siete se reprodujeron en el código anterior a PvP con las mismas aserciones: dos de análisis estratégico en application, tres de evidencia del catálogo en engine y dos de reparación de catálogos históricos en escritorio. La aceptación manual de la nueva pantalla queda pendiente.
+
 **2026-11-30 · Comparador de formaciones cerrado por petición del usuario**
 
 Formaciones vuelve a Iniciar comparación. La interfaz ofrece Equipo, Miembros y

@@ -294,6 +294,7 @@ pub fn maximize_ninja(
         .materialize(&choices(&best.accessories_first))?
         .1;
     let build = ManualNinjaBuild {
+        pvp: None,
         profile: best.context.clone(),
         equipment,
         accessories,

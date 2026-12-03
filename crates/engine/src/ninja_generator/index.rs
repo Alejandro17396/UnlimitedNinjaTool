@@ -468,6 +468,7 @@ impl CombinedIndex {
             let ec = e.1.unrank(er, &mut budget)?;
             let ac = a.1.unrank(ar, &mut budget)?;
             items.push(ManualNinjaBuild {
+                pvp: None,
                 profile: context.clone(),
                 equipment: e.1.data.materialize(&ec)?.0,
                 accessories: a.1.data.materialize(&ac)?.1,

@@ -71,6 +71,36 @@ pub async fn evaluate_formation(
     })
     .await
 }
+#[tauri::command]
+pub async fn pvp_opening_order(
+    catalogue: tauri::State<'_, DesktopState>,
+    snapshots: tauri::State<'_, SharedSnapshot>,
+    formation: ManualFormation,
+    opponent: Option<ManualFormation>,
+) -> Result<Vec<formation::OpeningSpeed>, ApiError> {
+    compute(&catalogue, &snapshots, move |s| {
+        formation::opening_order(s, &formation, opponent.as_ref())
+    })
+    .await
+}
+#[tauri::command]
+#[allow(clippy::too_many_arguments)]
+pub async fn pvp_hit(
+    catalogue: tauri::State<'_, DesktopState>,
+    snapshots: tauri::State<'_, SharedSnapshot>,
+    formation: ManualFormation,
+    opponent: ManualFormation,
+    attacker: FormationMemberId,
+    rival: bool,
+    trial: Option<formation::TrialHit>,
+    hp: std::collections::BTreeMap<FormationMemberId, u64>,
+    battle: Option<formation::BattleOptions>,
+) -> Result<formation::HitReport, ApiError> {
+    compute(&catalogue, &snapshots, move |s| {
+        formation::preview_hit(s, &formation, &opponent, attacker, rival, trial, hp, battle)
+    })
+    .await
+}
 /// The engine's own result for one member, for the Technical view; evaluated again, never cached.
 #[tauri::command]
 pub async fn inspect_formation_member(

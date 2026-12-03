@@ -48,6 +48,8 @@ pub enum AidError {
     NoEligibleHelper,
     HighestHpTie,
 }
+pub const AID_TARGET_SHARE: f64 = 0.25;
+pub const AID_HELPER_SHARE: f64 = 0.25;
 
 /// Distribution AFTER Aid activated. Eligible allies include the target. HP is
 /// absolute HP, not a percentage. A highest-HP tie has no confirmed winner and
@@ -74,8 +76,8 @@ pub fn aid_distribution(
         return Err(AidError::HighestHpTie);
     }
     let mut split = BTreeMap::new();
-    *split.entry(target.clone()).or_default() += damage * 0.25;
-    *split.entry(helper.clone()).or_default() += damage * 0.25;
+    *split.entry(target.clone()).or_default() += damage * AID_TARGET_SHARE;
+    *split.entry(helper.clone()).or_default() += damage * AID_HELPER_SHARE;
     Ok(split)
 }
 

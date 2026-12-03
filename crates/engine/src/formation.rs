@@ -1,6 +1,6 @@
 //! Formation evaluation (M11): the editable members of a Formation evaluated TOGETHER, as one
-//! context. Every member is a real `Actor` (identified by its `member_id`); the Main is neither an
-//! actor, a source nor a recipient. Every source (a Ninja's talent, its Equipment bonuses, its
+//! context. Every member is a real `Actor` (identified by its `member_id`); the Main uses the reserved
+//! member identity. Every source (a Ninja's talent, its Equipment bonuses, its
 //! Accessory bonuses) is prepared with the rules the single-Ninja build already uses and applied
 //! ONCE against the whole set of actors by the shared targeting, so a static effect aimed at allies
 //! reaches the allies its selector chooses, and stops reaching them when the selector no longer
@@ -27,7 +27,9 @@ pub fn formation_actor(
     definition: &NinjaDefinition,
     profile: &ProfileNinja,
 ) -> Actor {
-    ninja_actor_with_id(definition, profile, formation_actor_id(member_id))
+    let mut actor = ninja_actor_with_id(definition, profile, formation_actor_id(member_id));
+    actor.is_main_character = member_id == MAIN_MEMBER_ID;
+    actor
 }
 
 /// What the composition rules need to know of one member (or of a candidate for a position).
@@ -266,6 +268,7 @@ pub fn evaluate_formation(input: &FormationInput<'_>) -> Result<FormationEvaluat
     let entries: Vec<_> = input
         .members
         .iter()
+        .filter(|m| !(m.member_id == MAIN_MEMBER_ID && main_definition(&m.ninja.id).is_some()))
         .map(|m| CompositionEntry {
             member_id: m.member_id,
             character_id: m.ninja.id.clone(),

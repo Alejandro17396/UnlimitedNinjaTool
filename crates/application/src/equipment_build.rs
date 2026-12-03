@@ -283,6 +283,7 @@ pub(crate) fn piece_previews(
                 .collect::<AppResult<Vec<_>>>()?;
             Ok(PiecePreviewDto {
                 slot: enum_text(&p.slot),
+                asset_id: option.asset_id.clone(),
                 piece_id: p.piece_id.0.clone(),
                 set_id: p.set_id.0.clone(),
                 set_name: set_name.clone(),

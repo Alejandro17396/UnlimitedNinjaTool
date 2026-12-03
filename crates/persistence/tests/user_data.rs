@@ -508,7 +508,7 @@ fn user_database_is_independent_of_the_catalogue() -> AppResult<()> {
     let version: i64 =
         raw.query_row("SELECT max(version) FROM user_migrations", [], |r| r.get(0))?;
     assert_eq!(
-        version, 6,
+        version, 9,
         "user data has its own schema version, unrelated to the pack version"
     );
     Ok(())
@@ -524,7 +524,7 @@ fn modified_or_newer_migration_history_is_rejected_without_writing() -> AppResul
         }
         let raw = Connection::open(&path)?;
         if newer {
-            raw.execute("INSERT INTO user_migrations VALUES (7,'future')", [])?;
+            raw.execute("INSERT INTO user_migrations VALUES (10,'future')", [])?;
         } else {
             raw.execute(
                 "UPDATE user_migrations SET sql='modified' WHERE version=1",
@@ -579,6 +579,7 @@ fn ninja_build(
     accessories: ManualAccessoryLoadout,
 ) -> ManualNinjaBuild {
     ManualNinjaBuild {
+        pvp: None,
         profile: profile(ninja, nature, stage),
         equipment,
         accessories,
@@ -894,11 +895,11 @@ fn migration_002_upgrades_an_existing_m5e_database_without_touching_its_loadouts
         .prepare("SELECT version FROM user_migrations ORDER BY version")?
         .query_map([], |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
-    assert_eq!(history, [1, 2, 3, 4, 5, 6]);
+    assert_eq!(history, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
     assert_eq!(count(&raw, "saved_equipment_loadouts"), 1);
     // Reopening applies nothing twice.
     drop(SqliteUserData::open(&path)?);
-    assert_eq!(count(&raw, "user_migrations"), 6);
+    assert_eq!(count(&raw, "user_migrations"), 9);
     Ok(())
 }
 #[test]
@@ -979,10 +980,40 @@ fn saved_formations(db: &SqliteUserData) -> Vec<SavedFormation> {
 }
 
 #[test]
+fn pvp_readings_follow_build_and_formation_copies_across_reopen() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("pvp.sqlite");
+    let mut team = formation();
+    let build = &mut team.members[1].as_mut().unwrap().build;
+    let mut db = SqliteUserData::open(&path)?;
+    let old = db.create_build("No readings", build, T0)?;
+    build.pvp = Some(Box::new(PvpStats {
+        speed: Some(61_393_136),
+        aid_rate_bps: Some(10_710),
+        counter_rate_bps: Some(9_000),
+        crit_rate_bps: Some(13_050),
+        punch_rate_bps: Some(6_210),
+        control_resistance_bps: Some(2_500),
+        hp: Some(0),
+        ..Default::default()
+    }));
+    let saved = db.replace_build(old.id, build, T1)?;
+    let copy = db.duplicate_build(saved.id, "Copy", T2)?;
+    let team_id = db.create_formation("Opening", &team, T2)?.id;
+    drop(db);
+    let db = SqliteUserData::open(&path)?;
+    assert_eq!(db.get_build(copy.id)?.unwrap().build, saved.build);
+    assert_eq!(db.get_formation(team_id)?.unwrap().formation, team);
+    assert!(team.members[3].as_ref().unwrap().build.pvp.is_none());
+    Ok(())
+}
+
+#[test]
 fn formation_opponent_survives_every_write_path_and_reopen() -> AppResult<()> {
     let dir = tempfile::tempdir()?;
     let path = dir.path().join("opponent.sqlite");
     let mut original = formation();
+    original.chakra_levels = serde_json::from_value(json!({"THUNDER": 12, "FIRE": 15}))?;
     original.members[1].as_mut().unwrap().build.profile.opponent = Some(serde_json::from_value(
         json!({"nature":"WATER", "role":"SUPPORT", "gender":"FEMALE"}),
     )?);
@@ -1075,6 +1106,15 @@ fn save_save_as_rename_duplicate_and_delete_are_localized_and_atomic() -> AppRes
     let loadout = create_equipment(&mut db, "Six", &six(), T0);
     // Save of a loaded document updates that identity only.
     let mut changed = formation();
+    changed.main.skill = Some("fire-will".into());
+    changed.main.name = "Indra".into();
+    changed.main.talent = Some("six-paths-power".into());
+    changed.main.equipment = full_build().equipment;
+    changed.main.accessories = full_build().accessories;
+    changed.main.pvp = Some(Box::new(PvpStats {
+        speed: Some(72505696),
+        ..Default::default()
+    }));
     changed.members[1].as_mut().unwrap().build.profile.nature =
         serde_json::from_value(json!("WATER"))?;
     let updated = db.replace_formation(a.id, &changed, T1)?;
@@ -1101,6 +1141,11 @@ fn save_save_as_rename_duplicate_and_delete_are_localized_and_atomic() -> AppRes
     );
     let copy = db.duplicate_formation(a.id, "A copy", T2)?;
     assert_eq!(copy.formation.members, changed.members);
+    assert_eq!(copy.formation.main, changed.main);
+    assert_eq!(
+        db.get_formation(a.id)?.unwrap().formation.main,
+        changed.main
+    );
     assert_eq!(saved_formations(&db).len(), 3);
     // Deleting a Formation touches no Saved Ninja Build and no Saved Loadout, and leaves no orphan rows.
     db.delete_formation(a.id)?;
@@ -1317,11 +1362,11 @@ fn migration_003_upgrades_an_existing_m6_database_without_touching_what_is_saved
         .prepare("SELECT version FROM user_migrations ORDER BY version")?
         .query_map([], |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
-    assert_eq!(history, [1, 2, 3, 4, 5, 6]);
+    assert_eq!(history, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
     assert_eq!(count(&raw, "saved_ninja_builds"), 1);
     assert_eq!(count(&raw, "saved_equipment_loadouts"), 1);
     drop(SqliteUserData::open(&path)?);
-    assert_eq!(count(&raw, "user_migrations"), 6);
+    assert_eq!(count(&raw, "user_migrations"), 9);
     Ok(())
 }
 #[test]
@@ -1425,6 +1470,7 @@ fn migration_004_upgrades_a_formation_written_before_the_counter_existed() -> Ap
     let db = SqliteUserData::open(&path)?;
     let old = &saved_formations(&db)[0];
     // Nothing else is known about it: the counter goes above every identity present.
+    assert_eq!(old.formation.main, MainBuild::default());
     assert_eq!(old.formation.next_member_id, 7);
     assert_eq!(
         old.formation.members[2].as_ref().unwrap().member_id,

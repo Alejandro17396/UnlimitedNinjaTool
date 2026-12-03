@@ -117,6 +117,7 @@ const labels: Record<string, string> = {
   Talent: "Talento",
   Skill: "Habilidad",
   "Normal Attack": "Ataque normal",
+  "No awakening": "Base (sin despertar)",
   "Talent Awakening": "Despertar del talento",
   "Skill Awakening": "Despertar de la habilidad",
   "Normal Attack Awakening": "Despertar del ataque normal",

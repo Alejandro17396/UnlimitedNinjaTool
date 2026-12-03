@@ -1,0 +1,51 @@
+[
+  {
+    "id": "s-ability-dragon-flame",
+    "category": "Attack",
+    "name": "S.Ability Dragon Flame",
+    "description": "Attack all enemies to deal 280% damage, increase all allies' Dodge Rate by 100% for 1 round (The limit can be exceeded), reduce enemy vanguards' physical and magical defense by 30% for 2 rounds, increase allied supports' damage rate by 30% for 2 rounds, with a 70% chance to destroy enemy vanguards for 2 rounds, increase allied supports' speed by 25% for 2 rounds, and burn enemies to deal 140% damage for 1 round.",
+    "summary": "Golpea a todos los enemigos con un 280 % de daño. Todos los aliados ganan un 100 % de Dodge Rate durante 1 ronda y pueden superar el límite. Durante 2 rondas, las vanguardias enemigas pierden un 30 % de defensa física y mágica. Los soportes aliados ganan un 30 % de Damage Rate y un 25 % de velocidad. Tiene un 70 % de probabilidad de aplicar «destroy» a las vanguardias enemigas durante 2 rondas. Quema a los enemigos e inflige un 140 % de daño durante 1 ronda.",
+    "coefficient": 280,
+    "burn_percent": 140
+  },
+  {
+    "id": "sage-art-tree-incarnation",
+    "category": "Attack",
+    "name": "Sage Art Tree Incarnation",
+    "description": "Attack all enemies to deal 280% damage, reduce all enemies' Fury by 50 points, reduce enemy assaulters' avoid injury rate by 30% for 2 rounds, increase vanguards' ATK by 25% for 2 rounds, with a 70% chance to destroy enemy assaulters for 2 rounds, increase vanguards' speed by 50%, clear all debuffs from them, and recover all allies' HP by 160%.",
+    "summary": "Golpea a todos los enemigos con un 280 % de daño y les resta 50 puntos de furia. Los asaltantes enemigos pierden un 30 % de Avoid-Injury Rate durante 2 rondas. Hay un 70 % de probabilidad de aplicarles «destroy» durante 2 rondas. Las vanguardias ganan un 25 % de ATK durante 2 rondas y un 50 % de velocidad. La habilidad limpia todos sus debuffs. El texto deja sin precisar el bando de estas vanguardias y la duración del aumento de velocidad. Todos los aliados recuperan HP al 160 %. La descripción deja sin especificar la base de esa curación.",
+    "coefficient": 280
+  },
+  {
+    "id": "coat-of-the-flame-rat",
+    "category": "Special",
+    "name": "Coat of the Flame Rat",
+    "description": "Attack all enemies to deal 300% damage, increase all allies' speed by 20% for 1 round, reduce enemy assaulters' damage rate by 30% for 2 rounds, increase all allied assaulters' control chance by 25% for 2 rounds, reduce enemy assaulters' Aid rate by 50% for 2 rounds, increase allied assaulters' damage rate by 25% for 2 rounds, and force all enemies into uncurable status (Unable to recover HP for 2 rounds and dispel).",
+    "summary": "Golpea a todos los enemigos con un 300 % de daño. Todos los aliados ganan un 20 % de velocidad durante 1 ronda. Durante 2 rondas, los asaltantes enemigos pierden un 30 % de Damage Rate y un 50 % de Aid Rate. Los asaltantes aliados ganan un 25 % de probabilidad de control y un 25 % de Damage Rate. Todos los enemigos entran en estado incurable. El texto indica que impide recuperar HP durante 2 rondas y termina con «and dispel». El alcance de esa última expresión queda por confirmar.",
+    "coefficient": 300
+  },
+  {
+    "id": "roll-of-the-end",
+    "category": "Special",
+    "name": "Roll of the End",
+    "description": "Attack all enemies to deal 300% damage, equip all allies with a Fury Shield after the skill is released, increase damage that allied ninjas dealt to enemies by 30%, reduce enemy supports' control chance by 25% for 2 rounds, increase allied supports' ATK by 30% for 2 rounds, reduce enemy supports' damage rate by 25% for 2 rounds, increase the caster's punch rate by 100% for 1 round, and force 3 allied ninjas into Super Dodge status for 1 round.",
+    "summary": "Golpea a todos los enemigos con un 300 % de daño. Tras lanzar la habilidad, todos los aliados reciben un Fury Shield. Aumenta un 30 % el daño que los ninjas aliados infligen a los enemigos. El texto deja sin especificar la duración de este aumento y la del escudo. Durante 2 rondas, los soportes enemigos pierden un 25 % de probabilidad de control y un 25 % de Damage Rate. Los soportes aliados ganan un 30 % de ATK. Durante 1 ronda, el main gana un 100 % de Punch Rate y 3 ninjas aliados reciben Super Dodge.",
+    "coefficient": 300
+  },
+  {
+    "id": "fire-will",
+    "category": "Support",
+    "name": "Fire Will",
+    "description": "Attack all enemies to deal 280% damage, with a 60% chance to force enemies into collapse status for 2 rounds, reduce enemy supports' physical and magical defense by 30% for 2 rounds, increase allied assaulters' ATK by 30% for 2 rounds, reduce enemy supports' speed by 25% for 2 rounds, increase allied assaulters' Fury by 50 points, and remove debuffs from all allies",
+    "summary": "Golpea a todos los enemigos con un 280 % de daño. Tiene un 60 % de probabilidad de aplicar Collapse durante 2 rondas. Durante 2 rondas, los soportes enemigos pierden un 30 % de defensa física y mágica y un 25 % de velocidad. Los asaltantes aliados ganan un 30 % de ATK. Los asaltantes aliados recuperan 50 puntos de furia. Al final de la habilidad se limpian los debuffs de todos los aliados.",
+    "coefficient": 280
+  },
+  {
+    "id": "six-paths-hell-parasite",
+    "category": "Support",
+    "name": "Six Paths Hell Parasite",
+    "description": "Attack all enemies to deal 300% damage, add the Seed of Death effect to 2 random targets, reduce enemy vanguards' avoid injury rate by 50% for 2 rounds, increase allied supports' control chance by 25% for 2 rounds, reduce enemy supports' punch rate by 100% for 2 rounds, increase allied supports' speed by 20% for 2 rounds, and avoid Seed of Death for 3 random allies.",
+    "summary": "Golpea a todos los enemigos con un 300 % de daño y aplica Seed of Death a 2 objetivos aleatorios. Durante 2 rondas, las vanguardias enemigas pierden un 50 % de Avoid-Injury Rate y los soportes enemigos pierden un 100 % de Punch Rate. Los soportes aliados ganan un 25 % de probabilidad de control y un 20 % de velocidad durante 2 rondas. 3 aliados aleatorios evitan Seed of Death. La descripción deja abierta la duración de esta protección.",
+    "coefficient": 300
+  }
+]

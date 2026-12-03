@@ -761,6 +761,7 @@ fn ninja_base_vs_full_build_and_build_vs_build_keep_the_entire_recipe() {
         panic!()
     };
     let build = ManualNinjaBuild {
+        pvp: None,
         profile: ProfileNinja {
             character_id: "ninja:shodai_hokage".into(),
             awakening_stage: Stage("AW2".into()),
@@ -1055,6 +1056,7 @@ fn ninja_collects_applied_immunities_from_all_three_origins_without_numeric_coer
         panic!()
     };
     let build = ManualNinjaBuild {
+        pvp: None,
         profile: ProfileNinja {
             character_id: "ninja:natsu_dragneel".into(),
             nature: Nature::None,

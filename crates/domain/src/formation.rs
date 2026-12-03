@@ -1,8 +1,7 @@
-//! Manual Formation draft (M11): up to four editable Ninja builds plus the informative Main.
+//! Manual Formation draft (M11): a mandatory Main and up to four additional Ninja builds.
 use crate::*;
 
-/// Editable positions of a Formation (`MEMBER 1`-`MEMBER 4`). The Main is not one of them: it is
-/// informative and locked, has no build, creates no actor and is neither a source nor a recipient.
+/// Editable positions of a Formation (`MEMBER 1`-`MEMBER 4`). The mandatory Main has a separate build.
 pub const FORMATION_MEMBER_SLOTS: usize = 4;
 /// Most Support Ninjas the four editable positions may hold.
 pub const FORMATION_SUPPORT_CAPACITY: usize = 3;
@@ -42,12 +41,31 @@ pub struct FormationMember {
     pub build: ManualNinjaBuild,
 }
 
+/// Unspecified elemental levels default to 1, including on older saved formations.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "BTreeMap<Nature, u8>")]
+pub struct ChakraLevels(pub BTreeMap<Nature, u8>);
+
+impl TryFrom<BTreeMap<Nature, u8>> for ChakraLevels {
+    type Error = &'static str;
+    fn try_from(levels: BTreeMap<Nature, u8>) -> Result<Self, Self::Error> {
+        if levels.iter().any(|(nature, level)| *nature == Nature::None || !(1..=15).contains(level)) {
+            return Err("Chakra levels must be elemental and between 1 and 15");
+        }
+        Ok(Self(levels))
+    }
+}
+
 /// The editable part of a Formation. Positions keep gaps and order; `MEMBER 1`-`MEMBER 4` is
 /// presentation and persistence order, never a mechanical position. The empty workspace (no member
 /// at all) is a valid initial state, and so is any partial one.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ManualFormation {
+    #[serde(default)]
+    pub chakra_levels: ChakraLevels,
+    #[serde(default)]
+    pub main: MainBuild,
     pub members: [Option<FormationMember>; FORMATION_MEMBER_SLOTS],
     /// The identity the next member will receive. Every issued identity is below it, which is what
     /// makes identities of retired members unrepeatable inside the document.
@@ -56,6 +74,8 @@ pub struct ManualFormation {
 impl Default for ManualFormation {
     fn default() -> Self {
         Self {
+            chakra_levels: ChakraLevels::default(),
+            main: MainBuild::default(),
             members: [None, None, None, None],
             next_member_id: 1,
         }

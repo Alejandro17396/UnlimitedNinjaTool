@@ -1,8 +1,11 @@
 import {
   emptyFormation,
+  chakraNatures,
   type FormationMember,
   type ManualFormation,
 } from "./api";
+import { mainMember } from "./mainBuild";
+import { mainPortrait } from "./mainPortraits";
 import type { NinjaTab } from "./NinjaBuildEditor";
 
 /**
@@ -16,6 +19,8 @@ export interface FormationSession {
   selected: number | null;
   /** The open editor tab of each member. */
   tabs: Record<number, NinjaTab>;
+  /** Last explicitly chosen individual save destination for this member in this document. */
+  savedNinjaIds?: Record<number, number>;
   /**
    * The document epoch. A new one starts with every New and every Load, so that a late answer that
    * belongs to another document (an evaluation, a save, a chooser) is recognised and ignored.
@@ -48,7 +53,8 @@ const members = (formation: ManualFormation): FormationMember[] =>
  * tabs, choosers and the identity counter are not part of the document and never make it dirty.
  */
 export const persistKey = (formation: ManualFormation) =>
-  JSON.stringify(formation.members);
+  JSON.stringify([...formation.members, mainMember(formation), formation.main?.name?.trim() ?? "", formation.main?.skill ?? null,
+    mainPortrait(formation.main?.portrait), chakraNatures.map(nature => formation.chakra_levels?.[nature] ?? 1)]);
 
 export function openFormationSession(
   previous: FormationSession,
@@ -72,8 +78,17 @@ export function openFormationSession(
  */
 export const mechanicalKey = (formation: ManualFormation) =>
   JSON.stringify(
-    members(formation)
-      .map((m) => [m.member_id, m.build] as const)
+    [...members(formation), mainMember(formation)]
+      .map(
+        ({ member_id, build }) =>
+          [
+            member_id,
+            build.profile,
+            build.equipment,
+            build.accessories,
+            ...(member_id === 0 ? [formation.main?.name?.trim() ?? "", formation.main?.skill ?? null] : []),
+          ] as const,
+      )
       .sort((a, b) => a[0] - b[0]),
   );
 export const occupied = (formation: ManualFormation) =>
@@ -83,13 +98,15 @@ export const occupied = (formation: ManualFormation) =>
 export function isDirty(session: FormationSession) {
   const now = persistKey(session.formation);
   return session.document.baseline === null
-    ? occupied(session.formation) > 0
+    ? now !== persistKey(emptyFormation())
     : now !== session.document.baseline;
 }
 export const memberOf = (formation: ManualFormation, id: number | null) =>
   id === null
     ? undefined
-    : formation.members.find((m) => m !== null && m.member_id === id) ||
-      undefined;
+    : id === 0
+      ? mainMember(formation)
+      : formation.members.find((m) => m !== null && m.member_id === id) ||
+        undefined;
 export const positionOf = (formation: ManualFormation, id: number) =>
   formation.members.findIndex((m) => m !== null && m.member_id === id);

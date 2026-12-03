@@ -281,6 +281,7 @@ fn saved(id: i64, ninja: &ContentId, stage: &str) -> SavedNinjaBuild {
         created_at: "2026-10-06T00:00:00Z".into(),
         updated_at: "2026-10-06T00:00:00Z".into(),
         build: ManualNinjaBuild {
+            pvp: None,
             profile: ProfileNinja {
                 character_id: ninja.clone(),
                 nature: Nature::Fire,

@@ -43,6 +43,7 @@ fn draft(s: &CatalogueSnapshot) -> ManualFormation {
         f.members[i * 2] = Some(FormationMember {
             member_id: FormationMemberId(i as u64 + 4),
             build: ManualNinjaBuild {
+                pvp: None,
                 profile: ProfileNinja {
                     character_id: n.id.clone(),
                     nature: Nature::Fire,
@@ -262,6 +263,7 @@ fn member_pairs_select_applied_profiles_even_for_distinct_roles_and_swap() {
     f.members[3] = Some(FormationMember {
         member_id: FormationMemberId(19),
         build: ManualNinjaBuild {
+            pvp: None,
             profile: ProfileNinja {
                 character_id: v.id.clone(),
                 nature: Nature::Water,

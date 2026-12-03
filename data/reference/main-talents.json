@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "the-rabbit-goddess",
+    "name": "The Rabbit Goddess",
+    "rarity": "SR",
+    "description": "Increase tons of Agility and Force by percent, naturally have 30% SPD, 30% damage rate and 20% Avoid-Injury. Reduce enemies' ATK by 30% and increase ally assaulters' SDEF by 40% and PDEF by 20% when this ninja is in battle. Each 10% HP lost increases Avoid-Injury by 3%, naturally avoiding stun, Super Dodge and Acupoint Attack. The speed holo in your talent doesnt work",
+    "summary": "En combate, los enemigos pierden un 30 % de ATK. Los asaltantes aliados ganan un 40 % de SDEF y un 20 % de PDEF. El main gana un 3 % de Avoid-Injury por cada 10 % de HP que pierde. El talento también menciona Stun, Super Dodge y Acupoint Attack.",
+    "modifiers": [
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -30
+      },
+      {
+        "side": "ALLY",
+        "stat": "strategy_defense",
+        "points": 40,
+        "roles": [
+          "ASSAULTER"
+        ]
+      },
+      {
+        "side": "ALLY",
+        "stat": "physical_defense",
+        "points": 20,
+        "roles": [
+          "ASSAULTER"
+        ]
+      }
+    ],
+    "immunities": [
+      "stun",
+      "super_dodge",
+      "acupoint_attack"
+    ],
+    "hp_loss": {
+      "step": 10,
+      "stats": [
+        "avoid_injury"
+      ],
+      "points": 3,
+      "allies": false
+    }
+  },
+  {
+    "id": "naruto-hinata",
+    "name": "Naruto & Hinata",
+    "rarity": "SR",
+    "description": "Increases Agility and Force by percent, naturally has 40% Speed, 30% Damage Rate and 25% Avoid-Injury Rate. When this ninja is on the battlefield, he can decrease all enemies' Speed by 20% and PATK & MATK by 30%. Each 15% HP reduced increases 6% Avoid Injury. Naturally avoids Stun, Petrification and Shock. The speed holo in your talent doesnt work",
+    "summary": "La reducción de velocidad enemiga del 20 % sí cuenta. También reduce un 30 % el PATK y el MATK enemigos. El main gana un 6 % de Avoid Injury por cada 15 % de HP perdido. Evita Stun, Petrification y Shock.",
+    "modifiers": [
+      {
+        "side": "ENEMY",
+        "stat": "speed",
+        "points": -20
+      },
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -30
+      }
+    ],
+    "immunities": [
+      "stun",
+      "petrification",
+      "shock"
+    ],
+    "hp_loss": {
+      "step": 15,
+      "stats": [
+        "avoid_injury"
+      ],
+      "points": 6,
+      "allies": false
+    }
+  },
+  {
+    "id": "reanimated-hashirama",
+    "name": "Reanimated · Hashirama",
+    "rarity": "SR",
+    "description": "Increases Agility and Force by percent and naturally has 60% speed, 50% avoid-injury rate and 55% damage rate, ignoring enemies' defense by 40%. Increases all allies' speed by 40% and damage rate by 20% when this ninja is on the battlefield. Each 10% HP lost increases damage rate by 5%. Increases the caster's speed by 30% for 1 round with an 80% chance to recover 50 Fury when being attacked. Naturally avoids Blinding, Silence and Tsukuyomi. The speed holo in your talent doesnt work",
+    "summary": "Los aliados ganan un 20 % de Damage Rate. El main ignora un 40 % de defensa enemiga y gana un 5 % de Damage Rate por cada 10 % de HP perdido. Al recibir un ataque gana un 30 % de velocidad propia durante una ronda, con un 80 % de recuperar 50 de furia. Evita Blinding, Silence y Tsukuyomi.\n\nEl +40 % de velocidad aliada que muestra este talento queda excluido al equiparlo el main.",
+    "modifiers": [
+      {
+        "side": "SELF",
+        "stat": "ignore_defense",
+        "points": 40
+      },
+      {
+        "side": "ALLY",
+        "stat": "damage_rate",
+        "points": 20
+      }
+    ],
+    "immunities": [
+      "blind",
+      "silence",
+      "tsukuyomi"
+    ],
+    "hp_loss": {
+      "step": 10,
+      "stats": [
+        "damage_rate"
+      ],
+      "points": 5,
+      "allies": false
+    },
+    "reaction": "speed_fury"
+  },
+  {
+    "id": "the-seventh-hokage",
+    "name": "The Seventh Hokage",
+    "rarity": "SR",
+    "description": "Increases massive Agility and Force by percentage, and naturally has 55% Speed, 45% damage and avoid injury rate. When this ninja is on the battlefield, it can reduce all enemies' Attack by 25%, increase all allies' Speed by 50% and ally assaulter and support's HP by 40%. Naturally has 30% chance to avoid control. Releases Air Blow. Naturally avoids Blind and Super Dodge. The speed holo in your talent doesnt work",
+    "summary": "Los enemigos pierden un 25 % de ataque. Asaltantes y apoyos aliados ganan un 40 % de HP. El main tiene un 30 % de probabilidad de evitar control, libera Air Blow y evita Blind y Super Dodge.\n\nEl +50 % de velocidad aliada que muestra este talento queda excluido al equiparlo el main.\n\nCorresponde a Naruto, Séptimo Hokage. El título del panel queda recortado a la derecha.",
+    "modifiers": [
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -25
+      },
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 40,
+        "roles": [
+          "ASSAULTER",
+          "SUPPORT"
+        ]
+      },
+      {
+        "side": "SELF",
+        "stat": "control_resistance",
+        "points": 30
+      }
+    ],
+    "immunities": [
+      "blind",
+      "super_dodge"
+    ]
+  },
+  {
+    "id": "alien-mifune",
+    "name": "Alien Mifune",
+    "rarity": "SR",
+    "description": "Increase a massive Agility and Force by percentage, increase 80% SPD, 52% DMG Rate and 50% DMG Immune Rate, When the ninja is in battle, reduce all Enemies' SPD by %48, ignoring enemies' defense by 40% increase all Allies' 20% DMG Rate, each 10% HP reduction will increase 5% DMG Rate. When the caster receives attack, increase 30% SPD 1 round, and there is an 80% chance to get back Fury by 50. Naturally avoids Blind, silence and Tsukuyomi. The speed holo in your talent doesnt work",
+    "summary": "El talento aumenta la Agilidad y la Fuerza propias sin especificar el porcentaje. Indica un 80 % de SPD, un 52 % de DMG Rate y un 50 % de DMG Immune Rate propios. La lectura PvP del main con este talento equipado ya recoge esos valores.\n\nLos enemigos pierden un 48 % de velocidad. El main ignora un 40 % de defensa y los aliados ganan un 20 % de Damage Rate. Por cada 10 % de HP perdido, el main gana un 5 % de Damage Rate. Al recibir un ataque gana un 30 % de velocidad propia durante una ronda y tiene un 80 % de recuperar 50 de furia. Evita Blind, Silence y Tsukuyomi.",
+    "modifiers": [
+      {
+        "side": "ENEMY",
+        "stat": "speed",
+        "points": -48
+      },
+      {
+        "side": "SELF",
+        "stat": "ignore_defense",
+        "points": 40
+      },
+      {
+        "side": "ALLY",
+        "stat": "damage_rate",
+        "points": 20
+      }
+    ],
+    "immunities": [
+      "blind",
+      "silence",
+      "tsukuyomi"
+    ],
+    "hp_loss": {
+      "step": 10,
+      "stats": [
+        "damage_rate"
+      ],
+      "points": 5,
+      "allies": false
+    },
+    "reaction": "speed_fury"
+  },
+  {
+    "id": "susanoo-madara",
+    "name": "Susanoo · Madara",
+    "rarity": "SR",
+    "description": "Increases Chakra and Agility by percent and naturally has 60% speed, 50% avoid-injury rate and 50% damage rate. Increases all allies' speed by 40% and attack by 20%, and the support's HP by 30% when this ninja is on the battlefield. Each 10% HP lost increases avoid-injury by 5%. Naturally avoids fury reduction, Blinding and Silence. The speed holo in your talent doesnt work",
+    "summary": "Los aliados ganan un 20 % de ataque y los apoyos un 30 % de HP. Por cada 10 % de HP perdido, el main gana un 5 % de Avoid-Injury. Evita la reducción de furia, Blinding y Silence.\n\nEl +40 % de velocidad aliada que muestra este talento queda excluido al equiparlo el main.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 30,
+        "roles": [
+          "SUPPORT"
+        ]
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "blind",
+      "silence"
+    ],
+    "hp_loss": {
+      "step": 10,
+      "stats": [
+        "avoid_injury"
+      ],
+      "points": 5,
+      "allies": false
+    }
+  },
+  {
+    "id": "neji-hinata",
+    "name": "Neji & Hinata",
+    "rarity": "SR",
+    "description": "Increases massive Spirit and Agility by percentage, naturally has 65% Speed, 50% damage rate and 45% avoid injury rate, When this ninja is on the battlefield, increase all allies' speed by 68% and damage rate by 30%, reduce all enemies' avoid injury rate by 25%. Increase avoid injury rate and damage rate by 8% for every 10% reduction of HP, naturally be immune to silence, vertigo and death seed. The speed holo in your talent doesnt work",
+    "summary": "Los aliados ganan un 30 % de Damage Rate y los enemigos pierden un 25 % de Avoid Injury Rate. Por cada 10 % de HP perdido, el main gana un 8 % tanto de Avoid Injury Rate como de Damage Rate. Es inmune a Silence, Vertigo y Death Seed.\n\nEl +68 % de velocidad aliada que muestra este talento queda excluido al equiparlo el main.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "damage_rate",
+        "points": 30
+      },
+      {
+        "side": "ENEMY",
+        "stat": "avoid_injury",
+        "points": -25
+      }
+    ],
+    "immunities": [
+      "silence",
+      "vertigo",
+      "death_seed"
+    ],
+    "hp_loss": {
+      "step": 10,
+      "stats": [
+        "damage_rate",
+        "avoid_injury"
+      ],
+      "points": 8,
+      "allies": false
+    }
+  },
+  {
+    "id": "tsunade",
+    "name": "Tsunade",
+    "rarity": "SR",
+    "description": "Increase a certain large amount of Agility and SPI by percentage, increase 75% SPD, 50% DMG Rate and 50% DMG Immune Rate. When the ninja is in battle, increase all allies' SPD by 85% and DMG Rate by 30%, decrease all enemy's DMG Immune Rate by 20%. After receiving an attack, small chance (50%) to clear self-debuffs, clear all allies' debuffs after death. Born with Immune to Blinding, Stunning and Death Seed. The speed holo in your talent doesnt […]",
+    "summary": "Los aliados ganan un 30 % de DMG Rate y los enemigos pierden un 20 % de DMG Immune Rate. Al recibir un ataque, el main tiene un 50 % de limpiarse los debuffs. Al morir, limpia los de todos los aliados. Es inmune a Blinding, Stunning y Death Seed.\n\nEl +85 % de velocidad aliada que muestra este talento queda excluido al equiparlo el main.\n\nEl panel termina en «doesnt». La última palabra del aviso común sobre el halo queda fuera de la captura.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "damage_rate",
+        "points": 30
+      },
+      {
+        "side": "ENEMY",
+        "stat": "avoid_injury",
+        "points": -20
+      }
+    ],
+    "immunities": [
+      "blind",
+      "stun",
+      "death_seed"
+    ],
+    "reaction": "cleanse_50"
+  },
+  {
+    "id": "chino",
+    "name": "Chino",
+    "rarity": "SSR",
+    "description": "Increase a certain large amount of Agility and Brawn by percentage, born with 75% SPD, 50% DMG Rate and 55% DMG Immune Rate. When the ninja is in battle, decrease the enemy's SPD by 46%, increase Assaulter and Vanguard's HP by 40% and Support's DMG Rate by 30%, ignore all enemy's 40% control skill, born with Immune to Fury Decrease and Death Seed. The speed holo in your talent doesnt work",
+    "summary": "Los enemigos pierden un 46 % de velocidad. Asaltantes y vanguardias aliados ganan un 40 % de HP y los apoyos ganan un 30 % de DMG Rate. El texto atribuye al main un 40 % frente al control enemigo e inmunidad a Fury Decrease y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ENEMY",
+        "stat": "speed",
+        "points": -46
+      },
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 40,
+        "roles": [
+          "ASSAULTER",
+          "VANGUARD"
+        ]
+      },
+      {
+        "side": "ALLY",
+        "stat": "damage_rate",
+        "points": 30,
+        "roles": [
+          "SUPPORT"
+        ]
+      },
+      {
+        "side": "SELF",
+        "stat": "control_resistance",
+        "points": 40
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "a-b-combo",
+    "name": "A-B Combo",
+    "rarity": "SSR",
+    "description": "Increase a certain amount of Agility and Brawn by percentage, born with 77% SPD, 55% DMG Rate and 50% Avoid Injury Rate. When the ninja is in batte, increase SPD by 90% for allies, HP by 30% for Assaulter & Support and Avoid Injury Rate by 30% for all allies. Ignore Super Dodge. When receiving attack, clear own debuffs by 50%. Born with immunity to Blind and Death Seed. The speed holo in your talent doesnt work",
+    "summary": "Asaltantes y apoyos aliados ganan un 30 % de HP. Todos los aliados ganan un 30 % de Avoid Injury Rate. El main ignora Super Dodge y, al recibir un ataque, tiene un 50 % de limpiarse los debuffs. Es inmune a Blind y Death Seed.\n\nEl +90 % de velocidad aliada que muestra este talento queda excluido al equiparlo el main.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 30,
+        "roles": [
+          "ASSAULTER",
+          "SUPPORT"
+        ]
+      },
+      {
+        "side": "ALLY",
+        "stat": "avoid_injury",
+        "points": 30
+      }
+    ],
+    "immunities": [
+      "super_dodge",
+      "blind",
+      "death_seed"
+    ],
+    "reaction": "cleanse_50"
+  },
+  {
+    "id": "might-guy",
+    "name": "Might Guy",
+    "rarity": "SSR",
+    "description": "Increase a certain amount of Agility and Brawn by percentage, 77% SPD, 55% DMG Rate and 55% Damage Immune Rate. When the ninja is in batte, decrease all enemies' SPD by 48% and Support's Strategy attack by 25%. Increase allies' Assaulter and Support HP by 30%. Ignore enemy's 40% control skill. Born with Immune to Fury and Frozen. The speed holo in your talent doesnt work",
+    "summary": "Los enemigos pierden un 48 % de velocidad y sus apoyos pierden un 25 % de ataque estratégico. Asaltantes y apoyos aliados ganan un 30 % de HP. El texto menciona un 40 % frente al control enemigo y usa literalmente «Immune to Fury and Frozen».",
+    "modifiers": [
+      {
+        "side": "ENEMY",
+        "stat": "speed",
+        "points": -48
+      },
+      {
+        "side": "ENEMY",
+        "stat": "strategy_attack",
+        "points": -25,
+        "roles": [
+          "SUPPORT"
+        ]
+      },
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 30,
+        "roles": [
+          "ASSAULTER",
+          "SUPPORT"
+        ]
+      },
+      {
+        "side": "SELF",
+        "stat": "control_resistance",
+        "points": 40
+      }
+    ],
+    "immunities": [
+      "fury",
+      "frozen"
+    ]
+  },
+  {
+    "id": "konoha-s-shadow-sasuke",
+    "name": "Konoha’s Shadow Sasuke",
+    "rarity": "SSR",
+    "description": "Increase a massive Agility and Force by percentage. Increase 79% SPD, 60% DMG Rate, and 50% DMG Immune Rate by percentage. When the ninja is in battle, decrease enemies' 49% SPD, increase allies' 30% ATK and 30% HP, ignore enemies' 50% Control Rate to self. Born with Immune to enemies' 5% Ignore Attack attribute, after receiving attack, 80% chance to Stun enemy for 1 round. Immune to DMG Reflect, Blind, and Death Seed. The speed holo in your talent doesnt work",
+    "summary": "Los enemigos pierden un 49 % de velocidad y los aliados ganan un 30 % de ATK y HP. El texto atribuye al main un 50 % frente al control enemigo y menciona un 5 % de «Ignore Attack». Al recibir un ataque, tiene un 80 % de aturdir al enemigo durante una ronda. Es inmune a DMG Reflect, Blind y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ENEMY",
+        "stat": "speed",
+        "points": -49
+      },
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 30
+      },
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 30
+      },
+      {
+        "side": "SELF",
+        "stat": "control_resistance",
+        "points": 50
+      },
+      {
+        "side": "SELF",
+        "stat": "attack_reduction_resistance",
+        "points": 5
+      }
+    ],
+    "immunities": [
+      "reflect_damage",
+      "blind",
+      "death_seed"
+    ],
+    "reaction": "stun_80"
+  },
+  {
+    "id": "cursed-kimimaro",
+    "name": "Cursed Kimimaro",
+    "rarity": "SSR",
+    "description": "Increase a certain amount of AGI and Brawn by percentage, increase 80% SPD, 60% DMG Rate and 55% DMG Immune Rate by percentage. when the ninja is in battle, increase all allies' SPD by 98% and HP by 30%, decrease enemies' DMG Immune Rate by 35%, each 10% HP reduction will increase 10% DMG Rate to all allies, self ignore enemies' 50% Control Rate. Born with Immune to Fury Decrease, Frozen, and Death Seed. The speed holo in your talent doesnt work",
+    "summary": "Los aliados ganan un 30 % de HP y los enemigos pierden un 35 % de DMG Immune Rate. Por cada 10 % de HP que pierde el portador, todos los aliados ganan un 10 % de DMG Rate. El main ignora un 50 % del Control Rate enemigo y es inmune a Fury Decrease, Frozen y Death Seed.\n\nEl +98 % de velocidad aliada que muestra este talento queda excluido al equiparlo el main.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 30
+      },
+      {
+        "side": "ENEMY",
+        "stat": "avoid_injury",
+        "points": -35
+      },
+      {
+        "side": "SELF",
+        "stat": "control_resistance",
+        "points": 50
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "frozen",
+      "death_seed"
+    ],
+    "hp_loss": {
+      "step": 10,
+      "stats": [
+        "damage_rate"
+      ],
+      "points": 10,
+      "allies": true
+    }
+  },
+  {
+    "id": "alien-fuguki",
+    "name": "Alien Fuguki",
+    "rarity": "SSR",
+    "description": "Increase a massive Agility and Force by percentage, increase 78% SPD, 50% DMG Rate and 50% DMG Immune Rate, When the ninja is in battle, reduce all Enemies' SPD by %44 and PATK & MATK by 30%, increase Allies' 30% HP. each 10% HP reduction will increase 6% DMG Immune Rate, Naturally avoids stun, petrification and shock. The speed holo in your talent doesnt work",
+    "summary": "Los enemigos pierden un 44 % de velocidad y un 30 % tanto de PATK como de MATK. Los aliados ganan un 30 % de HP. El main gana un 6 % de DMG Immune Rate por cada 10 % de HP perdido. Evita Stun, Petrification y Shock.",
+    "modifiers": [
+      {
+        "side": "ENEMY",
+        "stat": "speed",
+        "points": -44
+      },
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -30
+      },
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 30
+      }
+    ],
+    "immunities": [
+      "stun",
+      "petrification",
+      "shock"
+    ],
+    "hp_loss": {
+      "step": 10,
+      "stats": [
+        "avoid_injury"
+      ],
+      "points": 6,
+      "allies": false
+    }
+  },
+  {
+    "id": "sakura-uchiha",
+    "name": "Sakura Uchiha",
+    "rarity": "SSR",
+    "description": "Increases massive Agility and Chakra by percentage, and naturally has 65% Speed, 45% Damage Rate and Avoid Injury Rate. When this ninja is on the battlefield, add 55% Speed, 20% Attack and 30% HP for all allies. After being attacked, there is an 80% chance to Blind the enemy for 1 round. Naturally avoids Seed of Death and Imprison. The speed holo in your talent doesnt work",
+    "summary": "Los aliados ganan un 20 % de ataque y un 30 % de HP. Cuando el main recibe un ataque, tiene un 80 % de cegar al enemigo durante una ronda. Evita Seed of Death e Imprison.\n\nEl +55 % de velocidad aliada que muestra este talento queda excluido al equiparlo el main.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 30
+      }
+    ],
+    "immunities": [
+      "death_seed",
+      "imprison"
+    ],
+    "reaction": "blind_80"
+  },
+  {
+    "id": "hyuuga-hanabi",
+    "name": "Hyuuga Hanabi",
+    "rarity": "SSR",
+    "description": "Increase a certain amount of SPI and AGI by percentage, born with 72% SPD, 50% DMG Rate and 45% Damage Immune Rate. When the ninja is in battle, increase all allies 80% SPD and 20% DMG Immune Rate, decrease all enemies' 20% ATK. Born with ignoring 120% DMG Reflect, increasing 30% self-Phy. & Strategy DEF. Born with Immune to Chaos and Blinding. The speed holo in your talent doesnt work",
+    "summary": "Los aliados ganan un 20 % de DMG Immune Rate y los enemigos pierden un 20 % de ATK. El texto atribuye al main un 120 % para ignorar DMG Reflect, un 30 % de defensa propia física y estratégica, e inmunidad a Chaos y Blinding.\n\nEl +80 % de velocidad aliada que muestra este talento queda excluido al equiparlo el main.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "avoid_injury",
+        "points": 20
+      },
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -20
+      },
+      {
+        "side": "SELF",
+        "stat": "reflect_resistance",
+        "points": 120
+      },
+      {
+        "side": "SELF",
+        "stat": "physical_defense",
+        "points": 30
+      },
+      {
+        "side": "SELF",
+        "stat": "strategy_defense",
+        "points": 30
+      }
+    ],
+    "immunities": [
+      "chaos",
+      "blind"
+    ]
+  },
+  {
+    "id": "chiriku",
+    "name": "Chiriku",
+    "rarity": "SSR",
+    "description": "Increase a certain amount of SPI and AGI by percentage, increase 76% SPD, 50% DMG Rate and 50% Damage Immune Rate. When the ninja is in battle, decrease all enemies' 47% SPD and 20% Phy. & Strategy DEF, increase all allies' 23% ATK. Born with ignoring 110% DMG Reflect. After receiving attack, 60% chance to clear own debuffs. Born with Immune to Chaos and Blinding. The speed holo in your talent doesnt work",
+    "summary": "Los enemigos pierden un 47 % de velocidad y un 20 % de defensa física y estratégica. Los aliados ganan un 23 % de ATK. El main ignora un 110 % de DMG Reflect y tiene un 60 % de limpiarse los debuffs al recibir un ataque. Es inmune a Chaos y Blinding.",
+    "modifiers": [
+      {
+        "side": "ENEMY",
+        "stat": "speed",
+        "points": -47
+      },
+      {
+        "side": "ENEMY",
+        "stat": "physical_defense",
+        "points": -20
+      },
+      {
+        "side": "ENEMY",
+        "stat": "strategy_defense",
+        "points": -20
+      },
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 23
+      },
+      {
+        "side": "SELF",
+        "stat": "reflect_resistance",
+        "points": 110
+      }
+    ],
+    "immunities": [
+      "chaos",
+      "blind"
+    ],
+    "reaction": "cleanse_60"
+  },
+  {
+    "id": "momoshiki-awaken",
+    "name": "Momoshiki (Awaken)",
+    "rarity": "SSR",
+    "description": "Increase a certain amount of SPI and AGI by percentage, increase 77% SPD, 50% DMG Rate and 50% Damage Immune Rate. When the ninja is in battle, increase all allies' 92% SPD and 20% ATK, decrease enemy's DMG Rate by 20%. Ignore Super Dodge. Freeze enemy for a round after self receive 80% attack. Born with Immune to Chaos, Frozen. The speed holo in your talent doesnt work",
+    "summary": "Los aliados ganan un 20 % de ATK y los enemigos pierden un 20 % de DMG Rate. El main ignora Super Dodge y es inmune a Chaos y Frozen. El texto asocia un 80 % y una ronda de congelación con recibir un ataque. La redacción inglesa deja ambigua la condición exacta.\n\nEl +92 % de velocidad aliada que muestra este talento queda excluido al equiparlo el main.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 20
+      },
+      {
+        "side": "ENEMY",
+        "stat": "damage_rate",
+        "points": -20
+      }
+    ],
+    "immunities": [
+      "super_dodge",
+      "chaos",
+      "frozen"
+    ],
+    "reaction": "freeze_ambiguous"
+  },
+  {
+    "id": "uchiha-naori",
+    "name": "Uchiha Naori",
+    "rarity": "SSR",
+    "description": "Increase a large amount of AGI and SPI by percentage, increase 80% SPD, 60% DMG Rate and 55% DMG Immune Rate. When the ninja is in battle, increase all allies' SPD by 97% and DMG Immune Rate by 30%, decrease all enemy's DMG Rate by 30%. After receiving an attack, 70% chance to clear self debuffs. Immune to DMG Reflect and Fury Decrease. The speed holo in your talent doesnt […]",
+    "summary": "Los aliados ganan un 30 % de DMG Immune Rate y los enemigos pierden un 30 % de DMG Rate. Al recibir un ataque, el main tiene un 70 % de limpiarse los debuffs. Es inmune a DMG Reflect y Fury Decrease.\n\nEl +97 % de velocidad aliada que muestra este talento queda excluido al equiparlo el main.\n\nEl panel termina en «doesnt». La última palabra del aviso común sobre el halo queda fuera de la captura.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "avoid_injury",
+        "points": 30
+      },
+      {
+        "side": "ENEMY",
+        "stat": "damage_rate",
+        "points": -30
+      }
+    ],
+    "immunities": [
+      "reflect_damage",
+      "fury_reduction"
+    ],
+    "reaction": "cleanse_70"
+  },
+  {
+    "id": "tsukuyomi",
+    "name": "Tsukuyomi",
+    "rarity": "SSR",
+    "description": "Increases Self Agility and Force by percentage. Born with 83% Speed, 65% Damage Rate, and 60% Avoid Injury Rate. Increases all allies Control Rate by 5%, Attack by 20%, and HP by 20%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 5 % de Control Rate, un 20 % de ataque y un 20 % de HP. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "control_rate",
+        "points": 5
+      },
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 20
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "six-paths-power",
+    "name": "Six Paths Power",
+    "rarity": "SSR",
+    "description": "Increases Self Agility and Force by percentage. Born with 83% Speed, 65% Damage Rate, and 60% Avoid Injury Rate. Increases all allies Attack by 20%, Damage Rate by 15%, and Final DMG by 15%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 20 % de ataque, un 15 % de Damage Rate y un 15 % de daño final. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "damage_rate",
+        "points": 15
+      },
+      {
+        "side": "ALLY",
+        "stat": "final_damage",
+        "points": 15
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "heavenfall",
+    "name": "Heavenfall",
+    "rarity": "SSR",
+    "description": "Increases Self Agility and Force by percentage. Born with 83% Speed, 65% Damage Rate, and 60% Avoid Injury Rate. Increases all allies Attack by 20%, Damage Rate by 15%. Decreases all enemies Defense by 15%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 20 % de ataque y un 15 % de Damage Rate. Los enemigos pierden un 15 % de defensa. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "damage_rate",
+        "points": 15
+      },
+      {
+        "side": "ENEMY",
+        "stat": "physical_defense",
+        "points": -15
+      },
+      {
+        "side": "ENEMY",
+        "stat": "strategy_defense",
+        "points": -15
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "susanoo",
+    "name": "Susanoo",
+    "rarity": "SSR",
+    "description": "Increases Self Agility and Force by percentage. Born with 83% Speed, 60% Damage Rate, and 65% Avoid Injury Rate. Increases all allies HP by 20% and Final DMG Reduction by 15%. Decreases all enemies Attack by 20%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 20 % de HP y un 15 % de reducción de daño final. Los enemigos pierden un 20 % de ataque. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "final_damage_reduction",
+        "points": 15
+      },
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -20
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "mangekyo",
+    "name": "Mangekyo",
+    "rarity": "SSR",
+    "description": "Increases Self Agility and Force by percentage. Born with 83% Speed, 60% Damage Rate, and 65% Avoid Injury Rate. Increases all allies Avoid Injury Rate by 20% and Defense by 20%. Decreases all enemies Attack by 20%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 20 % de Avoid Injury Rate y un 20 % de defensa. Los enemigos pierden un 20 % de ataque. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "avoid_injury",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "physical_defense",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "strategy_defense",
+        "points": 20
+      },
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -20
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "dragon-flame",
+    "name": "Dragon Flame",
+    "rarity": "UR",
+    "description": "Increases Self Agility and Force by percentage. Born with 85% Speed, 60% Damage Rate, and 70% Avoid Injury Rate. Increases all allies Avoid Injury Rate by 25% and Defense by 20%. Decreases all enemies Attack by 25%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 25 % de Avoid Injury Rate y un 20 % de defensa. Los enemigos pierden un 25 % de ataque. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "avoid_injury",
+        "points": 25
+      },
+      {
+        "side": "ALLY",
+        "stat": "physical_defense",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "strategy_defense",
+        "points": 20
+      },
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -25
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "sun-breathing",
+    "name": "Sun Breathing",
+    "rarity": "UR",
+    "description": "Increases Self Agility and Force by percentage. Born with 85% Speed, 60% Damage Rate, and 70% Avoid Injury Rate. Increases all allies Final DMG Reduction by 20% and Avoid Injury Rate by 25%. Decreases all enemies Attack by 27%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 20 % de reducción de daño final y un 25 % de Avoid Injury Rate. Los enemigos pierden un 27 % de ataque. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "final_damage_reduction",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "avoid_injury",
+        "points": 25
+      },
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -27
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "trigram-palm",
+    "name": "Trigram Palm",
+    "rarity": "UR",
+    "description": "Increases Self Agility and Force by percentage. Born with 85% Speed, 60% Damage Rate, and 70% Avoid Injury Rate. Increases all allies Final DMG Reduction by 20% and Defense by 25%. Decreases all enemies Attack by 30%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 20 % de reducción de daño final y un 25 % de defensa. Los enemigos pierden un 30 % de ataque. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "final_damage_reduction",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "physical_defense",
+        "points": 25
+      },
+      {
+        "side": "ALLY",
+        "stat": "strategy_defense",
+        "points": 25
+      },
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -30
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "twin-lion-strike",
+    "name": "Twin Lion Strike",
+    "rarity": "UR",
+    "description": "Increases Self Agility and Force by percentage. Born with 85% Speed, 60% Damage Rate, 70% Avoid Injury Rate, and Immune to Control Rate by 60%. Increases all allies HP by 30% and Avoid Injury Rate by 25%. Decreases all enemies Attack by 20%. Attacks ignore enemies 7% Attack Reduction. Immune to Super Dodge, Super S Dodge, Fury Reduction, and Death Seed.",
+    "summary": "Los aliados ganan un 30 % de HP y un 25 % de Avoid Injury Rate. Los enemigos pierden un 20 % de ataque. El main gana un 60 % de resistencia al control, y sus ataques ignoran un 7 % de la reducción de ataque enemiga. El main es inmune a Super Dodge, Super S Dodge, Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 30
+      },
+      {
+        "side": "ALLY",
+        "stat": "avoid_injury",
+        "points": 25
+      },
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -20
+      },
+      {
+        "side": "SELF",
+        "stat": "attack_reduction_resistance",
+        "points": 7
+      },
+      {
+        "side": "SELF",
+        "stat": "control_resistance",
+        "points": 60
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed",
+      "super_dodge",
+      "s_super_dodge"
+    ]
+  },
+  {
+    "id": "limbo-suppression",
+    "name": "Limbo Suppression",
+    "rarity": "UR",
+    "description": "Increases Self Agility and Force by percentage. Born with 85% Speed, 65% Damage Rate, and 65% Avoid Injury Rate. Increases all allies HP by 20% and Attack by 19%. Decreases all enemies Attack by 19%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 20 % de HP y un 19 % de ataque. Los enemigos pierden un 19 % de ataque. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "hp",
+        "points": 20
+      },
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 19
+      },
+      {
+        "side": "ENEMY",
+        "stat": "attack",
+        "points": -19
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "shinra-tensei",
+    "name": "Shinra Tensei",
+    "rarity": "UR",
+    "description": "Increases Self Agility and Force by percentage. Born with 85% Speed, 70% Damage Rate, and 60% Avoid Injury Rate. Increases all allies Attack by 23%, Damage Rate by 25%, and Final DMG by 20%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 23 % de ataque, un 25 % de Damage Rate y un 20 % de daño final. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 23
+      },
+      {
+        "side": "ALLY",
+        "stat": "damage_rate",
+        "points": 25
+      },
+      {
+        "side": "ALLY",
+        "stat": "final_damage",
+        "points": 20
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "snake-lightning",
+    "name": "Snake Lightning",
+    "rarity": "UR",
+    "description": "Increases Self Agility and Force by percentage. Born with 85% Speed, 70% Damage Rate, and 60% Avoid Injury Rate. Increases all allies Attack by 26% and Damage Rate by 25%. Decreases all enemies Defense by 20%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 26 % de ataque y un 25 % de Damage Rate. Los enemigos pierden un 20 % de defensa. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 26
+      },
+      {
+        "side": "ALLY",
+        "stat": "damage_rate",
+        "points": 25
+      },
+      {
+        "side": "ENEMY",
+        "stat": "physical_defense",
+        "points": -20
+      },
+      {
+        "side": "ENEMY",
+        "stat": "strategy_defense",
+        "points": -20
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  },
+  {
+    "id": "uzumaki-clan",
+    "name": "Uzumaki Clan",
+    "rarity": "UR",
+    "description": "Increases Self Agility and Force by percentage. Born with 85% Speed, 70% Damage Rate, and 60% Avoid Injury Rate. Increases all allies Attack by 30% and Final DMG by 20%. Decreases all enemies Defense by 20%. Immune to Fury Reduction and Death Seed.",
+    "summary": "Los aliados ganan un 30 % de ataque y un 20 % de daño final. Los enemigos pierden un 20 % de defensa. El main es inmune a Fury Reduction y Death Seed.",
+    "modifiers": [
+      {
+        "side": "ALLY",
+        "stat": "attack",
+        "points": 30
+      },
+      {
+        "side": "ALLY",
+        "stat": "final_damage",
+        "points": 20
+      },
+      {
+        "side": "ENEMY",
+        "stat": "physical_defense",
+        "points": -20
+      },
+      {
+        "side": "ENEMY",
+        "stat": "strategy_defense",
+        "points": -20
+      }
+    ],
+    "immunities": [
+      "fury_reduction",
+      "death_seed"
+    ]
+  }
+]

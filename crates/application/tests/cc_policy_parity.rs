@@ -260,6 +260,7 @@ fn live_package_queries_reproduce_all_approved_candidates() {
                     created_at: "2026-10-09T00:00:00Z".into(),
                     updated_at: "2026-10-09T00:00:00Z".into(),
                     build: ManualNinjaBuild {
+                        pvp: None,
                         profile: ProfileNinja {
                             character_id: id,
                             nature: Nature::Water,

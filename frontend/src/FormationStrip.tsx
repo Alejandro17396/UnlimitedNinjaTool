@@ -6,14 +6,15 @@ import {
   type ManualFormation,
 } from "./api";
 import { t, tf } from "./i18n";
+import { mainTalent, mainName } from "./mainBuild";
+import { mainPortrait } from "./mainPortraits";
 import { Media } from "./Media";
 
 const titleCase = (code: string) =>
   code.charAt(0) + code.slice(1).toLowerCase();
 
 /**
- * `MAIN | MEMBER 1 | MEMBER 2 | MEMBER 3 | MEMBER 4`, always visible. The Main is informative and
- * locked: it is not a member, has no build and takes no part in any evaluation. The four positions
+ * `MAIN | MEMBER 1 | MEMBER 2 | MEMBER 3 | MEMBER 4`, always visible. The Main occupies a permanent Assaulter slot. The four positions
  * are order and presentation, never a mechanical position. Selecting a member only changes which
  * one the editor below shows; it evaluates nothing. Everything shown about a member comes from the
  * draft (what was chosen) or from Rust's last answer for THAT member (who it is and whether it
@@ -45,9 +46,23 @@ export function FormationStrip({
   return (
     <section className="formation-strip" aria-label={t("fbStrip")}>
       <article className="strip-main" aria-label={t("fbMain")}>
-        <span className="eyebrow">{t("fbMain")}</span>
-        <b>{t("fbMainLocked")}</b>
-        <small className="muted">{t("fbMainNote")}</small>
+        <button
+          className="strip-select"
+          type="button"
+          aria-label={mainName(formation)}
+          aria-pressed={selected === 0}
+          onClick={() => onSelect(0)}
+        >
+          <Media
+            name={mainName(formation)}
+            id={mainPortrait(formation.main?.portrait)}
+            className="strip-portrait"
+          />
+          <b>{mainName(formation)}</b>
+          <small>
+            {mainTalent(formation.main?.talent)?.name ?? t("battleCenter")}
+          </small>
+        </button>
       </article>
       <ol className="strip-members">
         {Array.from({ length: FORMATION_POSITIONS }, (_, position) => {

@@ -125,7 +125,7 @@ export function NinjaBuildEditor({
     setVisited((v) => (v.includes(next) ? v : [...v, next]));
     onTab(next);
   };
-  const weaponRules = ninjaOptions?.weapon_rules;
+  const weaponRules = ninjaOptions?.weapon_rules ?? [];
   const equipmentActions = (
     <BuilderActions
       kind="equipment"
@@ -146,7 +146,7 @@ export function NinjaBuildEditor({
   );
   return (
     <>
-      <NinjaCard
+      {!profile.character_id.startsWith("main:") && <><NinjaCard
         profile={profile}
         options={ninjaOptions}
         natureSelectors={result?.ninja.nature_selector_effects}
@@ -163,6 +163,7 @@ export function NinjaBuildEditor({
         value={profile.opponent}
         onChange={(opponent) => onProfile({ opponent })}
       />
+      </>}
       {optionsError && (
         <div role="alert" className="error">
           {optionsError.message}{" "}

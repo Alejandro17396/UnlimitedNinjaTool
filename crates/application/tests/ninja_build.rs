@@ -45,6 +45,7 @@ fn build(
     accessories: ManualAccessoryLoadout,
 ) -> ManualNinjaBuild {
     ManualNinjaBuild {
+        pvp: None,
         profile: ProfileNinja {
             opponent: None,
             character_id: format!("ninja:{ninja}").as_str().into(),

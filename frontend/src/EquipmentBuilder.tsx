@@ -33,6 +33,7 @@ import {
 import { useBuilderOptions } from "./useBuilderOptions";
 import { useEvaluation } from "./useEvaluation";
 import { CompareButton } from "./Comparison";
+import { EquipSet } from "./EquipSet";
 
 /** Pieces shown per Equipment Library page (2 columns x 3 rows on desktop). */
 export const LIBRARY_PAGE_SIZE = 6;
@@ -178,6 +179,19 @@ export function EquipmentEditor({
         searchPlaceholder={t("ebSearchPlaceholder")}
         filters={filters}
         pageSize={LIBRARY_PAGE_SIZE}
+        matchedAction={(matches) => (
+          <EquipSet
+            loadout={loadout}
+            onChange={onChange}
+            options={options.filter(
+              (o) =>
+                o.slot !== "WEAPON" ||
+                !weaponRules ||
+                ruleFor(o.weapon_kind)?.compatibility === "COMPATIBLE",
+            )}
+            matches={matches.map((p) => p.variants[0].set_id)}
+          />
+        )}
         toolbarExtra={
           <AdvancedFiltersButton
             filter={semantic}

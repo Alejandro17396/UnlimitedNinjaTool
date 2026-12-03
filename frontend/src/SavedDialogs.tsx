@@ -176,7 +176,10 @@ export function Modal({
         !focused ||
         focused === document.body ||
         (focused instanceof HTMLButtonElement && focused.disabled);
-      if (e.key === "Escape" && lostFocus) cancelRef.current();
+      if (e.key === "Escape" && lostFocus) {
+        const dialogs = document.querySelectorAll(".modal");
+        if (dialogs[dialogs.length - 1] === panel.current) cancelRef.current();
+      }
     };
     document.addEventListener("keydown", lost);
     return () => document.removeEventListener("keydown", lost);
@@ -195,6 +198,8 @@ export function Modal({
     // Focus moves once, when the dialog opens.
   }, []);
   function keys(e: KeyboardEvent) {
+    // A portal opened inside this dialog handles its own keyboard navigation.
+    if (!panel.current?.contains(e.target as Node)) return;
     if (e.key === "Escape") {
       e.stopPropagation();
       onCancel();

@@ -14,6 +14,9 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/user/004_formation_member_counter.sql"),
     include_str!("../migrations/user/005_collections.sql"),
     include_str!("../migrations/user/006_formation_opponent.sql"),
+    include_str!("../migrations/user/007_pvp_readings.sql"),
+    include_str!("../migrations/user/008_formation_main.sql"),
+    include_str!("../migrations/user/009_formation_chakra_levels.sql"),
 ];
 
 pub struct SqliteUserData {
@@ -346,9 +349,17 @@ fn read_build(
     connection: &Connection,
     id: SavedNinjaBuildId,
 ) -> AppResult<Option<SavedNinjaBuild>> {
-    let head: Option<(String, String, String, String, String, String)> = connection
+    let head: Option<(
+        String,
+        String,
+        String,
+        String,
+        String,
+        String,
+        Option<String>,
+    )> = connection
         .query_row(
-            "SELECT name, created_at, updated_at, character_id, nature, awakening_stage
+            "SELECT name, created_at, updated_at, character_id, nature, awakening_stage, pvp_json
              FROM saved_ninja_builds WHERE id = ?1",
             [id.0],
             |r| {
@@ -359,11 +370,13 @@ fn read_build(
                     r.get(3)?,
                     r.get(4)?,
                     r.get(5)?,
+                    r.get(6)?,
                 ))
             },
         )
         .optional()?;
-    let Some((name, created_at, updated_at, character_id, nature, awakening_stage)) = head else {
+    let Some((name, created_at, updated_at, character_id, nature, awakening_stage, pvp)) = head
+    else {
         return Ok(None);
     };
     let build = serde_json::from_value(serde_json::json!({
@@ -372,6 +385,7 @@ fn read_build(
             "nature": nature,
             "awakening_stage": awakening_stage,
         },
+        "pvp": pvp.map(|v| serde_json::from_str::<PvpStats>(&v)).transpose()?,
         "equipment": build_slots(connection, BUILD_EQUIPMENT_SLOTS, id.0)?,
         "accessories": build_slots(connection, BUILD_ACCESSORY_SLOTS, id.0)?,
     }))?;
@@ -396,14 +410,15 @@ fn insert_build_head(
     at: &str,
 ) -> AppResult<i64> {
     tx.execute(
-        "INSERT INTO saved_ninja_builds(name, created_at, updated_at, character_id, nature, awakening_stage)
-         VALUES (?1,?2,?2,?3,?4,?5)",
+        "INSERT INTO saved_ninja_builds(name, created_at, updated_at, character_id, nature, awakening_stage, pvp_json)
+         VALUES (?1,?2,?2,?3,?4,?5,?6)",
         params![
             name,
             at,
             build.profile.character_id.0,
             nature_text(&build.profile.nature)?,
-            build.profile.awakening_stage.0
+            build.profile.awakening_stage.0,
+            build.pvp.as_ref().map(serde_json::to_string).transpose()?
         ],
     )?;
     Ok(tx.last_insert_rowid())
@@ -480,14 +495,15 @@ impl SavedNinjaBuildRepository for SqliteUserData {
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         let changed = tx.execute(
             "UPDATE saved_ninja_builds
-             SET updated_at = ?1, character_id = ?2, nature = ?3, awakening_stage = ?4
+             SET updated_at = ?1, character_id = ?2, nature = ?3, awakening_stage = ?4, pvp_json = ?6
              WHERE id = ?5",
             params![
                 at,
                 build.profile.character_id.0,
                 nature_text(&build.profile.nature)?,
                 build.profile.awakening_stage.0,
-                id.0
+                id.0,
+                build.pvp.as_ref().map(serde_json::to_string).transpose()?
             ],
         )?;
         if changed == 0 {
@@ -569,12 +585,16 @@ fn insert_formation_members(
     id: i64,
     formation: &ManualFormation,
 ) -> AppResult<()> {
+    tx.execute(
+        "UPDATE saved_formations SET main_json=?1, chakra_levels_json=?2 WHERE id=?3",
+        params![serde_json::to_string(&formation.main)?, serde_json::to_string(&formation.chakra_levels)?, id],
+    )?;
     for (position, member) in formation.members_in_order() {
         let profile = &member.build.profile;
         tx.execute(
             "INSERT INTO saved_formation_members
-                 (formation_id, member_id, display_slot, character_id, nature, awakening_stage, opponent_json)
-             VALUES (?1,?2,?3,?4,?5,?6,?7)",
+                 (formation_id, member_id, display_slot, character_id, nature, awakening_stage, opponent_json, pvp_json)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8)",
             params![
                 id,
                 member.member_id.0 as i64,
@@ -582,7 +602,8 @@ fn insert_formation_members(
                 profile.character_id.0,
                 nature_text(&profile.nature)?,
                 profile.awakening_stage.0,
-                profile.opponent.map(|o| serde_json::to_string(&o)).transpose()?
+                profile.opponent.map(|o| serde_json::to_string(&o)).transpose()?,
+                member.build.pvp.as_ref().map(serde_json::to_string).transpose()?
             ],
         )?;
         insert_member_slots(
@@ -645,7 +666,7 @@ fn read_formation(
     };
     let rows = {
         let mut stmt = connection.prepare(
-            "SELECT member_id, display_slot, character_id, nature, awakening_stage, opponent_json
+            "SELECT member_id, display_slot, character_id, nature, awakening_stage, opponent_json, pvp_json
              FROM saved_formation_members WHERE formation_id = ?1 ORDER BY display_slot",
         )?;
         stmt.query_map([id.0], |r| {
@@ -656,12 +677,22 @@ fn read_formation(
                 r.get::<_, String>(3)?,
                 r.get::<_, String>(4)?,
                 r.get::<_, Option<String>>(5)?,
+                r.get::<_, Option<String>>(6)?,
             ))
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?
     };
     let mut formation = ManualFormation::default();
-    for (member_id, slot, character_id, nature, awakening_stage, opponent) in rows {
+    let (main, levels): (Option<String>, String) = connection.query_row(
+        "SELECT main_json, chakra_levels_json FROM saved_formations WHERE id=?1",
+        [id.0],
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )?;
+    formation.chakra_levels = serde_json::from_str(&levels)?;
+    if let Some(main) = main {
+        formation.main = serde_json::from_str(&main)?;
+    }
+    for (member_id, slot, character_id, nature, awakening_stage, opponent, pvp) in rows {
         let build: ManualNinjaBuild = serde_json::from_value(serde_json::json!({
             "profile": {
                 "character_id": character_id,
@@ -669,6 +700,7 @@ fn read_formation(
                 "awakening_stage": awakening_stage,
                 "opponent": opponent.map(|o| serde_json::from_str::<OpponentScope>(&o)).transpose()?,
             },
+            "pvp": pvp.map(|v| serde_json::from_str::<PvpStats>(&v)).transpose()?,
             "equipment": member_slots(connection, FORMATION_EQUIPMENT_SLOTS, id.0, member_id)?,
             "accessories": member_slots(connection, FORMATION_ACCESSORY_SLOTS, id.0, member_id)?,
         }))?;

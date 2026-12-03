@@ -5,6 +5,8 @@ use std::collections::BTreeMap;
 
 mod accessory_build;
 mod equipment_build;
+mod main_build;
+pub use main_build::*;
 mod formation;
 mod ninja_build;
 mod saved_loadout;

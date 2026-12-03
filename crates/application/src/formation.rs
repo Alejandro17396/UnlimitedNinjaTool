@@ -72,6 +72,7 @@ pub enum MemberSource {
 }
 fn starting_build(character_id: &ContentId) -> ManualNinjaBuild {
     ManualNinjaBuild {
+        pvp: None,
         profile: ProfileNinja {
             opponent: None,
             character_id: character_id.clone(),
@@ -235,6 +236,15 @@ pub fn formation_issues(
     snapshot: &CatalogueSnapshot,
     formation: &ManualFormation,
 ) -> AppResult<Vec<FormationIssueDto>> {
+    if formation
+        .members_in_order()
+        .any(|(_, m)| m.member_id == MAIN_MEMBER_ID)
+    {
+        return Err(FormationError::invalid("Reserved Main identity").into());
+    }
+    let main = formation.main.member();
+    main_template(&main)?;
+    selected_main_skill(&formation.main)?;
     let mut issues = composition_issues(
         &core::check_composition(&entries_of(snapshot, formation)),
         &names_of(snapshot, formation),
@@ -243,6 +253,15 @@ pub fn formation_issues(
         for issue in issues_of(&member.build, snapshot)? {
             issues.push(member_issue(issue, member.member_id, Some(position)));
         }
+    }
+    for issue in slot_issues("EQUIPMENT", &formation.main.equipment.describe(snapshot))
+        .into_iter()
+        .chain(slot_issues(
+            "ACCESSORY",
+            &formation.main.accessories.describe(snapshot),
+        ))
+    {
+        issues.push(member_issue(issue, MAIN_MEMBER_ID, None));
     }
     Ok(issues)
 }
@@ -523,8 +542,38 @@ pub struct FormationImmunityDto {
     pub recipient_member_id: u64,
     pub scope: &'static str,
 }
+/// Additive personal bonuses already included in a measured PvP card. Shared auras are
+/// evaluated at battle entry, even when the wearer is among their recipients.
+fn card_bonuses(member: &core::MemberEvaluation) -> BTreeMap<String, [i64; 2]> {
+    let ninja = member.ninja.iter().flat_map(|n| n.ledger.iter())
+        .map(|r| (&r.entry, r.shared_scope));
+    let gear = member.equipment.iter().flat_map(|e| e.ledger.iter())
+        .chain(member.accessories.iter().flat_map(|a| a.ledger.iter()))
+        .map(|r| (&r.entry, r.shared_scope));
+    let mut totals = BTreeMap::new();
+    for (entry, shared) in ninja.chain(gear) {
+        if shared || entry.actor_id != member.actor.actor_id { continue; }
+        let stat = match entry.stat_id.0.trim_start_matches("stat:") {
+            "crit_resistance" => "counter_rate",
+            s @ ("damage_rate" | "avoid_injury" | "aid_rate" | "crit_rate" |
+                "counter_rate" | "punch_rate" | "control_resistance") => s,
+            _ => continue,
+        };
+        let points = match entry.operation {
+            Operation::AddPercentPoints => entry.value,
+            Operation::ReducePercentPoints => -entry.value.abs(),
+            _ => continue,
+        };
+        let uncapped = entry.cap_policy == Some(CapPolicy::CanExceedCap);
+        totals.entry(format!("{stat}_bps")).or_insert([0, 0])[usize::from(uncapped)]
+            += (points * 100.0).round() as i64;
+    }
+    totals
+}
 #[derive(Debug, Serialize)]
 pub struct FormationMemberDto {
+    pub card_bonuses: BTreeMap<String, [i64; 2]>,
+    pub combat_program: engine::scenario::Program,
     pub defensive_equivalences: Vec<crate::ninja_build::DefensiveEquivalenceDto>,
     pub member_id: u64,
     pub position: usize,
@@ -587,6 +636,141 @@ pub fn evaluate(
 ) -> AppResult<FormationEvaluationDto> {
     evaluate_with(snapshot, formation, None)
 }
+pub use engine::hit::{BattleOptions, HitReport, TrialHit};
+pub use engine::opening::OpeningSpeed;
+
+fn main_template(member: &FormationMember) -> AppResult<&'static NinjaDefinition> {
+    main_definition(&member.build.profile.character_id)
+        .ok_or_else(|| FormationError::invalid("Unknown Main talent").into())
+}
+
+fn selected_main_skill(build: &MainBuild) -> AppResult<Option<&'static Skill>> {
+    build
+        .skill
+        .as_deref()
+        .map(|id| {
+            main_skill(id).ok_or_else(|| FormationError::invalid("Unknown Main skill").into())
+        })
+        .transpose()
+}
+
+/// The catalogue template is shared. Each formation supplies its own display name.
+struct MainParticipant {
+    member: FormationMember,
+    ninja: NinjaDefinition,
+}
+impl MainParticipant {
+    fn new(build: &MainBuild) -> AppResult<Self> {
+        let member = build.member();
+        let mut ninja = main_template(&member)?.clone();
+        if let Some(skill) = selected_main_skill(build)? {
+            ninja.skills.push(skill.clone());
+        }
+        if !build.name.trim().is_empty() {
+            ninja.name = build.name.trim().to_owned();
+        }
+        Ok(Self { member, ninja })
+    }
+
+    fn definition<'a>(
+        &'a self,
+        catalogue: &'a CatalogueSnapshot,
+        member: &FormationMember,
+    ) -> AppResult<&'a NinjaDefinition> {
+        if member.member_id == MAIN_MEMBER_ID {
+            Ok(&self.ninja)
+        } else {
+            ninja_of(catalogue, &member.build.profile.character_id)
+        }
+    }
+}
+
+/// Evaluate both teams in one opening context; saved identities are local to each formation.
+pub fn opening_order(
+    snapshot: &CatalogueSnapshot,
+    formation: &ManualFormation,
+    opponent: Option<&ManualFormation>,
+) -> AppResult<Vec<OpeningSpeed>> {
+    let own_main = MainParticipant::new(&formation.main)?;
+    let rival_main = opponent
+        .map(|f| MainParticipant::new(&f.main))
+        .transpose()?;
+    Ok(engine::opening::opening_order(&opening_members(
+        snapshot,
+        (formation, &own_main),
+        opponent.zip(rival_main.as_ref()),
+    )?)?)
+}
+
+fn opening_members<'a>(
+    snapshot: &'a CatalogueSnapshot,
+    formation: (&'a ManualFormation, &'a MainParticipant),
+    opponent: Option<(&'a ManualFormation, &'a MainParticipant)>,
+) -> AppResult<Vec<engine::opening::OpeningMember<'a>>> {
+    let mut members = Vec::new();
+    for (team, rival) in [(Some(formation), false), (opponent, true)] {
+        let Some((team, main)) = team else { continue };
+        let issues = blocking_messages(&formation_issues(snapshot, team)?);
+        if !issues.is_empty() {
+            return Err(FormationError::invalid(issues.join("; ")).into());
+        }
+        for (_, member) in team
+            .members_in_order()
+            .chain(std::iter::once((FORMATION_MEMBER_SLOTS, &main.member)))
+        {
+            members.push(engine::opening::OpeningMember {
+                member,
+                ninja: main.definition(snapshot, member)?,
+                rival,
+            });
+        }
+    }
+    Ok(members)
+}
+
+pub fn preview_hit(
+    snapshot: &CatalogueSnapshot,
+    formation: &ManualFormation,
+    opponent: &ManualFormation,
+    attacker: FormationMemberId,
+    rival: bool,
+    trial: Option<engine::hit::TrialHit>,
+    hp: BTreeMap<FormationMemberId, u64>,
+    battle: Option<BattleOptions>,
+) -> AppResult<engine::hit::HitReport> {
+    let mut battle = battle;
+    for (side, team) in [formation, opponent].into_iter().enumerate() {
+        for (&nature, &level) in &team.chakra_levels.0 {
+            battle.get_or_insert_with(BattleOptions::default).levels[side]
+                .entry(nature).or_insert(level);
+        }
+    }
+    let own_main = MainParticipant::new(&formation.main)?;
+    let rival_main = MainParticipant::new(&opponent.main)?;
+    let mut members = opening_members(
+        snapshot,
+        (formation, &own_main),
+        Some((opponent, &rival_main)),
+    )?;
+    if battle.as_ref().is_some_and(|options| options.solo) {
+        members.retain(|m| m.rival == rival);
+    }
+    let context = engine::hit::HitContext {
+        members: &members,
+        equipment: &equipment_build::equipment_sets(snapshot),
+        accessories: &accessory_build::sets(snapshot),
+        stats: &snapshot.stats,
+    };
+    Ok(engine::hit::preview_with_options(
+        &context,
+        attacker,
+        rival,
+        trial,
+        &hp,
+        battle.as_ref(),
+    )?)
+}
+
 /// The engine's own result for one member, as read in Technical. It evaluates the Formation again
 /// (nothing is cached) and returns what an evaluation leaves out.
 pub fn inspect(
@@ -653,14 +837,18 @@ fn evaluate_with(
         equipment_issues: Vec<BuildIssueDto>,
         accessory_issues: Vec<BuildIssueDto>,
     }
+    let main = MainParticipant::new(&formation.main)?;
     let mut prepared = vec![];
-    for (position, member) in formation.members_in_order() {
+    for (position, member) in formation
+        .members_in_order()
+        .chain(std::iter::once((FORMATION_MEMBER_SLOTS, &main.member)))
+    {
         let equipment_described = member.build.equipment.describe(snapshot);
         let accessory_described = member.build.accessories.describe(snapshot);
         prepared.push(Prepared {
             member,
             position,
-            ninja: ninja_of(snapshot, &member.build.profile.character_id)?,
+            ninja: main.definition(snapshot, member)?,
             equipment_issues: slot_issues("EQUIPMENT", &equipment_described),
             accessory_issues: slot_issues("ACCESSORY", &accessory_described),
             equipment_described,
@@ -1069,6 +1257,8 @@ fn evaluate_with(
             .filter(|c| c.scope == "OWN" && c.origin == "NINJA")
             .count();
         members.push(FormationMemberDto {
+            card_bonuses: card_bonuses(m),
+            combat_program: engine::scenario::compile(ninja, m, &build.profile.awakening_stage, stats),
             defensive_equivalences: crate::ninja_build::defensive_equivalences(
                 &raw.defensive_equivalences,
                 &m.actor.actor_id,
