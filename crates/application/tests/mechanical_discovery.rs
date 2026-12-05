@@ -689,11 +689,12 @@ fn actual_populations_and_acceptance_report_without_nominal_tuning() {
             "Hyūga Neji" => assert_eq!(best(Side::SelfOnly, AntiControl), 30.),
             "Otsutsuki Jigen" => {
                 assert_eq!(best(Side::SelfOnly, AntiControl), 80.);
+                // The corrected base talent contributes +60 Power. The +45 HP still applies.
                 assert!(
                     e.witnesses
                         .iter()
                         .filter(|w| w.side == Side::SelfOnly)
-                        .all(|w| w.hp_survivability == 105.)
+                        .all(|w| w.hp_survivability == 45.)
                 );
             }
             "Kakashi (Kamui)" => {
@@ -702,11 +703,12 @@ fn actual_populations_and_acceptance_report_without_nominal_tuning() {
             }
             "Karin (Guyver)" => {
                 assert_eq!(best(Side::SelfOnly, DefensiveDrAir), 100.);
+                // The +60 base talent is Power. The +50 and -25 HP effects remain.
                 assert!(
                     e.witnesses
                         .iter()
                         .filter(|w| w.side == Side::SelfOnly)
-                        .all(|w| w.hp_survivability == 85.)
+                        .all(|w| w.hp_survivability == 25.)
                 );
             }
             _ => unreachable!(),

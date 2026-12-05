@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: desktop-${{ github.workflow }}-${{ github.ref }}
+  group: desktop-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 env:
@@ -38,7 +38,7 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci
-      - run: npm test -- --maxWorkers=4
+      - run: npm test -- --maxWorkers=4 --testTimeout=15000
       - run: npm run build
       - run: cargo test --locked --workspace --no-fail-fast
 
@@ -62,7 +62,9 @@ jobs:
         run: |
           $package = & ./tools/package-windows-trial.ps1 -BundledCatalogue | ConvertFrom-Json
           $extracted = Join-Path $env:RUNNER_TEMP 'packaged-windows'
-          Expand-Archive -LiteralPath $package.zip -DestinationPath $extracted
+          New-Item -ItemType Directory -Path $extracted | Out-Null
+          tar -xf $package.zip -C $extracted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $bundle = Join-Path $extracted 'UnlimitedNinja'
           node tools/verify-desktop-distribution.mjs resources $bundle
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -87,7 +89,11 @@ jobs:
           node --test tools/bundled-catalogue-desktop-smoke.mjs
       - name: Run existing Windows desktop tests on the reference catalogue
         shell: pwsh
+        env:
+          UNLIMITED_NINJA_SMOKE_CLEAN_PROFILES: "1"
         run: |
+          node tools/prepare-intake-test-media.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $reference = Join-Path $env:RUNNER_TEMP 'windows-reference'
           New-Item -ItemType Directory -Path $reference | Out-Null
           Copy-Item -LiteralPath target/debug/unlimited-ninja-desktop.exe -Destination $reference

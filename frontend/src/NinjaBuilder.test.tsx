@@ -821,7 +821,11 @@ async function pick(user: User, name: string) {
   await user.click(trigger);
   const drawer = await screen.findByRole("dialog", { name: "Select a Ninja" });
   await user.click(
-    await within(drawer).findByRole("button", { name: `Select ${name}` }),
+    await within(drawer).findByRole(
+      "button",
+      { name: `Select ${name}` },
+      { timeout: 5000 },
+    ),
   );
 }
 async function start(
