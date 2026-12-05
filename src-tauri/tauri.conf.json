@@ -28,6 +28,7 @@
   "bundle": {
     "active": false,
     "resources": {
+      "../distribution/catalogue": ".",
       "../assets/images/ninjas/natsu-face.png": "assets/images/ninjas/natsu-face.png",
       "../assets/images/ninjas/natsu.png": "assets/images/ninjas/natsu.png",
       "../assets/images/ninjas/natsu-skill.gif": "assets/images/ninjas/natsu-skill.gif",

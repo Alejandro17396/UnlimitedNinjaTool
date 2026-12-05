@@ -450,7 +450,9 @@ fn every_registered_asset_has_a_file_whose_signature_matches_its_media_type() {
 
 #[test]
 fn tauri_resources_are_exactly_the_registered_assets() {
-    let resources = tauri_resources();
+    let mut resources = tauri_resources();
+    // The full first-run catalogue has its own manifest and file hashes.
+    assert_eq!(resources.remove("../distribution/catalogue").as_deref(), Some("."));
     let mut expected = BTreeMap::new();
     for asset in registered() {
         expected.insert(

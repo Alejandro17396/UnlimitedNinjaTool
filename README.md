@@ -1,4 +1,41 @@
-# Unlimited Ninja Build Tool — Specification v0.4
+# Unlimited Ninja Tool
+
+Herramienta de escritorio para consultar ninjas, equipos, accesorios y estados, combinar piezas y simular golpes entre dos formaciones.
+
+**[Descargar la aplicación para Windows x64](https://github.com/Alejandro17396/UnlimitedNinjaTool/releases/latest)** · **[Guía de inicio](docs/guides/inicio.md)** · **[English quick start](docs/guides/quick-start.md)**
+
+## Abrir la aplicación
+
+1. En la publicación, descarga el ZIP cuyo nombre empieza por `UnlimitedNinja-Windows-x64`.
+2. Extrae **toda la carpeta** y abre `UnlimitedNinja/unlimited-ninja-desktop.exe`. Conserva los archivos del catálogo y la carpeta de imágenes junto al ejecutable. La interfaz utiliza Microsoft Edge WebView2.
+3. En un perfil nuevo aparecen 83 ninjas, 57 conjuntos de equipo y 52 de accesorios. El gestor muestra 104 estados, incluidas las fichas de ayuda integradas. Tus colecciones y formaciones empiezan vacías. Si ya usabas la herramienta en ese perfil, conserva tu catálogo y tus datos.
+
+## Trabajar en tu propia versión
+
+Haz un fork o descarga el código desde **Code → Download ZIP**. La carpeta [distribution/catalogue](distribution/catalogue) contiene los datos iniciales, los estados registrados, las imágenes y las animaciones del catálogo completo. Se incluye en el primer arranque de las compilaciones de escritorio. Las ayudas de estado integradas están en [frontend/src/status-help](frontend/src/status-help).
+
+En Windows, instala Node.js con npm, Rust mediante rustup, las herramientas de compilación C++ de Visual Studio y Microsoft Edge WebView2. Desde la raíz del proyecto:
+
+```powershell
+npm ci
+npm run tauri -- dev
+```
+
+Para compilar la versión optimizada:
+
+```powershell
+npm run tauri -- build --no-bundle
+```
+
+El ejecutable queda en `target/release/unlimited-ninja-desktop.exe`. Para llevarlo a otro ordenador, utiliza el ZIP de la publicación, que incluye los recursos necesarios. El código de la interfaz está en [frontend](frontend), el motor en [crates/engine](crates/engine) y la integración de escritorio en [src-tauri](src-tauri).
+
+## Licencia
+
+El código original del proyecto se distribuye bajo la [licencia MIT](LICENSE). Puedes usarlo, modificarlo y distribuir tu propia versión conservando el aviso de licencia. Las imágenes, animaciones, retratos, marcas y demás material de terceros tienen sus propios titulares. La licencia MIT de este proyecto se aplica a las aportaciones originales de sus autores.
+
+---
+
+## Especificación inicial e historial de desarrollo
 
 This revision freezes the first application architecture before production implementation.
 

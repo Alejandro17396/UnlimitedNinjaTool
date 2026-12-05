@@ -1,6 +1,9 @@
 # Migration history compares the embedded SQL text across checkouts/platforms.
 *.sql text eol=lf
 
+# The exported catalogue validates every resource against its recorded bytes.
+distribution/catalogue/** -text
+
 # The November package manifest verifies the exact Windows-generated JSON bytes.
 data/intake/2026-11-13-update/package/*.json text eol=crlf
 data/intake/2026-11-13-update/package/content/*.json text eol=crlf

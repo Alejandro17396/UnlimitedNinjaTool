@@ -21,7 +21,8 @@ if ([BitConverter]::ToUInt16($taskBinary, $taskPeOffset + 4) -ne 0x8664) {
 }
 $taskConfig = Get-Content -LiteralPath (Join-Path $taskRepoRoot 'src-tauri/tauri.conf.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $taskAssets = Get-Content -LiteralPath (Join-Path $taskRepoRoot 'data/assets.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$taskResources = @($taskConfig.bundle.resources.PSObject.Properties)
+# The full distribution is exported from the selected database above the reference assets.
+$taskResources = @($taskConfig.bundle.resources.PSObject.Properties | Where-Object Name -ne '../distribution/catalogue')
 $taskExpectedResources = @($taskAssets.assets | ForEach-Object { 'assets/' + $_.relative_path })
 $taskActualResources = @($taskResources | ForEach-Object { $_.Value })
 if (@(Compare-Object $taskExpectedResources $taskActualResources).Count -ne 0) {
