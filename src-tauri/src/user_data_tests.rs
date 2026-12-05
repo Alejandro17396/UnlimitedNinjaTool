@@ -586,7 +586,23 @@ fn the_catalogue_snapshot_is_read_once_and_shared() -> AppResult<()> {
     // Evaluating a Formation uses it and never needs a Generator.
     let formation = formation_of(&[("shodai_hokage", "BASE"), ("natsu_dragneel", "AW2")]);
     let evaluation = application::formation::evaluate(&first, &formation)?;
-    assert_eq!((evaluation.status, evaluation.members.len()), ("VALID", 2));
+    assert_eq!(evaluation.status, "VALID");
+    let expected_members = std::iter::once(formation.main.member().member_id.0)
+        .chain(
+            formation
+                .members_in_order()
+                .map(|(_, member)| member.member_id.0),
+        )
+        .collect::<std::collections::BTreeSet<_>>();
+    assert_eq!(evaluation.members.len(), expected_members.len());
+    assert_eq!(
+        evaluation
+            .members
+            .iter()
+            .map(|member| member.member_id)
+            .collect::<std::collections::BTreeSet<_>>(),
+        expected_members,
+    );
     Ok(())
 }
 #[test]

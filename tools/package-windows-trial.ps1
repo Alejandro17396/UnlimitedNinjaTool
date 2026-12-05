@@ -1,13 +1,18 @@
 # Packages the current optimized executable and reference resources, optionally with full content.
 # Build first: npm run tauri -- build --no-bundle
-# Without CatalogueDatabase, the trial starts from 11 definitions on a new Windows profile.
+# Without either catalogue option, the trial starts from 11 definitions on a new Windows profile.
 [CmdletBinding()]
 param(
-    # Omit for the 11-definition trial; pass the current catalogue DB for full distribution.
-    [string]$CatalogueDatabase
+    [string]$CatalogueDatabase,
+    # Use the complete catalogue committed in distribution/catalogue.
+    [switch]$BundledCatalogue
 )
 
 $ErrorActionPreference = 'Stop'
+$taskExportDatabase = -not [string]::IsNullOrWhiteSpace($CatalogueDatabase)
+if ($BundledCatalogue -and $taskExportDatabase) {
+    throw 'Choose either BundledCatalogue or CatalogueDatabase.'
+}
 $taskRepoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $taskRepoPrefix = $taskRepoRoot.TrimEnd('\') + '\'
 $taskExecutable = Join-Path $taskRepoRoot 'target/release/unlimited-ninja-desktop.exe'
@@ -28,13 +33,24 @@ $taskActualResources = @($taskResources | ForEach-Object { $_.Value })
 if (@(Compare-Object $taskExpectedResources $taskActualResources).Count -ne 0) {
     throw 'The resource list does not match the embedded catalogue.'
 }
-$taskFullCatalogue = -not [string]::IsNullOrWhiteSpace($CatalogueDatabase)
-$taskLabel = if ($taskFullCatalogue) { 'UnlimitedNinja-CATALOGO-COMPLETO-Windows-x64-' } else { 'UnlimitedNinja-Windows-x64-Catalogue-Test-' }
+$taskFullCatalogue = $BundledCatalogue -or $taskExportDatabase
+$taskLabel = if ($BundledCatalogue) {
+    "UnlimitedNinja-Windows-x64-$($taskConfig.version)-"
+} elseif ($taskExportDatabase) {
+    'UnlimitedNinja-CATALOGO-COMPLETO-Windows-x64-'
+} else {
+    'UnlimitedNinja-Windows-x64-Catalogue-Test-'
+}
 $taskTag = $taskLabel + (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 6)
 $taskOutputRoot = Join-Path $taskRepoRoot ('target/distribution/' + $taskTag)
 $taskBundle = Join-Path $taskOutputRoot 'UnlimitedNinja'
 [IO.Directory]::CreateDirectory($taskOutputRoot) | Out-Null
-if ($taskFullCatalogue) {
+if ($BundledCatalogue) {
+    [IO.Directory]::CreateDirectory($taskBundle) | Out-Null
+    Get-ChildItem -LiteralPath (Join-Path $taskRepoRoot 'distribution/catalogue') | ForEach-Object {
+        Copy-Item -LiteralPath $_.FullName -Destination $taskBundle -Recurse
+    }
+} elseif ($taskExportDatabase) {
     $taskExporter = Join-Path $taskRepoRoot 'target/release/persistence.exe'
     if (-not (Test-Path -LiteralPath $taskExporter -PathType Leaf)) {
         throw 'Build the exporter first: cargo build -p persistence --release --offline'
@@ -46,6 +62,7 @@ if ($taskFullCatalogue) {
 }
 $taskBundlePrefix = [IO.Path]::GetFullPath($taskBundle).TrimEnd('\') + '\'
 Copy-Item -LiteralPath $taskExecutable -Destination (Join-Path $taskBundle 'unlimited-ninja-desktop.exe')
+Copy-Item -LiteralPath (Join-Path $taskRepoRoot 'LICENSE') -Destination $taskBundle
 foreach ($taskResource in $taskResources) {
     $taskSource = [IO.Path]::GetFullPath((Join-Path (Join-Path $taskRepoRoot 'src-tauri') $taskResource.Name))
     $taskDestination = [IO.Path]::GetFullPath((Join-Path $taskBundle $taskResource.Value))
@@ -170,4 +187,4 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::CreateFromDirectory($taskBundle, $taskZip, [IO.Compression.CompressionLevel]::Optimal, $true)
 $taskZipHash = (Get-FileHash -LiteralPath $taskZip -Algorithm SHA256).Hash.ToLowerInvariant()
 [IO.File]::WriteAllText(($taskZip + '.sha256'), ($taskZipHash + '  ' + [IO.Path]::GetFileName($taskZip) + "`n"))
-Write-Output ([ordered]@{ zip = $taskZip; bytes = (Get-Item -LiteralPath $taskZip).Length; sha256 = $taskZipHash; reference_media_files = $taskResources.Count } | ConvertTo-Json)
+Write-Output ([ordered]@{ zip = $taskZip; bundle = $taskBundle; bytes = (Get-Item -LiteralPath $taskZip).Length; sha256 = $taskZipHash; reference_media_files = $taskResources.Count } | ConvertTo-Json)

@@ -1,12 +1,19 @@
 // Real Windows WebView2 + Tauri IPC + SQLite. No mocked commands or browser install.
 // Build first: npm run tauri -- build --debug --no-bundle
-import { test } from "node:test";
+import { afterEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createServer } from "node:net";
-import { mkdir, mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
-import { resolve, join } from "node:path";
+import {
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
+} from "node:fs/promises";
+import { dirname, resolve, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium, expect } from "@playwright/test";
 
@@ -17,6 +24,23 @@ const executable = process.env.UNLIMITED_NINJA_SMOKE_DEBUG_EXECUTABLE
   : join(root, "target/debug/unlimited-ninja-desktop.exe");
 await mkdir(join(root, "target"), { recursive: true });
 const suite = await mkdtemp(join(root, "target/desktop-smoke-"));
+
+if (process.env.UNLIMITED_NINJA_SMOKE_CLEAN_PROFILES === "1") {
+  afterEach(async () => {
+    // Imported catalogues can each hold 1 GB of media. Retain the top-level evidence files.
+    for (const entry of await readdir(suite, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const directory = resolve(suite, entry.name);
+      assert.equal(dirname(directory), suite);
+      await rm(directory, {
+        recursive: true,
+        force: true,
+        maxRetries: 8,
+        retryDelay: 250,
+      });
+    }
+  });
+}
 
 test(
   "real desktop: formation comparison snapshots, Package, Applied, Members and SQLite opponent",
@@ -61,9 +85,17 @@ test(
           ].map((slot) => [slot, null]),
         ),
       });
+      const natsu = build("ninja:natsu_dragneel", "FIRE");
       const formation = {
+        chakra_levels: {},
+        main: {
+          talent: null,
+          pvp: null,
+          equipment: natsu.equipment,
+          accessories: natsu.accessories,
+        },
         members: [
-          { member_id: 4, build: build("ninja:natsu_dragneel", "FIRE") },
+          { member_id: 4, build: natsu },
           null,
           { member_id: 9, build: build("ninja:shodai_hokage", "WATER") },
           null,
@@ -233,6 +265,7 @@ test(
         .getByRole("dialog", { name: "Select a Ninja" })
         .getByRole("button", { name: "Select Natsu Dragneel", exact: true })
         .click();
+      await page.getByRole("tab", { name: "Ninja", exact: true }).click();
       await page
         .getByRole("combobox", { name: "Nature", exact: true })
         .selectOption("FIRE");
@@ -247,6 +280,7 @@ test(
         .locator("aside")
         .getByRole("button", { name: "Formation Builder", exact: true })
         .click();
+      await page.getByRole("tab", { name: "Ninja", exact: true }).click();
       await page
         .getByRole("combobox", { name: "Nature", exact: true })
         .selectOption("WATER");
@@ -427,6 +461,7 @@ test(
         .click();
       const document = page.locator(".formation-document");
       await expect(document).toContainText(saved.name);
+      await page.getByRole("tab", { name: "Ninja", exact: true }).click();
       await page
         .getByRole("combobox", { name: "Nature", exact: true })
         .selectOption("EARTH");

@@ -18,6 +18,26 @@ For a normal mechanics change:
 
 For a newly discovered game rule, prefer a regression test before the implementation fix.
 
+### Desktop compatibility
+
+Design desktop changes for **Windows x64** (WebView2) and **macOS 14 or later**
+(WKWebView on Intel and Apple Silicon) from the start.
+
+- Keep one Rust core, one React frontend, and shared SQLite migrations and
+  catalogue formats. Put OS-specific integration in the Tauri adapter or the
+  packaging tools.
+- Use Tauri's resource and app-data resolvers and portable relative paths.
+  Keep bundled resources read-only and store writable data in the user profile.
+  Check new native dependencies for both macOS architectures and Windows x64.
+- When a change affects the UI, IPC, or local media, review the WebView2 and
+  WKWebView behavior, including the CSP and resource URLs. Exercise the affected
+  paths in both environments when available and record any checks still pending.
+- Use [Desktop builds](../.github/workflows/desktop-builds.yml) to verify changes
+  to native integration or packaging. For a distribution, verify the Windows ZIP
+  and the universal DMG with a clean profile. Check that the full catalogue and
+  media load, and that data persists after reopening. Verify the same DMG on
+  Intel and Apple Silicon.
+
 ## 3. No hard-coded named-content mechanics
 
 Forbidden pattern in the engine:
@@ -46,7 +66,8 @@ cargo clippy
 cargo test
 ```
 
-CI can be added after the initial repository exists. The same commands should be used locally and in CI.
+Use the same commands locally and in CI. The desktop workflow adds packaging
+and native launch checks.
 
 ## 6. Git workflow
 

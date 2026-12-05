@@ -150,21 +150,38 @@ mod tests {
         )?;
         Ok((frozen, pack))
     }
-    /// Pack 0.6.0 normalizes Natsu's 150% reflect wording from an immunity into
-    /// `stat:reflect_resistance`; every other ledger contribution must stay identical.
-    fn assert_ledger_preserved_except_reflect(
-        before: &serde_json::Value,
-        after: serde_json::Value,
+    /// Replacing the exact archived packs applies the accepted Natsu corrections: +60 Power
+    /// from the base talent and +150 Reflect Resistance in place of the old immunity record.
+    fn assert_ledger_with_catalogue_corrections(
+        mut before: serde_json::Value,
+        mut after: serde_json::Value,
     ) {
-        let mut rows = after.as_array().unwrap().clone();
+        let old_rows = before.as_array_mut().unwrap();
+        let mut power_corrections = 0;
+        for row in old_rows {
+            if row["source_effect_id"] == "effect:natsu:self_core"
+                && row["stat_id"] == "stat:hp"
+                && row["value"].as_f64() == Some(60.0)
+            {
+                row["stat_id"] = "stat:power".into();
+                power_corrections += 1;
+            }
+        }
+        assert_eq!(power_corrections, 1, "one corrected base talent entry");
+
+        let rows = after.as_array_mut().unwrap();
         let count = rows.len();
-        rows.retain(|r| r["stat_id"] != "stat:reflect_resistance");
+        rows.retain(|row| {
+            row["source_id"] != "ninja:natsu_dragneel"
+                || row["stat_id"] != "stat:reflect_resistance"
+                || row["value"].as_f64() != Some(150.0)
+        });
         assert_eq!(
             count - rows.len(),
             1,
             "one migrated Reflect Resistance entry"
         );
-        assert_eq!(before, &serde_json::Value::Array(rows));
+        assert_eq!(before, after);
     }
     fn backups(dir: &Path) -> Vec<std::path::PathBuf> {
         std::fs::read_dir(dir)
@@ -445,8 +462,8 @@ mod tests {
             assert_eq!(d.player.variants.len(), 2);
             assert_eq!(d.player.variants[0].pieces[0].stats[0].value, "78500");
             assert!(d.player.variants[0].bonuses[0].source_text.is_some());
-            assert_ledger_preserved_except_reflect(
-                &before,
+            assert_ledger_with_catalogue_corrections(
+                before.clone(),
                 serde_json::to_value(application::desktop::evaluate_demonstration(&repo)?.ledger)?,
             );
         }
@@ -527,8 +544,8 @@ mod tests {
         drop(repo);
         let repo = crate::open_catalogue(&path).unwrap();
         assert_eq!(repo.snapshot()?.unwrap().assets.assets.len(), 68);
-        assert_ledger_preserved_except_reflect(
-            &before,
+        assert_ledger_with_catalogue_corrections(
+            before,
             serde_json::to_value(application::desktop::evaluate_demonstration(&repo)?.ledger)?,
         );
         drop(repo);

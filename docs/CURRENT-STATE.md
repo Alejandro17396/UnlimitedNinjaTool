@@ -1,5 +1,15 @@
 # Current state — start here
 
+**2026-12-05 · Soporte de escritorio para Windows y macOS**
+
+La rama `codex/macos-universal` incorpora un DMG universal para macOS 14 o
+posterior y conserva el ZIP de Windows x64. El mismo DMG arrancó y reabrió un
+perfil con el catálogo completo en runners macOS 15 de Intel y Apple Silicon.
+Queda pendiente la prueba de instalación desde una descarga en un Mac físico.
+Los cambios de escritorio deben tener en cuenta ambas plataformas desde el
+inicio. [Guía de desarrollo](07-development-workflow.md#desktop-compatibility) ·
+[Verificación del DMG](https://github.com/Alejandro17396/UnlimitedNinjaTool/actions/runs/47551831583)
+
 **2026-12-03 · Combate PvP aceptado y cerrado**
 
 El usuario probó y aceptó la pantalla de combate. El commit `64e8807` recoge el simulador, el motor de estados y la edición de formaciones desde PvP. El catálogo incorpora los ocho accesorios Yin-Yang en Base y R1. Las cuatro parejas reaccionan cuando golpean al portador y el conjunto completo debilita el ataque enemigo contra él. [Motor de estados](52-motor-de-estados-pvp.md) · [Paquete Yin-Yang](../data/intake/2026-12-02-yin-yang/package/catalogue.json)

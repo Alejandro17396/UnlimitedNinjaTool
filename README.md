@@ -2,32 +2,75 @@
 
 Herramienta de escritorio para consultar ninjas, equipos, accesorios y estados, combinar piezas y simular golpes entre dos formaciones.
 
-**[Descargar la aplicación para Windows x64](https://github.com/Alejandro17396/UnlimitedNinjaTool/releases/latest)** · **[Guía de inicio](docs/guides/inicio.md)** · **[English quick start](docs/guides/quick-start.md)**
+**[Windows x64](https://github.com/Alejandro17396/UnlimitedNinjaTool/releases/latest)** · **[DMG universal para macOS](https://github.com/Alejandro17396/UnlimitedNinjaTool/actions/runs/47551831583#artifacts)** · **[Guía de inicio](docs/guides/inicio.md)** · **[English quick start](docs/guides/quick-start.md)**
 
 ## Abrir la aplicación
 
+### Windows x64
+
 1. En la publicación, descarga el ZIP cuyo nombre empieza por `UnlimitedNinja-Windows-x64`.
 2. Extrae **toda la carpeta** y abre `UnlimitedNinja/unlimited-ninja-desktop.exe`. Conserva los archivos del catálogo y la carpeta de imágenes junto al ejecutable. La interfaz utiliza Microsoft Edge WebView2.
-3. En un perfil nuevo aparecen 83 ninjas, 57 conjuntos de equipo y 52 de accesorios. El gestor muestra 104 estados, incluidas las fichas de ayuda integradas. Tus colecciones y formaciones empiezan vacías. Si ya usabas la herramienta en ese perfil, conserva tu catálogo y tus datos.
+
+### macOS 14 o posterior
+
+1. Inicia sesión en GitHub y descarga **UnlimitedNinja-macOS-universal** desde [Artifacts de la ejecución verificada](https://github.com/Alejandro17396/UnlimitedNinjaTool/actions/runs/47551831583#artifacts). El mismo DMG sirve para Intel y Apple Silicon.
+2. Descomprime el ZIP de GitHub, abre el DMG y arrastra **Unlimited Ninja.app** a **Aplicaciones**. Puedes comprobar el archivo con la suma SHA-256 incluida.
+3. Abre la app desde **Aplicaciones**. Por la firma ad hoc, macOS puede pedirte confirmar el primer arranque en **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente**. [Instrucciones de Apple](https://support.apple.com/es-es/102445)
+
+El DMG arrancó y reabrió el catálogo completo en runners macOS 15 de Intel y Apple Silicon. La instalación desde una descarga en un Mac físico queda pendiente. Los artefactos de Actions caducan. Si el enlace ya no ofrece la descarga, busca una ejecución más reciente de [Desktop builds](https://github.com/Alejandro17396/UnlimitedNinjaTool/actions/workflows/desktop-builds.yml) con las comprobaciones de Apple Silicon e Intel superadas o sigue los pasos de compilación de abajo.
+
+En un perfil nuevo aparecen 83 ninjas, 57 conjuntos de equipo y 52 de accesorios. El gestor muestra 104 estados, incluidas las fichas de ayuda integradas. Tus colecciones y formaciones empiezan vacías. En ambas plataformas, la app vuelve a usar tus datos al instalar otra versión en el mismo perfil.
 
 ## Trabajar en tu propia versión
 
 Haz un fork o descarga el código desde **Code → Download ZIP**. La carpeta [distribution/catalogue](distribution/catalogue) contiene los datos iniciales, los estados registrados, las imágenes y las animaciones del catálogo completo. Se incluye en el primer arranque de las compilaciones de escritorio. Las ayudas de estado integradas están en [frontend/src/status-help](frontend/src/status-help).
 
-En Windows, instala Node.js con npm, Rust mediante rustup, las herramientas de compilación C++ de Visual Studio y Microsoft Edge WebView2. Desde la raíz del proyecto:
+Instala Node.js 24 con npm y Rust mediante rustup. En Windows, usa la toolchain
+MSVC, las herramientas de compilación C++ de Visual Studio y Microsoft Edge
+WebView2. En macOS, usa las herramientas de línea de comandos de Xcode.
+[Requisitos de Tauri](https://v2.tauri.app/start/prerequisites/)
 
-```powershell
+Desde la raíz del proyecto, en ambas plataformas:
+
+```sh
 npm ci
 npm run tauri -- dev
 ```
 
-Para compilar la versión optimizada:
+El código de la interfaz está en [frontend](frontend), el motor en [crates/engine](crates/engine) y la integración de escritorio en [src-tauri](src-tauri).
+
+## Compilaciones de escritorio
+
+Los cambios de escritorio se diseñan para Windows y macOS desde el inicio. La
+[guía de desarrollo](docs/07-development-workflow.md#desktop-compatibility) recoge
+qué mantener en común y qué verificar en cada plataforma.
+
+El workflow [Desktop builds](.github/workflows/desktop-builds.yml) genera los dos
+paquetes a partir del mismo catálogo versionado. Se ejecuta en cambios de
+`main`, etiquetas `v*` y pull requests hacia `main`. En tu fork, puedes
+habilitar Actions y usar **Desktop builds → Run workflow** para compilar desde
+la rama principal. Busca los paquetes y sus sumas SHA-256 en **Artifacts**.
+
+### Generar el ZIP en Windows
 
 ```powershell
+npm ci
 npm run tauri -- build --no-bundle
+pwsh -File tools/package-windows-trial.ps1 -BundledCatalogue
 ```
 
-El ejecutable queda en `target/release/unlimited-ninja-desktop.exe`. Para llevarlo a otro ordenador, utiliza el ZIP de la publicación, que incluye los recursos necesarios. El código de la interfaz está en [frontend](frontend), el motor en [crates/engine](crates/engine) y la integración de escritorio en [src-tauri](src-tauri).
+El ejecutable queda en `target/release/unlimited-ninja-desktop.exe` y el ZIP
+con el catálogo completo en `target/distribution/`.
+
+### Generar el DMG universal en macOS
+
+```sh
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
+npm ci
+npm run tauri -- build --target universal-apple-darwin
+```
+
+El DMG queda en `target/universal-apple-darwin/release/bundle/dmg/`.
 
 ## Licencia
 
