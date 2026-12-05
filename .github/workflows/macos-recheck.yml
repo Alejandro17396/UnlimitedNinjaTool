@@ -1,0 +1,38 @@
+name: Recheck macOS candidate
+
+on:
+  push:
+    branches: [codex/macos-universal]
+    paths: [.github/workflows/macos-recheck.yml, tools/verify-macos-dmg.sh]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    name: Recheck on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47548638472
+          name: UnlimitedNinja-macOS-unverified
+          path: ${{ runner.temp }}/desktop
+      - name: Verify the checksum and native launch
+        shell: bash
+        run: |
+          (cd "$RUNNER_TEMP/desktop" && shasum -a 256 -c ./*.dmg.sha256)
+          bash tools/verify-macos-dmg.sh "$RUNNER_TEMP"/desktop/*.dmg
