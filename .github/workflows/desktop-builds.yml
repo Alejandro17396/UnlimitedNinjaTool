@@ -124,7 +124,8 @@ jobs:
       - uses: tauri-apps/tauri-action@v1
         with:
           args: --target universal-apple-darwin --bundles app,dmg -- --locked
-      - name: Verify the DMG on Apple Silicon
+      - name: Stage the universal DMG
+        id: image
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/desktop"
@@ -134,8 +135,13 @@ jobs:
           version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
           dmg="$RUNNER_TEMP/desktop/UnlimitedNinja-${version}-macOS-universal.dmg"
           mv "${images[0]}" "$dmg"
-          bash tools/verify-macos-dmg.sh "$dmg"
           (cd "$(dirname "$dmg")" && shasum -a 256 "$(basename "$dmg")" > "$(basename "$dmg").sha256")
+          echo "path=$dmg" >> "$GITHUB_OUTPUT"
+      - name: Verify the DMG on Apple Silicon
+        shell: bash
+        env:
+          DMG_PATH: ${{ steps.image.outputs.path }}
+        run: bash tools/verify-macos-dmg.sh "$DMG_PATH"
       - uses: actions/upload-artifact@v6
         with:
           name: UnlimitedNinja-macOS-universal
@@ -144,6 +150,16 @@ jobs:
             ${{ runner.temp }}/desktop/*.dmg.sha256
           if-no-files-found: error
           compression-level: 0
+      - name: Retain the candidate if verification fails
+        if: failure() && steps.image.outcome == 'success'
+        uses: actions/upload-artifact@v6
+        with:
+          name: UnlimitedNinja-macOS-unverified
+          path: |
+            ${{ steps.image.outputs.path }}
+            ${{ steps.image.outputs.path }}.sha256
+          compression-level: 0
+          retention-days: 1
 
   macos-intel:
     name: Verify the same DMG on Intel

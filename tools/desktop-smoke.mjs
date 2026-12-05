@@ -461,6 +461,7 @@ test(
         .click();
       const document = page.locator(".formation-document");
       await expect(document).toContainText(saved.name);
+      await page.getByRole("tab", { name: "Ninja", exact: true }).click();
       await page
         .getByRole("combobox", { name: "Nature", exact: true })
         .selectOption("EARTH");

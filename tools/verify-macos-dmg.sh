@@ -34,7 +34,7 @@ plist="$app/Contents/Info.plist"
 executable="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$plist")"
 bundle_id="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$plist")"
 lipo -info "$executable"
-lipo -verify_arch x86_64 arm64 "$executable"
+lipo "$executable" -verify_arch x86_64 arm64
 codesign --verify --deep --strict --verbose=2 "$app"
 codesign -dv --verbose=4 "$app" 2>&1 | grep '^Signature=adhoc$'
 node tools/verify-desktop-distribution.mjs resources "$app/Contents/Resources"
