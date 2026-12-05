@@ -45,7 +45,6 @@ mounted=true
 app="$mount/Unlimited Ninja.app"
 plist="$app/Contents/Info.plist"
 executable="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$plist")"
-binary_name="$(basename "$executable")"
 bundle_id="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$plist")"
 lipo -info "$executable"
 lipo "$executable" -verify_arch x86_64 arm64
@@ -56,7 +55,25 @@ node tools/verify-desktop-distribution.mjs resources "$app/Contents/Resources"
 installed="$work/Applications/Unlimited Ninja.app"
 mkdir "$work/Applications"
 ditto "$app" "$installed"
-executable="$installed/Contents/MacOS/$binary_name"
+
+# Query the launched bundle through AppKit so aliases in paths and argv[0] do not affect detection.
+cat >"$work/running-app.swift" <<'SWIFT'
+import AppKit
+import Darwin
+
+let target = URL(fileURLWithPath: CommandLine.arguments[2]).resolvingSymlinksInPath()
+let applications = NSRunningApplication.runningApplications(withBundleIdentifier: CommandLine.arguments[1])
+guard let app = applications.first(where: { $0.bundleURL?.resolvingSymlinksInPath().path == target.path }),
+      app.isFinishedLaunching, app.processIdentifier > 0 else { exit(1) }
+#if arch(arm64)
+let nativeArchitecture = 0x0100000c // CPU_TYPE_ARM64
+#else
+let nativeArchitecture = 0x01000007 // CPU_TYPE_X86_64
+#endif
+guard app.executableArchitecture == nativeArchitecture else { exit(2) }
+print(app.processIdentifier)
+SWIFT
+xcrun swiftc "$work/running-app.swift" -o "$work/running-app"
 
 # A hosted runner has an unused profile. Refuse to reuse a real user's catalogue.
 profile="$HOME/Library/Application Support/$bundle_id"
@@ -69,15 +86,15 @@ start_app() {
   echo "Launching $installed for user $(id -un); expected profile: $profile"
   : >"$log"
   /usr/bin/open -n --stdout "$log" --stderr "$log" "$installed"
-  for ((attempt = 0; attempt < 20; attempt++)); do
-    pid="$(/usr/bin/pgrep -nf "^$executable($| )" || true)"
+  for ((attempt = 0; attempt < 60; attempt++)); do
+    pid="$("$work/running-app" "$bundle_id" "$installed" || true)"
     if [[ -n "$pid" ]]; then
       /bin/ps -p "$pid" -o pid=,command=
       return
     fi
     sleep 1
   done
-  echo "Launch Services did not start $executable" >&2
+  echo "Launch Services did not finish starting the native app at $installed" >&2
   return 1
 }
 

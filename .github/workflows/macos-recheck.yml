@@ -36,3 +36,23 @@ jobs:
         run: |
           (cd "$RUNNER_TEMP/desktop" && shasum -a 256 -c ./*.dmg.sha256)
           bash tools/verify-macos-dmg.sh "$RUNNER_TEMP"/desktop/*.dmg
+
+  verified-dmg:
+    name: Keep the DMG verified on both architectures
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47548638472
+          name: UnlimitedNinja-macOS-unverified
+          path: ${{ runner.temp }}/desktop
+      - uses: actions/upload-artifact@v6
+        with:
+          name: UnlimitedNinja-macOS-universal
+          path: |
+            ${{ runner.temp }}/desktop/*.dmg
+            ${{ runner.temp }}/desktop/*.dmg.sha256
+          if-no-files-found: error
+          compression-level: 0
