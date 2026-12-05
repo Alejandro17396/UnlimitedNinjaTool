@@ -44,7 +44,8 @@ jobs:
 
   windows:
     name: Windows x64 ZIP and WebView2
-    runs-on: windows-2025
+    # The Windows Server 2025 runner can fail to expose WebView2's DevTools port.
+    runs-on: windows-2022
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
@@ -80,6 +81,29 @@ jobs:
           compression-level: 0
       - run: npm run tauri -- build --debug --no-bundle -- --locked
       - run: cargo build --locked -p persistence
+      - name: Check WebView2 Runtime
+        shell: pwsh
+        run: |
+          $client = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          $locations = @(
+            "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\$client"
+            "HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$client"
+          )
+          function Get-WebView2Version {
+            foreach ($location in $locations) {
+              $version = Get-ItemPropertyValue -LiteralPath $location -Name pv -ErrorAction SilentlyContinue
+              if ($version -and $version -ne '0.0.0.0') { $version }
+            }
+          }
+          $versions = @(Get-WebView2Version)
+          if (-not $versions.Count) {
+            $installer = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebview2Setup.exe'
+            Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $installer
+            $process = Start-Process -FilePath $installer -ArgumentList '/silent', '/install' -WindowStyle Hidden -Wait -PassThru
+            $versions = @(Get-WebView2Version)
+            if (-not $versions.Count) { throw "WebView2 installation failed (exit $($process.ExitCode))." }
+          }
+          Write-Host "WebView2 Runtime $($versions -join ', ')"
       - name: Test full catalogue in WebView2
         shell: pwsh
         env:

@@ -90,7 +90,10 @@ async function start(name) {
       if (ready) break;
       await delay(200);
     }
-    assert.ok(ready, output);
+    assert.ok(
+      ready,
+      `WebView2 DevTools did not listen at ${endpoint}. ${output}`,
+    );
     browser = await chromium.connectOverCDP(endpoint);
     const page = browser.contexts()[0].pages()[0];
     await page.waitForURL(/tauri\.localhost/, {
