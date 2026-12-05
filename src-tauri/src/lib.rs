@@ -148,12 +148,13 @@ fn open_user_data(path: &Path) -> Result<SqliteUserData, ApiError> {
 /// Publish a complete first-run catalogue atomically; never overwrite existing data.
 #[cfg(test)]
 fn open_catalogue(path: &Path) -> Result<SqliteCatalogue, ApiError> {
-    open_catalogue_with_bundle(path, None)
+    open_catalogue_with_bundle(path, None, false)
 }
 
 fn open_catalogue_with_bundle(
     path: &Path,
     bundle: Option<&Path>,
+    require_bundled_catalogue: bool,
 ) -> Result<SqliteCatalogue, ApiError> {
     if !path.exists() {
         let parent = path
@@ -164,16 +165,23 @@ fn open_catalogue_with_bundle(
         {
             let mut repository =
                 SqliteCatalogue::open(temporary.path()).map_err(ApiError::from_read)?;
-            if let Some(root) = bundle.filter(|root| root.join("bundled-catalogue.json").exists()) {
+            let bundled_catalogue = bundle
+                .map(|root| (root, root.join("bundled-catalogue.json")))
+                .filter(|(_, manifest)| manifest.exists());
+            if let Some((root, manifest)) = bundled_catalogue {
                 let catalogue =
-                    persistence::package::load(root, &root.join("bundled-catalogue.json"))
-                        .map_err(ApiError::from_read)?;
+                    persistence::package::load(root, &manifest).map_err(ApiError::from_read)?;
                 // A clean catalogue and upstream baseline are committed together. No local archive
                 // decisions, user database or preferences are distributed.
                 repository
                     .apply_package(&catalogue)
                     .map_err(ApiError::from_read)?;
             } else {
+                if require_bundled_catalogue {
+                    return Err(ApiError::unavailable(
+                        "The application is missing its bundled catalogue. Reinstall from a complete disk image.",
+                    ));
+                }
                 let seed = reference_catalogue().map_err(ApiError::from_read)?;
                 import_catalogue(&mut repository, &seed).map_err(ApiError::from_read)?;
             }
@@ -749,6 +757,7 @@ pub fn run() {
         })
         .setup(move |app| {
             let bundled_root = app.path().resource_dir().ok();
+            let require_bundled_catalogue = cfg!(all(target_os = "macos", not(debug_assertions)));
             let asset_root = app
                 .path()
                 .resource_dir()
@@ -768,15 +777,18 @@ pub fn run() {
                 let database = path.as_ref().map_err(Clone::clone).map_err(|e| e.message)?;
                 // Resolve the target in this application's launch context, not in a parent CLI
                 // that Windows may redirect into a packaged application's private AppData.
-                let _ = open_catalogue_with_bundle(database, bundled_root.as_deref())
-                    .map_err(|e| e.message)?;
+                let _ = open_catalogue_with_bundle(
+                    database,
+                    bundled_root.as_deref(),
+                    require_bundled_catalogue,
+                )
+                .map_err(|e| e.message)?;
                 catalogue_install::apply(request, database).map_err(|e| e.to_string())?;
             }
             let user_path = directory.clone().map(|p| p.join("user-data.sqlite"));
-            let repository = path
-                .as_ref()
-                .map_err(Clone::clone)
-                .and_then(|p| open_catalogue_with_bundle(p, bundled_root.as_deref()));
+            let repository = path.as_ref().map_err(Clone::clone).and_then(|p| {
+                open_catalogue_with_bundle(p, bundled_root.as_deref(), require_bundled_catalogue)
+            });
             // A packaged launcher can redirect individual AppData files while the nominal parent
             // directory still resolves outside its cache. Media and backups belong to the same
             // physical profile as the opened catalogue, never a different nominal parent.
@@ -996,7 +1008,7 @@ mod tests {
         )?;
         let data = dir.path().join("fresh");
         let path = data.join("catalogue.sqlite");
-        let repo = open_catalogue_with_bundle(&path, Some(&bundle)).unwrap();
+        let repo = open_catalogue_with_bundle(&path, Some(&bundle), true).unwrap();
         assert_eq!(repo.list()?.len(), 11);
         assert!(repo.snapshot()?.unwrap().archived.is_empty());
         let content = repo
@@ -1017,16 +1029,24 @@ mod tests {
         std::fs::write(&personal, b"personal data")?;
         // Even a broken distribution must never replace or block an existing profile.
         std::fs::write(bundle.join("catalogue-content/0000.json"), "damaged")?;
-        drop(open_catalogue_with_bundle(&existing, Some(&bundle)).unwrap());
+        drop(open_catalogue_with_bundle(&existing, Some(&bundle), true).unwrap());
         assert_eq!(std::fs::read(&existing)?, before);
         assert_eq!(std::fs::read(personal)?, b"personal data");
         let invalid = dir.path().join("invalid/catalogue.sqlite");
-        assert!(open_catalogue_with_bundle(&invalid, Some(&bundle)).is_err());
+        assert!(open_catalogue_with_bundle(&invalid, Some(&bundle), true).is_err());
         assert!(
             !invalid.exists(),
             "Failed initialization must not publish a partial profile"
         );
-        drop(open_catalogue_with_bundle(&path, Some(&bundle)).unwrap());
+        std::fs::remove_file(bundle.join("bundled-catalogue.json"))?;
+        for root in [Some(bundle.as_path()), None] {
+            let error = open_catalogue_with_bundle(&invalid, root, true)
+                .err()
+                .unwrap();
+            assert!(error.message.contains("missing its bundled catalogue"));
+            assert!(!invalid.exists());
+        }
+        drop(open_catalogue_with_bundle(&path, Some(&bundle), true).unwrap());
         Ok(())
     }
     #[test]

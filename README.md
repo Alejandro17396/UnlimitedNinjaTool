@@ -29,6 +29,14 @@ npm run tauri -- build --no-bundle
 
 El ejecutable queda en `target/release/unlimited-ninja-desktop.exe`. Para llevarlo a otro ordenador, utiliza el ZIP de la publicación, que incluye los recursos necesarios. El código de la interfaz está en [frontend](frontend), el motor en [crates/engine](crates/engine) y la integración de escritorio en [src-tauri](src-tauri).
 
+## Compilaciones de escritorio
+
+El workflow [Desktop builds](.github/workflows/desktop-builds.yml) genera un ZIP portátil para Windows x64 y un DMG universal para Mac Intel y Apple Silicon a partir del mismo catálogo versionado. Los archivos y sus sumas SHA-256 se descargan desde **Artifacts** de la ejecución en GitHub Actions. El workflow se ejecuta en cambios de `main` y etiquetas `v*`; también se puede lanzar desde **Actions** una vez incorporado a la rama principal.
+
+En Windows, `pwsh -File tools/package-windows-trial.ps1 -BundledCatalogue` empaqueta el ejecutable optimizado con el catálogo completo después de `npm run tauri -- build --no-bundle`.
+
+En macOS 14 o posterior, abre el DMG y arrastra **Unlimited Ninja.app** a **Aplicaciones**. La firma ad hoc puede requerir autorizar el primer arranque en **Ajustes del Sistema → Privacidad y seguridad**. Para regenerar el DMG en un Mac con las herramientas de Xcode, instala los targets `aarch64-apple-darwin` y `x86_64-apple-darwin` con `rustup target add`, ejecuta `npm ci` y luego `npm run tauri -- build --target universal-apple-darwin`.
+
 ## Licencia
 
 El código original del proyecto se distribuye bajo la [licencia MIT](LICENSE). Puedes usarlo, modificarlo y distribuir tu propia versión conservando el aviso de licencia. Las imágenes, animaciones, retratos, marcas y demás material de terceros tienen sus propios titulares. La licencia MIT de este proyecto se aplica a las aportaciones originales de sus autores.

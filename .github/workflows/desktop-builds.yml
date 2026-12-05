@@ -1,0 +1,162 @@
+name: Desktop builds
+
+on:
+  push:
+    branches: [main, codex/macos-universal]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_PROFILE_TEST_DEBUG: 0
+
+jobs:
+  checks:
+    name: Tests on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --maxWorkers=4
+      - run: npm run build
+      - run: cargo test --locked --workspace --no-fail-fast
+
+  windows:
+    name: Windows x64 ZIP and WebView2
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run tauri -- build --no-bundle -- --locked
+      - name: Create and verify the portable ZIP
+        id: zip
+        shell: pwsh
+        run: |
+          $package = & ./tools/package-windows-trial.ps1 -BundledCatalogue | ConvertFrom-Json
+          $extracted = Join-Path $env:RUNNER_TEMP 'packaged-windows'
+          Expand-Archive -LiteralPath $package.zip -DestinationPath $extracted
+          $bundle = Join-Path $extracted 'UnlimitedNinja'
+          node tools/verify-desktop-distribution.mjs resources $bundle
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "path=$($package.zip)" >> $env:GITHUB_OUTPUT
+          "bundle=$bundle" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v6
+        with:
+          name: UnlimitedNinja-Windows-x64
+          path: |
+            ${{ steps.zip.outputs.path }}
+            ${{ steps.zip.outputs.path }}.sha256
+          if-no-files-found: error
+          compression-level: 0
+      - run: npm run tauri -- build --debug --no-bundle -- --locked
+      - run: cargo build --locked -p persistence
+      - name: Test full catalogue in WebView2
+        shell: pwsh
+        env:
+          UNLIMITED_NINJA_BUNDLE_TEST_DIR: ${{ steps.zip.outputs.bundle }}
+        run: |
+          Copy-Item -LiteralPath target/debug/unlimited-ninja-desktop.exe -Destination (Join-Path $env:UNLIMITED_NINJA_BUNDLE_TEST_DIR 'verification-debug.exe')
+          node --test tools/bundled-catalogue-desktop-smoke.mjs
+      - name: Run existing Windows desktop tests on the reference catalogue
+        shell: pwsh
+        run: |
+          $reference = Join-Path $env:RUNNER_TEMP 'windows-reference'
+          New-Item -ItemType Directory -Path $reference | Out-Null
+          Copy-Item -LiteralPath target/debug/unlimited-ninja-desktop.exe -Destination $reference
+          $config = Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json -AsHashtable
+          foreach ($entry in $config.bundle.resources.GetEnumerator()) {
+            if ($entry.Value -eq '.') { continue }
+            $destination = Join-Path $reference $entry.Value
+            New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
+            Copy-Item -LiteralPath (Join-Path 'src-tauri' $entry.Key) -Destination $destination
+          }
+          $env:UNLIMITED_NINJA_SMOKE_DEBUG_EXECUTABLE = Join-Path $reference 'unlimited-ninja-desktop.exe'
+          npm run test:desktop
+
+  macos:
+    name: macOS universal DMG
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - uses: tauri-apps/tauri-action@v1
+        with:
+          args: --target universal-apple-darwin --bundles app,dmg -- --locked
+      - name: Verify the DMG on Apple Silicon
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/desktop"
+          shopt -s nullglob
+          images=(target/universal-apple-darwin/release/bundle/dmg/*.dmg)
+          test "${#images[@]}" -eq 1
+          version="$(node -p "require('./src-tauri/tauri.conf.json').version")"
+          dmg="$RUNNER_TEMP/desktop/UnlimitedNinja-${version}-macOS-universal.dmg"
+          mv "${images[0]}" "$dmg"
+          bash tools/verify-macos-dmg.sh "$dmg"
+          (cd "$(dirname "$dmg")" && shasum -a 256 "$(basename "$dmg")" > "$(basename "$dmg").sha256")
+      - uses: actions/upload-artifact@v6
+        with:
+          name: UnlimitedNinja-macOS-universal
+          path: |
+            ${{ runner.temp }}/desktop/*.dmg
+            ${{ runner.temp }}/desktop/*.dmg.sha256
+          if-no-files-found: error
+          compression-level: 0
+
+  macos-intel:
+    name: Verify the same DMG on Intel
+    needs: macos
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@v7
+        with:
+          name: UnlimitedNinja-macOS-universal
+          path: ${{ runner.temp }}/desktop
+      - name: Verify the checksum and native launch
+        shell: bash
+        run: |
+          (cd "$RUNNER_TEMP/desktop" && shasum -a 256 -c ./*.dmg.sha256)
+          bash tools/verify-macos-dmg.sh "$RUNNER_TEMP"/desktop/*.dmg
