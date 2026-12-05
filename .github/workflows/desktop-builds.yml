@@ -2,7 +2,7 @@ name: Desktop builds
 
 on:
   push:
-    branches: [main, codex/macos-universal]
+    branches: [main]
     tags: ["v*"]
   pull_request:
     branches: [main]
