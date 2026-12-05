@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { invoke } from "@tauri-apps/api/core";
 import { emptyFormation, type ManualFormation, type MemberSource } from "./api";
@@ -49,16 +55,19 @@ it("uses the incoming ninja's chosen awakening and keeps browsing abilities inde
       case "get_ninja":
         return {
           player: {
-            prose: ["AW1", "AW2"].map((stage, i) => ({
-              awakening_stage: stage,
-              heading: "Talent Awakening",
-              name: stage,
-              note: null,
-              original: {
-                text: i === 0 ? "Offensive talent" : "Defensive talent",
-                language: "en",
-                provenance: "Catalogue",
-              },
+            prose: [
+              ["Talent", "", "Base talent"],
+              ["Talent Awakening", "AW1", "Offensive talent"],
+              ["Talent Awakening", "AW2", "Defensive talent"],
+              ["Skill", "", "Skill description"],
+              ["Skill Awakening", "AW1", "Awakened skill"],
+              ["Normal Attack", "", "Normal strike"],
+            ].map(([heading, stage, text]) => ({
+              awakening_stage: stage || undefined,
+              heading,
+              name: heading + " name",
+              note: "Technical note",
+              original: { text, language: "en", provenance: "Catalogue" },
             })),
           },
         };
@@ -86,7 +95,26 @@ it("uses the incoming ninja's chosen awakening and keeps browsing abilities inde
   expect(picker).toHaveValue("");
   expect(useNinja).toBeDisabled();
   fireEvent.change(picker, { target: { value: "AW1" } });
-  expect(await screen.findByText("Offensive talent")).toBeVisible();
+  const [current, candidate] = screen
+    .getByRole("dialog")
+    .querySelectorAll<HTMLElement>(".ci-work > section");
+  expect(await within(candidate).findByText("Offensive talent")).toBeVisible();
+  expect(within(current).getByText("Base talent")).toBeVisible();
+  fireEvent.click(
+    within(candidate).getByRole("button", { name: "Skill · AW1" }),
+  );
+  expect(within(candidate).getByText("Awakened skill")).toBeVisible();
+  expect(within(current).queryByText("Awakened skill")).toBeNull();
+  fireEvent.click(
+    within(current).getByRole("button", { name: "Change awakening" }),
+  );
+  fireEvent.change(
+    within(current).getByRole("combobox", { name: "Awakening" }),
+    { target: { value: "AW1" } },
+  );
+  expect(await within(current).findByText("Offensive talent")).toBeVisible();
+  expect(within(candidate).getByText("Awakened skill")).toBeVisible();
+  expect(screen.queryByText("Technical note")).toBeNull();
   fireEvent.click(useNinja);
   const confirm = screen.getByRole("button", { name: "Apply to combat" });
   await waitFor(() => expect(confirm).toBeEnabled());
@@ -99,14 +127,18 @@ it("uses the incoming ninja's chosen awakening and keeps browsing abilities inde
   expect(build.profile.awakening_stage).toBe("AW2");
   dialog.unmount();
   render(
-    <CombatAbilities
-      characterId={incoming.character_id}
-      awakeningStage={incoming.awakening_stage}
-      isMain={false}
-    />,
+    <CombatAbilities characterId={incoming.character_id} isMain={false} />,
   );
-  expect(await screen.findByText("Offensive talent")).toBeVisible();
-  fireEvent.change(screen.getByRole("combobox"), { target: { value: "1" } });
-  expect(screen.getByText("Defensive talent")).toBeVisible();
-  expect(screen.getByText("Combat awakening · AW1")).toBeVisible();
+  expect(await screen.findByText("Base talent")).toBeVisible();
+  for (const [label, text] of [
+    ["Skill", "Skill description"],
+    ["Normal attack", "Normal strike"],
+    ["Talent · AW2", "Defensive talent"],
+  ]) {
+    fireEvent.click(screen.getByRole("button", { name: label }));
+    expect(screen.getByText(text)).toBeVisible();
+    expect(screen.queryByText("Base talent")).toBeNull();
+  }
+  expect(screen.queryByRole("combobox")).toBeNull();
+  expect(screen.queryByText("Catalogue")).toBeNull();
 });

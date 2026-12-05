@@ -9,9 +9,11 @@ const icons = import.meta.glob<string>(
 );
 
 export function MainSkillPicker({
+  formationCard = false,
   value,
   onChange,
 }: {
+  formationCard?: boolean;
   value?: string | null;
   onChange: (id: string | null) => void;
 }) {
@@ -20,6 +22,7 @@ export function MainSkillPicker({
   const none = es ? "Sin habilidad" : "No skill";
   const [open, setOpen] = useState(false);
   const [id, pick] = useState<string | null>(null);
+  const active = mainSkill(value);
   const selected = mainSkill(id);
   function apply(next: string | null) {
     onChange(next);
@@ -35,7 +38,19 @@ export function MainSkillPicker({
           setOpen(true);
         }}
       >
-        {title} · {mainSkill(value)?.name ?? none}
+        {formationCard && active && (
+          <img
+            className="fr-ability-icon"
+            src={
+              icons[
+                `../../docs/evidencia/habilidades-main/${active.category}/${active.id}/icono.png`
+              ]
+            }
+            alt=""
+          />
+        )}
+        {formationCard ? (es ? "Cambiar habilidad" : "Change skill") : title} ·{" "}
+        {active?.name ?? none}
       </button>
       {open && (
         <Modal title={title} role="dialog" onCancel={() => setOpen(false)}>

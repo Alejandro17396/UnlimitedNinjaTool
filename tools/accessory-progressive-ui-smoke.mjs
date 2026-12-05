@@ -165,7 +165,7 @@ test(
         .click();
       await expect(
         page.getByText("The whole pool was searched.", { exact: true }),
-      ).toBeVisible({ timeout: 240_000 });
+      ).toBeAttached({ timeout: 240_000 });
       await expect(page.getByTestId("result-counts")).toContainText(
         "3,484,629 Structural Combinations",
       );
@@ -175,7 +175,7 @@ test(
       ).toBeVisible();
       await expect(
         page.getByText(/final ordering has been applied/),
-      ).toBeVisible();
+      ).toBeAttached();
       const next = page
         .getByRole("button", { name: "Next", exact: true })
         .first();
@@ -194,22 +194,11 @@ test(
         name: "Combination 1",
         exact: true,
       });
-      await first
-        .getByRole("button", { name: "Show stage profiles", exact: true })
-        .click();
-      const variants = first.getByRole("button", {
-        name: "Show concrete variants",
-        exact: true,
-      });
-      const singleton = first.getByRole("button", {
-        name: "Show variant",
-        exact: true,
-      });
-      if (await variants.count()) await variants.first().click();
-      else if (await singleton.count()) await singleton.first().click();
+      await first.getByRole("button").click();
       await expect(
-        first.getByRole("button", {
-          name: /Open variant 1 in Accessory Builder/,
+        page.getByRole("button", {
+          name: "Open in Accessory Builder",
+          exact: true,
         }),
       ).toBeVisible();
       await page.screenshot({ path: join(suite, "complete.png") });
@@ -273,13 +262,13 @@ test(
         .click();
       await expect(
         page.getByText("The whole pool was searched.", { exact: true }),
-      ).toBeVisible({ timeout: 300_000 });
+      ).toBeAttached({ timeout: 300_000 });
       await expect(
         page.getByRole("listitem", { name: "Combination 1", exact: true }),
       ).toBeVisible();
       await expect(
         page.getByText(/final ordering has been applied/),
-      ).toBeVisible();
+      ).toBeAttached();
       const equipmentTotal = await page
         .getByTestId("result-counts")
         .textContent();

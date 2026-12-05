@@ -1,0 +1,50 @@
+{
+  "After using a skill, grants Strong State (20%) to 1 random ally, including self, for 2 rounds.\nStrong State: Avoid Injury Rate +20% and Final Damage Reduction +20%.": [
+    "Tras usar la habilidad, 1 aliado aleatorio (incluido el portador) recibe Strong State (20 %) durante 2 rondas.",
+    "After a skill, 1 random ally (including the wearer) gains Strong State (20%) for 2 rounds."
+  ],
+  "After using a skill, deals Pierce damage equal to 50% of Physical Attack to all enemies.": [
+    "Tras usar la habilidad, inflige a todos los enemigos daño de penetración equivalente al 50 % del ataque físico.",
+    "After a skill, deals Pierce damage equal to 50% of Physical Attack to all enemies."
+  ],
+  "After release skill, has 80% chance to make 2 random enemies enter Frozen for 2 rounds": [
+    "Tras usar la habilidad, 80 % de probabilidad de aplicar Freeze a 2 enemigos aleatorios durante 2 rondas.",
+    "After a skill, 80% chance to apply Freeze to 2 random enemies for 2 rounds."
+  ],
+  "After release skill, dispel 2 random allies debuff": [
+    "Tras usar la habilidad, limpia los perjuicios de 2 aliados aleatorios.",
+    "After a skill, cleanses debuffs from 2 random allies."
+  ],
+  "After being attacked, makes 2 random allies enter Strong State (20%) for 2 rounds.": [
+    "Al recibir un ataque, 2 aliados aleatorios reciben Strong State (20 %) durante 2 rondas.",
+    "When attacked, 2 random allies gain Strong State (20%) for 2 rounds."
+  ],
+  "After being attacked, makes 2 random allies enter Super Defense state (20%) for 2 rounds.": [
+    "Al recibir un ataque, 2 aliados aleatorios reciben Super Defense (20 %) durante 2 rondas.",
+    "When attacked, 2 random allies gain Super Defense (20%) for 2 rounds."
+  ],
+  "After being attacked, has a 35% chance to dispel buffs from 3 random enemies.": [
+    "Al recibir un ataque, 35 % de probabilidad de disipar los beneficios de 3 enemigos aleatorios.",
+    "When attacked, 35% chance to dispel buffs from 3 random enemies."
+  ],
+  "After being attacked, decreases enemy Assaulters Crit rate by 30% for 2 rounds. (Cannot be dispelled)": [
+    "Al recibir un ataque, reduce un 30 % la tasa de crítico de los asaltantes enemigos durante 2 rondas. No se puede disipar.",
+    "When attacked, reduces enemy Assaulters’ Crit Rate by 30% for 2 rounds. Cannot be dispelled."
+  ],
+  "After using a skill, inflicts Chaotic Storm State (20%) on all enemy Assaulters for 2 rounds.": [
+    "Tras la habilidad, aplica Chaotic Storm (20 %) a todos los asaltantes enemigos durante 2 rondas.",
+    "After a skill, applies Chaotic Storm (20%) to all enemy Assaulters for 2 rounds."
+  ],
+  "After using a skill, each eligible ally (including the wearer) has an independent 40% chance to gain Bond State (20%) for 2 rounds.": [
+    "Tras la habilidad, cada aliado elegible (incluido el portador) tiene un 40 % de probabilidad independiente de recibir Bond State (20 %) durante 2 rondas.",
+    "After a skill, each eligible ally (including the wearer) has an independent 40% chance to gain Bond State (20%) for 2 rounds."
+  ],
+  "After using a skill, each eligible ally (including the wearer) has an independent 40% chance to gain Strong State (20%) for 2 rounds.": [
+    "Tras la habilidad, cada aliado elegible (incluido el portador) tiene un 40 % de probabilidad independiente de recibir Strong State (20 %) durante 2 rondas.",
+    "After a skill, each eligible ally (including the wearer) has an independent 40% chance to gain Strong State (20%) for 2 rounds."
+  ],
+  "After using a skill, the wearer gains Position Interchange State for 2 rounds.": [
+    "Tras la habilidad, el portador recibe Position Interchange durante 2 rondas.",
+    "After a skill, the wearer gains Position Interchange for 2 rounds."
+  ]
+}

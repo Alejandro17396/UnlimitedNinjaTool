@@ -18,6 +18,7 @@ pub struct SelectionDto {
     pub set_name: Option<String>,
     pub piece_id: String,
     pub piece_name: Option<String>,
+    pub asset_id: Option<String>,
     pub stage: String,
     pub stage_label: String,
 }

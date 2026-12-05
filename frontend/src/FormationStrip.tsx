@@ -1,3 +1,4 @@
+import { Nature } from "./Nature";
 import type { RefObject } from "react";
 import {
   FORMATION_POSITIONS,
@@ -160,12 +161,15 @@ function MemberCard({
           <span className="eyebrow">
             {tf("fbMemberN", { n: position + 1 })}
           </span>
-          <b>{name}</b>
+          <b className="formation-member-name">
+            {name}
+            {profile.nature !== "NONE" && <Nature code={profile.nature} />}
+          </b>
           <small className="muted">
             {[ninja?.role.label, nature, awakening].filter(Boolean).join(" · ")}
           </small>
           <small>
-            {tf("fbMemberGear", { equipped, accessories })}
+            {equipped}/6 · {accessories}/8
             {needs && (
               <span className="tag warn">{t("nbStatusAttention")}</span>
             )}

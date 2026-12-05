@@ -1,3 +1,4 @@
+mod spill;
 use super::projection::{Dimension, relevance};
 use super::*;
 use crate::{
@@ -29,13 +30,13 @@ pub(crate) const A_SLOTS: [AccessorySlot; 8] = [
     AccessorySlot::Gloves,
     AccessorySlot::Ring,
 ];
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 pub struct EffectiveBonus {
     pub threshold: usize,
     pub pair: Option<usize>,
     pub stage: Stage,
 }
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
 pub struct LocalMechanical {
     pub set_id: ContentId,
     pub pieces: usize,
@@ -53,7 +54,7 @@ pub struct DomainProfile {
     pub contributions: ContributionVector,
     pub concrete_count: BigCount,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub(crate) enum Selection {
     Equipment(EquipmentSelection),
     Accessory(AccessorySelection),
@@ -66,7 +67,7 @@ impl Selection {
         }
     }
 }
-#[derive(Clone)]
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub(crate) struct Atom {
     pub mask: u8,
     pub vector: ContributionVector,
@@ -77,6 +78,7 @@ pub(crate) struct Atom {
     /// without sort keys). Never read by anything that decides validity.
     pub sort: Vec<super::rank::Cand>,
 }
+#[derive(serde::Serialize, serde::Deserialize)]
 pub(crate) struct DomainData {
     pub sets: Vec<Vec<Atom>>,
     pub set_ids: Vec<ContentId>,
@@ -90,7 +92,7 @@ pub(crate) struct DomainData {
     /// The first sort projection that was not exact (it only costs the order its certification).
     pub sort_error: Option<String>,
 }
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub(crate) struct State {
     pub mask: u8,
     pub signature: Vec<usize>,
@@ -837,6 +839,18 @@ pub(crate) struct DistributionEntry {
     pub count: BigCount,
     pub first: Vec<usize>,
 }
+fn coarse_choices(atoms: &[Atom]) -> BTreeMap<(u8, ContributionVector), (&Atom, BigCount, usize)> {
+    let mut coarse: BTreeMap<(u8, ContributionVector), (&Atom, BigCount, usize)> = BTreeMap::new();
+    for (i, a) in atoms.iter().enumerate() {
+        let e = coarse
+            .entry((a.mask, a.vector.clone()))
+            .or_insert((a, BigCount::zero(), i + 1));
+        e.1.add(&BigCount::from_usize(a.members.len()));
+        e.2 = e.2.min(i + 1);
+    }
+    coarse
+}
+
 pub(crate) fn distribution(
     data: &DomainData,
     budget: &mut Budget,
@@ -849,16 +863,7 @@ pub(crate) fn distribution(
         },
     )]);
     for atoms in &data.sets {
-        let mut coarse: BTreeMap<(u8, ContributionVector), (&Atom, BigCount, usize)> =
-            BTreeMap::new();
-        for (i, a) in atoms.iter().enumerate() {
-            let e =
-                coarse
-                    .entry((a.mask, a.vector.clone()))
-                    .or_insert((a, BigCount::zero(), i + 1));
-            e.1.add(&BigCount::from_usize(a.members.len()));
-            e.2 = e.2.min(i + 1);
-        }
+        let coarse = coarse_choices(atoms);
         let mut next = HashMap::<State, DistributionEntry>::new();
         let previous_units = dp.len();
         for (s, p) in dp {
@@ -892,6 +897,20 @@ pub(crate) fn distribution(
     }
     Ok(result)
 }
+/// Cold path for a single context whose DP frontier cannot fit even after cache
+/// eviction. Only the current row and its successors pass through Rust memory.
+/// SQLite's private temporary database is removed when the connection closes.
+pub(super) fn distribution_with_spill(
+    data: &DomainData,
+    budget: &mut Budget,
+    allow_spill: bool,
+) -> Result<BTreeMap<ContributionVector, DistributionEntry>> {
+    match distribution(data, budget) {
+        Err(err) if allow_spill && err.code == "MEMORY_LIMIT" => spill::distribution(data, budget),
+        result => result,
+    }
+}
+
 fn merge(
     dp: &mut HashMap<State, DistributionEntry>,
     key: State,

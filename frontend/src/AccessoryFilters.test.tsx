@@ -268,6 +268,8 @@ const group = (name: string) =>
 type User = ReturnType<typeof userEvent.setup>;
 async function ready() {
   await screen.findByRole("region", { name: "Accessory Library" });
+  const browse = screen.queryByRole("button", { name: "Browse by piece" });
+  if (browse) await userEvent.click(browse);
   await within(library()).findAllByText(/\d+ results/);
 }
 async function openDrawer(user: User) {

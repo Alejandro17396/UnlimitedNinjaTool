@@ -11,10 +11,11 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { t } from "./i18n";
+import { t, useLocale } from "./i18n";
 import { assetUrl } from "./api";
 import {
   explainStatus,
+  statusLabel,
   recognizeStatuses,
   useStatusHelpVersion,
   type StatusMention,
@@ -38,12 +39,15 @@ const EmbeddedContext = createContext<EmbeddedHelp | null>(null);
 export function HelpContent({
   mention,
   iconSource,
+  localize = false,
 }: {
   mention: StatusMention;
   iconSource?: string;
+  localize?: boolean;
 }) {
   const { definition } = mention;
-  const explanation = explainStatus(mention);
+  const spanish = useLocale() === "es" && localize;
+  const explanation = explainStatus(mention, spanish);
   const [failed, setFailed] = useState(false);
   useEffect(
     () => setFailed(false),
@@ -67,7 +71,7 @@ export function HelpContent({
         )}
         <div>
           <strong>{definition.name}</strong>
-          <small>{definition.category}</small>
+          <small>{statusLabel(definition.category, spanish)}</small>
         </div>
       </div>
       <p>{explanation.description}</p>
@@ -132,19 +136,23 @@ export function StatusText({
   heading,
   reference,
   effectRowId,
+  sourceMentions,
 }: {
   text: string;
   heading?: string;
   reference?: StatusReference;
   effectRowId?: string;
+  sourceMentions?: StatusMention[];
 }) {
   const embedded = useContext(EmbeddedContext);
   const registryVersion = useStatusHelpVersion();
   const instance = useId();
   const tooltipId = `${instance}-tooltip`;
   const mentions = useMemo(
-    () => recognizeStatuses(text, { heading, reference, effectRowId }),
-    [text, heading, reference, effectRowId, registryVersion],
+    () =>
+      sourceMentions ??
+      recognizeStatuses(text, { heading, reference, effectRowId }),
+    [text, heading, reference, effectRowId, registryVersion, sourceMentions],
   );
   const [selection, setSelection] = useState<{
     mention: StatusMention;
@@ -154,7 +162,7 @@ export function StatusText({
   }>();
   const tooltip = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const [position, setPosition] = useState({ left: 12, top: 12 });
+  const [position, setPosition] = useState({ left: 12, top: 12, zIndex: "" });
   const register = embedded?.register;
   useLayoutEffect(
     () => register?.(instance, mentions.length > 0),
@@ -183,7 +191,10 @@ export function StatusText({
     const width = panel.width || 340;
     const height = panel.height || 190;
     const roomBelow = window.innerHeight - anchor.bottom - 12;
+    // Custom dialogs and their tooltips are ordered siblings in the body portal.
+    const modal = selection.anchor.closest(".modal");
     setPosition({
+      zIndex: modal ? getComputedStyle(modal).zIndex : "",
       left: Math.max(12, Math.min(anchor.left, window.innerWidth - width - 12)),
       top: Math.max(
         12,
@@ -320,9 +331,12 @@ export function StatusText({
             onMouseEnter={cancel}
             onMouseLeave={leave}
           >
-            <HelpContent mention={selection.mention} />
+            <HelpContent
+              mention={selection.mention}
+              localize={sourceMentions !== undefined}
+            />
           </div>,
-          document.body,
+          selection.anchor.closest("dialog") ?? document.body,
         )}
     </>
   );

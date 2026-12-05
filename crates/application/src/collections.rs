@@ -259,7 +259,7 @@ pub fn catalogue_entities(
                 Ok(CandidateEntityDto {
                     content_id: d.id.clone(),
                     name: d.name.clone(),
-                    portrait_id: None,
+                    portrait_id: crate::desktop::equipment_thumbnail(snapshot, d),
                     detail: format!("{} pieces", d.pieces.len()),
                     role_code: None,
                     combat_type_code: None,
@@ -273,7 +273,7 @@ pub fn catalogue_entities(
                 Ok(CandidateEntityDto {
                     content_id: d.id.clone(),
                     name: d.name.clone(),
-                    portrait_id: None,
+                    portrait_id: crate::desktop::accessory_thumbnail(snapshot, d),
                     detail: format!("{} pieces", d.pieces.len()),
                     role_code: None,
                     combat_type_code: None,

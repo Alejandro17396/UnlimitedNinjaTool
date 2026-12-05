@@ -1,5 +1,14 @@
 /** Collections / Generation Pools texts. They are spread into the English resources. */
 export const collections = {
+  coNinjaProfile: "Ninja profile",
+  coInspectNinja: "Inspect {name}",
+  coSelectNinja: "Select a ninja to read their talent and skills.",
+  coCollection: "Collection",
+  coSetBonuses: "Set bonuses",
+  coBonusPreview: "Preview",
+  coGeneratorSettings: "Generator settings",
+  coInspectSet: "Inspect {name}",
+  coSelectPreview: "Select a set to see its bonuses.",
   // View.
   Collections: "Collections",
   coEyebrow: "LIBRARY / GENERATION POOLS",

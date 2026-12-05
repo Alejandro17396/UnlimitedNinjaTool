@@ -353,6 +353,9 @@ input {
   height: 40px;
   max-height: 100%;
 }
+.catalogue .set-thumbnail {
+  object-fit: contain;
+}
 .catalogue-pagination {
   flex-shrink: 0;
   padding-top: 10px;

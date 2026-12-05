@@ -1,7 +1,10 @@
 use super::*;
 use super::{
-    domain::{DistributionEntry, DomainData, distribution, prepare_accessories, prepare_equipment},
-    index::CombinedIndex,
+    domain::{
+        DistributionEntry, DomainData, distribution_with_spill, prepare_accessories,
+        prepare_equipment,
+    },
+    index::{FamilyIndex, RecoveryDomains},
     projection::matches,
     rank::{FamilyKeys, SortDims, SortRun},
 };
@@ -63,7 +66,7 @@ pub struct BuildFamily {
 pub(super) struct Family {
     dto: BuildFamily,
     baseline: ContributionVector,
-    index: CombinedIndex,
+    index: FamilyIndex,
 }
 pub struct NinjaSearch {
     pub query: NinjaGeneratorQuery,
@@ -219,39 +222,45 @@ pub(super) fn fingerprint(c: &SearchCatalogue<'_>, owner: &Actor) -> String {
                 })
                 .flat_map(|b| &b.effects),
         );
-    let mut role = false;
-    let mut nature = false;
-    let mut identity = false;
-    let mut combat = false;
-    let mut gender = false;
-    let mut groups = false;
-    for e in effects {
-        role |= !e.target.roles.is_empty();
-        nature |= !e.target.natures.is_empty();
-        combat |= !e.target.combat_types.is_empty();
-        identity |= !e.target.character_ids.is_empty() || !e.target.extra.is_empty();
-        gender |= !e.target.genders.is_empty();
-        groups |= !e.target.character_group_ids.is_empty();
+    // Gear is evaluated with the wearer as the only actor. Two different profiles can
+    // share both coverage graphs if they equip the same weapons and receive exactly
+    // the same effects. Comparing raw identities or natures retains duplicate graphs.
+    let mut key = String::new();
+    for kind in [WeaponKind::Kunai, WeaponKind::Shuriken, WeaponKind::Scroll] {
+        key.push(
+            if crate::weapon_compatibility(owner.combat_type, kind)
+                == crate::WeaponCompatibility::Compatible
+            {
+                '1'
+            } else {
+                '0'
+            },
+        );
     }
-    format!(
-        "{:?}/{:?}/{:?}/{:?}/{:?}/{:?}/{:?}",
-        if owner.combat_type == Some(CombatType::Genjutsu) {
-            2
-        } else if owner.combat_type.is_some() {
-            1
-        } else {
-            0
-        },
-        role.then_some(owner.role),
-        nature.then_some(owner.nature),
-        identity.then_some(&owner.character_id),
-        combat.then_some(owner.combat_type),
-        gender.then_some(owner.gender),
-        groups.then_some(&owner.character_group_ids)
-    )
+    for effect in effects {
+        let t = &effect.target;
+        if effect.trigger != "ALWAYS"
+            || crate::static_blocker(effect).is_some()
+            || t.side == Side::Enemy
+            || (t.side == Side::Ally && !t.include_self)
+            || (t.roles.is_empty()
+                && t.natures.is_empty()
+                && t.genders.is_empty()
+                && t.combat_types.is_empty()
+                && t.character_ids.is_empty()
+                && t.character_group_ids.is_empty()
+                && t.is_main_character.is_none())
+        {
+            continue;
+        }
+        let receives = !crate::target_candidates(t, owner, std::slice::from_ref(owner)).is_empty();
+        key.push(if receives { '1' } else { '0' });
+    }
+    key
 }
 type Distribution = BTreeMap<ContributionVector, DistributionEntry>;
 struct Prepared {
+    recovery: Arc<RecoveryDomains>,
     e: Arc<DomainData>,
     a: Arc<DomainData>,
     ec: BigCount,
@@ -560,6 +569,7 @@ impl NinjaSearch {
         let mut budget = Budget::new(limits);
         budget.execution = execution.clone();
         let mut cached = BTreeMap::<String, Prepared>::new();
+        let mut archived = BTreeMap::<String, std::sync::Weak<RecoveryDomains>>::new();
         let ids: BTreeSet<_> = search.query.ninjas.ninja_ids.iter().cloned().collect();
         let natures: BTreeSet<_> = search.query.ninjas.natures.iter().copied().collect();
         let stages: BTreeSet<_> = search.query.ninjas.awakenings.iter().cloned().collect();
@@ -625,6 +635,7 @@ impl NinjaSearch {
             let mut satisfied = 0;
             let first = search.families.len();
             let mut certified = true;
+            let mut published_identity = false;
             for stage in crate::available_awakening_stages(ninja)?
                 .into_iter()
                 .filter(|s| stages.contains(s))
@@ -672,272 +683,326 @@ impl NinjaSearch {
                         // Cached and proven-impossible contexts still yield and accept cancellation.
                         execution.step(Some(&budget.work))?;
                     }
-                    let attempt = (|| -> Result<()> {
-                        let owner = crate::ninja_build::ninja_actor(ninja, &context);
-                        if owner.combat_type.is_none()
-                            && search.query.equipment.candidates.iter().any(|s| {
-                                c.equipment
-                                    .iter()
-                                    .find(|d| d.id == s.set_id)
-                                    .and_then(|d| d.pieces.iter().find(|p| p.id == s.piece_id))
-                                    .is_some_and(|p| {
-                                        p.slot == EquipmentSlot::Weapon && p.weapon_kind.is_some()
-                                    })
-                            })
-                        {
-                            return Err(error(
-                                "COMPATIBILITY_NOT_CERTIFIED",
-                                "This Ninja has no registered combat type; weapon compatibility cannot be certified",
-                            ));
-                        }
-                        let key = fingerprint(c, &owner);
-                        if !cached.contains_key(&key) {
-                            let mut equipment = c.equipment.to_vec();
-                            equipment.sort_by_key(|d| &d.id);
-                            let mut accessories = c.accessories.to_vec();
-                            accessories.sort_by_key(|d| &d.id);
-                            let e = prepare_equipment(
-                                &search.query.equipment,
-                                &search.query.compositions,
-                                &equipment,
-                                c.stats,
-                                &owner,
-                                &search.dimensions,
-                                &mut budget,
-                                run.as_ref().map(|r| &r.dims),
-                            )?;
-                            let a = prepare_accessories(
-                                &search.query.accessories,
-                                super::domain::AccessoryDomainScope {
-                                    scope: search.query.accessory_scope,
-                                    source: search.query.accessory_source,
-                                    relevance: search.query.accessory_relevance,
-                                    relevance_dims: None,
-                                },
-                                &accessories,
-                                c.stats,
-                                &owner,
-                                &search.dimensions,
-                                &mut budget,
-                                run.as_ref().map(|r| &r.dims),
-                            )?;
-                            let ec = coverage_count(&e, &mut budget)?;
-                            let ac = coverage_count(&a, &mut budget)?;
-                            cached.insert(
-                                key.clone(),
-                                Prepared {
-                                    e,
-                                    a,
-                                    ec,
-                                    ac,
-                                    ed: None,
-                                    ad: None,
-                                    relations: BTreeMap::new(),
-                                    envelopes: None,
-                                },
-                            );
-                        }
-                        budget.retained = cached.values().map(Prepared::retained_units).sum();
-                        budget.memory(search.preflight.len() + search.families.len())?;
-                        let p = cached.get_mut(&key).unwrap();
-                        for (i, n) in baseline_magnitude.iter().enumerate() {
-                            n.checked_add(p.e.magnitude[i]).and_then(|n|n.checked_add(p.a.magnitude[i])).ok_or_else(||error("UNSUPPORTED_PRECISION","Canonical accumulation cannot be certified within its exact magnitude envelope"))?;
-                        }
-                        if p.ec.is_zero() || p.ac.is_zero() {
-                            preflight.status = "IMPOSSIBLE_COVERAGE_OR_CONTRIBUTION".into();
-                            return Ok(());
-                        }
-                        if impossible_bounds(
-                            &search.dimensions,
-                            search.query.match_mode,
-                            &baseline,
-                            &p.e,
-                            &p.a,
-                        )? {
-                            preflight.status = "IMPOSSIBLE_BOUNDS".into();
-                            return Ok(());
-                        }
-                        if universal(
-                            &search.dimensions,
-                            search.query.match_mode,
-                            &baseline,
-                            &p.e,
-                            &p.a,
-                        ) {
-                            let rank = run.as_mut().map(|r| {
-                                r.family(
-                                    &key,
-                                    &p.e,
-                                    &p.a,
-                                    base_sort.as_ref(),
-                                    FamilyKeys::Universal,
-                                )
-                            });
-                            let dto = BuildFamily {
-                                id: search.families.len(),
-                                context: context.clone(),
-                                equipment: "Any compatible loadout".into(),
-                                accessories: "Any valid loadout".into(),
-                                concrete_builds: CertifiedCount::exact(p.ec.product(&p.ac)),
-                                combined_profiles: CertifiedCount::pending(),
-                                universal: true,
-                                rank,
-                            };
-                            search.families.push(Family {
-                                dto,
-                                baseline: baseline.clone(),
-                                index: CombinedIndex::new(p.e.clone(), p.a.clone(), None, None),
-                            });
-                            preflight.status = "UNIVERSAL".into();
-                            return Ok(());
-                        }
-                        if p.ed.is_none() {
-                            p.ed = Some(distribution(&p.e, &mut budget)?);
-                            budget.retained += p.ed.as_ref().unwrap().len();
-                        }
-                        if p.ad.is_none() {
-                            p.ad = Some(distribution(&p.a, &mut budget)?);
-                            budget.retained += p.ad.as_ref().unwrap().len();
-                        }
-                        let ed = p.ed.as_ref().unwrap();
-                        let ad = p.ad.as_ref().unwrap();
-                        preflight.equipment_states = Some(ed.len());
-                        preflight.accessory_states = Some(ad.len());
-                        if p.envelopes.is_none() {
-                            p.envelopes = Some((
-                                ContributionEnvelope::of(ed, search.dimensions.len(), &mut budget)?,
-                                ContributionEnvelope::of(ad, search.dimensions.len(), &mut budget)?,
-                            ));
-                        }
-                        let (ee, ae) = p.envelopes.as_ref().unwrap();
-                        if impossible_projected(
-                            &search.dimensions,
-                            search.query.match_mode,
-                            &baseline,
-                            ee,
-                            ae,
-                        )? {
-                            preflight.status = "IMPOSSIBLE_BOUNDS".into();
-                            search.statistics.projected_bound_rejections += 1;
-                            search.statistics.avoided_bound_transitions +=
-                                (ed.len() as u64).saturating_mul(ad.len() as u64);
-                            return Ok(());
-                        }
-                        let groups = if let Some(groups) = p.relations.get(&baseline) {
-                            search.statistics.relation_cache_hits += 1;
-                            search.statistics.avoided_transitions +=
-                                (ed.len() as u64).saturating_mul(ad.len() as u64);
-                            groups.clone()
-                        } else {
-                            search.statistics.relation_evaluations += 1;
-                            let mut rectangles =
-                                BTreeMap::<Vec<ContributionVector>, Vec<ContributionVector>>::new();
-                            let mut relation_units = 0usize;
-                            for ev in ed.keys() {
-                                let mut allowed = vec![];
-                                for av in ad.keys() {
-                                    budget.step(2)?;
-                                    if matches(
+                    let owner = crate::ninja_build::ninja_actor(ninja, &context);
+                    let key = fingerprint(c, &owner);
+                    let mut retried = false;
+                    let attempt = loop {
+                        let attempt = (|| -> Result<()> {
+                            if owner.combat_type.is_none()
+                                && search.query.equipment.candidates.iter().any(|s| {
+                                    c.equipment
+                                        .iter()
+                                        .find(|d| d.id == s.set_id)
+                                        .and_then(|d| d.pieces.iter().find(|p| p.id == s.piece_id))
+                                        .is_some_and(|p| {
+                                            p.slot == EquipmentSlot::Weapon
+                                                && p.weapon_kind.is_some()
+                                        })
+                                })
+                            {
+                                return Err(error(
+                                    "COMPATIBILITY_NOT_CERTIFIED",
+                                    "This Ninja has no registered combat type; weapon compatibility cannot be certified",
+                                ));
+                            }
+
+                            if !cached.contains_key(&key) {
+                                let (e, a, recovery) = if let Some(recovery) =
+                                    archived.get(&key).and_then(std::sync::Weak::upgrade)
+                                {
+                                    let (e, a) = recovery.load()?;
+                                    (e, a, recovery)
+                                } else {
+                                    let mut equipment = c.equipment.to_vec();
+                                    equipment.sort_by_key(|d| &d.id);
+                                    let mut accessories = c.accessories.to_vec();
+                                    accessories.sort_by_key(|d| &d.id);
+                                    let e = prepare_equipment(
+                                        &search.query.equipment,
+                                        &search.query.compositions,
+                                        &equipment,
+                                        c.stats,
+                                        &owner,
                                         &search.dimensions,
-                                        search.query.match_mode,
-                                        &add(&add(&baseline, ev)?, av)?,
-                                    ) {
-                                        allowed.push(av.clone());
+                                        &mut budget,
+                                        run.as_ref().map(|r| &r.dims),
+                                    )?;
+                                    let a = prepare_accessories(
+                                        &search.query.accessories,
+                                        super::domain::AccessoryDomainScope {
+                                            scope: search.query.accessory_scope,
+                                            source: search.query.accessory_source,
+                                            relevance: search.query.accessory_relevance,
+                                            relevance_dims: None,
+                                        },
+                                        &accessories,
+                                        c.stats,
+                                        &owner,
+                                        &search.dimensions,
+                                        &mut budget,
+                                        run.as_ref().map(|r| &r.dims),
+                                    )?;
+                                    let recovery =
+                                        Arc::new(RecoveryDomains::new(e.clone(), a.clone()));
+                                    (e, a, recovery)
+                                };
+                                let ec = coverage_count(&e, &mut budget)?;
+                                let ac = coverage_count(&a, &mut budget)?;
+                                cached.insert(
+                                    key.clone(),
+                                    Prepared {
+                                        recovery,
+                                        e,
+                                        a,
+                                        ec,
+                                        ac,
+                                        ed: None,
+                                        ad: None,
+                                        relations: BTreeMap::new(),
+                                        envelopes: None,
+                                    },
+                                );
+                            }
+                            budget.retained = cached.values().map(Prepared::retained_units).sum();
+                            budget.memory(search.preflight.len() + search.families.len())?;
+                            let p = cached.get_mut(&key).unwrap();
+                            for (i, n) in baseline_magnitude.iter().enumerate() {
+                                n.checked_add(p.e.magnitude[i]).and_then(|n|n.checked_add(p.a.magnitude[i])).ok_or_else(||error("UNSUPPORTED_PRECISION","Canonical accumulation cannot be certified within its exact magnitude envelope"))?;
+                            }
+                            if p.ec.is_zero() || p.ac.is_zero() {
+                                preflight.status = "IMPOSSIBLE_COVERAGE_OR_CONTRIBUTION".into();
+                                return Ok(());
+                            }
+                            if impossible_bounds(
+                                &search.dimensions,
+                                search.query.match_mode,
+                                &baseline,
+                                &p.e,
+                                &p.a,
+                            )? {
+                                preflight.status = "IMPOSSIBLE_BOUNDS".into();
+                                return Ok(());
+                            }
+                            if universal(
+                                &search.dimensions,
+                                search.query.match_mode,
+                                &baseline,
+                                &p.e,
+                                &p.a,
+                            ) {
+                                let rank = run.as_mut().map(|r| {
+                                    r.family(
+                                        &key,
+                                        &p.e,
+                                        &p.a,
+                                        base_sort.as_ref(),
+                                        FamilyKeys::Universal,
+                                    )
+                                });
+                                let dto = BuildFamily {
+                                    id: search.families.len(),
+                                    context: context.clone(),
+                                    equipment: "Any compatible loadout".into(),
+                                    accessories: "Any valid loadout".into(),
+                                    concrete_builds: CertifiedCount::exact(p.ec.product(&p.ac)),
+                                    combined_profiles: CertifiedCount::pending(),
+                                    universal: true,
+                                    rank,
+                                };
+                                search.families.push(Family {
+                                    dto,
+                                    baseline: baseline.clone(),
+                                    index: FamilyIndex::new(p.recovery.clone(), None, None),
+                                });
+                                preflight.status = "UNIVERSAL".into();
+                                return Ok(());
+                            }
+                            if p.ed.is_none() {
+                                p.ed = Some(distribution_with_spill(&p.e, &mut budget, retried)?);
+                                budget.retained += p.ed.as_ref().unwrap().len();
+                            }
+                            if p.ad.is_none() {
+                                p.ad = Some(distribution_with_spill(&p.a, &mut budget, retried)?);
+                                budget.retained += p.ad.as_ref().unwrap().len();
+                            }
+                            let ed = p.ed.as_ref().unwrap();
+                            let ad = p.ad.as_ref().unwrap();
+                            preflight.equipment_states = Some(ed.len());
+                            preflight.accessory_states = Some(ad.len());
+                            if p.envelopes.is_none() {
+                                p.envelopes = Some((
+                                    ContributionEnvelope::of(
+                                        ed,
+                                        search.dimensions.len(),
+                                        &mut budget,
+                                    )?,
+                                    ContributionEnvelope::of(
+                                        ad,
+                                        search.dimensions.len(),
+                                        &mut budget,
+                                    )?,
+                                ));
+                            }
+                            let (ee, ae) = p.envelopes.as_ref().unwrap();
+                            if impossible_projected(
+                                &search.dimensions,
+                                search.query.match_mode,
+                                &baseline,
+                                ee,
+                                ae,
+                            )? {
+                                preflight.status = "IMPOSSIBLE_BOUNDS".into();
+                                search.statistics.projected_bound_rejections += 1;
+                                search.statistics.avoided_bound_transitions +=
+                                    (ed.len() as u64).saturating_mul(ad.len() as u64);
+                                return Ok(());
+                            }
+                            let groups = if let Some(groups) = p.relations.get(&baseline) {
+                                search.statistics.relation_cache_hits += 1;
+                                search.statistics.avoided_transitions +=
+                                    (ed.len() as u64).saturating_mul(ad.len() as u64);
+                                groups.clone()
+                            } else {
+                                search.statistics.relation_evaluations += 1;
+                                let mut rectangles = BTreeMap::<
+                                    Vec<ContributionVector>,
+                                    Vec<ContributionVector>,
+                                >::new();
+                                let mut relation_units = 0usize;
+                                for ev in ed.keys() {
+                                    let mut allowed = vec![];
+                                    for av in ad.keys() {
+                                        budget.step(2)?;
+                                        if matches(
+                                            &search.dimensions,
+                                            search.query.match_mode,
+                                            &add(&add(&baseline, ev)?, av)?,
+                                        ) {
+                                            allowed.push(av.clone());
+                                            budget.memory(relation_units + allowed.len())?;
+                                        }
+                                    }
+                                    if !allowed.is_empty() {
+                                        // Equal accessory lists occupy one key even if many
+                                        // equipment vectors match that same list.
+                                        let entry = rectangles.entry(allowed);
                                         relation_units += 1;
+                                        if let std::collections::btree_map::Entry::Vacant(v) =
+                                            &entry
+                                        {
+                                            relation_units += v.key().len();
+                                        }
                                         budget.memory(relation_units)?;
+                                        entry.or_default().push(ev.clone())
                                     }
                                 }
-                                if !allowed.is_empty() {
-                                    rectangles.entry(allowed).or_default().push(ev.clone())
+                                let mut groups: Vec<_> = rectangles.into_iter().collect();
+                                groups.sort_by_key(|(a, e)| {
+                                    (
+                                        e.iter().map(|v| ed[v].first.clone()).min(),
+                                        a.iter().map(|v| ad[v].first.clone()).min(),
+                                    )
+                                });
+                                let groups = Arc::new(
+                                    groups
+                                        .into_iter()
+                                        .map(|(av, ev)| {
+                                            let mut equipment_count = BigCount::zero();
+                                            for v in &ev {
+                                                equipment_count.add(&ed[v].count);
+                                            }
+                                            let mut accessory_count = BigCount::zero();
+                                            for v in &av {
+                                                accessory_count.add(&ad[v].count);
+                                            }
+                                            let ev_set = Arc::new(ev.iter().cloned().collect());
+                                            let av_set = Arc::new(av.iter().cloned().collect());
+                                            RelationGroup {
+                                                av,
+                                                ev,
+                                                equipment_count,
+                                                accessory_count,
+                                                ev_set,
+                                                av_set,
+                                            }
+                                        })
+                                        .collect::<Vec<_>>(),
+                                );
+                                p.relations.insert(baseline.clone(), groups.clone());
+                                groups
+                            };
+                            preflight.status = if groups.is_empty() {
+                                "IMPOSSIBLE"
+                            } else {
+                                "EXACT"
+                            }
+                            .into();
+                            for group in groups.iter() {
+                                let (av, ev) = (&group.av, &group.ev);
+                                let rank = run.as_mut().map(|r| {
+                                    r.family(
+                                        &key,
+                                        &p.e,
+                                        &p.a,
+                                        base_sort.as_ref(),
+                                        FamilyKeys::Sets(ev, av),
+                                    )
+                                });
+                                let dto = BuildFamily {
+                                    id: search.families.len(),
+                                    context: context.clone(),
+                                    equipment: if ev.len() == ed.len() {
+                                        "Any compatible loadout"
+                                    } else {
+                                        "Compatible loadout family; refine to view structures"
+                                    }
+                                    .into(),
+                                    accessories: if av.len() == ad.len() {
+                                        "Any valid loadout"
+                                    } else {
+                                        "Valid accessory family; refine to view structures"
+                                    }
+                                    .into(),
+                                    concrete_builds: CertifiedCount::exact(
+                                        group.equipment_count.product(&group.accessory_count),
+                                    ),
+                                    combined_profiles: CertifiedCount::pending(),
+                                    universal: false,
+                                    rank,
+                                };
+                                search.families.push(Family {
+                                    dto,
+                                    baseline: baseline.clone(),
+                                    index: FamilyIndex::new(
+                                        p.recovery.clone(),
+                                        Some(group.ev_set.clone()),
+                                        Some(group.av_set.clone()),
+                                    ),
+                                });
+                            }
+                            Ok(())
+                        })();
+                        // The context publishes families only after all fallible validity
+                        // work. Retrying here cannot duplicate a result or change its id.
+                        if !retried
+                            && attempt.as_ref().is_err_and(|e| e.code == "MEMORY_LIMIT")
+                            && !cached.is_empty()
+                        {
+                            for (old_key, p) in std::mem::take(&mut cached) {
+                                if Arc::strong_count(&p.recovery) > 1 {
+                                    p.recovery.archive()?;
+                                    archived.insert(old_key, Arc::downgrade(&p.recovery));
                                 }
                             }
-                            let mut groups: Vec<_> = rectangles.into_iter().collect();
-                            groups.sort_by_key(|(a, e)| {
-                                (
-                                    e.iter().map(|v| ed[v].first.clone()).min(),
-                                    a.iter().map(|v| ad[v].first.clone()).min(),
-                                )
-                            });
-                            let groups = Arc::new(
-                                groups
-                                    .into_iter()
-                                    .map(|(av, ev)| {
-                                        let mut equipment_count = BigCount::zero();
-                                        for v in &ev {
-                                            equipment_count.add(&ed[v].count);
-                                        }
-                                        let mut accessory_count = BigCount::zero();
-                                        for v in &av {
-                                            accessory_count.add(&ad[v].count);
-                                        }
-                                        let ev_set = Arc::new(ev.iter().cloned().collect());
-                                        let av_set = Arc::new(av.iter().cloned().collect());
-                                        RelationGroup {
-                                            av,
-                                            ev,
-                                            equipment_count,
-                                            accessory_count,
-                                            ev_set,
-                                            av_set,
-                                        }
-                                    })
-                                    .collect::<Vec<_>>(),
-                            );
-                            p.relations.insert(baseline.clone(), groups.clone());
-                            groups
-                        };
-                        preflight.status = if groups.is_empty() {
-                            "IMPOSSIBLE"
-                        } else {
-                            "EXACT"
+                            if let Some(run) = &mut run {
+                                run.clear_cached_tables();
+                            }
+                            budget.retained = 0;
+                            retried = true;
+                            continue;
                         }
-                        .into();
-                        for group in groups.iter() {
-                            let (av, ev) = (&group.av, &group.ev);
-                            let rank = run.as_mut().map(|r| {
-                                r.family(
-                                    &key,
-                                    &p.e,
-                                    &p.a,
-                                    base_sort.as_ref(),
-                                    FamilyKeys::Sets(ev, av),
-                                )
-                            });
-                            let dto = BuildFamily {
-                                id: search.families.len(),
-                                context: context.clone(),
-                                equipment: if ev.len() == ed.len() {
-                                    "Any compatible loadout"
-                                } else {
-                                    "Compatible loadout family; refine to view structures"
-                                }
-                                .into(),
-                                accessories: if av.len() == ad.len() {
-                                    "Any valid loadout"
-                                } else {
-                                    "Valid accessory family; refine to view structures"
-                                }
-                                .into(),
-                                concrete_builds: CertifiedCount::exact(
-                                    group.equipment_count.product(&group.accessory_count),
-                                ),
-                                combined_profiles: CertifiedCount::pending(),
-                                universal: false,
-                                rank,
-                            };
-                            search.families.push(Family {
-                                dto,
-                                baseline: baseline.clone(),
-                                index: CombinedIndex::new_shared(
-                                    p.e.clone(),
-                                    p.a.clone(),
-                                    Some(group.ev_set.clone()),
-                                    Some(group.av_set.clone()),
-                                ),
-                            });
-                        }
-                        Ok(())
-                    })();
+                        break attempt;
+                    };
                     if let Err(e) = attempt {
                         if e.code == "WORK_LIMIT_EXCEEDED"
                             || e.code == "UNSUPPORTED_PRECISION"
@@ -956,6 +1021,13 @@ impl NinjaSearch {
                     search.refresh_counts();
                     if let Some(execution) = &execution {
                         execution.record(&search);
+                        if !published_identity
+                            && search.families.len() > first
+                            && context_index < search.preflight.len()
+                        {
+                            published_identity = true;
+                            execution.publish_discovery(&budget.work)?;
+                        }
                     }
                 }
             }
@@ -1197,6 +1269,7 @@ impl NinjaSearch {
             .ok_or_else(|| error("INVALID_FAMILY", "Unknown family"))?;
         let page = f
             .index
+            .open()?
             .page(&f.dto.context, &f.baseline, offset, limit, limits)?;
         f.dto.combined_profiles = page.count.clone();
         Ok(page)
@@ -1231,6 +1304,7 @@ impl NinjaSearch {
             .get_mut(family)
             .ok_or_else(|| error("INVALID_FAMILY", "Unknown family"))?;
         f.index
+            .open()?
             .concrete(&f.dto.context, profile, offset, limit, limits)
     }
 }

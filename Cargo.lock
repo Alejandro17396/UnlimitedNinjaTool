@@ -803,8 +803,10 @@ dependencies = [
  "engine",
  "num-bigint",
  "regex",
+ "rusqlite",
  "serde",
  "serde_json",
+ "tempfile",
 ]
 
 [[package]]

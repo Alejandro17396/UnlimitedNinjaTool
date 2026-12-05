@@ -18,9 +18,11 @@ export function Tabs({
   tabs,
   active: controlled,
   onActive,
+  toolbar,
 }: {
   label: string;
   tabs: TabDefinition[];
+  toolbar?: ReactNode;
   active?: string;
   onActive?: (id: string) => void;
 }) {
@@ -47,27 +49,37 @@ export function Tabs({
     setActive(tabs[target].id);
     document.getElementById(`${prefix}-tab-${tabs[target].id}`)?.focus();
   };
+  const tablist = (
+    <div role="tablist" aria-label={label} className="tab-list">
+      {tabs.map((tab, index) => (
+        <button
+          key={tab.id}
+          id={`${prefix}-tab-${tab.id}`}
+          role="tab"
+          aria-selected={active === tab.id}
+          aria-controls={`${prefix}-panel-${tab.id}`}
+          tabIndex={active === tab.id ? 0 : -1}
+          onClick={() => setActive(tab.id)}
+          onKeyDown={(e) => move(e, index)}
+        >
+          {tab.label}
+          {tab.badge !== undefined && (
+            <span className="tab-badge"> {tab.badge}</span>
+          )}
+        </button>
+      ))}
+    </div>
+  );
   return (
     <div className="tabs">
-      <div role="tablist" aria-label={label} className="tab-list">
-        {tabs.map((tab, index) => (
-          <button
-            key={tab.id}
-            id={`${prefix}-tab-${tab.id}`}
-            role="tab"
-            aria-selected={active === tab.id}
-            aria-controls={`${prefix}-panel-${tab.id}`}
-            tabIndex={active === tab.id ? 0 : -1}
-            onClick={() => setActive(tab.id)}
-            onKeyDown={(e) => move(e, index)}
-          >
-            {tab.label}
-            {tab.badge !== undefined && (
-              <span className="tab-badge"> {tab.badge}</span>
-            )}
-          </button>
-        ))}
-      </div>
+      {toolbar ? (
+        <div className="wb-tabbar">
+          {tablist}
+          {toolbar}
+        </div>
+      ) : (
+        tablist
+      )}
       {tabs.map((tab) => (
         <div
           key={tab.id}

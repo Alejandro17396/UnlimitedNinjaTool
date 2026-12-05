@@ -130,6 +130,19 @@ it("supports keyboard focus, click persistence and outside dismissal", async () 
   expect(screen.queryByRole("tooltip")).toBeNull();
 });
 
+it("opens floating status help at the layer of the custom dialog that owns the trigger", async () => {
+  const user = userEvent.setup();
+  render(
+    <div role="dialog" className="modal" style={{ zIndex: 340 }}>
+      <StatusText text="Freeze" />
+    </div>,
+  );
+  await user.hover(screen.getByRole("button", { name: "Freeze" }));
+  const tooltip = screen.getByRole("tooltip");
+  expect(tooltip.parentElement).toBe(document.body);
+  expect(tooltip).toHaveStyle({ zIndex: "340" });
+});
+
 it("omits absent and failed icons without losing the explanation", async () => {
   const user = userEvent.setup();
   render(<StatusText text="Void; Strong State" />);

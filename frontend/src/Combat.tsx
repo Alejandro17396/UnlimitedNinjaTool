@@ -1,3 +1,4 @@
+import { Nature } from "./Nature";
 import { useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import {
   api,
@@ -11,7 +12,6 @@ import {
   type OpeningRow,
   type PvpStats,
   type Summary,
-  type NatureCode,
 } from "./api";
 import {
   previewHit,
@@ -60,28 +60,6 @@ export interface CombatSession {
   options?: BattleOptions;
 }
 const blank = emptyFormation();
-const natureImages = import.meta.glob<string>("./assets/chakra/*.png", {
-  eager: true,
-  import: "default",
-});
-function Nature({
-  code,
-  label = false,
-}: {
-  code: NatureCode;
-  label?: boolean;
-}) {
-  const image = natureImages["./assets/chakra/" + code + ".png"];
-  const name = displayLabel(
-    code === "NONE" ? "Unassigned" : code[0] + code.slice(1).toLowerCase(),
-  );
-  return (
-    <span className="combat-nature" title={name}>
-      {image && <img src={image} alt={label ? "" : name} />}
-      {label && name}
-    </span>
-  );
-}
 const emptyOptions = (): BattleOptions => ({
   levels: [{}, {}],
   current_hp: {},
@@ -1559,6 +1537,9 @@ function Stats({
               <Nature code={actor.member.build.profile.nature} label />
             )}{" "}
             · {position + 1}/{team.length}
+            {page === "battleAbilities" && actor.member.member_id !== 0 && (
+              <> · {t("nbAwakening")} {displayLabel(actor.member.build.profile.awakening_stage)}</>
+            )}
           </small>
         </div>
         {arrow(1)}
@@ -1575,7 +1556,6 @@ function Stats({
       {page === "battleAbilities" ? (
         <CombatAbilities
           key={actor.key + ":" + actor.member.build.profile.character_id + ":" + actor.member.build.profile.awakening_stage}
-          awakeningStage={actor.member.build.profile.awakening_stage}
           characterId={actor.member.build.profile.character_id}
           isMain={actor.member.member_id === 0}
           talent={formation.main?.talent}

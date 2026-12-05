@@ -39,7 +39,7 @@ use std::{
 };
 
 /// The payload of a (partial) build: the totals of the dimensions the sort keys read.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub(crate) struct Cand {
     /// Bit `d` is set when something contributes to payload dimension `d`.
     pub flags: u8,
@@ -450,6 +450,11 @@ pub(crate) struct SortRun {
     whole: BTreeMap<(String, bool), Arc<Vec<Cand>>>,
 }
 impl SortRun {
+    pub fn clear_cached_tables(&mut self) {
+        self.keyed.clear();
+        self.whole.clear();
+    }
+
     pub fn new(dims: SortDims, limits: SortLimits) -> Self {
         Self {
             dims,

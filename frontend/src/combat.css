@@ -736,17 +736,24 @@
 .strip-main button { display:grid; justify-items:start; gap:.2rem }
 .combat-abilities {
   min-width: 0;
-  max-height: 19rem;
-  overflow: auto;
   overflow-wrap: anywhere;
 }
-.combat-abilities select {
-  max-width: 100%;
-  margin-bottom: .4rem;
+.combat-ability-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0;
+}
+.combat-ability-buttons button[aria-pressed="true"] {
+  border-color: var(--side, #79cdbf);
+  box-shadow: inset 0 -2px var(--side, #79cdbf);
 }
 .combat-abilities h4,
 .combat-abilities p {
-  margin: .35rem 0 .65rem;
+  margin: .4rem 0;
+}
+.combat-abilities .original-text {
+  line-height: 1.5;
 }
 .formation-main-name {
   display: inline-flex;

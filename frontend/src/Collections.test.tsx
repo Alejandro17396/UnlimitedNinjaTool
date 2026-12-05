@@ -201,7 +201,7 @@ beforeEach(() => {
 async function openEquipment(user: ReturnType<typeof userEvent.setup>) {
   render(<Collections />);
   await user.click(screen.getByRole("tab", { name: "Equipment" }));
-  await user.click(await screen.findByRole("button", { name: /Current/ }));
+  await screen.findByRole("option", { name: "Current" });
 }
 
 it("lists the Collections of a domain with `usable/total` and keeps what the catalogue cannot use", async () => {
@@ -209,7 +209,7 @@ it("lists the Collections of a domain with `usable/total` and keeps what the cat
   await openEquipment(user);
   // Only Equipment Collections are listed under the Equipment tab.
   expect(screen.queryByRole("button", { name: /Tank/ })).toBeNull();
-  const list = screen.getByRole("region", { name: "Collection list" });
+  const list = screen.getByRole("region", { name: "Current" });
   expect(within(list).getByText("1/2 usable")).toBeVisible();
   // The saved member the catalogue lost is still there, flagged, and explained.
   expect(screen.getByText("Not in the current catalogue")).toBeVisible();
@@ -272,29 +272,27 @@ it("creates, renames and deletes a Collection through dialogs and reports a repe
   expect(calls("delete_collection").at(-1)![1]).toEqual({ id: 10 });
 });
 
-it("adds a set with an exact stage and changes the policy later: exactly that stage, nothing implied", async () => {
+it("adds all stages in one click and explicitly restricts a member in its inspector", async () => {
   const user = userEvent.setup();
   await openEquipment(user);
-  expect(
-    screen.getByText(
-      /“Only R1” means exactly that stage, not that one and the earlier ones/,
-    ),
-  ).toBeVisible();
-  // Iron Will joins with the stage chosen before adding it.
-  await user.selectOptions(
-    screen.getByLabelText("Stages for Iron Will"),
-    "E:R2",
-  );
+  expect(screen.queryByLabelText("Stages for Iron Will")).toBeNull();
   await user.click(screen.getByRole("button", { name: "Add Iron Will" }));
   await waitFor(() => expect(calls("add_collection_member")).toHaveLength(1));
   expect(calls("add_collection_member")[0][1]).toEqual({
     id: 1,
     member: {
       content_id: "equipment_set:iron_will",
-      stage_policy: { type: "EXACT_STAGE", stage: "R2" },
+      stage_policy: ALL,
     },
   });
   // Changing the policy of a member is its own explicit operation.
+  await user.hover(
+    within(screen.getByRole("region", { name: "Current" })).getByRole(
+      "button",
+      { name: "Inspect Izanami" },
+    ),
+  );
+  await user.click(screen.getByText("Generator settings"));
   await user.selectOptions(
     await screen.findByLabelText("Stages of Izanami"),
     "E:R1",
@@ -320,7 +318,7 @@ it("adds a set with an exact stage and changes the policy later: exactly that st
 it("a Ninja membership carries identity only: no stage policy, no role, no awakening", async () => {
   const user = userEvent.setup();
   render(<Collections />);
-  await user.click(await screen.findByRole("button", { name: /Tank/ }));
+  await screen.findByRole("region", { name: "Tank" });
   await user.click(
     await screen.findByRole("button", { name: "Add Natsu Dragneel" }),
   );

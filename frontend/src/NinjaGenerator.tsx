@@ -1,3 +1,6 @@
+import { NinjaPicker } from "./NinjaPicker";
+import { NinjaExplorer, type ExplorerPosition } from "./NinjaExplorer";
+import "./ninjaGenerator.css";
 import { CompareButton } from "./Comparison";
 import { engineText, sourceLabel } from "./i18n/engine-presentation";
 import { uiText, uiFormat, displayLabel } from "./i18n/presentation";
@@ -66,6 +69,8 @@ import type { OpponentScope } from "./api";
 
 type Level = "ninjas" | "families" | "profiles" | "concrete";
 export interface NinjaGeneratorSession {
+  detailedView?: boolean;
+  explorerPosition?: ExplorerPosition;
   opponent?: OpponentScope | null;
   options?: NinjaGeneratorOptions;
   /** Where the Ninjas come from: All or a Collection. Role and Manual narrow it (intersection). */
@@ -229,6 +234,7 @@ export function useNinjaGenerator(update: Update) {
         ...s,
         applied: query,
         result: undefined,
+        explorerPosition: undefined,
         level: "ninjas",
         ninjaPage: 0,
         ninja: undefined,
@@ -258,6 +264,7 @@ export function useNinjaGenerator(update: Update) {
       update((s) => ({
         ...s,
         result: undefined,
+        explorerPosition: undefined,
         level: "ninjas",
         ninjaPage: 0,
         ninja: undefined,
@@ -519,7 +526,6 @@ export function NinjaGenerator({
   hasBuilderDraft: boolean;
 }) {
   const [replace, setReplace] = useState<NinjaBuildDraft>();
-  useLocale();
   const restore = useRef<HTMLButtonElement>(null);
   const pane = useRef<HTMLElement>(null);
   const wasInspecting = useRef(Boolean(s.inspected));
@@ -575,6 +581,11 @@ export function NinjaGenerator({
       };
     });
   }, [o, s.equipmentSource, equipmentResolved, update]);
+  const es = useLocale() === "es";
+  const [picker, setPicker] = useState(false);
+  const [showSummary, setShowSummary] = useState(!s.result);
+  const [editing, setEditing] = useState(!s.result);
+  const [tab, setTab] = useState(0);
   if (!o)
     return (
       <section className="ninja-generator">
@@ -744,9 +755,550 @@ export function NinjaGenerator({
     ninjaOk &&
     equipmentOk &&
     accessoryOk;
+  const tabs = es
+    ? ["Criterios", "Ninjas", "Equipo", "Accesorios", "Orden"]
+    : ["Criteria", "Ninjas", "Equipment", "Accessories", "Order"];
+  const pool = (src: CandidateSource, resolved?: ResolvedSource) =>
+    src.type === "ALL"
+      ? es
+        ? "Catálogo completo"
+        : "Full catalogue"
+      : (resolved?.info?.collection_name ?? "…");
+  const requirementsEditor = (
+    <CriteriaEditor
+      options={options}
+      criteria={s.criteria}
+      onChange={(criteria) => patch({ criteria })}
+      maximumAction={(row) => {
+        const stat = o.stats.find((x) => x.stat_id === row.stat_id);
+        const kind =
+          stat?.kinds.find((k) => k.id === row.kind) ?? stat?.kinds[0];
+        if (!stat || !kind) return null;
+        const scope = maximumScope();
+        return (
+          <NinjaMaximum
+            // Anything the answer depends on remounts it: no stale or in-flight answer survives.
+            key={JSON.stringify([stat.stat_id, kind.id, scope])}
+            label={stat.label}
+            kindLabel={kind.label}
+            disabled={!maximumReady}
+            ninjaName={(id) => o.ninjas.find((n) => n.id === id)?.name ?? id}
+            calculate={() =>
+              ninjaMaximumApi.find({
+                objective: { stat_id: stat.stat_id, kind_id: kind.id },
+                scope,
+              })
+            }
+            onOpenInBuilder={open}
+          />
+        );
+      }}
+    />
+  );
+  const orderEditor = (
+    <SortOrder
+      inline={!s.detailedView}
+      stats={o.stats}
+      options={o.sort ?? { max_keys: 4, groups: [] }}
+      rows={s.sort}
+      onChange={(sort) => patch({ sort })}
+      applied={orderApplied}
+      hasResults={!!s.result}
+      busy={s.pending || !!s.searching}
+      onApply={() => void c.applyOrder(id!, toSortKeys(s.sort))}
+      onReset={() => {
+        patch({ sort: [] });
+        if (s.result && ranked) void c.applyOrder(id!, []);
+      }}
+      note={t("soNinjaNote")}
+    />
+  );
+  const compositionControl = (
+    <CompositionFilter
+      offered={offeredCompositions.map((parts) => ({
+        parts,
+        label: parts.join("+"),
+      }))}
+      selected={s.compositions}
+      onChange={(compositions) => patch({ compositions })}
+    />
+  );
+  const opponentContext = (
+    <OpponentContext
+      value={s.opponent}
+      onChange={(opponent) => patch({ opponent })}
+    />
+  );
+  const natureControls = (
+    <div className="ng-contexts">
+      <Choices
+        title={uiText("Awakening")}
+        offered={stages}
+        selected={s.awakenings}
+        onChange={(awakenings) => patch({ awakenings })}
+      />
+      <Choices
+        title={uiText("Nature")}
+        offered={o.natures}
+        selected={s.natures}
+        onChange={(natures) => patch({ natures: natures as NatureCode[] })}
+      />
+    </div>
+  );
+  const confirmation = replace && (
+    <ConfirmDialog
+      title={uiText("Replace Ninja Builder draft?")}
+      body={uiText(
+        "This copies this exact complete build into the temporary Ninja Builder draft. Saved Ninjas are unaffected.",
+      )}
+      confirm={uiText("Open in Ninja Builder")}
+      busy={false}
+      error=""
+      restore={restore}
+      onCancel={() => setReplace(undefined)}
+      onConfirm={() => {
+        onOpenInBuilder(replace);
+        setReplace(undefined);
+      }}
+    />
+  );
+  const progressPanel = s.result?.progress && (
+    <section className="ng-search-progress" aria-label={t("ngProgressLabel")}>
+      <p role="status">
+        <strong>
+          {t(
+            s.result.progress.status === "RUNNING"
+              ? "ngRunning"
+              : s.result.progress.status === "CANCELLED"
+                ? "ngCancelled"
+                : s.result.progress.status === "COMPLETE"
+                  ? "ngComplete"
+                  : "ngIncomplete",
+          )}
+        </strong>
+        {" · "}
+        {tf("ngContextProgress", {
+          complete: s.result.progress.completed_contexts,
+          total: s.result.progress.total_contexts,
+        })}
+      </p>
+      <progress
+        value={s.result.progress.completed_contexts}
+        max={Math.max(1, s.result.progress.total_contexts)}
+      />
+      <p>
+        {tf("ngContextStates", {
+          pending: s.result.progress.pending_contexts,
+          partial: s.result.progress.partial_contexts,
+          solved: s.result.progress.solved_contexts,
+          empty:
+            s.result.progress.completed_contexts -
+            s.result.progress.solved_contexts,
+          unresolved: s.result.progress.unresolved_contexts,
+        })}
+      </p>
+      {s.result.progress.status === "RUNNING" && (
+        <button onClick={() => void c.cancel(id!)}>
+          {t("ngCancelSearch")}
+        </button>
+      )}
+      {s.result.progress.status === "CANCELLED" && (
+        <>
+          <p>{t("ngResumeNote")}</p>
+          <button onClick={() => void c.resume(id!)}>
+            {t("ngResumeSearch")}
+          </button>
+        </>
+      )}
+      {s.result.progress.status === "INCOMPLETE" && (
+        <p role="alert">
+          {engineText(s.result.reason) || t("ngResourceLimit")}
+        </p>
+      )}
+      {s.result.progress.status !== "COMPLETE" && (
+        <p>{t("ngPartialResults")}</p>
+      )}
+      {s.result.ninjas.some((n) => n.families.status !== "EXACT") && (
+        <details>
+          <summary>{t("ngUnresolvedNinjas")}</summary>
+          <ul>
+            {s.result.ninjas
+              .filter((n) => n.families.status !== "EXACT")
+              .map((n) => (
+                <li key={n.ninja_id}>
+                  {o.ninjas.find((option) => option.id === n.ninja_id)?.name ??
+                    n.ninja_id}
+                  {" · "}
+                  {t(
+                    n.families.status === "PENDING"
+                      ? "ngPendingNinja"
+                      : "ngUncertifiedNinja",
+                  )}
+                  {s
+                    .result!.preflight.filter(
+                      (p) => p.context.character_id === n.ninja_id && p.issue,
+                    )
+                    .map((p) => (
+                      <p
+                        key={`${p.context.awakening_stage}/${p.context.nature}`}
+                      >
+                        {p.context.awakening_stage} /{" "}
+                        {displayLabel(p.context.nature)}: {engineText(p.issue)}
+                      </p>
+                    ))}
+                </li>
+              ))}
+          </ul>
+        </details>
+      )}
+    </section>
+  );
+  if (!s.detailedView)
+    return (
+      <section className="ninja-generator nx" ref={pane}>
+        <div className="nx-title">
+          <h2>{uiText("Ninja Generator")}</h2>
+          <div>
+            <button
+              aria-expanded={editing}
+              onClick={() => setEditing(!editing)}
+            >
+              {editing
+                ? es
+                  ? "Cerrar filtros"
+                  : "Close filters"
+                : es
+                  ? "Editar filtros"
+                  : "Edit filters"}
+            </button>
+            <button
+              className="primary"
+              disabled={!valid || s.pending || !!s.searching}
+              onClick={() => {
+                setEditing(false);
+                setShowSummary(false);
+                generate();
+              }}
+            >
+              {uiText("Generate complete builds")}
+            </button>
+          </div>
+        </div>
+        <div className="nx-summary-control">
+          <button
+            className="nx-view-switch"
+            onClick={() => patch({ detailedView: true })}
+          >
+            {es ? "Vista detallada" : "Detailed view"}
+          </button>
+          <button
+            aria-controls="nx-summary"
+            aria-expanded={showSummary}
+            onClick={() => setShowSummary(!showSummary)}
+          >
+            {showSummary ? "▾" : "▸"}{" "}
+            {es ? "Resumen de filtros" : "Filter summary"} · {s.criteria.length}{" "}
+            {s.criteria.length === 1
+              ? es
+                ? "criterio"
+                : "criterion"
+              : es
+                ? "criterios"
+                : "criteria"}
+          </button>
+        </div>
+        <div id="nx-summary" className="nx-summary" hidden={!showSummary}>
+          {s.criteria.map((r) => (
+            <span key={r.key}>
+              {displayLabel(
+                o.stats.find((x) => x.stat_id === r.stat_id)?.label ??
+                  r.stat_id,
+              )}{" "}
+              {SYMBOL[r.comparator]} {r.value}
+              {(
+                o.stats
+                  .find((x) => x.stat_id === r.stat_id)
+                  ?.kinds.find((k) => !r.kind || k.id === r.kind)?.unit ?? ""
+              )
+                .toUpperCase()
+                .match(/PERCENT|%/)
+                ? "%"
+                : ""}
+            </span>
+          ))}
+          <span title={candidates.map((n) => n.name).join(", ")}>
+            {candidates.length} ninjas ·{" "}
+            {s.natures
+              .map((x) =>
+                displayLabel(
+                  x === "NONE" ? "Unassigned" : x[0] + x.slice(1).toLowerCase(),
+                ),
+              )
+              .join(" / ")}{" "}
+            · {s.awakenings.map((x) => displayLabel(x)).join(" / ")}
+          </span>
+          <span>
+            {tabs[2]} · {pool(s.equipmentSource, equipmentResolved)} ·{" "}
+            {s.compositions.join(" / ")}
+          </span>
+          <span>
+            {tabs[3]} · {pool(s.accessorySource, accessoryResolved)}
+          </span>
+        </div>
+        <div className="nx-filters" hidden={!editing}>
+          <nav>
+            {tabs.map((name, i) => (
+              <button
+                key={i}
+                aria-pressed={tab === i}
+                onClick={() => setTab(i)}
+              >
+                {name}
+              </button>
+            ))}
+          </nav>
+          <div className="nx-filter-pane" hidden={tab !== 0}>
+            <section
+              className="ng-requirements-editor"
+              aria-labelledby="ng-static-requirements"
+            >
+              <h3 id="ng-static-requirements">
+                {uiText("Static requirements")}
+              </h3>
+              <label className="ng-field ng-match">
+                <span>{uiText("Match")}</span>
+                <select
+                  aria-label={uiText("Match requirements")}
+                  value={s.mode}
+                  onChange={(e) => patch({ mode: e.target.value as MatchMode })}
+                >
+                  <option value="ALL">{uiText("ALL")}</option>
+                  <option value="ANY">{uiText("ANY")}</option>
+                </select>
+              </label>
+              {requirementsEditor}
+            </section>
+          </div>
+          <div className="nx-filter-pane" hidden={tab !== 1}>
+            <section
+              className="ng-scope ng-scope-ninja"
+              aria-labelledby="ng-ninja-scope"
+            >
+              <h3 id="ng-ninja-scope">{uiText("Ninja scope")}</h3>
+              <CandidateSourceSelect
+                compactCount={ninjaOk ? candidates.length : null}
+                domain="NINJA"
+                noun="Ninjas"
+                value={s.ninjaSource}
+                onChange={(ninjaSource) => patch({ ninjaSource })}
+                onResolved={setNinjaResolved}
+              />
+              <label className="ng-field">
+                <span>{es ? "Posición" : "Position"}</span>
+                <select
+                  aria-label={es ? "Posición" : "Position"}
+                  value={s.role}
+                  onChange={(e) => patch({ role: e.target.value })}
+                >
+                  <option value="">
+                    {es ? "Cualquier posición" : "Any position"}
+                  </option>
+                  {["VANGUARD", "ASSAULTER", "SUPPORT"].map((v) => (
+                    <option key={v} value={v}>
+                      {displayLabel(v)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className="nx-manual-control">
+                <span>{es ? "Selección manual" : "Manual selection"}</span>
+                <div>
+                  <button onClick={() => setPicker(true)}>
+                    {s.manualOn
+                      ? es
+                        ? "Editar selección"
+                        : "Edit selection"
+                      : es
+                        ? "Elegir ninjas"
+                        : "Choose ninjas"}
+                  </button>
+                  {s.manualOn && (
+                    <button onClick={() => patch({ manualOn: false })}>
+                      {es ? "Usar todos" : "Use all"}
+                    </button>
+                  )}
+                </div>
+              </div>
+              {picker && (
+                <NinjaPicker
+                  options={allowed}
+                  initial={s.manual.filter((id) =>
+                    allowed.some((n) => n.id === id),
+                  )}
+                  close={() => setPicker(false)}
+                  apply={(manual) => {
+                    patch({ manualOn: true, manual });
+                    setPicker(false);
+                  }}
+                />
+              )}
+              {natureControls}
+              <p className="muted ng-scope-note">
+                {uiText(
+                  "Unavailable contexts are excluded for each Ninja without substitution.",
+                )}
+              </p>
+              <details className="nx-opponent">
+                <summary>
+                  {es ? "Avanzado · Rival" : "Advanced · Opponent"}
+                  {s.opponent ? " · " + (es ? "Activo" : "Active") : ""}
+                </summary>
+                {opponentContext}
+              </details>
+            </section>
+          </div>
+          <div className="nx-filter-pane" hidden={tab !== 2}>
+            <section
+              className="ng-scope nx-gear-filters"
+              aria-labelledby="ng-equipment-scope"
+            >
+              <h3 id="ng-equipment-scope">{uiText("Equipment scope")}</h3>
+              <div className="nx-gear-source">
+                <CandidateSourceSelect
+                  compactCount={
+                    s.equipmentSource.type === "ALL"
+                      ? o.equipment.candidates.length
+                      : (equipmentInfo?.candidate_count ?? null)
+                  }
+                  domain="EQUIPMENT"
+                  noun="Equipment"
+                  value={s.equipmentSource}
+                  onChange={(equipmentSource) => patch({ equipmentSource })}
+                  onResolved={setEquipmentResolved}
+                />
+                <p className="muted ng-scope-note">
+                  {uiText("Equipment relevance: AnyValid")}
+                </p>
+              </div>
+              {compositionControl}
+            </section>
+          </div>
+          <div className="nx-filter-pane" hidden={tab !== 3}>
+            <section
+              className="ng-scope nx-accessory-filters"
+              aria-labelledby="ng-accessory-scope"
+            >
+              <h3 id="ng-accessory-scope">{uiText("Accessory scope")}</h3>
+              <CandidateSourceSelect
+                compactCount={
+                  s.accessorySource.type === "ALL"
+                    ? o.accessories.candidates.length
+                    : (accessoryInfo?.candidate_count ?? null)
+                }
+                domain="ACCESSORY"
+                noun="Accessories"
+                value={s.accessorySource}
+                onChange={(accessorySource) => patch({ accessorySource })}
+                onResolved={setAccessoryResolved}
+              />
+              <label className="ng-field">
+                <span>{es ? "Combinaciones" : "Combinations"}</span>
+                <select
+                  aria-label={uiText("Accessory scope")}
+                  value={s.scope}
+                  onChange={(e) =>
+                    patch({ scope: e.target.value as typeof s.scope })
+                  }
+                >
+                  <option value="ACTIVE_PAIRS">{uiText("ActivePairs")}</option>
+                  <option value="ALL_COMPLETE">{uiText("AllComplete")}</option>
+                </select>
+              </label>
+              <label className="ng-field">
+                <span>{es ? "Aportación" : "Contributions"}</span>
+                <select
+                  aria-label={uiText("Accessory source")}
+                  value={s.source}
+                  onChange={(e) =>
+                    patch({ source: e.target.value as ContributionSource })
+                  }
+                >
+                  <option value="TOTAL_ACCESSORY">
+                    {uiText("Total Accessory")}
+                  </option>
+                  <option value="SET_BONUSES">{uiText("Set bonuses")}</option>
+                </select>
+              </label>
+              <label className="ng-field">
+                <span>{es ? "Conjuntos permitidos" : "Set relevance"}</span>
+                <select
+                  aria-label={uiText("Accessory relevance")}
+                  value={s.relevance}
+                  onChange={(e) =>
+                    patch({ relevance: e.target.value as Relevance })
+                  }
+                >
+                  <option value="ANY_VALID">{uiText("AnyValid")}</option>
+                  <option value="EVERY_SET_CONTRIBUTES">
+                    {uiText("Every set contributes")}
+                  </option>
+                </select>
+              </label>
+            </section>
+          </div>
+          <div className="nx-filter-pane" hidden={tab !== 4}>
+            {orderEditor}
+          </div>
+        </div>
+        {s.error && <p role="alert">{engineText(resolveUiText(s.error))}</p>}
+        {s.pending && (
+          <p role="status">{uiText("Computing the requested page…")}</p>
+        )}
+        {changed && (
+          <p className="nx-notice">
+            {es
+              ? "Filtros editados. Los resultados corresponden a"
+              : "Edited filters. Results belong to"}{" "}
+            {requirements}.
+          </p>
+        )}
+        {progressPanel}
+        {s.result && (
+          <PopoverProvider scope={s.result.session_id}>
+            <NinjaExplorer
+              key={s.result.session_id}
+              search={s.result}
+              options={o}
+              results={validNinjas}
+              open={open}
+              saved={s.explorerPosition}
+              remember={(explorerPosition) => patch({ explorerPosition })}
+            />
+          </PopoverProvider>
+        )}
+        {!s.result && !s.pending && (
+          <div className="nx-welcome">
+            <div>
+              <h3>{es ? "Prueba una combinación" : "Try a combination"}</h3>
+              <p>
+                {es
+                  ? "Genera builds con los filtros de arriba. Puedes cambiar los ninjas, las colecciones y los criterios antes de empezar."
+                  : "Generate builds with the filters above. You can change the ninjas, collections and criteria before searching."}
+              </p>
+            </div>
+          </div>
+        )}
+        {confirmation}
+      </section>
+    );
   return (
     <section className="ninja-generator" ref={pane}>
-      <h2>{uiText("Ninja Generator")}</h2>
+      <div className="nx-report-title">
+        <h2>{uiText("Ninja Generator")}</h2>
+        <button onClick={() => patch({ detailedView: false })}>
+          {es ? "Volver al explorador" : "Back to explorer"}
+        </button>
+      </div>
       <p className="muted">
         {uiText("Complete builds · certified static contributions ·")}{" "}
         {ranked
@@ -839,31 +1391,13 @@ export function NinjaGenerator({
                 </div>
               </fieldset>
             )}
-            <div className="ng-contexts">
-              <Choices
-                title={uiText("Awakening")}
-                offered={stages}
-                selected={s.awakenings}
-                onChange={(awakenings) => patch({ awakenings })}
-              />
-              <Choices
-                title={uiText("Nature")}
-                offered={o.natures}
-                selected={s.natures}
-                onChange={(natures) =>
-                  patch({ natures: natures as NatureCode[] })
-                }
-              />
-            </div>
+            {natureControls}
             <p className="muted ng-scope-note">
               {uiText(
                 "Unavailable contexts are excluded for each Ninja without substitution.",
               )}
             </p>
-            <OpponentContext
-              value={s.opponent}
-              onChange={(opponent) => patch({ opponent })}
-            />
+            {opponentContext}
           </section>
           <section className="ng-scope" aria-labelledby="ng-equipment-scope">
             <h3 id="ng-equipment-scope">{uiText("Equipment scope")}</h3>
@@ -880,14 +1414,7 @@ export function NinjaGenerator({
               {equipmentInfo?.candidate_count ?? o.equipment.candidates.length}{" "}
               {uiText("candidates")}
             </p>
-            <CompositionFilter
-              offered={offeredCompositions.map((parts) => ({
-                parts,
-                label: parts.join("+"),
-              }))}
-              selected={s.compositions}
-              onChange={(compositions) => patch({ compositions })}
-            />
+            {compositionControl}
             <p className="muted ng-scope-note">
               {uiText("Equipment relevance: AnyValid")}
             </p>
@@ -969,37 +1496,7 @@ export function NinjaGenerator({
               <option value="ANY">{uiText("ANY")}</option>
             </select>
           </label>
-          <CriteriaEditor
-            options={options}
-            criteria={s.criteria}
-            onChange={(criteria) => patch({ criteria })}
-            maximumAction={(row) => {
-              const stat = o.stats.find((x) => x.stat_id === row.stat_id);
-              const kind =
-                stat?.kinds.find((k) => k.id === row.kind) ?? stat?.kinds[0];
-              if (!stat || !kind) return null;
-              const scope = maximumScope();
-              return (
-                <NinjaMaximum
-                  // Anything the answer depends on remounts it: no stale or in-flight answer survives.
-                  key={JSON.stringify([stat.stat_id, kind.id, scope])}
-                  label={stat.label}
-                  kindLabel={kind.label}
-                  disabled={!maximumReady}
-                  ninjaName={(id) =>
-                    o.ninjas.find((n) => n.id === id)?.name ?? id
-                  }
-                  calculate={() =>
-                    ninjaMaximumApi.find({
-                      objective: { stat_id: stat.stat_id, kind_id: kind.id },
-                      scope,
-                    })
-                  }
-                  onOpenInBuilder={open}
-                />
-              );
-            }}
-          />
+          {requirementsEditor}
           <p className="muted">
             {uiText(
               "Requirements constrain static contributions. They do not maximize or rank stats.",
@@ -1010,23 +1507,7 @@ export function NinjaGenerator({
           </button>
         </section>
       </details>
-      {(s.level === "ninjas" || !s.result) && (
-        <SortOrder
-          stats={o.stats}
-          options={o.sort ?? { max_keys: 4, groups: [] }}
-          rows={s.sort}
-          onChange={(sort) => patch({ sort })}
-          applied={orderApplied}
-          hasResults={!!s.result}
-          busy={s.pending || !!s.searching}
-          onApply={() => void c.applyOrder(id!, toSortKeys(s.sort))}
-          onReset={() => {
-            patch({ sort: [] });
-            if (s.result && ranked) void c.applyOrder(id!, []);
-          }}
-          note={t("soNinjaNote")}
-        />
-      )}
+      {(s.level === "ninjas" || !s.result) && orderEditor}
       {s.pending && (
         <p role="status">{uiText("Computing the requested page…")}</p>
       )}
@@ -1037,103 +1518,7 @@ export function NinjaGenerator({
       )}
       {s.result && (
         <>
-          {s.result.progress && (
-            <section
-              className="ng-search-progress"
-              aria-label={t("ngProgressLabel")}
-            >
-              <p role="status">
-                <strong>
-                  {t(
-                    s.result.progress.status === "RUNNING"
-                      ? "ngRunning"
-                      : s.result.progress.status === "CANCELLED"
-                        ? "ngCancelled"
-                        : s.result.progress.status === "COMPLETE"
-                          ? "ngComplete"
-                          : "ngIncomplete",
-                  )}
-                </strong>
-                {" · "}
-                {tf("ngContextProgress", {
-                  complete: s.result.progress.completed_contexts,
-                  total: s.result.progress.total_contexts,
-                })}
-              </p>
-              <progress
-                value={s.result.progress.completed_contexts}
-                max={Math.max(1, s.result.progress.total_contexts)}
-              />
-              <p>
-                {tf("ngContextStates", {
-                  pending: s.result.progress.pending_contexts,
-                  partial: s.result.progress.partial_contexts,
-                  solved: s.result.progress.solved_contexts,
-                  empty:
-                    s.result.progress.completed_contexts -
-                    s.result.progress.solved_contexts,
-                  unresolved: s.result.progress.unresolved_contexts,
-                })}
-              </p>
-              {s.result.progress.status === "RUNNING" && (
-                <button onClick={() => void c.cancel(id!)}>
-                  {t("ngCancelSearch")}
-                </button>
-              )}
-              {s.result.progress.status === "CANCELLED" && (
-                <>
-                  <p>{t("ngResumeNote")}</p>
-                  <button onClick={() => void c.resume(id!)}>
-                    {t("ngResumeSearch")}
-                  </button>
-                </>
-              )}
-              {s.result.progress.status === "INCOMPLETE" && (
-                <p role="alert">
-                  {engineText(s.result.reason) || t("ngResourceLimit")}
-                </p>
-              )}
-              {s.result.progress.status !== "COMPLETE" && (
-                <p>{t("ngPartialResults")}</p>
-              )}
-              {s.result.ninjas.some((n) => n.families.status !== "EXACT") && (
-                <details>
-                  <summary>{t("ngUnresolvedNinjas")}</summary>
-                  <ul>
-                    {s.result.ninjas
-                      .filter((n) => n.families.status !== "EXACT")
-                      .map((n) => (
-                        <li key={n.ninja_id}>
-                          {o.ninjas.find((option) => option.id === n.ninja_id)
-                            ?.name ?? n.ninja_id}
-                          {" · "}
-                          {t(
-                            n.families.status === "PENDING"
-                              ? "ngPendingNinja"
-                              : "ngUncertifiedNinja",
-                          )}
-                          {s
-                            .result!.preflight.filter(
-                              (p) =>
-                                p.context.character_id === n.ninja_id &&
-                                p.issue,
-                            )
-                            .map((p) => (
-                              <p
-                                key={`${p.context.awakening_stage}/${p.context.nature}`}
-                              >
-                                {p.context.awakening_stage} /{" "}
-                                {displayLabel(p.context.nature)}:{" "}
-                                {engineText(p.issue)}
-                              </p>
-                            ))}
-                        </li>
-                      ))}
-                  </ul>
-                </details>
-              )}
-            </section>
-          )}
+          {progressPanel}
           {changed && (
             <p role="status">
               {uiText(
@@ -1736,23 +2121,7 @@ export function NinjaGenerator({
           )}
         </>
       )}
-      {replace && (
-        <ConfirmDialog
-          title={uiText("Replace Ninja Builder draft?")}
-          body={uiText(
-            "This copies this exact complete build into the temporary Ninja Builder draft. Saved Ninjas are unaffected.",
-          )}
-          confirm={uiText("Open in Ninja Builder")}
-          busy={false}
-          error=""
-          restore={restore}
-          onCancel={() => setReplace(undefined)}
-          onConfirm={() => {
-            onOpenInBuilder(replace);
-            setReplace(undefined);
-          }}
-        />
-      )}
+      {confirmation}
     </section>
   );
 }

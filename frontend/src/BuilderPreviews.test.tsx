@@ -211,6 +211,9 @@ async function add(
 it("Equipment Library preview shows the piece, set, type, chosen stage, stats and bonuses", async () => {
   const user = userEvent.setup();
   render(<EquipmentHarness />);
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   await screen.findByRole("region", { name: "Equipment Library" });
   await user.hover(libraryTrigger("Izanami Armor"));
   const p = panel("Izanami Armor");
@@ -234,6 +237,9 @@ it("Equipment Library preview shows the piece, set, type, chosen stage, stats an
 it("Library previews never depend on the current build", async () => {
   const user = userEvent.setup();
   render(<EquipmentHarness />);
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   const library = await screen.findByRole("region", {
     name: "Equipment Library",
   });
@@ -256,6 +262,9 @@ it("Library previews never depend on the current build", async () => {
 it("the placeholder or the image acts as the preview trigger", async () => {
   const user = userEvent.setup();
   render(<EquipmentHarness />);
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   await screen.findByRole("region", { name: "Equipment Library" });
   const armor = libraryTrigger("Izanami Armor");
   const placeholder = within(armor).getByRole("img", { name: /Izanami Armor/ });
@@ -277,6 +286,9 @@ it("the placeholder or the image acts as the preview trigger", async () => {
 it("Accessory Library preview shows slot, family, its own pair and the 8-piece bonus", async () => {
   const user = userEvent.setup();
   render(<AccessoryHarness />);
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   await screen.findByRole("region", { name: "Accessory Library" });
   await user.hover(libraryTrigger("Izanami Headband"));
   const p = panel("Izanami Headband");
@@ -294,6 +306,9 @@ it("Accessory Library preview shows slot, family, its own pair and the 8-piece b
 it("an unrecorded stage is shown as such, without a stage switch and never as BASE", async () => {
   const user = userEvent.setup();
   render(<AccessoryHarness />);
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   await screen.findByRole("region", { name: "Accessory Library" });
   await user.hover(libraryTrigger("Senju Headband"));
   const p = panel("Senju Headband");
@@ -309,6 +324,9 @@ it("an unrecorded stage is shown as such, without a stage switch and never as BA
 it("hover opens temporarily, click pins, another trigger replaces the pin, Escape and outside click close", async () => {
   const user = userEvent.setup();
   render(<EquipmentHarness />);
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   await screen.findByRole("region", { name: "Equipment Library" });
   const armor = libraryTrigger("Izanami Armor");
   const kunai = libraryTrigger("Izanami Kunai");
@@ -346,6 +364,9 @@ it("hover opens temporarily, click pins, another trigger replaces the pin, Escap
 it("moving from the trigger into the popover does not close it (no flicker)", async () => {
   const user = userEvent.setup();
   render(<EquipmentHarness />);
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   await screen.findByRole("region", { name: "Equipment Library" });
   const armor = libraryTrigger("Izanami Armor");
   await user.hover(armor);
@@ -369,6 +390,9 @@ it("moving from the trigger into the popover does not close it (no flicker)", as
 it("the keyboard can open the preview from the trigger", async () => {
   const user = userEvent.setup();
   render(<EquipmentHarness />);
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   await screen.findByRole("region", { name: "Equipment Library" });
   act(() => libraryTrigger("Izanami Armor").focus());
   expect(panel("Izanami Armor")).toBeInTheDocument();
@@ -418,6 +442,9 @@ async function inspectHeadband(
   stage: string,
 ) {
   render(<AccessoryHarness />);
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   const library = await screen.findByRole("region", {
     name: "Accessory Library",
   });
@@ -566,6 +593,9 @@ it("an unrecorded stage stays unrecorded in the contextual preview", async () =>
   ];
   const user = userEvent.setup();
   render(<AccessoryHarness />);
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   const library = await screen.findByRole("region", {
     name: "Accessory Library",
   });
@@ -649,6 +679,9 @@ it("Equipment loadout preview explains only the inspected set, as resolved by Ru
   ];
   const user = userEvent.setup();
   render(<EquipmentHarness />);
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   const library = await screen.findByRole("region", {
     name: "Equipment Library",
   });

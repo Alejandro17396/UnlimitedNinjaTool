@@ -1,0 +1,453 @@
+.formation-builder .builder-heading h1 {
+  margin: 0.12rem 0;
+  font-size: 1.55rem;
+}
+.formation-builder .ninja-toolbar,
+.formation-builder .formation-pvp-actions,
+.formation-builder .editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex-wrap: wrap;
+  margin: 0.35rem 0;
+}
+.formation-builder .formation-strip {
+  margin: 0.5rem 0 0.7rem;
+  gap: 0.4rem;
+  grid-template-columns: minmax(85px, 0.85fr) minmax(0, 4fr) auto;
+}
+.formation-builder .strip-members {
+  gap: 0.4rem;
+}
+.formation-builder .strip-slot,
+.formation-builder .strip-main {
+  padding: 0.4rem;
+}
+.formation-builder .strip-select {
+  align-items: center;
+  gap: 0.35rem;
+}
+.formation-builder .strip-portrait {
+  width: 38px;
+  height: 44px;
+}
+.formation-builder .strip-text {
+  min-width: 0;
+}
+.formation-builder .strip-text b {
+  font-size: 0.84rem;
+  line-height: 1.15;
+}
+.formation-builder:not(.fr-arrange) .strip-tools {
+  display: none;
+}
+.fr-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+}
+.fr-left,
+.fr-stats {
+  min-width: 0;
+}
+.formation-builder .fr-left .ninja-card {
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 0.25rem 0.55rem;
+}
+.formation-builder .fr-left .ninja-choices {
+  grid-column: 1/-1;
+  grid-row: auto;
+  display: flex;
+  align-items: end;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.formation-builder .ninja-choices small {
+  order: 1;
+  flex-basis: 100%;
+}
+.formation-builder .ninja-choices label {
+  font-size: 0.78rem;
+}
+.formation-builder .wb-opponent {
+  margin: 0.3rem 0;
+}
+.formation-builder .fr-rack {
+  display: block;
+}
+.formation-builder .wb-workspace .loadout-slots,
+.formation-builder .wb-workspace .pair-slots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.formation-builder .wb-workspace .loadout-pairs {
+  grid-template-columns: 1fr;
+}
+.formation-builder .fr-edit {
+  margin: 0.2rem 0 0.45rem;
+}
+.fr-stats {
+  background: #141a22;
+  border: 1px solid #394658;
+  border-radius: 10px;
+  padding: 0.7rem;
+  position: sticky;
+  top: 0.5rem;
+}
+.fr-stats h2 {
+  margin: 0.12rem 0 0.5rem;
+  font-size: 1.13rem;
+}
+.fr-filters,
+.fr-chakras {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.fr-filters button,
+.formation-builder .fr-left button,
+.formation-builder .ninja-toolbar button {
+  padding: 0.36rem 0.56rem;
+}
+.fr-filters button[aria-pressed="true"],
+.formation-builder .ninja-toolbar button[aria-pressed="true"] {
+  border-color: #e4ab66;
+  color: #ffd69f;
+}
+.fr-allies {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  margin: 0.5rem 0;
+}
+.fr-allies input {
+  width: auto;
+  margin: 0;
+}
+.fr-table {
+  max-height: clamp(15rem, 51vh, 37rem);
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.fr-table table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 0.85rem;
+}
+.fr-table th,
+.fr-table td {
+  text-align: right;
+  padding: 0.38rem 0.3rem;
+  border-bottom: 1px solid #303a47;
+}
+.fr-table th:first-child,
+.fr-table td[colspan] {
+  text-align: left;
+}
+.fr-table thead th {
+  position: sticky;
+  top: 0;
+  background: #202733;
+  color: #bbc8d8;
+}
+.fr-table th button {
+  background: transparent;
+  border: 0;
+  text-align: left;
+  color: inherit;
+  padding: 0.12rem;
+  font-size: inherit;
+}
+.fr-table td:last-child strong {
+  color: #ffd39e;
+}
+.fr-sources details {
+  padding: 0.3rem;
+  color: #c5d1df;
+}
+.fr-sources b,
+.fr-sources p strong {
+  float: right;
+}
+.fr-sources p {
+  padding: 0 0.4rem;
+  margin: 0.3rem 0;
+  font-size: 0.78rem;
+}
+.fr-more {
+  padding-top: 0.6rem;
+}
+.fr-more[open] {
+  max-height: 45vh;
+  overflow: auto;
+}
+
+.fr-more summary,
+.fr-sources summary {
+  cursor: pointer;
+}
+.fr-chakras label {
+  display: grid !important;
+  grid-template-columns: 24px auto;
+  align-items: center;
+  gap: 0.3rem;
+}
+.fr-chakras select {
+  grid-column: 1/-1;
+}
+.fr-chakras img {
+  width: 24px;
+  height: 24px;
+}
+@media (max-width: 980px) {
+  .formation-builder .strip-text small {
+    display: none;
+  }
+  .formation-builder .formation-strip {
+    grid-template-columns: minmax(70px, 0.8fr) minmax(0, 4fr) auto;
+  }
+  .formation-builder .strip-select {
+    flex-direction: column;
+  }
+  .formation-builder .strip-add {
+    max-width: 70px;
+  }
+}
+@media (max-width: 790px) {
+  .fr-board {
+    grid-template-columns: 1fr;
+  }
+  .fr-stats {
+    position: static;
+  }
+  .formation-builder .strip-members {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.equipment-builder.formation-builder {
+  padding: 0.75rem 1rem;
+}
+.formation-builder .ninja-toolbar {
+  justify-content: flex-start;
+}
+.formation-builder .builder-heading h1 {
+  font-size: 1.35rem;
+}
+.formation-builder .strip-slot .strip-text .eyebrow,
+.formation-builder .strip-text small.muted,
+.formation-builder .strip-main .eyebrow {
+  display: none;
+}
+.formation-builder .strip-text small {
+  white-space: nowrap;
+}
+.formation-builder .strip-text {
+  align-self: center;
+}
+.formation-builder .strip-main,
+.formation-builder .strip-slot {
+  align-content: center;
+}
+.formation-builder .formation-strip {
+  margin: 0.35rem 0 0.65rem;
+}
+.formation-builder .fr-member-title {
+  font-size: 1.12rem;
+  margin: 0.12rem 0 0.4rem;
+}
+.formation-builder .editor-toolbar {
+  justify-content: flex-start;
+}
+.formation-builder .fr-left .editor-toolbar button,
+.formation-builder .fr-left .fr-edit {
+  font-size: 0.84rem;
+  padding: 0.3rem 0.6rem;
+}
+.formation-builder .ninja-toolbar button,
+.formation-builder .fr-filters button {
+  font-size: 0.82rem;
+  padding: 0.3rem 0.5rem;
+}
+.formation-builder .fr-ability-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+.formation-builder .fr-left .wb-workspace .slot-actions {
+  grid-column: 2;
+  display: flex;
+  justify-content: flex-start;
+  margin: 0;
+}
+.formation-builder .fr-left .wb-workspace .slot-card {
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-content: center;
+  min-height: 60px;
+}
+.formation-builder .current-loadout {
+  margin: 0;
+}
+.formation-builder .fr-table {
+  max-height: clamp(12rem, 46vh, 34rem);
+}
+.formation-builder .fr-left .slot-body strong {
+  overflow-wrap: anywhere;
+}
+.formation-builder .tabs .tab-panel {
+  padding: 0.35rem 0;
+}
+.formation-builder .strip-main .strip-select {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 0.1rem 0.4rem;
+  align-items: center;
+}
+.formation-builder .strip-main .strip-portrait {
+  grid-row: 1/3;
+}
+.formation-builder .strip-main .strip-select small {
+  grid-column: 2;
+}
+.formation-builder .strip-main .strip-select b {
+  font-size: 0.84rem;
+}
+.formation-builder .fr-left .editor-toolbar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.35rem;
+}
+.formation-builder .fr-left .editor-toolbar .fr-edit {
+  margin: 0;
+}
+.formation-builder .fr-left .tab-panel .builder-actions {
+  gap: 0.3rem;
+}
+.formation-builder .fr-left .wb-workspace .slot-actions {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.formation-builder .fr-left .wb-workspace .slot-card {
+  column-gap: 0.45rem;
+}
+.formation-main-identity {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.formation-main-identity .formation-main-name {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+.formation-main-identity .formation-main-name input,
+.formation-main-identity .main-portrait-trigger {
+  box-sizing: border-box;
+  height: 2.55rem;
+  margin: 0;
+}
+.formation-main-identity .main-portrait-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.formation-main-identity .main-portrait-trigger img {
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+}
+.formation-member-name .combat-nature {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 0.25em;
+}
+.formation-member-name .combat-nature img {
+  width: 1rem;
+  height: 1rem;
+  object-fit: contain;
+}
+.fr-chakras label .combat-nature {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.formation-builder .fr-left .wb-workspace .preview-trigger {
+  display: inline-grid;
+  place-items: center;
+  align-self: center;
+  justify-self: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 0;
+}
+.formation-builder .fr-left .wb-workspace .preview-trigger .piece-image {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+.formation-builder .fr-rack .wb-catalogue .preview-trigger {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 58px;
+  height: 58px;
+  max-width: 100%;
+}
+.formation-equipped-strip {
+  --thumb-size: 2.25rem;
+}
+.formation-equipped-strip .current-loadout {
+  padding: 0.35rem 0.5rem;
+  margin-bottom: 0.35rem;
+}
+.formation-builder
+  .wb-workspace
+  .formation-equipped-strip
+  :is(.loadout-slots, .loadout-pairs, .pair-slots) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.formation-builder .wb-workspace .formation-equipped-strip .pair-slots {
+  flex-wrap: nowrap;
+  gap: 0.22rem;
+}
+.formation-builder .wb-workspace .formation-equipped-strip .pair-block {
+  container-type: normal;
+  display: block;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0.2rem;
+}
+.formation-equipped-strip .pair-heading,
+.formation-equipped-strip .full-set-status {
+  display: none;
+}
+.formation-equipped-strip .formation-thumb,
+.formation-builder .fr-left .formation-thumb .preview-trigger {
+  display: grid;
+  place-items: center;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  flex: none;
+}
+.formation-equipped-strip .formation-thumb.empty {
+  box-sizing: border-box;
+  border: 1px dashed #475568;
+  border-radius: 4px;
+  color: #a6b1c0;
+}

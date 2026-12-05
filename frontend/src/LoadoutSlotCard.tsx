@@ -20,9 +20,11 @@ export function LoadoutSlotCard({
   onRemove,
   formatStage = (stage) => stage,
   preview,
+  thumbnailOnly = false,
   warning,
 }: {
   label: string;
+  thumbnailOnly?: boolean;
   piece?: SlotPiece;
   onStage: (stage: string) => void;
   onRemove: () => void;
@@ -34,6 +36,17 @@ export function LoadoutSlotCard({
   warning?: string;
 }) {
   if (!piece) {
+    if (thumbnailOnly)
+      return (
+        <span
+          className="formation-thumb empty"
+          role="img"
+          aria-label={tf("slotEmpty", { slot: label })}
+          title={tf("slotEmpty", { slot: label })}
+        >
+          –
+        </span>
+      );
     return (
       <div role="group" aria-label={label} className="slot-card empty">
         <p>{tf("slotEmpty", { slot: label })}</p>
@@ -43,25 +56,32 @@ export function LoadoutSlotCard({
   const image = (
     <Media id={piece.imageId} name={piece.title} className="piece-image" />
   );
+  const thumbnail = preview ? (
+    <DetailsPopover
+      label={tf("pvLoadoutLabel", { title: piece.title })}
+      className="preview-trigger"
+      panelClassName="builder-preview"
+      panelSize={{ width: 440, height: 480 }}
+      content={preview}
+    >
+      {image}
+    </DetailsPopover>
+  ) : (
+    image
+  );
+  if (thumbnailOnly)
+    return (
+      <div className="formation-thumb" role="group" aria-label={label}>
+        {thumbnail}
+      </div>
+    );
   return (
     <div
       role="group"
       aria-label={label}
       className={warning ? "slot-card needs-attention" : "slot-card"}
     >
-      {preview ? (
-        <DetailsPopover
-          label={tf("pvLoadoutLabel", { title: piece.title })}
-          className="preview-trigger"
-          panelClassName="builder-preview"
-          panelSize={{ width: 440, height: 480 }}
-          content={preview}
-        >
-          {image}
-        </DetailsPopover>
-      ) : (
-        image
-      )}
+      {thumbnail}
       <div className="slot-body">
         <span className="slot-label">{label}</span>
         <strong>{piece.title}</strong>

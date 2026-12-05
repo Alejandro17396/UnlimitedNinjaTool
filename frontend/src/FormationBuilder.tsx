@@ -1,3 +1,5 @@
+import "./formationWorkbench.css";
+import { FormationStats } from "./FormationStats";
 import {
   useCallback,
   useEffect,
@@ -44,7 +46,7 @@ import {
   type FormationSession,
   type FormationUpdate,
 } from "./formationSession";
-import { t, tf, useUiTextState } from "./i18n";
+import { t, tf, useLocale, useUiTextState } from "./i18n";
 import { NinjaBuildEditor, type NinjaTab } from "./NinjaBuildEditor";
 import { NinjaDetails } from "./NinjaDetails";
 import { NinjaSelector } from "./NinjaSelector";
@@ -118,6 +120,8 @@ export function FormationBuilder({
   update: FormationUpdate;
   onCombat?: () => void;
 }) {
+  const es = useLocale() === "es";
+  const [organizing, organize] = useState(false);
   const { formation } = session;
   const evaluation = useFormationEvaluation(formation, session.epoch);
   // The Library options of Equipment and Accessories are loaded ONCE for the whole workspace and
@@ -402,31 +406,56 @@ export function FormationBuilder({
   return (
     <PopoverProvider scope="formation-builder">
       <section
-        className="equipment-builder ninja-builder formation-builder"
+        className={`equipment-builder ninja-builder formation-builder wb-builder ${organizing ? "fr-arrange" : ""}`}
         aria-label={t("FormationBuilder")}
       >
         <header className="builder-heading">
           <div>
-            <span className="eyebrow">{t("fbEyebrow")}</span>
             <h1>{t("FormationBuilder")}</h1>
-            <p className="muted">{t("fbIntro")}</p>
           </div>
         </header>
-        <p className="notice">{t("fbNotice")}</p>
+
         <div className="ninja-toolbar">
           <FormationDocumentControls session={session} update={update} />
-          <button onClick={() => setShowChakra(true)}>{t("battleNature")}</button>
+          <button
+            aria-pressed={organizing}
+            onClick={() => organize(!organizing)}
+          >
+            {es ? "Organizar miembros" : "Arrange members"}
+          </button>
+          <OpeningPanel formation={formation} />
+          {onCombat && <button onClick={onCombat}>{t("battleTry")}</button>}
+          <button onClick={() => setShowChakra(true)}>
+            {t("battleNature")}
+          </button>
         </div>
         {showChakra && (
-          <Modal role="dialog" title={t("battleNature")} onCancel={() => setShowChakra(false)}>
-            <div className="combat-levels"><fieldset>
-              <legend>{t("FormationBuilder")}</legend>
-              <ChakraLevelsEditor levels={formation.chakra_levels} onChange={(nature, level) =>
-                update(s => ({ ...s, formation: {
-                  ...s.formation, chakra_levels: { ...s.formation.chakra_levels, [nature]: level },
-                } }))
-              } />
-            </fieldset></div>
+          <Modal
+            role="dialog"
+            title={t("battleNature")}
+            onCancel={() => setShowChakra(false)}
+          >
+            <div className="combat-levels">
+              <fieldset>
+                <legend>{t("FormationBuilder")}</legend>
+                <ChakraLevelsEditor
+                  withIcons
+                  levels={formation.chakra_levels}
+                  onChange={(nature, level) =>
+                    update((s) => ({
+                      ...s,
+                      formation: {
+                        ...s.formation,
+                        chakra_levels: {
+                          ...s.formation.chakra_levels,
+                          [nature]: level,
+                        },
+                      },
+                    }))
+                  }
+                />
+              </fieldset>
+            </div>
             <button onClick={() => setShowChakra(false)}>{t("close")}</button>
           </Modal>
         )}
@@ -483,165 +512,197 @@ export function FormationBuilder({
               </ul>
             </section>
           )}
-        {member && (
-          <div
-            className="formation-pvp-actions"
-            key={`formation-tools-${session.epoch}`}
-          >
-            <OpeningPanel formation={formation} />
-            {onCombat && <button onClick={onCombat}>{t("battleTry")}</button>}
-            <PvpEditor
-              memberName={name(member.member_id)}
-              key={`pvp-${member.member_id}`}
-              value={member.build.pvp}
-              onChange={(pvp) =>
-                update((s) => ({
-                  ...s,
-                  formation: editMember(s.formation, member.member_id, (b) => ({
-                    ...b,
-                    pvp,
-                  })),
-                }))
-              }
-            />
-            {member.member_id === 0 ? (
-              <>
-                <label className="formation-main-name">
-                  {t("fbMainName")}
-                  <input
-                    type="text"
-                    placeholder="Main"
-                    value={formation.main?.name ?? ""}
-                    onChange={(event) => {
-                      const name = event.currentTarget.value;
-                      update((s) => ({
-                        ...s,
-                        formation: {
-                          ...s.formation,
-                          main: { ...s.formation.main, name },
-                        },
-                      }));
-                    }}
-                  />
-                </label>
-                <MainPortraitPicker
-                  value={formation.main?.portrait}
-                  onChange={(portrait) => update((s) => ({
-                    ...s,
-                    formation: { ...s.formation, main: { ...s.formation.main, portrait } },
-                  }))}
-                />
-                <MainSkillPicker
-                  value={formation.main?.skill}
-                  onChange={(skill) =>
-                    update((s) => ({
-                      ...s,
-                      formation: {
-                        ...s.formation,
-                        main: { ...s.formation.main, skill },
-                      },
-                    }))
-                  }
-                />
-                <MainTalentPicker
-                  value={formation.main?.talent}
-                  onChange={(talent) =>
-                    update((s) => ({
-                      ...s,
-                      formation: changeTalent(s.formation, talent),
-                    }))
-                  }
-                />
-              </>
-            ) : (
-              <MemberSaveButton
-                key={`save-${member.member_id}`}
-                build={member.build}
-                savedId={session.savedNinjaIds?.[member.member_id]}
-                onSaved={(id, savedName) => {
-                  update((s) =>
-                    s.epoch === session.epoch &&
-                    memberOf(s.formation, member.member_id)
-                      ? {
+        <div className="fr-board">
+          <div className="fr-left">
+            {member ? (
+              <MemberEditor
+                // A different member is a different editor: its choosers, filters and pages start
+                // fresh, and nothing opened for the previous one can act on this one.
+                key={member.member_id}
+                profileActions={
+                  <div
+                    className="formation-pvp-actions"
+                    key={`formation-tools-${session.epoch}`}
+                  >
+                    <PvpEditor
+                      memberName={name(member.member_id)}
+                      key={`pvp-${member.member_id}`}
+                      value={member.build.pvp}
+                      onChange={(pvp) =>
+                        update((s) => ({
                           ...s,
-                          savedNinjaIds: {
-                            ...s.savedNinjaIds,
-                            [member.member_id]: id,
-                          },
-                        }
-                      : s,
-                  );
-                  setNotice(() => tf("snbSavedNotice", { name: savedName }));
+                          formation: editMember(
+                            s.formation,
+                            member.member_id,
+                            (b) => ({
+                              ...b,
+                              pvp,
+                            }),
+                          ),
+                        }))
+                      }
+                    />
+                    {member.member_id === 0 ? (
+                      <>
+                        <div className="formation-main-identity">
+                          <label className="formation-main-name">
+                            {t("fbMainName")}
+                            <input
+                              type="text"
+                              placeholder="Main"
+                              value={formation.main?.name ?? ""}
+                              onChange={(event) => {
+                                const name = event.currentTarget.value;
+                                update((s) => ({
+                                  ...s,
+                                  formation: {
+                                    ...s.formation,
+                                    main: { ...s.formation.main, name },
+                                  },
+                                }));
+                              }}
+                            />
+                          </label>
+                          <MainPortraitPicker
+                            value={formation.main?.portrait}
+                            onChange={(portrait) =>
+                              update((s) => ({
+                                ...s,
+                                formation: {
+                                  ...s.formation,
+                                  main: { ...s.formation.main, portrait },
+                                },
+                              }))
+                            }
+                          />
+                        </div>
+                        <MainSkillPicker
+                          formationCard
+                          value={formation.main?.skill}
+                          onChange={(skill) =>
+                            update((s) => ({
+                              ...s,
+                              formation: {
+                                ...s.formation,
+                                main: { ...s.formation.main, skill },
+                              },
+                            }))
+                          }
+                        />
+                        <MainTalentPicker
+                          formationCard
+                          value={formation.main?.talent}
+                          onChange={(talent) =>
+                            update((s) => ({
+                              ...s,
+                              formation: changeTalent(s.formation, talent),
+                            }))
+                          }
+                        />
+                      </>
+                    ) : (
+                      <MemberSaveButton
+                        key={`save-${member.member_id}`}
+                        build={member.build}
+                        savedId={session.savedNinjaIds?.[member.member_id]}
+                        onSaved={(id, savedName) => {
+                          update((s) =>
+                            s.epoch === session.epoch &&
+                            memberOf(s.formation, member.member_id)
+                              ? {
+                                  ...s,
+                                  savedNinjaIds: {
+                                    ...s.savedNinjaIds,
+                                    [member.member_id]: id,
+                                  },
+                                }
+                              : s,
+                          );
+                          setNotice(() =>
+                            tf("snbSavedNotice", { name: savedName }),
+                          );
+                        }}
+                      />
+                    )}
+                  </div>
+                }
+                build={member.build}
+                memberId={member.member_id}
+                tab={session.tabs[member.member_id] ?? "equipment"}
+                shared={{
+                  equipment: equipmentOptions.data,
+                  accessories: accessoryOptions.data,
                 }}
+                view={view}
+                pending={evaluation.pending}
+                changeRef={changeRef}
+                detailsRef={detailsRef}
+                onTab={(tab) =>
+                  update((s) => ({
+                    ...s,
+                    tabs: { ...s.tabs, [member.member_id]: tab },
+                  }))
+                }
+                onProfile={patch(member.member_id)}
+                onEquipment={(equipment) =>
+                  update((s) => ({
+                    ...s,
+                    formation: editMember(
+                      s.formation,
+                      member.member_id,
+                      (b) => ({
+                        ...b,
+                        pvp: reviewPvp(b.pvp),
+                        equipment,
+                      }),
+                    ),
+                  }))
+                }
+                onAccessories={(accessories) =>
+                  update((s) => ({
+                    ...s,
+                    formation: editMember(
+                      s.formation,
+                      member.member_id,
+                      (b) => ({
+                        ...b,
+                        pvp: reviewPvp(b.pvp),
+                        accessories,
+                      }),
+                    ),
+                  }))
+                }
+                onReplace={() => {
+                  restore.current = changeRef.current;
+                  operation.current += 1;
+                  setFlow({
+                    step: "source",
+                    target: { kind: "replace", memberId: member.member_id },
+                  });
+                }}
+                onDetails={() => setDetails(true)}
               />
+            ) : (
+              <section className="ninja-empty" aria-label={t("fbEmpty")}>
+                <span className="seal" aria-hidden="true">
+                  忍
+                </span>
+                <h2>{t("fbEmpty")}</h2>
+                <p className="muted">{t("fbEmptyHint")}</p>
+                <button className="primary" onClick={() => startAdd()}>
+                  {t("fbAdd")}
+                </button>
+              </section>
             )}
           </div>
-        )}
-        {member ? (
-          <MemberEditor
-            // A different member is a different editor: its choosers, filters and pages start
-            // fresh, and nothing opened for the previous one can act on this one.
-            key={member.member_id}
-            build={member.build}
-            memberId={member.member_id}
-            tab={session.tabs[member.member_id] ?? "equipment"}
-            shared={{
-              equipment: equipmentOptions.data,
-              accessories: accessoryOptions.data,
-            }}
-            view={view}
-            pending={evaluation.pending}
-            changeRef={changeRef}
-            detailsRef={detailsRef}
-            onTab={(tab) =>
-              update((s) => ({
-                ...s,
-                tabs: { ...s.tabs, [member.member_id]: tab },
-              }))
-            }
-            onProfile={patch(member.member_id)}
-            onEquipment={(equipment) =>
-              update((s) => ({
-                ...s,
-                formation: editMember(s.formation, member.member_id, (b) => ({
-                  ...b,
-                  pvp: reviewPvp(b.pvp),
-                  equipment,
-                })),
-              }))
-            }
-            onAccessories={(accessories) =>
-              update((s) => ({
-                ...s,
-                formation: editMember(s.formation, member.member_id, (b) => ({
-                  ...b,
-                  pvp: reviewPvp(b.pvp),
-                  accessories,
-                })),
-              }))
-            }
-            onReplace={() => {
-              restore.current = changeRef.current;
-              operation.current += 1;
-              setFlow({
-                step: "source",
-                target: { kind: "replace", memberId: member.member_id },
-              });
-            }}
-            onDetails={() => setDetails(true)}
-          />
-        ) : (
-          <section className="ninja-empty" aria-label={t("fbEmpty")}>
-            <span className="seal" aria-hidden="true">
-              忍
-            </span>
-            <h2>{t("fbEmpty")}</h2>
-            <p className="muted">{t("fbEmptyHint")}</p>
-            <button className="primary" onClick={() => startAdd()}>
-              {t("fbAdd")}
-            </button>
-          </section>
-        )}
+          {member && (
+            <FormationStats
+              key={member.member_id}
+              view={view}
+              pending={evaluation.pending}
+            />
+          )}
+        </div>
         {details && member && (
           <NinjaDetails
             characterId={member.build.profile.character_id}
@@ -817,6 +878,7 @@ function MemberSaveButton({
 
 /** One Ninja editor, for the selected member, shared with the Ninja Builder. */
 function MemberEditor({
+  profileActions,
   build,
   tab,
   shared,
@@ -833,6 +895,7 @@ function MemberEditor({
 }: {
   build: NinjaBuildDraft;
   memberId: number;
+  profileActions: React.ReactNode;
   tab: NinjaTab;
   shared: ComponentProps<typeof NinjaBuildEditor>["shared"];
   view: ReturnType<typeof viewOfFormationMember>;
@@ -857,6 +920,7 @@ function MemberEditor({
       : undefined;
   return (
     <NinjaBuildEditor
+      profileActions={profileActions}
       profile={build.profile}
       equipment={build.equipment}
       accessories={build.accessories}

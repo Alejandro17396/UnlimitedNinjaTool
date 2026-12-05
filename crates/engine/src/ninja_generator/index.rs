@@ -311,6 +311,116 @@ pub struct ConcretePage {
     pub has_more: bool,
     pub work: Work,
 }
+// A published family may be opened long after the worker has moved on. All
+// families of one wearer class share one backing store. Under memory pressure
+// an unopened family keeps only its selector and a handle to temporary storage.
+type Domains = (Arc<DomainData>, Arc<DomainData>);
+type Allowed = Option<Arc<BTreeSet<ContributionVector>>>;
+
+enum StoredDomains {
+    Resident(Domains),
+    Archived {
+        file: std::fs::File,
+        equipment: std::sync::Weak<DomainData>,
+        accessories: std::sync::Weak<DomainData>,
+    },
+}
+
+pub(super) struct RecoveryDomains(std::sync::Mutex<StoredDomains>);
+
+impl RecoveryDomains {
+    pub fn new(e: Arc<DomainData>, a: Arc<DomainData>) -> Self {
+        Self(std::sync::Mutex::new(StoredDomains::Resident((e, a))))
+    }
+
+    pub fn archive(&self) -> Result<()> {
+        use std::io::{BufWriter, Write};
+        let mut state = self.0.lock().unwrap();
+        let StoredDomains::Resident((e, a)) = &*state else {
+            return Ok(());
+        };
+        let mut file = tempfile::tempfile().map_err(storage_error)?;
+        let mut writer = BufWriter::new(&mut file);
+        serde_json::to_writer(&mut writer, &(e.as_ref(), a.as_ref())).map_err(storage_error)?;
+        writer.flush().map_err(storage_error)?;
+        drop(writer);
+        *state = StoredDomains::Archived {
+            file,
+            equipment: Arc::downgrade(e),
+            accessories: Arc::downgrade(a),
+        };
+        Ok(())
+    }
+
+    pub fn load(&self) -> Result<Domains> {
+        use std::io::{BufReader, Seek};
+        let mut state = self.0.lock().unwrap();
+        match &mut *state {
+            StoredDomains::Resident(pair) => Ok(pair.clone()),
+            StoredDomains::Archived {
+                file,
+                equipment,
+                accessories,
+            } => {
+                if let (Some(e), Some(a)) = (equipment.upgrade(), accessories.upgrade()) {
+                    return Ok((e, a));
+                }
+                file.rewind().map_err(storage_error)?;
+                let (e, a): (DomainData, DomainData) =
+                    serde_json::from_reader(BufReader::new(file)).map_err(storage_error)?;
+                let pair = (Arc::new(e), Arc::new(a));
+                *equipment = Arc::downgrade(&pair.0);
+                *accessories = Arc::downgrade(&pair.1);
+                Ok(pair)
+            }
+        }
+    }
+}
+
+fn storage_error(err: impl std::fmt::Display) -> NinjaGeneratorError {
+    error(
+        "TEMP_STORAGE_ERROR",
+        format!("Cannot access temporary search storage: {err}"),
+    )
+}
+
+#[derive(Clone)]
+pub(super) struct FamilyIndex {
+    domains: Arc<RecoveryDomains>,
+    equipment: Allowed,
+    accessories: Allowed,
+    opened: Option<Box<CombinedIndex>>,
+}
+impl FamilyIndex {
+    pub fn new(domains: Arc<RecoveryDomains>, equipment: Allowed, accessories: Allowed) -> Self {
+        Self {
+            domains,
+            equipment,
+            accessories,
+            opened: None,
+        }
+    }
+
+    pub fn open(&mut self) -> Result<&mut CombinedIndex> {
+        if self.opened.is_none() {
+            let (e, a) = self.domains.load()?;
+            self.opened = Some(Box::new(CombinedIndex::new_shared(
+                e,
+                a,
+                self.equipment.clone(),
+                self.accessories.clone(),
+            )));
+        }
+        Ok(self.opened.as_deref_mut().unwrap())
+    }
+
+    pub fn retained_states(&self) -> usize {
+        self.opened
+            .as_ref()
+            .map_or(0, |index| index.retained_states())
+    }
+}
+
 #[derive(Clone)]
 pub(crate) struct CombinedIndex {
     equipment: ProfileIndex,
@@ -330,14 +440,6 @@ impl CombinedIndex {
                 .chain(self.accessories.known.iter())
                 .map(|(_, i)| i.memo.len())
                 .sum::<usize>()
-    }
-    pub fn new(
-        e: Arc<DomainData>,
-        a: Arc<DomainData>,
-        ev: Option<BTreeSet<ContributionVector>>,
-        av: Option<BTreeSet<ContributionVector>>,
-    ) -> Self {
-        Self::new_shared(e, a, ev.map(Arc::new), av.map(Arc::new))
     }
     pub fn new_shared(
         e: Arc<DomainData>,

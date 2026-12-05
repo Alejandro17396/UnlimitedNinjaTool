@@ -1,3 +1,4 @@
+import type { SavedComparison } from "./SavedLoadouts";
 import type { SavedLoadoutApi } from "./api";
 import { t } from "./i18n";
 import { SavedLoadoutsControls } from "./SavedLoadouts";
@@ -18,16 +19,19 @@ export function BuilderActions<L extends Selections>({
   loadout,
   onChange,
   empty,
+  comparison,
 }: {
   kind: "equipment" | "accessory";
   api: SavedLoadoutApi<L>;
   loadout: L;
   onChange: (next: L) => void;
   empty: () => L;
+  comparison?: SavedComparison<L>;
 }) {
   return (
     <div className="builder-actions">
       <SavedLoadoutsControls
+        comparison={comparison}
         kind={kind}
         api={api}
         loadout={loadout}

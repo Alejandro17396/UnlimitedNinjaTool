@@ -224,6 +224,10 @@ it("equips every compatible slot from a filtered set in one change", async () =>
 });
 async function ready() {
   await screen.findByRole("region", { name: "Accessory Library" });
+  const browse = screen.queryByRole("button", { name: "Browse by piece" });
+  if (browse) await userEvent.click(browse);
+  const details = await screen.findByText("Detailed results");
+  if (!details.closest("details")?.open) await userEvent.click(details);
   await screen.findByText(/\d \/ 8 equipped · /);
 }
 const library = () => screen.getByRole("region", { name: "Accessory Library" });
@@ -590,4 +594,24 @@ it("is reachable from the navigation and keeps its draft while switching views",
   await user.click(screen.getByRole("button", { name: "Accessory Builder" }));
   await ready();
   expect(within(slot("Ring")).getByText("Radiance Ring")).toBeInTheDocument();
+});
+
+it("shows all eight slots of a set together and equips the displayed stage", async () => {
+  const user = userEvent.setup();
+  render(<Harness />);
+  const catalogue = await screen.findByRole("region", {
+    name: "Accessory Library",
+  });
+  await user.type(within(catalogue).getByRole("searchbox"), "Izanami");
+  expect(catalogue.querySelectorAll(".wb-piece")).toHaveLength(8);
+  await user.click(within(catalogue).getByRole("button", { name: "R1" }));
+  await user.click(
+    within(catalogue).getByRole("button", { name: "Equip full set" }),
+  );
+  await waitFor(() =>
+    expect(
+      Object.values(lastLoadout()).filter((p) => p?.stage === "R1"),
+    ).toHaveLength(8),
+  );
+  expect(within(loadoutPanel()).getByText("Izanami Ring")).toBeVisible();
 });

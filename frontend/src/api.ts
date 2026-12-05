@@ -164,6 +164,7 @@ export interface Prose {
   note: string | null;
 }
 export interface EffectRow {
+  permanent_stat?: { stat_id: string; value: number; percent: boolean };
   cc_attempt?: CcAttempt;
   status_help?: {
     status_id: string;
@@ -323,9 +324,28 @@ export interface BuildContribution {
   stacking: string;
   source: string;
 }
+export interface GrantedBuildImmunity {
+  source: {
+    set_id: string;
+    stage: string;
+    threshold?: number | null;
+    pair?: string | null;
+  };
+  immunity: { mechanic_id: string; value: number | null };
+}
 /** Engine result kept for Technical; summary rows expose the ledger indices they aggregate. */
 export interface EquipmentBuildRaw {
-  summary?: { ledger_indices: number[] }[];
+  summary?: {
+    ledger_indices: number[];
+    stat_id?: string;
+    operation?: string;
+    value?: number;
+    stacking_rule?: string | null;
+    cap_policy?: string | null;
+  }[];
+  equipment?: { immunities?: GrantedBuildImmunity[] } | null;
+  accessories?: { immunities?: GrantedBuildImmunity[] } | null;
+  ledger?: { entry?: { value: number }; [key: string]: unknown }[];
   [key: string]: unknown;
 }
 export interface ConditionalEffect {
@@ -1221,6 +1241,7 @@ export interface AccessoryFilterResult {
  */
 export type SavedLoadoutStatus = "READY" | "NEEDS_ATTENTION";
 export interface SavedSelection {
+  asset_id?: string | null;
   set_id: string;
   set_name: string | null;
   piece_id: string;

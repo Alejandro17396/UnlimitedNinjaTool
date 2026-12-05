@@ -61,7 +61,15 @@ pub struct StatusHelpReferenceDto {
     pub removal_policy: Option<String>,
 }
 #[derive(Debug, Clone, Serialize)]
+pub struct PermanentStatDto {
+    pub stat_id: StatId,
+    pub value: f64,
+    pub percent: bool,
+}
+#[derive(Debug, Clone, Serialize)]
 pub struct EffectRowDto {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub permanent_stat: Option<PermanentStatDto>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cc_attempt: Option<CcAttempt>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -292,7 +300,40 @@ pub(crate) fn rows(
                     )
                 }
             };
+            let permanent_stat = match action {
+                EffectAction::ModifyStat {
+                    stat_id,
+                    operation,
+                    value,
+                    stacking_rule,
+                    extra,
+                    ..
+                } if matches!(
+                    operation,
+                    Operation::AddFlat
+                        | Operation::AddPercentPoints
+                        | Operation::ReducePercentPoints
+                ) && extra.is_empty()
+                    && matches!(stacking_rule.as_deref(), None | Some("ADDITIVE"))
+                    && e.cc_attempt.is_none()
+                    && engine::ninja_filter::is_static(e)
+                    && engine::ninja_filter::static_target_scopes(&e.target).as_deref()
+                        == Some(&[engine::ninja_filter::TargetScope::SELF]) =>
+                {
+                    Some(PermanentStatDto {
+                        stat_id: stat_id.clone(),
+                        value: if *operation == Operation::ReducePercentPoints {
+                            -*value
+                        } else {
+                            *value
+                        },
+                        percent: *operation != Operation::AddFlat,
+                    })
+                }
+                _ => None,
+            };
             rows.push(EffectRowDto {
+                permanent_stat,
                 cc_attempt: e.cc_attempt.clone().or_else(|| match action {
                     EffectAction::ApplyStatus { payload }
                         if stats.status(&payload.status_id).is_some_and(|s| s.is_cc()) =>
@@ -496,6 +537,7 @@ fn awakenings(
                     rows(effects, &format!("{source} · Replacement group"), stats)?,
                 ),
                 _ => result.effects.push(EffectRowDto {
+                    permanent_stat: None,
                     cc_attempt: None,
                     status_help: None,
                     id: format!("{source}/{index}"),

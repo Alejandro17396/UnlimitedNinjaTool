@@ -182,8 +182,9 @@ const catalogue = () => region("Available catalogue");
 async function openEquipment(user: User, name = "Big") {
   render(<Harness />);
   await user.click(screen.getByRole("tab", { name: "Equipment" }));
-  await user.click(
-    await screen.findByRole("button", { name: new RegExp(name) }),
+  await user.selectOptions(
+    await screen.findByRole("combobox", { name: "Collection" }),
+    await screen.findByRole("option", { name }),
   );
   await screen.findByRole("heading", { name });
 }
@@ -195,27 +196,18 @@ const next = (scope: ReturnType<typeof region>, group: string) =>
   );
 
 describe("Collections list", () => {
-  it("pages the Collections, says how many there are and keeps the selected one across pages", async () => {
+  it("switches between all saved collections in the toolbar", async () => {
     store = Array.from({ length: 20 }, (_, i) =>
-      collection(i + 1, "EQUIPMENT", `Pool ${pad(i + 1)}`),
+      collection(i + 1, "EQUIPMENT", "Pool " + pad(i + 1)),
     );
     const user = userEvent.setup();
-    render(<Harness />);
-    await user.click(screen.getByRole("tab", { name: "Equipment" }));
-    const list = () => region("Collection list");
-    expect(
-      await screen.findByRole("heading", { name: "Collections (20)" }),
-    ).toBeVisible();
-    expect(list().getAllByRole("listitem")).toHaveLength(8);
-    expect(list().getByText("Page 1 of 3")).toBeVisible();
-    await user.click(list().getByRole("button", { name: /Pool 02/ }));
-    expect(screen.getByRole("heading", { name: "Pool 02" })).toBeVisible();
-    await next(list(), "Collections pages");
-    await next(list(), "Collections pages");
-    expect(list().getByText("Page 3 of 3")).toBeVisible();
-    expect(list().getAllByRole("listitem")).toHaveLength(4);
-    // Changing page never changes what is being edited.
-    expect(screen.getByRole("heading", { name: "Pool 02" })).toBeVisible();
+    await openEquipment(user, "Pool 02");
+    const picker = region("Collection list").getByRole("combobox", {
+      name: "Collection",
+    });
+    expect(within(picker).getAllByRole("option")).toHaveLength(20);
+    await user.selectOptions(picker, "20");
+    expect(screen.getByRole("region", { name: "Pool 20" })).toBeVisible();
   });
 });
 
@@ -245,7 +237,7 @@ describe("Members", () => {
     expect(members().getAllByRole("button", { name: /^Remove / })).toHaveLength(
       4,
     );
-    for (const n of [17, 18, 19, 20])
+    for (const n of [4, 3, 2, 1])
       await user.click(
         members().getByRole("button", { name: `Remove ${setName(n)}` }),
       );
@@ -286,13 +278,9 @@ describe("Members", () => {
     expect(
       region("Small").getAllByRole("button", { name: /^Remove / }),
     ).toHaveLength(5);
-    await user.click(
-      within(screen.getByRole("region", { name: "Collection list" })).getByRole(
-        "button",
-        {
-          name: /Huge/,
-        },
-      ),
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Collection" }),
+      screen.getByRole("option", { name: "Huge" }),
     );
     expect(
       await region("Huge").findByRole("heading", { name: "Members (40)" }),
@@ -324,7 +312,7 @@ describe("Available catalogue", () => {
       6,
     );
     // A search that leaves ten sets is a different list: back to its first page.
-    await user.type(catalogue().getByRole("searchbox"), "Set 1");
+    await user.type(screen.getByRole("searchbox"), "Set 1");
     expect(
       screen.getByRole("heading", { name: "Available Equipment (10 of 30)" }),
     ).toBeVisible();
@@ -342,9 +330,7 @@ describe("Available catalogue", () => {
     await next(catalogue(), "Catalogue pages");
     await next(catalogue(), "Catalogue pages");
     expect(catalogue().getByText("Page 3 of 4")).toBeVisible();
-    await user.click(
-      catalogue().getByRole("button", { name: "Advanced filters" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Advanced filters" }));
     await user.type(await screen.findByLabelText("Value 1"), "5");
     await user.click(screen.getByRole("button", { name: "Apply" }));
     // 17 of 30 results: three pages, shown from the first one.
@@ -361,7 +347,7 @@ describe("Available catalogue", () => {
     );
     // Clearing the filters brings every set back, again from the first page.
     await user.click(
-      catalogue().getByRole("button", { name: /^Clear all filters/ }),
+      screen.getByRole("button", { name: /^Clear all filters/ }),
     );
     expect(
       await screen.findByRole("heading", { name: "Available Equipment (30)" }),
@@ -389,10 +375,7 @@ describe("catalogue and members stay in sync", () => {
     expect(members().queryByText("Page 1 of 2")).toBeNull();
     // Page 2 of the catalogue holds Set 09..16: Set 09 is added to the Collection.
     await next(catalogue(), "Catalogue pages");
-    await user.selectOptions(
-      catalogue().getByLabelText("Stages for Set 09"),
-      "E:R1",
-    );
+    expect(catalogue().queryByLabelText("Stages for Set 09")).toBeNull();
     await user.click(catalogue().getByRole("button", { name: "Add Set 09" }));
     await waitFor(() =>
       expect(
@@ -403,7 +386,7 @@ describe("catalogue and members stay in sync", () => {
       id: 1,
       member: {
         content_id: setId(9),
-        stage_policy: { type: "EXACT_STAGE", stage: "R1" },
+        stage_policy: ALL,
       },
     });
     // The member list now needs a second page; the catalogue stays where it was.
@@ -413,8 +396,7 @@ describe("catalogue and members stay in sync", () => {
       catalogue().queryByRole("button", { name: "Add Set 09" }),
     ).toBeNull();
     expect(catalogue().getAllByText("Member")).toHaveLength(1);
-    // Removing it from its own page (the second) makes it addable again, on whatever page it is.
-    await next(members(), "Members pages");
+    // The newest member is immediately available for removal on the first page.
     await user.click(members().getByRole("button", { name: "Remove Set 09" }));
     await waitFor(() =>
       expect(
@@ -435,13 +417,9 @@ describe("catalogue and members stay in sync", () => {
     const user = userEvent.setup();
     await openEquipment(user);
     await next(catalogue(), "Catalogue pages");
-    await user.click(
-      within(screen.getByRole("region", { name: "Collection list" })).getByRole(
-        "button",
-        {
-          name: /Other/,
-        },
-      ),
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Collection" }),
+      screen.getByRole("option", { name: "Other" }),
     );
     await screen.findByRole("heading", { name: "Other" });
     expect(catalogue().getByText("Page 2 of 4")).toBeVisible();
@@ -456,10 +434,10 @@ describe("the same editor for Ninjas", () => {
     store = [collection(5, "NINJA", "Tank")];
     const user = userEvent.setup();
     render(<Harness />);
-    await user.click(await screen.findByRole("button", { name: /Tank/ }));
+    await screen.findByRole("region", { name: "Tank" });
     await screen.findByRole("heading", { name: "Available Ninjas (12)" });
     expect(catalogue().getByText("Page 1 of 2")).toBeVisible();
-    await user.selectOptions(catalogue().getByLabelText("Role"), "SUPPORT");
+    await user.selectOptions(screen.getByLabelText("Role"), "SUPPORT");
     expect(
       screen.getByRole("heading", { name: "Available Ninjas (6 of 12)" }),
     ).toBeVisible();

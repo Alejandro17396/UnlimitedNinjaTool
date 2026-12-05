@@ -10,6 +10,8 @@ serde.workspace = true
 serde_json.workspace = true
 num-bigint = "0.4"
 regex = "1"
+tempfile = "3"
+rusqlite = { version = "0.40", features = ["bundled"] }
 
 [features]
 # The frozen M8 placement-first solver (`equipment_generator_reference`). A test oracle only: no

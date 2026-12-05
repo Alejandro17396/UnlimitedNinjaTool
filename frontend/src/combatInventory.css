@@ -282,14 +282,6 @@
   margin: 0;
 }
 
-.ci-aw-description {
-  margin-top: 8px;
-  border-top: 1px solid #354450;
-}
-.ci-aw-description h4 {
-  margin: 8px 0;
-}
-.ci-aw-description .prose-sections {
-  max-height: clamp(150px, 27vh, 285px);
-  overflow: auto;
+.ci-stage-editor {
+  margin-block: 6px;
 }

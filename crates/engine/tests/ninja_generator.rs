@@ -1323,8 +1323,19 @@ fn progressive_search(
     q: NinjaGeneratorQuery,
     operations: u64,
 ) -> (NinjaSearch, usize) {
+    progressive_with_limit(n, e, a, q, operations, DEFAULT_LIVE_UNITS)
+}
+
+fn progressive_with_limit(
+    n: &[NinjaDefinition],
+    e: &[EquipmentSetDefinition],
+    a: &[AccessorySetDefinition],
+    q: NinjaGeneratorQuery,
+    operations: u64,
+    memory: usize,
+) -> (NinjaSearch, usize) {
     let (n, e, a) = (n.to_vec(), e.to_vec(), a.to_vec());
-    let mut task = SearchTask::spawn(move |execution| {
+    let mut task = SearchTask::with_memory_limit(memory, move |execution| {
         NinjaSearch::build_progressive(
             &SearchCatalogue {
                 ninjas: &n.iter().collect::<Vec<_>>(),
@@ -1516,6 +1527,37 @@ fn progressive_cancellation_keeps_stack_and_unfinished_counts_unknown() {
             }
         }
     }
+}
+
+#[test]
+fn memory_pressure_retries_the_context_and_preserves_earlier_variants() {
+    let (n, mut e, a) = fixtures();
+    e[0].set_bonuses[0].effects[0].target.natures = vec![Nature::Water];
+    let mut q = query(&n, &e, &a, vec![]);
+    let ninjas = std::slice::from_ref(&n);
+    q.ninjas.natures = vec![Nature::Earth, Nature::Water];
+    let limit = q
+        .ninjas
+        .natures
+        .iter()
+        .map(|nature| {
+            let mut single = q.clone();
+            single.ninjas.natures = vec![*nature];
+            progressive_search(ninjas, &e, &a, single, 100000)
+                .0
+                .statistics
+                .peak_live_units
+        })
+        .max()
+        .unwrap()
+        + 4;
+    let (mut combined, _) = progressive_with_limit(ninjas, &e, &a, q.clone(), 100000, limit);
+    assert!(
+        combined.statistics.peak_live_units > limit,
+        "must exercise eviction"
+    );
+    assert!(combined.preflight.iter().all(|p| p.issue.is_none()));
+    assert_eq!(enumerate(&mut combined, &n), oracle(&n, &e, &a, &q));
 }
 
 #[test]

@@ -1,0 +1,1004 @@
+.nx {
+  --nxline: #354253;
+  --nxpanel: #161e27;
+  --nxaccent: #f4ad70;
+  display: block !important;
+  min-width: 0;
+}
+.nx [hidden] {
+  display: none !important;
+}
+.nx button {
+  cursor: pointer;
+}
+.nx button:disabled {
+  cursor: default;
+}
+.nx h2,
+.nx h3,
+.nx h4,
+.nx p {
+  margin: 0;
+}
+.nx-title,
+.nx-title > div,
+.nx-summary,
+.nx nav,
+.nx footer,
+.nx-identity,
+.nx-context,
+.nx-step > div,
+.nx-welcome,
+.nx-composition {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nx-title {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.nx-title h2 {
+  font-size: 1.55rem;
+}
+.nx-title .primary {
+  background: #e8a36a;
+  color: #16140f;
+  border-color: #e8a36a;
+  font-weight: 650;
+}
+.nx-summary {
+  font-size: 0.79rem;
+  gap: 5px;
+  margin-bottom: 9px;
+  color: #bfccdb;
+}
+.nx-summary span {
+  border: 1px solid var(--nxline);
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+.nx-summary > b {
+  margin-right: 4px;
+}
+.nx-filters,
+.nx-card,
+.nx-roster,
+.nx-detail,
+.nx-welcome {
+  border: 1px solid var(--nxline);
+  border-radius: 8px;
+  background: var(--nxpanel);
+  min-width: 0;
+}
+.nx-filters {
+  margin: 6px 0;
+  padding: 8px;
+}
+.nx nav button {
+  border-color: transparent;
+  padding: 5px 8px;
+}
+.nx button[aria-pressed="true"] {
+  border-color: #c28756;
+  background: #362b24;
+  color: #ffca9e;
+}
+.nx-filter-pane {
+  max-height: min(34vh, 300px);
+  overflow: auto;
+  margin-top: 8px;
+  padding: 2px;
+}
+.nx-filter-pane .ng-scope,
+.nx-filter-pane .ng-requirements-editor {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 8px 14px;
+  padding: 6px;
+}
+.nx-filter-pane section > h3 {
+  display: none;
+}
+.nx-filter-pane .ng-scope-note {
+  font-size: 0.75rem;
+}
+.nx-filter-pane .ng-manual {
+  max-height: 150px;
+  overflow: auto;
+}
+.nx-filter-pane .ng-field {
+  min-width: 110px;
+}
+.nx .ng-search-progress {
+  padding: 5px 9px;
+  margin: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+.nx .ng-search-progress progress {
+  width: 80px;
+  height: 7px;
+}
+.nx .ng-search-progress details {
+  flex-basis: 100%;
+}
+.nx .ng-search-progress details ul {
+  max-height: 150px;
+  overflow: auto;
+}
+.nx-notice {
+  color: #ffcb98;
+}
+.nx-welcome {
+  padding: 15px;
+  margin-top: 10px;
+  gap: 14px;
+}
+.nx-welcome img {
+  width: 50px;
+  height: 56px;
+  object-fit: contain;
+}
+.nx-welcome p {
+  font-size: 0.87rem;
+  color: #bac7d6;
+}
+.nx-work {
+  display: grid;
+  grid-template-columns: clamp(150px, 16vw, 215px) minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 9px;
+}
+.nx-roster {
+  align-self: start;
+  padding: 9px;
+}
+.nx-roster h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.nx-roster > div {
+  max-height: 56vh;
+  overflow: auto;
+  display: grid;
+  gap: 4px;
+}
+.nx-roster button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+  padding: 5px;
+}
+.nx-roster img {
+  width: 34px;
+  height: 38px;
+  object-fit: contain;
+}
+.nx-roster button span {
+  display: grid;
+  gap: 2px;
+}
+.nx small,
+.nx-identity span {
+  color: #b4c3d5;
+}
+.nx-roster small {
+  font-weight: 400;
+}
+.nx-detail {
+  padding: 10px;
+}
+.nx-identity {
+  gap: 9px;
+}
+.nx-identity > img {
+  width: 44px;
+  height: 49px;
+  object-fit: contain;
+}
+.nx-identity h2 {
+  font-size: 1.1rem;
+}
+.nx-identity span {
+  font-size: 0.78rem;
+}
+.nx-context {
+  margin-left: auto;
+}
+.nx-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 9px 0;
+}
+.nx-step,
+.nx-card {
+  background: #111821;
+  border: 1px solid var(--nxline);
+  border-radius: 6px;
+  padding: 6px;
+  min-width: 0;
+}
+.nx-step {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.78rem;
+}
+.nx-step button {
+  padding: 1px 7px;
+  font-size: 1rem;
+}
+.nx-step output {
+  font-variant-numeric: tabular-nums;
+}
+.nx-step > div {
+  gap: 4px;
+}
+.nx-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 8px;
+}
+.nx-card nav {
+  border-bottom: 1px solid var(--nxline);
+  padding-bottom: 5px;
+  gap: 2px;
+}
+.nx-card nav button {
+  font-size: 0.78rem;
+}
+.nx-composition {
+  padding: 6px 2px;
+  color: var(--nxaccent);
+  font-size: 0.79rem;
+  font-weight: 600;
+}
+.nx .nx-eq .ng-concrete-pieces > section:nth-child(2),
+.nx .nx-ac .ng-concrete-pieces > section:first-child,
+.nx .ng-concrete-pieces > section > h3 {
+  display: none;
+}
+.nx .ng-concrete-pieces {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+.nx .ng-concrete-pieces > section {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.nx .ng-equipment-pieces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0;
+}
+.nx .ng-piece-tile {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4px;
+  gap: 2px;
+}
+.nx .ng-piece-tile .piece-image,
+.nx .ng-piece-tile .preview-trigger {
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  object-fit: contain;
+}
+.nx .generated-slot-text {
+  font-size: 0.68rem;
+  line-height: 1.12;
+  min-width: 0;
+  gap: 2px;
+  display: grid;
+  justify-items: center;
+}
+.nx .generated-slot-text > small:not(:last-of-type) {
+  display: none;
+}
+.nx .generated-slot-text .tag {
+  font-size: 0.64rem;
+  padding: 1px 3px;
+}
+.nx .ng-accessory-pieces {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.nx .ng-accessory-pieces .pair-block {
+  padding: 4px;
+  min-width: 0;
+}
+.nx .pair-heading {
+  display: block;
+}
+.nx .pair-heading h3 {
+  font-size: 0.7rem;
+}
+.nx .pair-heading .pair-status {
+  font-size: 0.66rem;
+}
+.nx .pair-block ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  gap: 2px;
+}
+.nx-bonuses {
+  font-size: 0.78rem;
+  margin-top: 6px;
+}
+.nx-bonuses summary {
+  cursor: pointer;
+}
+.nx-table-scroll {
+  max-height: clamp(210px, 36vh, 370px);
+  overflow: auto;
+}
+.nx table {
+  width: 100%;
+  font-size: 0.77rem;
+  border-collapse: collapse;
+}
+.nx th,
+.nx td {
+  padding: 5px;
+  text-align: right;
+  border-bottom: 1px solid var(--nxline);
+}
+.nx th:first-child {
+  text-align: left;
+}
+.nx td:last-child {
+  color: #ffd2a1;
+  font-weight: 650;
+}
+.nx th small {
+  display: block;
+}
+.nx-stats h4 {
+  margin-top: 8px;
+}
+.nx-stats p {
+  color: #b4c3d5;
+  font-size: 0.82rem;
+}
+.nx footer {
+  margin-top: 7px;
+  gap: 5px;
+}
+.nx footer button {
+  font-size: 0.79rem;
+}
+@media (max-width: 1120px) {
+  .nx-work {
+    grid-template-columns: 145px minmax(0, 1fr);
+  }
+  .nx-detail {
+    padding: 6px;
+  }
+  .nx-step {
+    display: grid;
+    justify-content: center;
+    text-align: center;
+  }
+  .nx-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 930px) {
+  .nx-work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nx-roster > div {
+    display: flex;
+    overflow: auto;
+  }
+  .nx-roster button {
+    min-width: 125px;
+  }
+  .nx-roster h3 {
+    display: none;
+  }
+}
+@media (max-width: 690px) {
+  .nx-columns {
+    grid-template-columns: 1fr;
+  }
+}
+.nx nav {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+}
+.nx nav button {
+  width: auto;
+  display: inline-flex;
+  gap: 4px;
+  margin: 0;
+  border: 1px solid transparent;
+  text-align: center;
+  min-height: 26px;
+}
+.nx nav button[aria-pressed="true"] {
+  border-color: #9c724e;
+}
+.nx .ng-concrete-pieces > section {
+  margin: 0;
+}
+.nx .nx-step b,
+.nx .nx-step output {
+  line-height: 1.15;
+}
+.nx-jump {
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  color: #c0ccda;
+}
+.nx-jump > summary {
+  cursor: pointer;
+}
+.nx-jump label {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr);
+  align-items: center;
+  margin-top: 3px;
+}
+.nx-jump select {
+  min-width: 0;
+  width: 100%;
+  padding: 4px;
+}
+.nx .nx-stats .nx-table-scroll {
+  max-height: min(31vh, 300px);
+}
+.nx-title button {
+  margin: 0;
+}
+.nx-title > div {
+  align-items: center;
+}
+.nx .nx-card .ng-piece-tile {
+  padding: 3px;
+  gap: 1px;
+}
+.nx .nx-card .pair-block .pair-heading {
+  margin: 0;
+}
+.nx .nx-card .tag {
+  line-height: 1;
+  font-size: 0.64rem;
+}
+.nx .nx-card .pair-block ul {
+  margin: 2px 0;
+}
+.nx .nx-card .pair-status {
+  line-height: 1.1;
+}
+.nx .nx-title {
+  margin-bottom: 6px;
+}
+main .ninja-generator.nx {
+  padding: clamp(10px, 1.3vw, 20px);
+}
+.nx-title h2 {
+  margin-block: 0;
+}
+.nx-title .primary {
+  line-height: 1.2;
+}
+/* All four scope editors share the same left edge and label baseline. */
+.nx .nx-filter-pane {
+  padding: 0;
+  margin: 6px 0 0;
+  max-height: min(42vh, 355px);
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.nx .nx-filter-pane .ng-scope,
+.nx .nx-filter-pane .ng-requirements-editor {
+  display: grid;
+  align-content: start;
+  align-items: start;
+  justify-content: start;
+  padding: 6px 3px;
+  gap: 8px 14px;
+}
+.nx .nx-filter-pane .ng-field,
+.nx .nx-manual-control {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.81rem;
+}
+.nx .nx-filter-pane select,
+.nx .nx-filter-pane input[type="number"] {
+  font-size: 0.82rem;
+  height: 30px;
+  min-width: 0;
+  margin: 0;
+  padding: 3px 6px;
+}
+.nx .nx-filter-pane button {
+  padding: 4px 8px;
+  font-size: 0.79rem;
+  margin: 0;
+}
+.nx .candidate-source {
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+  gap: 4px;
+}
+.nx .candidate-source select {
+  width: 100%;
+}
+.nx .candidate-source .ng-field {
+  display: block;
+}
+.nx .nx-source-count {
+  color: #aab8ca;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.nx .ng-scope.ng-scope-ninja {
+  grid-template-columns: minmax(155px, 270px) minmax(100px, 155px) minmax(
+      150px,
+      255px
+    );
+}
+.nx .nx-manual-control > div {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.nx .nx-manual-control button {
+  min-height: 30px;
+}
+.nx .ng-contexts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  grid-column: 1/-1;
+}
+.nx .ng-context-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 3px 0;
+  border: 0;
+}
+.nx .ng-context-choice legend {
+  float: left;
+  min-width: 77px;
+  line-height: 26px;
+}
+.nx .ng-choice-actions {
+  order: 2;
+  display: flex;
+  margin: 0;
+  gap: 4px;
+}
+.nx .ng-choices {
+  gap: 4px;
+  margin: 0;
+}
+.nx .ng-choices label {
+  font-size: 0.78rem;
+  border: 1px solid #354354;
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+.nx .ng-choice-actions button {
+  background: transparent;
+  color: #bdcadd;
+  border-color: transparent;
+}
+.nx .ng-context-choice input {
+  margin: 0;
+}
+.nx .ng-scope-ninja > .ng-scope-note {
+  display: none;
+}
+.nx .nx-opponent {
+  grid-column: 1/-1;
+  border-top: 1px solid #303d4b;
+  padding: 5px 0 0;
+  font-size: 0.8rem;
+  color: #bac9d8;
+}
+.nx .nx-opponent summary {
+  cursor: pointer;
+}
+.nx .nx-opponent fieldset {
+  margin-top: 5px;
+}
+.nx .ng-scope.nx-gear-filters {
+  grid-template-columns: minmax(160px, 270px) minmax(0, 440px);
+}
+.nx-gear-filters .ng-scope-note {
+  grid-column: 2;
+}
+.nx .nx-gear-filters .composition-filter {
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+}
+.nx .nx-gear-filters .composition-filter > h3 {
+  margin: 0;
+  font-size: 0.84rem;
+}
+.nx .nx-gear-filters .composition-filter p {
+  font-size: 0.75rem;
+  margin: 0;
+}
+.nx .nx-gear-filters .composition-standard {
+  gap: 4px 8px;
+}
+.nx .ng-scope.nx-accessory-filters {
+  grid-template-columns: minmax(155px, 270px) repeat(3, minmax(118px, 180px));
+}
+.nx .nx-filter-pane .ng-requirements-editor {
+  grid-template-columns: max-content max-content;
+  justify-content: start;
+  align-items: center;
+  display: grid;
+  gap: 6px 10px;
+  width: 100%;
+}
+.nx .ng-requirements-editor .ng-match {
+  flex-direction: row;
+  align-items: center;
+  grid-row: 1;
+  grid-column: 1;
+}
+.nx .ng-match select {
+  width: auto;
+}
+.nx .ng-requirements-editor > button {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: start;
+}
+.nx .ng-requirements-editor .criteria-list {
+  grid-row: 2;
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: min(940px, calc(100cqw - 50px));
+}
+.nx .criterion-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.nx .criterion-row > select:first-child {
+  flex: 1 1 105px;
+  width: 110px;
+}
+.nx .criterion-row > select:not(:first-child):not(:last-of-type) {
+  flex: 1 1 72px;
+  width: 75px;
+}
+.nx .criterion-row > select:last-of-type {
+  width: 51px;
+  flex: 0 0 auto;
+}
+.nx .criterion-row input[type="number"] {
+  width: 57px;
+  flex: 0 0 auto;
+}
+.nx .criterion-row > .criterion-unit {
+  font-size: 0.78rem;
+  min-width: 0;
+}
+.nx .criterion-row > button {
+  margin: 0;
+}
+.nx .criterion-row .stat-maximum {
+  flex-basis: 100%;
+}
+.nx-summary-control button {
+  background: transparent;
+  color: #bdcadd;
+  padding: 3px 5px;
+  margin: 0;
+  font-size: 0.78rem;
+}
+.nx-summary-control {
+  margin: 2px 0 4px;
+}
+.nx-picker {
+  padding: 14px;
+  border: 1px solid #495d73;
+  border-radius: 10px;
+  background: #151c25;
+  color: #e5edf7;
+  width: min(700px, 89vw);
+  max-height: 85vh;
+  box-shadow: 0 18px 60px #06090ba6;
+}
+.nx-picker[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nx-picker::backdrop {
+  background: #080b10b8;
+}
+.nx-picker header,
+.nx-picker-tools,
+.nx-picker footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nx-picker header {
+  justify-content: space-between;
+}
+.nx-picker header h2 {
+  font-size: 1.1rem;
+}
+.nx-picker input[type="search"] {
+  width: 100%;
+  padding: 7px 10px;
+}
+.nx-picker-tools span,
+.nx-picker footer span {
+  margin-right: auto;
+}
+.nx-picker .nx-picker-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  align-content: start;
+  gap: 4px;
+  overflow: auto;
+  min-height: 100px;
+  max-height: 48vh;
+  scrollbar-gutter: stable;
+}
+.nx-picker-list label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid #334053;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.nx-picker-list label:has(:checked) {
+  background: #302820;
+  border-color: #967353;
+}
+.nx-picker-list img,
+.nx-picker-list .media-fallback {
+  height: 31px;
+  width: 31px;
+  object-fit: contain;
+}
+.nx-picker footer {
+  margin: 0;
+}
+.nx-picker footer button.primary {
+  background: #e8a36a;
+  color: #16140f;
+}
+.nx .nx-detail {
+  align-self: start;
+  box-sizing: border-box;
+  overflow-anchor: none;
+}
+.nx-step .nx-count-action {
+  font-size: 0.72rem;
+  padding: 2px 5px;
+}
+.nx-profile-counter small {
+  flex-basis: 100%;
+}
+@container (max-width:850px) {
+  .nx .ng-requirements-editor .criteria-list {
+    width: calc(100cqw - 44px);
+  }
+  .nx .ng-scope.nx-accessory-filters {
+    grid-template-columns: repeat(2, minmax(0, 245px));
+  }
+  .nx .criterion-row .maximum-trigger {
+    font-size: 0.72rem;
+  }
+}
+@container (max-width:650px) {
+  .nx .ng-requirements-editor .criteria-list {
+    grid-template-columns: 1fr;
+  }
+  .nx .ng-scope.ng-scope-ninja {
+    grid-template-columns: minmax(135px, 1.3fr) minmax(90px, 1fr);
+  }
+  .nx .nx-manual-control {
+    grid-column: 1/-1;
+  }
+  .nx .ng-scope.nx-gear-filters {
+    grid-template-columns: 1fr;
+  }
+  .nx-gear-filters .ng-scope-note {
+    grid-column: 1;
+  }
+}
+.nx .nx-filter-pane .ng-requirements-editor {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px 10px;
+}
+.nx .ng-requirements-editor > .ng-match {
+  order: 0;
+}
+.nx .ng-requirements-editor > button {
+  order: 1;
+}
+.nx .ng-requirements-editor .criteria-list {
+  order: 2;
+  flex: 0 0 100%;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 480px));
+}
+.nx .ng-scope.ng-scope-ninja {
+  grid-template-columns: minmax(155px, 270px) minmax(100px, 155px) minmax(
+      150px,
+      1fr
+    );
+}
+.nx .ng-context-choice .ng-choice-actions button {
+  padding: 3px 4px;
+}
+.nx .nx-gear-source > .ng-scope-note {
+  margin-top: 5px;
+  font-size: 0.73rem;
+  color: #aab8ca;
+}
+.nx .nx-gear-filters .composition-children {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.nx .nx-gear-filters .composition-option {
+  margin: 0;
+}
+.nx .ng-scope.nx-accessory-filters {
+  grid-template-columns: minmax(155px, 270px) minmax(122px, 146px) minmax(
+      150px,
+      193px
+    ) minmax(158px, 218px);
+}
+@container (max-width:850px) {
+  .nx .ng-scope.nx-accessory-filters {
+    grid-template-columns: repeat(2, minmax(0, 250px));
+  }
+  .nx .ng-context-choice legend {
+    min-width: 70px;
+  }
+}
+@container (max-width:650px) {
+  .nx .ng-requirements-editor .criteria-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nx .ng-scope.ng-scope-ninja {
+    grid-template-columns: minmax(135px, 1.3fr) minmax(90px, 1fr);
+  }
+}
+.nx-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.nx .nx-rank input {
+  box-sizing: content-box;
+  min-width: 2ch;
+  padding: 2px 3px;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+.nx .nx-rank .nx-last {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 1px 2px;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.nx .nx-rank small {
+  flex-basis: 100%;
+}
+.nx .nx-breakdown details {
+  border-bottom: 1px solid var(--nxline);
+  margin: 0;
+  font-size: 0.8rem;
+}
+.nx .nx-breakdown summary {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.nx .nx-breakdown summary::before {
+  content: "▸";
+  color: #b9c9d8;
+}
+.nx .nx-breakdown details[open] summary::before {
+  content: "▾";
+}
+.nx .nx-breakdown summary b,
+.nx .nx-breakdown li b {
+  margin-left: auto;
+  color: #ffd2a1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.nx .nx-breakdown ul {
+  list-style: none;
+  margin: 0 0 5px 10px;
+  padding: 0 0 0 8px;
+  border-left: 2px solid var(--nxline);
+}
+.nx .nx-breakdown li {
+  display: flex;
+  gap: 8px;
+  padding: 3px 4px;
+  color: #c2d0df;
+}
+.nx .nx-summary-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nx .nx-view-switch {
+  margin-left: auto;
+  order: 2;
+}
+.nx-report-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

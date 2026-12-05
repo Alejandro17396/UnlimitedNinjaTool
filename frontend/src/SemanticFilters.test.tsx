@@ -241,6 +241,8 @@ const pieces = (name = "Equipment Library") =>
   within(library(name)).queryAllByRole("button", { name: /^(Add|Replace) / });
 async function ready(name = "Equipment Library") {
   await screen.findByRole("region", { name });
+  const browse = screen.queryByRole("button", { name: "Browse by piece" });
+  if (browse) await userEvent.click(browse);
   await within(library(name)).findAllByText(/\d+ results/);
 }
 async function open(user: ReturnType<typeof userEvent.setup>) {

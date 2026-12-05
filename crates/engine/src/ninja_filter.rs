@@ -151,7 +151,7 @@ pub fn static_target_scopes(target: &TargetSelector) -> Option<Vec<TargetScope>>
 
 /// Whether the effect is one of the plain static effects of a Ninja: it always applies while its
 /// source is active and needs no scenario. Whether its target can be expressed is separate.
-fn is_static(effect: &Effect) -> bool {
+pub fn is_static(effect: &Effect) -> bool {
     effect.trigger == "ALWAYS" && static_blocker(effect).is_none()
 }
 

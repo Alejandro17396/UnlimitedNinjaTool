@@ -67,7 +67,15 @@ function ErrorBox({ message, retry }: { message: string; retry?: () => void }) {
     </div>
   );
 }
-function EntityDetail({ category, id }: { category: Category; id: string }) {
+function EntityDetail({
+  category,
+  id,
+  summary,
+}: {
+  category: Category;
+  id: string;
+  summary?: Summary;
+}) {
   const [detail, setDetail] = useState<Detail>();
   const [error, setError] = useUiTextState();
   const [attempt, setAttempt] = useState(0);
@@ -93,7 +101,7 @@ function EntityDetail({ category, id }: { category: Category; id: string }) {
   return (
     <EntityDetailView
       category={category}
-      detail={detail}
+      detail={summary?.id === detail.id ? { ...summary, ...detail } : detail}
       actions={
         <AddToCollectionButton
           domain={
@@ -223,7 +231,11 @@ function Catalogue({
                     <Media
                       id={row.portrait_id}
                       name={row.name}
-                      className="avatar"
+                      className={
+                        category === "Ninjas"
+                          ? "avatar"
+                          : "avatar set-thumbnail"
+                      }
                     />
                     <span className="entity-name" title={row.name}>
                       <strong>{row.name}</strong>
@@ -286,6 +298,11 @@ function Catalogue({
               key={`${category}-${selected}`}
               category={category}
               id={selected}
+              summary={
+                category === "Ninjas"
+                  ? rows?.find((row) => row.id === selected)
+                  : undefined
+              }
             />
           </>
         ) : (
@@ -711,6 +728,23 @@ export default function App() {
               {t("workspace")} <b>/</b> {t(view)}
             </span>
             <div className="topbar-actions">
+              {(view === "EquipmentGenerator" ||
+                view === "AccessoryGenerator") && (
+                <div className="gx-switch">
+                  <button
+                    aria-pressed={view === "EquipmentGenerator"}
+                    onClick={() => setView("EquipmentGenerator")}
+                  >
+                    {t("Equipment")}
+                  </button>
+                  <button
+                    aria-pressed={view === "AccessoryGenerator"}
+                    onClick={() => setView("AccessoryGenerator")}
+                  >
+                    {t("Accessories")}
+                  </button>
+                </div>
+              )}
               <span className="tag">
                 {view === "EquipmentBuilder" ||
                 view === "AccessoryBuilder" ||
@@ -820,7 +854,12 @@ export default function App() {
                   preferred: formationSession.selected,
                   rival: undefined,
                   options: previous.options
-                    ? { ...previous.options, levels: [{}, {}], current_hp: {}, recipients: {} }
+                    ? {
+                        ...previous.options,
+                        levels: [{}, {}],
+                        current_hp: {},
+                        recipients: {},
+                      }
                     : undefined,
                   revision: previous.revision + 1,
                 }));
@@ -828,10 +867,17 @@ export default function App() {
               }}
             />
           ) : view === "Combat" ? (
-            <Combat session={combat} update={setCombat} onFormationSaved={(row, team) =>
-              setFormationSession(old => old.document.id === row.id && !isDirty(old)
-                ? openFormationSession(old, team, row) : old)
-            } />
+            <Combat
+              session={combat}
+              update={setCombat}
+              onFormationSaved={(row, team) =>
+                setFormationSession((old) =>
+                  old.document.id === row.id && !isDirty(old)
+                    ? openFormationSession(old, team, row)
+                    : old,
+                )
+              }
+            />
           ) : view === "EquipmentBuilder" ? (
             <EquipmentBuilder loadout={loadout} onChange={setLoadout} />
           ) : view === "AccessoryBuilder" ? (

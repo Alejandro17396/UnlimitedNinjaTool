@@ -1,6 +1,9 @@
+import { BuilderReadout } from "./BuilderReadout";
 import { useState, type RefObject } from "react";
 import { OpponentContext } from "./OpponentContext";
 import {
+  ninjaBuilderApi,
+  type EquipmentBuildRaw,
   savedAccessoryApi,
   savedEquipmentApi,
   type AccessoryLoadout,
@@ -81,6 +84,7 @@ export function NinjaBuildEditor({
   pending,
   error,
   onRetry,
+  profileActions,
   inFormation = false,
   changeLabel,
   changeRef,
@@ -110,6 +114,7 @@ export function NinjaBuildEditor({
   pending: boolean;
   error?: string;
   onRetry?: () => void;
+  profileActions?: React.ReactNode;
   inFormation?: boolean;
   changeLabel?: string;
   changeRef: RefObject<HTMLButtonElement | null>;
@@ -126,8 +131,26 @@ export function NinjaBuildEditor({
     onTab(next);
   };
   const weaponRules = ninjaOptions?.weapon_rules ?? [];
+  const current =
+    result && !pending
+      ? {
+          summary: result.summary,
+          ledger: result.ledger,
+          raw: result.technical as EquipmentBuildRaw,
+        }
+      : undefined;
   const equipmentActions = (
     <BuilderActions
+      comparison={
+        inFormation
+          ? undefined
+          : {
+              current,
+              evaluate: (equipment) =>
+                ninjaBuilderApi.evaluate({ profile, equipment, accessories }),
+            }
+      }
+      key="equipment"
       kind="equipment"
       api={savedEquipmentApi}
       loadout={equipment}
@@ -137,6 +160,16 @@ export function NinjaBuildEditor({
   );
   const accessoryActions = (
     <BuilderActions
+      comparison={
+        inFormation
+          ? undefined
+          : {
+              current,
+              evaluate: (accessories) =>
+                ninjaBuilderApi.evaluate({ profile, accessories, equipment }),
+            }
+      }
+      key="accessory"
       kind="accessory"
       api={savedAccessoryApi}
       loadout={accessories}
@@ -144,9 +177,9 @@ export function NinjaBuildEditor({
       empty={emptyAccessoryLoadout}
     />
   );
-  return (
+  const identity = !profile.character_id.startsWith("main:") && (
     <>
-      {!profile.character_id.startsWith("main:") && <><NinjaCard
+      <NinjaCard
         profile={profile}
         options={ninjaOptions}
         natureSelectors={result?.ninja.nature_selector_effects}
@@ -159,11 +192,21 @@ export function NinjaBuildEditor({
         onChange={onChange}
         onDetails={onDetails}
       />
-      <OpponentContext
-        value={profile.opponent}
-        onChange={(opponent) => onProfile({ opponent })}
-      />
-      </>}
+      <details className="wb-opponent">
+        <summary>{t("nbOpponentContext")}</summary>
+        <OpponentContext
+          value={profile.opponent}
+          onChange={(opponent) => onProfile({ opponent })}
+        />
+      </details>
+    </>
+  );
+  const [profileTab, showProfile] = useState(
+    profile.character_id.startsWith("main:"),
+  );
+  return (
+    <>
+      {!inFormation && identity}
       {optionsError && (
         <div role="alert" className="error">
           {optionsError.message}{" "}
@@ -176,11 +219,40 @@ export function NinjaBuildEditor({
         </div>
       )}
       {result && result.issues.length > 0 && <Issues issues={result.issues} />}
+      {inFormation && (
+        <h2 className="fr-member-title">{result?.ninja.name ?? "Ninja"}</h2>
+      )}
       <Tabs
+        toolbar={
+          inFormation
+            ? undefined
+            : tab === "equipment"
+              ? equipmentActions
+              : accessoryActions
+        }
         label={t("nbEditorTabs")}
-        active={tab}
-        onActive={(id) => openTab(id as NinjaTab)}
+        active={inFormation && profileTab ? "profile" : tab}
+        onActive={(id) => {
+          showProfile(id === "profile");
+          if (id !== "profile") openTab(id as NinjaTab);
+        }}
         tabs={[
+          ...(inFormation
+            ? [
+                {
+                  id: "profile",
+                  label: profile.character_id.startsWith("main:")
+                    ? "Main"
+                    : "Ninja",
+                  content: (
+                    <>
+                      {identity}
+                      {profileActions}
+                    </>
+                  ),
+                },
+              ]
+            : []),
           {
             id: "equipment",
             label: t("Equipment"),
@@ -191,23 +263,34 @@ export function NinjaBuildEditor({
                 // The host loads the options once; until they arrive there is nothing to load here.
                 shared.equipment ? (
                   <EquipmentEditor
+                    formationRack={inFormation}
+                    compact
                     data={shared.equipment}
                     loadout={equipment}
                     onChange={onEquipment}
                     previews={result?.equipment.previews}
-                    weaponRules={weaponRules}
-                    actions={equipmentActions}
+                    weaponRules={
+                      profile.character_id.startsWith("main:")
+                        ? undefined
+                        : weaponRules
+                    }
+                    actions={inFormation ? equipmentActions : undefined}
                   />
                 ) : (
                   <p role="status">{t("ebLoading")}</p>
                 )
               ) : (
                 <EquipmentPane
+                  compact
                   loadout={equipment}
                   onChange={onEquipment}
                   previews={result?.equipment.previews}
-                  weaponRules={weaponRules}
-                  actions={equipmentActions}
+                  weaponRules={
+                    profile.character_id.startsWith("main:")
+                      ? undefined
+                      : weaponRules
+                  }
+                  actions={inFormation ? equipmentActions : undefined}
                 />
               )),
           },
@@ -220,34 +303,43 @@ export function NinjaBuildEditor({
               (shared ? (
                 shared.accessories ? (
                   <AccessoryEditor
+                    formationRack={inFormation}
+                    compact
                     data={shared.accessories}
                     loadout={accessories}
                     onChange={onAccessories}
                     status={result?.accessories}
-                    actions={accessoryActions}
+                    actions={inFormation ? accessoryActions : undefined}
                   />
                 ) : (
                   <p role="status">{t("abLoading")}</p>
                 )
               ) : (
                 <AccessoryPane
+                  compact
                   loadout={accessories}
                   onChange={onAccessories}
                   status={result?.accessories}
-                  actions={accessoryActions}
+                  actions={inFormation ? accessoryActions : undefined}
                 />
               )),
           },
         ]}
       />
-      <section
-        className="builder-results"
-        aria-label={t("nbResults")}
-        aria-busy={pending}
-      >
-        {!result && !error && <p role="status">{t("ebEvaluating")}</p>}
-        {result && <NinjaResults result={result} stale={pending} />}
-      </section>
+      {!inFormation && (
+        <section
+          className="builder-results"
+          aria-label={t("nbResults")}
+          aria-busy={pending}
+        >
+          {!result && !error && <p role="status">{t("ebEvaluating")}</p>}
+          {result && (
+            <BuilderReadout result={result}>
+              <NinjaResults result={result} stale={pending} />
+            </BuilderReadout>
+          )}
+        </section>
+      )}
     </>
   );
 }

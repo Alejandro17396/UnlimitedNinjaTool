@@ -3,6 +3,12 @@ import { useSyncExternalStore } from "react";
 import sourceBindings from "./source-bindings.json";
 import passiveExclusions from "./passive-stat-exclusions.json";
 import ccMechanics from "./cc-mechanics.json";
+import spanishHelp from "./help-es.json";
+const helpTranslations: Record<string, string> = spanishHelp;
+export const statusLabel = (label: string, spanish: boolean) =>
+  spanish && Object.hasOwn(helpTranslations, label)
+    ? helpTranslations[label]
+    : label;
 
 export interface HelpDefinition {
   edited?: boolean;
@@ -307,25 +313,72 @@ export function recognizeStatuses(
   return result;
 }
 
-export function explainStatus(mention: StatusMention) {
+/** Annotate a reading of a catalogue passage using the states and strengths recorded in its source. */
+export function projectStatusMentions(
+  text: string,
+  source: string,
+  mentions: StatusMention[],
+): StatusMention[] {
+  if (text === source) return mentions;
+  const candidates: StatusMention[] = [];
+  const seen = new Set<string>();
+  for (const mention of mentions) {
+    const spelling = source.slice(mention.start, mention.end);
+    for (const alias of [
+      spelling,
+      mention.definition.name,
+      ...mention.definition.aliases,
+    ]) {
+      const key = mention.definition.id + "/" + alias.toLowerCase();
+      if (!alias || seen.has(key)) continue;
+      seen.add(key);
+      for (const match of text.matchAll(expression(alias))) {
+        candidates.push({
+          ...mention,
+          start: match.index,
+          end: match.index + match[0].length,
+        });
+      }
+    }
+  }
+  candidates.sort((a, b) => a.start - b.start || b.end - a.end);
+  const result: StatusMention[] = [];
+  for (const candidate of candidates) {
+    if (candidate.start >= (result.at(-1)?.end ?? 0)) result.push(candidate);
+  }
+  return result;
+}
+
+export function explainStatus(mention: StatusMention, spanish = false) {
   const d = mention.definition;
   const value =
     mention.magnitude ??
     d.defaultMagnitude ??
     (d.edited ? builtinById.get(d.id)?.defaultMagnitude : undefined);
-  let description = d.description;
+  const localized = spanish && Object.hasOwn(helpTranslations, d.description);
+  let description = statusLabel(d.description, spanish);
   let magnitudeNote: string | undefined;
   if (d.partialDescription && value !== undefined && value < 100) {
-    description = d.partialDescription.replaceAll("{value}", String(value));
+    description = statusLabel(d.partialDescription, spanish).replaceAll(
+      "{value}",
+      String(value),
+    );
   } else if (description.includes("{value}")) {
     if (value !== undefined) {
       description = description.replaceAll("{value}", String(value));
       magnitudeNote =
         mention.magnitude === undefined
-          ? `If no strength is specified: ${value}${description.includes("percentage points") ? " percentage points" : "%"}.`
-          : "Uses the strength specified by this source.";
+          ? spanish
+            ? `Intensidad predeterminada de ${value}${d.description.includes("percentage points") ? " puntos porcentuales" : " %"}.`
+            : `If no strength is specified: ${value}${description.includes("percentage points") ? " percentage points" : "%"}.`
+          : statusLabel("Uses the strength specified by this source.", spanish);
     } else {
       const points = description.includes("{value} percentage points");
+      if (localized)
+        description = description.replace(
+          /(?:un |en )?\{value\} (?:%|puntos porcentuales)/g,
+          "en la cantidad indicada por la fuente",
+        );
       description = description
         .replaceAll(
           "{value} percentage points",
@@ -347,13 +400,18 @@ export function explainStatus(mention: StatusMention) {
   ) {
     magnitudeNote =
       mention.magnitude === undefined
-        ? `If no strength is specified: ${value}%.`
-        : `Strength specified by this source: ${value}%.`;
+        ? spanish
+          ? `Intensidad predeterminada de ${value} %.`
+          : `If no strength is specified: ${value}%.`
+        : spanish
+          ? `Esta fuente indica una intensidad del ${value} %.`
+          : `Strength specified by this source: ${value}%.`;
   }
   return {
     description,
     magnitudeNote,
-    removal: mention.removal ?? d.removal,
-    qualification: mention.qualification,
+    removal: statusLabel(mention.removal ?? d.removal, spanish),
+    qualification:
+      mention.qualification && statusLabel(mention.qualification, spanish),
   };
 }

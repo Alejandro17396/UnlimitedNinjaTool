@@ -19,9 +19,11 @@ function icon(talent: (typeof talents)[number]) {
   ];
 }
 export function MainTalentPicker({
+  formationCard = false,
   value,
   onChange,
 }: {
+  formationCard?: boolean;
   value?: MainBuild["talent"];
   onChange: (id: string | null) => void;
 }) {
@@ -35,8 +37,17 @@ export function MainTalentPicker({
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        {es ? "Talento del main" : "Main talent"} ·{" "}
-        {selected?.name ?? (es ? "Sin talento" : "No talent")}
+        {formationCard && selected && (
+          <img className="fr-ability-icon" src={icon(selected)} alt="" />
+        )}
+        {formationCard
+          ? es
+            ? "Cambiar talento"
+            : "Change talent"
+          : es
+            ? "Talento del main"
+            : "Main talent"}{" "}
+        · {selected?.name ?? (es ? "Sin talento" : "No talent")}
       </button>
       {open && (
         <TalentDialog

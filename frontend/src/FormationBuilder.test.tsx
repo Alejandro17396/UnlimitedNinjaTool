@@ -269,6 +269,7 @@ function Harness({ initial }: { initial?: FormationSession }) {
 const session = () =>
   JSON.parse(screen.getByTestId("session").textContent!) as FormationSession;
 type User = ReturnType<typeof userEvent.setup>;
+const showProfile = (user: User) => user.click(screen.getByRole("tab", {name:"Ninja"}));
 const strip = () => screen.getByRole("region", { name: "Formation" });
 const memberCard = (name: string) =>
   within(strip()).getByRole("button", { name: new RegExp(`: ${name}$`) });
@@ -341,7 +342,7 @@ describe("the strip and the workspace", () => {
     render(<Harness />);
     expect(within(strip()).getByRole("button",{name:"Main"})).toHaveAttribute("aria-pressed","true");
     expect(within(strip()).getAllByRole("button", { name: "+ Add Ninja" })).toHaveLength(4);
-    expect(screen.getByRole("button",{name:/Main talent.*No talent/i})).toBeInTheDocument();
+    expect(screen.getByRole("button",{name:/Change talent.*No talent/i})).toBeInTheDocument();
     await waitFor(()=>expect(calls("evaluate_formation")).toHaveLength(1));
   });
 
@@ -364,7 +365,7 @@ describe("the strip and the workspace", () => {
     expect(member.build.equipment).toEqual(blankEquipment());
     expect(member.build.accessories).toEqual(blankAccessories());
     // Evaluate the original Main and then the composed team.
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     expect(calls("evaluate_formation")).toHaveLength(2);
     expect(memberCard("Natsu Dragneel")).toHaveAttribute(
       "aria-pressed",
@@ -403,7 +404,8 @@ describe("the strip and the workspace", () => {
       build: saved,
     });
     // Editing the member never writes the saved build.
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
+    await showProfile(user);
     await user.selectOptions(screen.getByLabelText("Nature"), "WATER");
     expect(calls("update_saved_ninja_build")).toHaveLength(0);
     expect(savedNinjas.get(1)!.build.profile.nature).toBe("FIRE");
@@ -423,9 +425,10 @@ describe("the strip and the workspace", () => {
     render(
       <Harness initial={sessionOf(formationOf(ONE("natsu"), ONE("shodai")))} />,
     );
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     for (const name of ["Shodai Hokage", "Natsu Dragneel", "Shodai Hokage"]) {
       await user.click(memberCard(name));
+      await showProfile(user);
       expect(
         screen.getAllByRole("button", { name: "Speed with passives" }),
       ).toHaveLength(1);
@@ -447,9 +450,10 @@ describe("the strip and the workspace", () => {
     const user = userEvent.setup();
     const f = formationOf(ONE("natsu"), ONE("shodai"));
     render(<Harness initial={sessionOf(f)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     await waitFor(() => expect(calls("evaluate_formation")).toHaveLength(1));
     // Edit the first member, then look at the second and come back.
+    await showProfile(user);
     await user.selectOptions(screen.getByLabelText("Nature"), "FIRE");
     await waitFor(() => expect(calls("evaluate_formation")).toHaveLength(2));
     await user.click(memberCard("Shodai Hokage"));
@@ -457,9 +461,11 @@ describe("the strip and the workspace", () => {
     await user.click(screen.getByRole("tab", { name: /^Accessories/ }));
     await user.click(screen.getByRole("tab", { name: /^Equipment/ }));
     await user.click(memberCard("Natsu Dragneel"));
+    await showProfile(user);
     expect(screen.getByLabelText("Nature")).toHaveValue("FIRE");
     expect(session().formation.members[0]!.build.profile.nature).toBe("FIRE");
     // Opening and closing the Replace chooser changes nothing either.
+    await showProfile(user);
     await user.click(screen.getByRole("button", { name: "Replace Ninja" }));
     await user.click(
       within(
@@ -475,8 +481,9 @@ describe("the strip and the workspace", () => {
     const user = userEvent.setup();
     const f = formationOf(ONE("natsu"), ONE("shodai"));
     render(<Harness initial={sessionOf(f)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     await waitFor(() => expect(calls("evaluate_formation")).toHaveLength(1));
+    await showProfile(user);
     await user.selectOptions(screen.getByLabelText("Awakening"), "AW1");
     await waitFor(() => expect(calls("evaluate_formation")).toHaveLength(2));
     // The whole Formation is sent every time: both members.
@@ -486,6 +493,7 @@ describe("the strip and the workspace", () => {
       ),
     ).toHaveLength(2);
     // Reordering is order only: no evaluation.
+    await user.click(screen.getByRole("button", {name:"Arrange members"}));
     await user.click(
       screen.getByRole("button", { name: "Move Natsu Dragneel later" }),
     );
@@ -505,8 +513,10 @@ describe("the strip and the workspace", () => {
     const user = userEvent.setup();
     const f = formationOf(ONE("natsu"), ONE("shodai"));
     render(<Harness initial={sessionOf(f)} />);
+    await user.click(await screen.findByRole("button",{name:"Equip or change pieces"}));
     await screen.findByRole("region", { name: "Equipment Library" });
     await user.click(memberCard("Shodai Hokage"));
+    await user.click(await screen.findByRole("button",{name:"Equip or change pieces"}));
     await screen.findByRole("region", { name: "Equipment Library" });
     await user.click(screen.getByRole("tab", { name: /^Accessories/ }));
     await user.click(memberCard("Natsu Dragneel"));
@@ -520,11 +530,11 @@ describe("reading what a member receives", () => {
     const user = userEvent.setup();
     const f = formationOf(ONE("natsu"), ONE("shodai"));
     render(<Harness initial={sessionOf(f, { selected: 2 })} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await user.click(await screen.findByText("Bonuses, immunities and details"));
     await user.click(
       screen.getByRole("tab", { name: /^Static Contributions/ }),
     );
-    const row = await screen.findByRole("row", { name: /Attack/ });
+    const row = await within(screen.getByRole("tabpanel", {name:/Static Contributions/})).findByRole("row", { name: /Attack/ });
     await user.click(
       within(row).getByRole("button", { name: /expand|details|Attack/i }),
     );
@@ -547,7 +557,7 @@ describe("reading what a member receives", () => {
     const user = userEvent.setup();
     const f = formationOf(ONE("natsu"), ONE("shodai"));
     render(<Harness initial={sessionOf(f, { selected: 2 })} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await user.click(await screen.findByText("Bonuses, immunities and details"));
     expect(calls("inspect_formation_member")).toHaveLength(0);
     await user.click(screen.getByRole("tab", { name: /^Technical/ }));
     await user.click(
@@ -564,7 +574,7 @@ describe("reading what a member receives", () => {
     const user = userEvent.setup();
     const f = formationOf(ONE("natsu"), ONE("shodai"));
     render(<Harness initial={sessionOf(f, { selected: 2 })} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await user.click(await screen.findByText("Bonuses, immunities and details"));
     await user.click(screen.getByRole("tab", { name: /^Conditional/ }));
     expect(
       await screen.findByText("Pending effects of allies"),
@@ -577,7 +587,8 @@ describe("reading what a member receives", () => {
   it("never says Nature changes nothing just because the Ninja has no selector of its own", async () => {
     const f = formationOf(ONE("natsu"), ONE("shodai"));
     render(<Harness initial={sessionOf(f)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
+    await showProfile(userEvent.setup());
     await screen.findByText(
       /An ally's effect or gear may still choose this Ninja by its Nature/i,
     );
@@ -651,7 +662,8 @@ describe("capacity and replacement", () => {
     const user = userEvent.setup();
     const f = fullSupports();
     render(<Harness initial={sessionOf(f)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
+    await showProfile(user);
     await user.click(screen.getByRole("button", { name: "Replace Ninja" }));
     const source = await screen.findByRole("dialog", {
       name: "Replace Natsu Dragneel",
@@ -691,7 +703,8 @@ describe("capacity and replacement", () => {
     const f = fullSupports();
     f.members[0]!.build.profile.nature = "FIRE";
     render(<Harness initial={sessionOf(f)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
+    await showProfile(user);
     await user.click(screen.getByRole("button", { name: "Replace Ninja" }));
     await user.click(
       within(
@@ -734,6 +747,8 @@ describe("destroying a member's configuration", () => {
   const two = () =>
     formationOf(ONE("natsu", { nature: "FIRE" }), ONE("shodai"));
   async function askRemove(user: User, name: string) {
+    const arrange = screen.getByRole("button", {name: "Arrange members"});
+    if (arrange.getAttribute("aria-pressed") !== "true") await user.click(arrange);
     await user.click(
       within(strip()).getByRole("button", { name: `Remove ${name}` }),
     );
@@ -744,7 +759,7 @@ describe("destroying a member's configuration", () => {
     const user = userEvent.setup();
     const f = two();
     render(<Harness initial={sessionOf(f)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     await waitFor(() =>
       expect(memberCard("Natsu Dragneel")).toBeInTheDocument(),
     );
@@ -768,7 +783,7 @@ describe("destroying a member's configuration", () => {
   it("removes without saving, leaving the position empty and the others untouched", async () => {
     const user = userEvent.setup();
     render(<Harness initial={sessionOf(two())} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     const dialog = await askRemove(user, "Natsu Dragneel");
     await user.click(
       within(dialog).getByRole("button", { name: "Remove without saving" }),
@@ -783,7 +798,7 @@ describe("destroying a member's configuration", () => {
     const user = userEvent.setup();
     const f = two();
     render(<Harness initial={sessionOf(f)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     const dialog = await askRemove(user, "Natsu Dragneel");
     await user.click(
       within(dialog).getByRole("button", {
@@ -813,7 +828,7 @@ describe("destroying a member's configuration", () => {
     const user = userEvent.setup();
     const f = two();
     render(<Harness initial={sessionOf(f)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     failures.create_saved_ninja_build = {
       code: "INVALID_NAME",
       message: "Name cannot be empty",
@@ -840,7 +855,7 @@ describe("destroying a member's configuration", () => {
     const user = userEvent.setup();
     const f = two();
     render(<Harness initial={sessionOf(f)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     const dialog = await askRemove(user, "Natsu Dragneel");
     await user.click(
       within(dialog).getByRole("button", {
@@ -860,7 +875,7 @@ describe("destroying a member's configuration", () => {
     const user = userEvent.setup();
     const f = two();
     render(<Harness initial={sessionOf(f)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     holds.create_saved_ninja_build = deferred();
     const dialog = await askRemove(user, "Natsu Dragneel");
     await user.click(
@@ -886,7 +901,7 @@ describe("destroying a member's configuration", () => {
   it("a double submit creates one copy", async () => {
     const user = userEvent.setup();
     render(<Harness initial={sessionOf(two())} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     holds.create_saved_ninja_build = deferred();
     const dialog = await askRemove(user, "Natsu Dragneel");
     await user.click(
@@ -909,7 +924,7 @@ describe("destroying a member's configuration", () => {
     const user = userEvent.setup();
     const f = two();
     render(<Harness initial={sessionOf(f)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     holds.create_saved_ninja_build = deferred();
     const dialog = await askRemove(user, "Natsu Dragneel");
     await user.click(
@@ -967,8 +982,9 @@ describe("Formation as a document", () => {
         })}
       />,
     );
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     expect(screen.queryByText("Unsaved changes")).not.toBeInTheDocument();
+    await showProfile(user);
     await user.selectOptions(screen.getByLabelText("Nature"), "WATER");
     expect(await screen.findByText("Unsaved changes")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Save" }));
@@ -1003,10 +1019,12 @@ describe("Formation as a document", () => {
         })}
       />,
     );
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
+    await showProfile(user);
     await user.selectOptions(screen.getByLabelText("Nature"), "WATER");
     holds.update_saved_formation = deferred();
     await user.click(screen.getByRole("button", { name: "Save" }));
+    await showProfile(user);
     await user.selectOptions(screen.getByLabelText("Nature"), "FIRE");
     await act(async () => holds.update_saved_formation!.resolve(undefined));
     await waitFor(() => expect(session().document.baseline).not.toBeNull());
@@ -1042,7 +1060,7 @@ describe("Formation as a document", () => {
     seedFormation("Saved team", stored);
     const current = twoMembers();
     render(<Harness initial={sessionOf(current)} />);
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     const epoch = session().epoch;
     await user.click(screen.getByRole("button", { name: "Saved Formations" }));
     const drawer = await screen.findByRole("dialog", {
@@ -1233,7 +1251,7 @@ describe("the App", () => {
     render(<App />);
     await user.click(screen.getByRole("button", { name: "Formation Builder" }));
     await addFromCatalogue(user, "Natsu Dragneel");
-    await screen.findByRole("tab", { name: /^Overview/ });
+    await screen.findByText("Bonuses, immunities and details");
     await user.click(screen.getByRole("button", { name: "Ninja Builder" }));
     await user.click(screen.getByRole("button", { name: "Formation Builder" }));
     expect(

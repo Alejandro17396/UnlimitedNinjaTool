@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   accessoryBuilderApi,
-  api,
   chakraNatures,
   equipmentBuilderApi,
   errorMessage,
@@ -32,7 +31,7 @@ import { mainPortrait } from "./mainPortraits";
 import { Media } from "./Media";
 import { Pager, usePaging } from "./Pager";
 import { PopoverProvider } from "./PopoverProvider";
-import { ProseSections } from "./PlayerDetail";
+import { CombatAbilities } from "./CombatAbilities";
 import { PvpEditor } from "./PvpEditor";
 import { Modal } from "./SavedDialogs";
 import { useEvaluation } from "./useEvaluation";
@@ -94,6 +93,7 @@ export function CombatInventory({
     [role, filter] = useState(""),
     [candidate, pick] = useState("");
   const [requestedStage, setRequestedStage] = useState("");
+  const [currentStage, editCurrentStage] = useState<string>();
   const [busy, setBusy] = useState(false),
     [message, notify] = useState("");
   const roster = [...draft.members.filter(isMember), mainMember(draft)];
@@ -168,9 +168,6 @@ export function CombatInventory({
   const chosen = filtered.find((c) => c.key === candidate);
   const candidateId = tab === "ninja" ? chosen?.id : undefined;
   const incoming = useEvaluation(candidateId, ninjaBuilderApi.options);
-  const description = useEvaluation(candidateId, (key) =>
-    api.detail("Ninjas", key),
-  );
   const character =
     !incoming.pending && incoming.result?.character_id === candidateId
       ? incoming.result
@@ -185,12 +182,6 @@ export function CombatInventory({
         ? stages[0].stage
         : "");
   const selectedStage = stages.find((s) => s.stage === stage);
-  const prose = description.pending
-    ? []
-    : (description.result?.player.prose ?? []);
-  const passages = prose.filter((p) =>
-    stage === "BASE" ? p.heading === "Talent" : p.awakening_stage === stage,
-  );
   function chooseCandidate(key: string) {
     pick(key);
     setRequestedStage("");
@@ -206,6 +197,7 @@ export function CombatInventory({
     ) ?? formation.members[draft.members.findIndex((m) => m?.member_id === id)]
   )?.build.pvp;
   function resetChoices() {
+    editCurrentStage(undefined);
     search("");
     filter("");
     pick("");
@@ -454,7 +446,9 @@ export function CombatInventory({
                       (tab === "equipment" ? eq.result : ac.result)?.sets ?? []
                     }
                     rules={options.result?.weapon_rules}
-                    onLoadoutChange={(loadout) => changeBuild({ ...build, [tab]: loadout })}
+                    onLoadoutChange={(loadout) =>
+                      changeBuild({ ...build, [tab]: loadout })
+                    }
                   />
                 ) : (
                   <div className="ci-work">
@@ -498,50 +492,80 @@ export function CombatInventory({
                           </span>
                           {tab === "ninja" && (
                             <button
+                              aria-expanded={currentStage !== undefined}
                               disabled={waiting}
-                              onClick={() => {
-                                search("");
-                                filter("");
-                                chooseCandidate(build.profile.character_id);
-                              }}
+                              onClick={() =>
+                                editCurrentStage(
+                                  currentStage === undefined
+                                    ? build.profile.awakening_stage
+                                    : undefined,
+                                )
+                              }
                             >
                               {es ? "Cambiar despertar" : "Change awakening"}
                             </button>
                           )}
                         </div>
                       )}
-                      <p>
-                        {tab === "build"
-                          ? es
+                      {tab === "build" ? (
+                        <p>
+                          {es
                             ? "La build carga su equipo, accesorios, despertar, naturaleza y lecturas PvP."
-                            : "The saved build supplies gear, awakening, nature and PvP readings."
-                          : es
-                            ? "Se conservan equipo, accesorios y naturaleza. El arma se adapta al tipo de combate."
-                            : "Keep gear, accessories and nature. The weapon adapts to the combat type."}
-                      </p>
-                      {candidateId && selectedStage && (
-                        <div
-                          className="ci-aw-description"
-                          key={candidateId + stage}
-                        >
-                          <h4>
-                            {chosen?.name} · {displayLabel(selectedStage.label)}
-                          </h4>
-                          {description.pending ? (
-                            <p role="status">{t("loadingDetail")}</p>
-                          ) : description.error ? (
-                            <p role="alert">
-                              {description.error}{" "}
-                              <button onClick={description.retry}>
-                                {t("retry")}
+                            : "The saved build supplies gear, awakening, nature and PvP readings."}
+                        </p>
+                      ) : (
+                        <>
+                          {currentStage !== undefined && (
+                            <div className="ci-actions ci-stage-editor">
+                              <label>
+                                {t("nbAwakening")}{" "}
+                                <select
+                                  value={currentStage}
+                                  disabled={waiting}
+                                  onChange={(e) =>
+                                    editCurrentStage(e.target.value)
+                                  }
+                                >
+                                  {options.result?.awakening_stages.map((s) => (
+                                    <option key={s.stage} value={s.stage}>
+                                      {displayLabel(s.label)}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                              <button
+                                className="apply"
+                                disabled={
+                                  waiting ||
+                                  currentStage === build.profile.awakening_stage
+                                }
+                                onClick={() => {
+                                  changeBuild({
+                                    ...build,
+                                    profile: {
+                                      ...build.profile,
+                                      awakening_stage: currentStage,
+                                    },
+                                  });
+                                  editCurrentStage(undefined);
+                                }}
+                              >
+                                {es
+                                  ? "Usar este despertar"
+                                  : "Use this awakening"}
                               </button>
-                            </p>
-                          ) : passages.length ? (
-                            <ProseSections prose={passages} />
-                          ) : (
-                            <p>{t("originalMissing")}</p>
+                            </div>
                           )}
-                        </div>
+                          <CombatAbilities
+                            key={
+                              build.profile.character_id +
+                              ":" +
+                              (currentStage ?? "")
+                            }
+                            characterId={build.profile.character_id}
+                            previewStage={currentStage}
+                          />
+                        </>
                       )}
                     </section>
                     <section className="ci-well">
@@ -601,6 +625,13 @@ export function CombatInventory({
                         onPage={pager.setPage}
                         label={tabs[tab]}
                       />
+                      {chosen && tab === "ninja" && !sameNinja && (
+                        <small>
+                          {es
+                            ? "Se conservan equipo, accesorios y naturaleza. El arma se adapta al tipo de combate."
+                            : "Keep gear, accessories and nature. The weapon adapts to the combat type."}
+                        </small>
+                      )}
                       {chosen && (
                         <div className="ci-actions">
                           <strong>{chosen.name}</strong>
@@ -664,6 +695,13 @@ export function CombatInventory({
                                   : "Use this ninja"}
                           </button>
                         </div>
+                      )}
+                      {candidateId && (
+                        <CombatAbilities
+                          key={candidateId + ":" + stage}
+                          characterId={candidateId}
+                          previewStage={stage}
+                        />
                       )}
                     </section>
                   </div>

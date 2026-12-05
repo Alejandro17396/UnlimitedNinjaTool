@@ -1,0 +1,462 @@
+{
+  "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\nIncreases all allies' speed by 118%, hp by 30%, attack by 30%, control rate by 25%, and control resistance by 25%.\nDecreases all enemies' damage rate by 20%, and avoid injury by 20%.\nImmune to 150% damage reflection, super dodge, s-super dodge, death seed, disable, fury reduction, and weakened state.": [
+    [
+      "self",
+      "+60% Agility, Chakra and HP. +93% Speed, +75% Damage Rate and Avoid Injury.",
+      "+60 % a agilidad, chakra y vida. +93 % a velocidad, +75 % a tasa de daño y evasión de daño."
+    ],
+    [
+      "allies",
+      "+118% Speed, +30% HP and Attack, +25% Control Rate and Control Resistance.",
+      "+118 % a velocidad, +30 % a vida y ataque, +25 % a tasa de control y resistencia al control."
+    ],
+    [
+      "enemies",
+      "−20% Damage Rate and Avoid Injury.",
+      "−20 % a tasa de daño y evasión de daño."
+    ],
+    [
+      "resist",
+      "Immune to 150% damage reflection, Super Dodge, S-Super Dodge, Death Seed, Disable, Fury reduction and Weakened State.",
+      "Inmune a un 150 % de reflejo de daño, Super Dodge, S-Super Dodge, Death Seed, Disable, reducción de furia y Weakened State."
+    ]
+  ],
+  "Attacks all enemies with 330% growth rate.\nMakes ally vanguard and assaulters enter shatter storm for 2 rounds.\nMakes 1 random ally enter superarmor for 2 rounds.\nApplies (30%) armor break to 3 random enemies for 2 rounds.\nApplies crit resistance reduction (20%) to 1 random enemy for 2 rounds.\nMakes 2 random enemies enter painful will for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 self fury, 30 for allies.\n\nArmor Break: reduces enemy defenses by 30% (uncleansable).\nCrit Resistance Reduction: reduces enemy crit resistance by 20%. (uncleansable).": [
+    [
+      "strike",
+      "330% growth rate against all enemies.",
+      "Coeficiente del 330 % contra todos los enemigos."
+    ],
+    [
+      "allies",
+      "Shatter Storm for vanguard and assaulters. Superarmor for 1 random ally. Both last 2 rounds.",
+      "Shatter Storm para vanguardia y asaltantes. Superarmor para 1 aliado aleatorio. Ambos duran 2 rondas."
+    ],
+    [
+      "enemies",
+      "For 2 rounds: Armor Break (30%) on 3 random enemies, Crit Resistance Reduction (20%) on 1, Painful Will on 2.",
+      "Durante 2 rondas aplica Armor Break (30 %) a 3 enemigos aleatorios, Crit Resistance Reduction (20 %) a 1 y Painful Will a 2."
+    ],
+    [
+      "clean",
+      "Cleanses debuffs from all allies.",
+      "Limpia los perjuicios de todos los aliados."
+    ],
+    [
+      "fury",
+      "Restores 68 to self and 30 to allies.",
+      "Recupera 68 para sí y 30 para los aliados."
+    ]
+  ],
+  "Azure Fang\nIncreases self force, agility, and hp by 60%.\nBorn with 88% speed, 80% damage rate, 80% avoid injury rate, and 7% attack.\nIncreases all allies' speed by 120%, damage rate by 30%, hp by 40%, and attack by 33%.\nIncreases ally vanguards' block rate by 25%.\nAfter being attacked, has a 30% chance to dispel buffs from all enemies.\nIgnores 55% enemy control rate and 150% reflect rate.\nImmune to super dodge, s-super dodge, death seed, fury reduction, poison wind, wind bound, and weakened state.": [
+    [
+      "self",
+      "+60% Force, Agility and HP. Starts with +88% Speed, +80% Damage Rate and Avoid Injury, and +7% Attack.",
+      "+60 % a fuerza, agilidad y vida. Empieza con +88 % a velocidad, +80 % a tasa de daño y evasión de daño, y +7 % a ataque."
+    ],
+    [
+      "allies",
+      "+120% Speed, +30% Damage Rate, +40% HP and +33% Attack. Vanguard also gains +25% Block Rate.",
+      "+120 % a velocidad, +30 % a tasa de daño, +40 % a vida y +33 % a ataque. La vanguardia gana además un 25 % de bloqueo."
+    ],
+    [
+      "hit",
+      "30% chance to dispel buffs from all enemies.",
+      "30 % de probabilidad de disipar los beneficios de todos los enemigos."
+    ],
+    [
+      "resist",
+      "Ignores 55% enemy Control Rate and 150% Reflect Rate. Immune to Super Dodge, S-Super Dodge, Death Seed, Fury reduction, Poisonous Wind, Wind Bound and Weakened State.",
+      "Ignora un 55 % de control enemigo y un 150 % de reflejo. Inmune a Super Dodge, S-Super Dodge, Death Seed, reducción de furia, Poisonous Wind, Wind Bound y Weakened State."
+    ]
+  ],
+  "Frost Burial\nAttacks all enemies with a 300% growth rate.\nDeals 100% physical attack to the enemy with the highest hp.\nHeals all allies with a 50% rate.\nMakes 1 random enemy enter (20%) upwind state for 2 rounds.\nMakes 2 random enemies enter (20%) corrosion state for 2 rounds.\nMakes 2 random enemies enter (30%) armor break state for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 fury for self, 30 for allies.": [
+    [
+      "strike",
+      "300% growth rate against all enemies. Deals 100% physical attack to the highest-HP enemy.",
+      "Coeficiente del 300 % contra todos. Inflige un 100 % del ataque físico al enemigo con más vida."
+    ],
+    ["heal", "Heals all allies at 50%.", "Cura a todos los aliados al 50 %."],
+    [
+      "enemies",
+      "For 2 rounds: Upwind State (20%) on 1 random enemy, Corrosion State (20%) on 2, Armor Break (30%) on 2.",
+      "Durante 2 rondas aplica Upwind State (20 %) a 1 enemigo aleatorio, Corrosion State (20 %) a 2 y Armor Break (30 %) a 2."
+    ],
+    [
+      "clean",
+      "Cleanses debuffs from all allies.",
+      "Limpia los perjuicios de todos los aliados."
+    ],
+    [
+      "fury",
+      "Restores 68 to self and 30 to allies.",
+      "Recupera 68 para sí y 30 para los aliados."
+    ]
+  ],
+  "Immortal Body\nIncreases self agility, force, and hp (60%), 87% speed, 75% damage rate, 75% avoid injury, 50% hp, and 60% block rate.\nIncreases all allies' speed by 118%, defenses by 25%, resistance to ignore defense by 20%, attack by 30%, damage rate by 30%, final damage reduction by 30%, and hp by 35%.\nDecreases all enemies' control rate by 25%, attack by 30%, damage rate by 35%, and punch rate by 45%.\nAfter being attacked, has a 30% chance to dispel all allies' debuffs.\nAfter death, revives once per battle with 60% hp and dispels all allies' debuffs.\nImmune to 10% of enemy attack reduction, 55% control rate, 150% reflect rate, super dodge, and s-super dodge, death seed, fury reduction, imprison, and weakened state.": [
+    [
+      "self",
+      "+60% Agility, Force and HP. +87% Speed, +75% Damage Rate and Avoid Injury, +50% HP and +60% Block Rate.",
+      "+60 % a agilidad, fuerza y vida. +87 % a velocidad, +75 % a tasa de daño y evasión de daño, +50 % a vida y +60 % a bloqueo."
+    ],
+    [
+      "allies",
+      "+118% Speed, +25% defenses, +20% resistance to Ignore Defense, +30% Attack, Damage Rate and Final Damage Reduction, +35% HP.",
+      "+118 % a velocidad, +25 % a defensas, +20 % a resistencia a ignorar defensa, +30 % a ataque, tasa de daño y reducción de daño final, +35 % a vida."
+    ],
+    [
+      "enemies",
+      "−25% Control Rate, −30% Attack, −35% Damage Rate and −45% Punch Rate.",
+      "−25 % a control, −30 % a ataque, −35 % a tasa de daño y −45 % a Punch Rate."
+    ],
+    [
+      "hit",
+      "30% chance to cleanse debuffs from all allies.",
+      "30 % de probabilidad de limpiar los perjuicios de todos los aliados."
+    ],
+    [
+      "death",
+      "Revives once per battle with 60% HP and cleanses debuffs from all allies.",
+      "Revive una vez por combate con un 60 % de vida y limpia los perjuicios de todos los aliados."
+    ],
+    [
+      "resist",
+      "Immune to 10% enemy Attack reduction, 55% Control Rate, 150% Reflect Rate, Super Dodge, S-Super Dodge, Death Seed, Fury reduction, Imprison and Weakened State.",
+      "Inmune a un 10 % de reducción de ataque enemiga, un 55 % de control, un 150 % de reflejo, Super Dodge, S-Super Dodge, Death Seed, reducción de furia, Imprison y Weakened State."
+    ]
+  ],
+  "Beyond Death\nAttacks all enemies with 330% growth rate.\nHeals all allies with 50% rate.\nSelf enters (15%) shatter storm state for 2 rounds.\n2 random allies enter (20%) strong state for 2 rounds.\n2 random enemies enter (20%) chaotic storm state for 2 rounds.\n2 random enemies enter (70%) heal reduction for 2 rounds.\nDispels all enemies' buffs.\nRestores 68 self fury, 30 for allies.": [
+    [
+      "strike",
+      "330% growth rate against all enemies.",
+      "Coeficiente del 330 % contra todos los enemigos."
+    ],
+    ["heal", "Heals all allies at 50%.", "Cura a todos los aliados al 50 %."],
+    [
+      "self",
+      "Shatter Storm (15%) for 2 rounds.",
+      "Shatter Storm (15 %) durante 2 rondas."
+    ],
+    [
+      "allies",
+      "Strong State (20%) on 2 random allies for 2 rounds.",
+      "Strong State (20 %) para 2 aliados aleatorios durante 2 rondas."
+    ],
+    [
+      "enemies",
+      "Chaotic Storm (20%) on 2 random enemies and heal reduction (70%) on 2 random enemies, for 2 rounds.",
+      "Chaotic Storm (20 %) para 2 enemigos aleatorios y reducción de curación (70 %) para 2 enemigos aleatorios, durante 2 rondas."
+    ],
+    [
+      "clean",
+      "Dispels all enemies’ buffs.",
+      "Disipa los beneficios de todos los enemigos."
+    ],
+    [
+      "fury",
+      "Restores 68 to self and 30 to allies.",
+      "Recupera 68 para sí y 30 para los aliados."
+    ]
+  ],
+  "Increases self agility, force, and hp (60%), 86% speed, 80% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 116%, damage rate by 30%, final damage by 30%, and hp by 45%.\nIncreases water, earth, and thunder chakra allies' control resistance by 25%, attack by 30%, and resistance to ignore defense by 30%.\nDecreases enemies' attack by 30%, and punch rate by 45%.\nAfter being attacked, cleanses self debuffs and 30% chance to dispel 2 random enemies' buffs.\nImmune to 9% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, poisonous wind, and weakened state.": [
+    [
+      "self",
+      "Increases self agility, force, and hp (60%), 86% speed, 80% damage rate, and 60% avoid injury.",
+      "Aumenta su agilidad, fuerza y vida (60 %), su velocidad un 86 %, su tasa de daño un 80 % y su evasión de daño un 60 %."
+    ],
+    [
+      "allies",
+      "Increases all allies' speed by 116%, damage rate by 30%, final damage by 30%, and hp by 45%.",
+      "Aumenta la velocidad de todos los aliados un 116 %, su tasa de daño un 30 %, su daño final un 30 % y su vida un 45 %."
+    ],
+    [
+      "nature",
+      "Increases water, earth, and thunder chakra allies' control resistance by 25%, attack by 30%, and resistance to ignore defense by 30%.",
+      "Aumenta la resistencia al control de los aliados de chakra agua, tierra y trueno un 25 %, su ataque un 30 % y su resistencia a ignorar defensa un 30 %."
+    ],
+    [
+      "enemies",
+      "Decreases enemies' attack by 30%, and punch rate by 45%.",
+      "Reduce el ataque de los enemigos un 30 % y su Punch Rate un 45 %."
+    ],
+    [
+      "hit",
+      "After being attacked, cleanses self debuffs and 30% chance to dispel 2 random enemies' buffs.",
+      "Tras recibir un ataque, limpia sus propios perjuicios y tiene un 30 % de probabilidad de disipar los beneficios de 2 enemigos aleatorios."
+    ],
+    [
+      "resist",
+      "Immune to 9% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, poisonous wind, and weakened state.",
+      "Inmune a un 9 % de reducción de ataque, un 55 % de tasa de control, un 150 % de tasa de reflejo, Super Dodge, S-Super Dodge, Death Seed, Poisonous Wind y Weakened State."
+    ]
+  ],
+  "Attacks enemies with 390% growth rate.\nHeals all allies with 100% rate.\n1 random ally enters superarmor for 2 rounds.\n2 random allies enter bond state for 2 rounds.\n2 random allies enter 10% wind escape for 2 rounds.\n2 random enemies enter corrosion state for 2 rounds.\nDispels all enemies' buffs.\nRestores 68 self fury, 30 for allies.": [
+    [
+      "strike",
+      "Attacks enemies with 390% growth rate.",
+      "Ataca a los enemigos con un coeficiente del 390 %."
+    ],
+    [
+      "heal",
+      "Heals all allies with 100% rate.",
+      "Cura a todos los aliados con un coeficiente del 100 %."
+    ],
+    [
+      "allies",
+      "1 random ally enters superarmor for 2 rounds.",
+      "1 aliado aleatorio entra en Superarmor durante 2 rondas."
+    ],
+    [
+      "allies",
+      "2 random allies enter bond state for 2 rounds.",
+      "2 aliados aleatorios entran en Bond State durante 2 rondas."
+    ],
+    [
+      "allies",
+      "2 random allies enter 10% wind escape for 2 rounds.",
+      "2 aliados aleatorios entran en Wind Escape al 10 % durante 2 rondas."
+    ],
+    [
+      "enemies",
+      "2 random enemies enter corrosion state for 2 rounds.",
+      "2 enemigos aleatorios entran en Corrosion State durante 2 rondas."
+    ],
+    [
+      "clean",
+      "Dispels all enemies' buffs.",
+      "Disipa los beneficios de todos los enemigos."
+    ],
+    [
+      "fury",
+      "Restores 68 self fury, 30 for allies.",
+      "Recupera 68 de furia para sí y 30 para los aliados."
+    ]
+  ],
+  "Attacks enemies with 100% growth rate.\nDeals 80% penetration damage.\nIncinerates enemies with 70% rate for 2 rounds.\nHeals all allies with 100% rate.\n50% chance to make ally assaulters enter superarmor for 2 rounds.\nEnemy assaulters enter upwind state for 2 rounds.\n2 random enemies enter weakened state for 2 rounds.\nRestores 30 fury for allies except self.": [
+    [
+      "strike",
+      "Attacks enemies with 100% growth rate.",
+      "Ataca a los enemigos con un coeficiente del 100 %."
+    ],
+    [
+      "strike",
+      "Deals 80% penetration damage.",
+      "Inflige un 80 % de daño de penetración."
+    ],
+    [
+      "enemies",
+      "Incinerates enemies with 70% rate for 2 rounds.",
+      "Aplica Incinerate a los enemigos al 70 % durante 2 rondas."
+    ],
+    [
+      "heal",
+      "Heals all allies with 100% rate.",
+      "Cura a todos los aliados con un coeficiente del 100 %."
+    ],
+    [
+      "allies",
+      "50% chance to make ally assaulters enter superarmor for 2 rounds.",
+      "Hay un 50 % de probabilidad de que los asaltantes aliados entren en Superarmor durante 2 rondas."
+    ],
+    [
+      "enemies",
+      "Enemy assaulters enter upwind state for 2 rounds.",
+      "Los asaltantes enemigos entran en Upwind State durante 2 rondas."
+    ],
+    [
+      "enemies",
+      "2 random enemies enter weakened state for 2 rounds.",
+      "2 enemigos aleatorios entran en Weakened State durante 2 rondas."
+    ],
+    [
+      "fury",
+      "Restores 30 fury for allies except self.",
+      "Restaura 30 de furia a los aliados excepto a sí mismo."
+    ]
+  ],
+  "Yoton\nIncreases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 111%, hp by 30%, and damage rate by 40%.\nDecreases enemies' attack by 25%.\nIncreases all allies' final damage reduction by 30%.\nEvery 10% hp loss increases self defenses by 10%, and all allies' avoid injury by 10%.\nImmune to 50% control rate and 150% reflect rate, imprison, and freeze.": [
+    [
+      "self",
+      "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury.",
+      "Aumenta su agilidad, vida y fuerza (60 %), su velocidad un 84 %, su tasa de daño un 55 % y su evasión de daño un 70 %."
+    ],
+    [
+      "allies",
+      "Increases all allies' speed by 111%, hp by 30%, and damage rate by 40%.",
+      "Aumenta la velocidad de todos los aliados un 111 %, su vida un 30 % y su tasa de daño un 40 %."
+    ],
+    [
+      "enemies",
+      "Decreases enemies' attack by 25%.",
+      "Reduce el ataque de los enemigos un 25 %."
+    ],
+    [
+      "allies",
+      "Increases all allies' final damage reduction by 30%.",
+      "Aumenta un 30 % la reducción de daño final de todos los aliados."
+    ],
+    [
+      "loss",
+      "Every 10% hp loss increases self defenses by 10%, and all allies' avoid injury by 10%.",
+      "Por cada 10 % de vida que pierde, aumenta sus defensas un 10 % y la evasión de daño de todos los aliados un 10 %."
+    ],
+    [
+      "resist",
+      "Immune to 50% control rate and 150% reflect rate, imprison, and freeze.",
+      "Inmune a un 50 % de tasa de control, un 150 % de tasa de reflejo, Imprison y Freeze."
+    ]
+  ],
+  "Mountain of Flower\nNormal Skill\nAttacks enemy supporters with 450% growth rate.\nApplies Petrochemical state with 100% rate to enemy supporters for 2 rounds.\nApplies painful will to enemy supporters for 2 rounds.\nDecreases enemy supporters' crit rate by 50%, block rate by 30%, control rate by 30%, and avoid injury by 30% for 2 rounds.\nIncreases self dodge rate by 300%.\nIncreases ally vanguards' and assaulters' damage rate by 60%.": [
+    [
+      "strike",
+      "Attacks enemy supporters with 450% growth rate.",
+      "Ataca a los apoyos enemigos con un coeficiente del 450 %."
+    ],
+    [
+      "enemies",
+      "Applies Petrochemical state with 100% rate to enemy supporters for 2 rounds.",
+      "Aplica Petrochemical a los apoyos enemigos con un 100 % de probabilidad durante 2 rondas."
+    ],
+    [
+      "enemies",
+      "Applies painful will to enemy supporters for 2 rounds.",
+      "Aplica Painful Will a los apoyos enemigos durante 2 rondas."
+    ],
+    [
+      "enemies",
+      "Decreases enemy supporters' crit rate by 50%, block rate by 30%, control rate by 30%, and avoid injury by 30% for 2 rounds.",
+      "Reduce la tasa de crítico de los apoyos enemigos un 50 %, su bloqueo un 30 %, su control un 30 % y su evasión de daño un 30 % durante 2 rondas."
+    ],
+    [
+      "self",
+      "Increases self dodge rate by 300%.",
+      "Aumenta su esquiva un 300 %."
+    ],
+    [
+      "allies",
+      "Increases ally vanguards' and assaulters' damage rate by 60%.",
+      "Aumenta la tasa de daño de vanguardia y asaltantes aliados un 60 %."
+    ]
+  ],
+  "Special Skill\nAttacks enemies with 320% growth rate.\nApplies 100% rate burst to enemies for 2 rounds.\nApplies 130% rate incinerate to the highest hp enemy for 2 rounds.\nDispels enemies' buffs.\nSelf and ally vanguard gain control immunity for 2 rounds.\nIncreases ally vanguard's attack by 60% for 2 rounds.\nDecreases enemy supporters' and assaulters' defenses by 30% for 2 rounds.\nRestores 50 self fury, 30 for allies.": [
+    [
+      "strike",
+      "Attacks enemies with 320% growth rate.",
+      "Ataca a los enemigos con un coeficiente del 320 %."
+    ],
+    [
+      "enemies",
+      "Applies 100% rate burst to enemies for 2 rounds.",
+      "Aplica Burst al 100 % a los enemigos durante 2 rondas."
+    ],
+    [
+      "enemies",
+      "Applies 130% rate incinerate to the highest hp enemy for 2 rounds.",
+      "Aplica Incinerate al 130 % al enemigo con más vida durante 2 rondas."
+    ],
+    [
+      "clean",
+      "Dispels enemies' buffs.",
+      "Disipa los beneficios de los enemigos."
+    ],
+    [
+      "allies",
+      "Self and ally vanguard gain control immunity for 2 rounds.",
+      "Roshi y la vanguardia aliada ganan inmunidad al control durante 2 rondas."
+    ],
+    [
+      "allies",
+      "Increases ally vanguard's attack by 60% for 2 rounds.",
+      "Aumenta el ataque de la vanguardia aliada un 60 % durante 2 rondas."
+    ],
+    [
+      "enemies",
+      "Decreases enemy supporters' and assaulters' defenses by 30% for 2 rounds.",
+      "Reduce un 30 % las defensas de apoyos y asaltantes enemigos durante 2 rondas."
+    ],
+    [
+      "fury",
+      "Restores 50 self fury, 30 for allies.",
+      "Recupera 50 de furia para sí y 30 para los aliados."
+    ]
+  ],
+  "Steam Armor\nIncreases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury rate.\nIncreases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage by 25%.\nIncreases wind and thunder chakra allies' control rate by 25%, and avoid injury by 40%.\nIncreases water and earth chakra allies' damage rate by 40%, and s.attack by 30%.\nIncreases fire chakra allies' final damage reduction by 30%, crit rate by 30%, and crit damage by 40%.\nDecreases enemies' attack by 30%.\nImmune to 7% attack reduction, 55% control rate, 150% reflect rate, super dodge, death seed, poisonous wind, weakened state, disable, and fury reduction.": [
+    [
+      "self",
+      "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury rate.",
+      "Aumenta su agilidad, fuerza y vida (60 %), su velocidad un 86 %, su tasa de daño un 70 % y su evasión de daño un 70 %."
+    ],
+    [
+      "allies",
+      "Increases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage by 25%.",
+      "Aumenta la velocidad de todos los aliados un 116 %, su vida un 35 %, su ataque un 30 % y su daño final un 25 %."
+    ],
+    [
+      "nature",
+      "Increases wind and thunder chakra allies' control rate by 25%, and avoid injury by 40%.",
+      "Aumenta la tasa de control de los aliados de chakra viento y trueno un 25 % y su evasión de daño un 40 %."
+    ],
+    [
+      "nature",
+      "Increases water and earth chakra allies' damage rate by 40%, and s.attack by 30%.",
+      "Aumenta la tasa de daño de los aliados de chakra agua y tierra un 40 % y su ataque estratégico un 30 %."
+    ],
+    [
+      "nature",
+      "Increases fire chakra allies' final damage reduction by 30%, crit rate by 30%, and crit damage by 40%.",
+      "Aumenta un 30 % la reducción de daño final, la tasa de crítico y el daño crítico de los aliados de chakra fuego."
+    ],
+    [
+      "enemies",
+      "Decreases enemies' attack by 30%.",
+      "Reduce el ataque de los enemigos un 30 %."
+    ],
+    [
+      "resist",
+      "Immune to 7% attack reduction, 55% control rate, 150% reflect rate, super dodge, death seed, poisonous wind, weakened state, disable, and fury reduction.",
+      "Inmune a un 7 % de reducción de ataque, un 55 % de tasa de control, un 150 % de tasa de reflejo, Super Dodge, Death Seed, Poisonous Wind, Weakened State, Disable y reducción de furia."
+    ]
+  ],
+  "Five-Mountain Jump\nAttacks the highest avoid injury enemy with 600% growth rate.\nDeals 80% physical penetration damage to the highest hp enemy.\nHeals all allies with 50% rate.\n2 random allies enter bond state for 2 rounds.\n50% chance to self enter superarmor state for 2 rounds.\nDispels enemies' buffs.\n2 random enemies enter weakened state for 2 rounds.\nRestores 68 self fury, 30 for allies.": [
+    [
+      "strike",
+      "Attacks the highest avoid injury enemy with 600% growth rate.",
+      "Ataca al enemigo con mayor evasión de daño con un coeficiente del 600 %."
+    ],
+    [
+      "strike",
+      "Deals 80% physical penetration damage to the highest hp enemy.",
+      "Inflige un 80 % de daño de penetración física al enemigo con más vida."
+    ],
+    [
+      "heal",
+      "Heals all allies with 50% rate.",
+      "Cura a todos los aliados con un coeficiente del 50 %."
+    ],
+    [
+      "allies",
+      "2 random allies enter bond state for 2 rounds.",
+      "2 aliados aleatorios entran en Bond State durante 2 rondas."
+    ],
+    [
+      "self",
+      "50% chance to self enter superarmor state for 2 rounds.",
+      "Tiene un 50 % de probabilidad de entrar en Superarmor durante 2 rondas."
+    ],
+    [
+      "clean",
+      "Dispels enemies' buffs.",
+      "Disipa los beneficios de los enemigos."
+    ],
+    [
+      "enemies",
+      "2 random enemies enter weakened state for 2 rounds.",
+      "2 enemigos aleatorios entran en Weakened State durante 2 rondas."
+    ],
+    [
+      "fury",
+      "Restores 68 self fury, 30 for allies.",
+      "Recupera 68 de furia para sí y 30 para los aliados."
+    ]
+  ]
+}

@@ -37,6 +37,7 @@ impl SavedKind for ManualAccessoryLoadout {
                 set_id: s.set_id.0.clone(),
                 set_name: set.map(|d| d.name.clone()),
                 piece_id: s.piece_id.0.clone(),
+                asset_id: asset_for(snapshot, &s.piece_id.0, AssetRole::ItemImage),
                 // Named whenever the catalogue still knows the piece, even if its stage is gone.
                 piece_name: set
                     .and_then(|d| d.pieces.iter().find(|p| p.id == s.piece_id))

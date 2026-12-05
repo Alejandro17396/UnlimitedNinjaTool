@@ -53,6 +53,21 @@ export function NinjaCard({
   const known = options?.awakening_stages.some(
     (s) => s.stage === profile.awakening_stage,
   );
+  const attributes = (
+    <dl className="ninja-attributes" aria-label={t("nbAttributes")}>
+      {(options?.attributes ?? []).map((a) => (
+        <div key={a.code}>
+          <dt>{displayLabel(a.label)}</dt>
+          <dd>
+            {attributeText(a)}
+            {a.growth !== null && (
+              <small>{tf("nbGrowth", { value: a.growth })}</small>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
   return (
     <section className="ninja-card" aria-label={t("nbSelected")}>
       <Media
@@ -85,19 +100,10 @@ export function NinjaCard({
           </button>
         </div>
       </div>
-      <dl className="ninja-attributes" aria-label={t("nbAttributes")}>
-        {(options?.attributes ?? []).map((a) => (
-          <div key={a.code}>
-            <dt>{displayLabel(a.label)}</dt>
-            <dd>
-              {attributeText(a)}
-              {a.growth !== null && (
-                <small>{tf("nbGrowth", { value: a.growth })}</small>
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <details className="wb-attributes">
+        <summary>{t("nbAttributes")}</summary>
+        {attributes}
+      </details>
       <div className="ninja-choices">
         <label>
           {t("nbNature")}

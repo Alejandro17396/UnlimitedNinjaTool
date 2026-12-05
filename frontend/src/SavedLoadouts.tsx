@@ -1,3 +1,5 @@
+import { Media } from "./Media";
+import { metrics, metricChanges, type StatResult } from "./builderMetrics";
 import { displayLabel } from "./i18n/presentation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -49,6 +51,11 @@ export function sameSelections(a: Selections, b: Selections) {
     );
   });
 }
+export interface SavedComparison<L> {
+  current?: StatResult;
+  evaluate: (draft: L) => Promise<StatResult>;
+}
+
 type Kind = "equipment" | "accessory";
 type Dialog =
   | { type: "save" }
@@ -63,15 +70,18 @@ export function SavedLoadoutsControls<L extends Selections>({
   api,
   loadout,
   onApply,
+  comparison,
 }: {
   kind: Kind;
   api: SavedLoadoutApi<L>;
+  comparison?: SavedComparison<L>;
   /** The draft the builder holds now. */
   loadout: L;
   /** Receives a copy of the stored selections; it replaces the whole draft. */
   onApply: (next: L) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [inspected, setInspected] = useState<number>();
   const [query, setQuery] = useState("");
   const [refresh, setRefresh] = useState(0);
   const [dialog, setDialog] = useState<Dialog>();
@@ -349,6 +359,23 @@ export function SavedLoadoutsControls<L extends Selections>({
                 <SavedCard
                   key={item.id}
                   item={item}
+                  comparisonView={
+                    comparison &&
+                    item.can_apply && (
+                      <SavedStats
+                        item={item}
+                        comparison={comparison}
+                        active={
+                          item.id ===
+                          (items.some((card) => card.id === inspected)
+                            ? inspected
+                            : items.find((card) => card.can_apply)?.id)
+                        }
+                        onShow={() => setInspected(item.id)}
+                      />
+                    )
+                  }
+
                   label={
                     items.filter((other) => other.name === item.name).length > 1
                       ? `${item.name}, ${tf("svUpdatedAt", { when: when(item.updated_at) })}`
@@ -385,6 +412,7 @@ export function SavedLoadoutsControls<L extends Selections>({
 
 function SavedCard({
   item,
+  comparisonView,
   label,
   busy,
   canUpdate,
@@ -392,6 +420,7 @@ function SavedCard({
   onAction,
 }: {
   item: SavedLoadout;
+  comparisonView?: import("react").ReactNode;
   /** The name, made unambiguous with its update time when several loadouts share it. */
   label: string;
   busy: boolean;
@@ -421,17 +450,8 @@ function SavedCard({
         <small className="muted" title={when(item.created_at)}>
           {tf("svUpdatedAt", { when: when(item.updated_at) })}
         </small>
-        {item.summary.length > 0 && (
-          <ul className="saved-summary">
-            {item.summary.map((line, i) => (
-              <li key={i} className={`state-${line.state.toLowerCase()}`}>
-                {line.label && <b>{line.label}</b>}
-                <span>{line.text}</span>
-                {line.detail && <small className="muted">{line.detail}</small>}
-              </li>
-            ))}
-          </ul>
-        )}
+        <SavedComposition slots={item.slots} />
+        {comparisonView}
         {needs && (
           <div role="note" className="saved-attention">
             <p>{t("svNeedsAttentionNote")}</p>
@@ -446,6 +466,19 @@ function SavedCard({
         )}
         <details open={needs}>
           <summary>{t("svPieces")}</summary>
+          {item.summary.length > 0 && (
+            <ul className="saved-summary">
+              {item.summary.map((line, i) => (
+                <li key={i} className={`state-${line.state.toLowerCase()}`}>
+                  {line.label && <b>{line.label}</b>}
+                  <span>{line.text}</span>
+                  {line.detail && (
+                    <small className="muted">{line.detail}</small>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
           <ul className="saved-slots">
             {item.slots.map((s) => (
               <SlotRow key={s.slot} slot={s} />
@@ -478,6 +511,13 @@ export function SlotRow({ slot }: { slot: SavedSlot }) {
   const s = slot.selection;
   return (
     <li className={slot.issue ? "slot-issue" : undefined}>
+      {s?.asset_id && (
+        <Media
+          id={s.asset_id}
+          name={s.piece_name ?? slot.slot_label}
+          className="wb-slot-image"
+        />
+      )}
       <b>{displayLabel(slot.slot_label)}</b>
       {s ? (
         <span>
@@ -491,5 +531,129 @@ export function SlotRow({ slot }: { slot: SavedSlot }) {
         <small title={slot.issue.message}>⚠ {t("svUnavailable")}</small>
       )}
     </li>
+  );
+}
+
+function SavedComposition({ slots }: { slots: SavedSlot[] }) {
+  const groups = new Map<
+    string,
+    { count: number; selection: NonNullable<SavedSlot["selection"]> }
+  >();
+  for (const { selection } of slots) {
+    if (!selection) continue;
+    const key = JSON.stringify([selection.set_id, selection.stage]);
+    const entry = groups.get(key);
+    if (entry) {
+      entry.count++;
+      if (!entry.selection.asset_id && selection.asset_id)
+        entry.selection = selection;
+    } else groups.set(key, { count: 1, selection });
+  }
+  return (
+    <ul className="wb-saved-groups" aria-label={t("wbGroups")}>
+      {[...groups].map(([key, { count, selection: s }]) => (
+        <li key={key}>
+          <Media
+            id={s.asset_id}
+            name={s.piece_name ?? s.set_name ?? s.set_id}
+            className="wb-set-image"
+          />
+          <span>
+            <b>
+              {count} × {s.set_name ?? s.set_id}
+            </b>
+            <small>{displayLabel(s.stage_label)}</small>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function SavedStats<L extends Selections>({
+  item,
+  comparison,
+  active,
+  onShow,
+}: {
+  item: SavedLoadout;
+  comparison: SavedComparison<L>;
+  active: boolean;
+  onShow: () => void;
+}) {
+  const input = useMemo(
+    () =>
+      active
+        ? (Object.fromEntries(
+            item.slots.map(({ slot, selection: s }) => [
+              slot.toLowerCase(),
+              s
+                ? { set_id: s.set_id, piece_id: s.piece_id, stage: s.stage }
+                : null,
+            ]),
+          ) as L)
+        : undefined,
+    [item, active],
+  );
+  const next = useEvaluation(input, comparison.evaluate);
+  if (!active) return <button onClick={onShow}>{t("wbCompare")}</button>;
+  if (next.error)
+    return (
+      <p role="alert">
+        {next.error} <button onClick={next.retry}>{t("retry")}</button>
+      </p>
+    );
+  if (next.pending || !comparison.current || !next.result)
+    return <small role="status">{t("ebEvaluating")}</small>;
+  const read = (r: StatResult) => metrics(r.summary, r.ledger, r.raw);
+  const changes = metricChanges(read(comparison.current), read(next.result));
+  if (!changes.length) return <small>{t("wbSame")}</small>;
+  const priority = [
+    "stat:control_resistance",
+    "stat:avoid_injury",
+    "stat:attack",
+  ];
+  const percentages = changes.filter((c) => c.delta.endsWith(" pp"));
+  const highlights = [
+    ...priority.flatMap((id) => percentages.filter((c) => c.statId === id)),
+    ...percentages.filter((c) => !priority.includes(c.statId)),
+  ].slice(0, 3);
+  return (
+    <div className="wb-compare">
+      <p>
+        {highlights
+          .map((c) => displayLabel(c.stat) + " " + c.delta)
+          .join(" · ")}
+      </p>
+      <details>
+        <summary>
+          {t("wbCompare")} ({changes.length})
+        </summary>
+        <table>
+          <thead>
+            <tr>
+              {[
+                t("ebColStat"),
+                t("wbCurrent"),
+                t("wbSaved"),
+                t("wbChange"),
+              ].map((label) => (
+                <th key={label}>{label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {changes.map((c) => (
+              <tr key={c.key}>
+                <th>{displayLabel(c.stat)}</th>
+                <td>{c.before}</td>
+                <td>{c.after}</td>
+                <td>{c.delta}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </div>
   );
 }

@@ -1,24 +1,17 @@
-import { CompareButton } from "./Comparison";
+import { GeneratorFilters } from "./GeneratorFilters";
 import {
-  engineText,
-  sourceLabel,
-  contributionLabel,
-} from "./i18n/engine-presentation";
+  GeneratorBrowser,
+  emptyBrowserState,
+  type BrowserState,
+  type BrowserControls,
+} from "./GeneratorBrowser";
+import { useLocale } from "./i18n";
+import { engineText, sourceLabel } from "./i18n/engine-presentation";
 import { displayLabel } from "./i18n/presentation";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type Dispatch,
-  type MouseEvent,
-  type SetStateAction,
-} from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import {
   equipmentGeneratorApi,
-  errorMessage,
-  savedEquipmentApi,
   type EquipmentLoadout,
-  type GeneratedCombination,
   type GeneratedLoadout,
   type GeneratorOptions,
   type GeneratorPage,
@@ -26,15 +19,12 @@ import {
   type MatchMode,
   type SemanticOptions,
   type SortKey,
-  type StageProfile,
-  type VariantsPage,
 } from "./api";
 import {
   CandidateSourceSelect,
   sourceReady,
   type ResolvedSource,
 } from "./CandidateSourceSelect";
-import { CollapsibleSection } from "./CollapsibleSection";
 import {
   ALL_SOURCE,
   maximumPoolOf,
@@ -46,30 +36,18 @@ import {
   CombinationPager,
   SearchNotices,
   SearchProgress,
-  SearchPoolContext,
-  SearchSortContext,
   SearchSummary,
   busy,
   count,
   firstNumber,
-  profilesText,
-  upper,
-  useSearchPool,
-  useSearchSort,
-  variantsText,
   type GeneratorSearch,
   type GeneratorSearchController,
 } from "./generatorSearch";
-import { t, tf, useUiTextState, resolveUiText, type UiText } from "./i18n";
-import { DetailsPopover } from "./ItemDetailsPopover";
-import { Media } from "./Media";
-import { LoadoutPreview } from "./PiecePreview";
+import { t, tf } from "./i18n";
 import { PopoverProvider } from "./PopoverProvider";
-import { ConfirmDialog, NameDialog } from "./SavedDialogs";
 import { occupiedCount, sameSelections } from "./SavedLoadouts";
 import {
   CriteriaEditor,
-  SYMBOL,
   blankCriterion,
   chipText,
   statOf,
@@ -79,7 +57,6 @@ import {
 import { useBuilderOptions } from "./useBuilderOptions";
 import {
   SortOrder,
-  SortValues,
   describeSort,
   sortTargets,
   toSortKeys,
@@ -134,20 +111,14 @@ export interface GeneratorSession {
   sort: DraftSort[];
   search?: SearchState;
   /** What is open and which page of variants each profile shows; kept while navigating. */
-  ui: GeneratorUi;
+  ui: BrowserState;
 }
 /**
  * Which combinations and stage profiles are open, and the page of concrete variants each profile
  * shows. It belongs to one search: a new search starts from an empty one (page 1 everywhere).
  */
-export interface GeneratorUi {
-  combinations: Record<string, { open: boolean; profile: number }>;
-  profiles: Record<string, { open: boolean; page: number }>;
-}
-export const emptyGeneratorUi = (): GeneratorUi => ({
-  combinations: {},
-  profiles: {},
-});
+export const emptyGeneratorUi = emptyBrowserState;
+
 export const emptyGeneratorSession = (): GeneratorSession => ({
   match_mode: "ALL",
   criteria: [],
@@ -201,6 +172,8 @@ export function EquipmentGenerator({
   useEffect(() => {
     if (options.data) update((s) => ({ ...s, options: options.data }));
   }, [options.data, update]);
+  const es = useLocale() === "es";
+  const [editing, setEditing] = useState(!session.search);
   const [resolved, setResolved] = useState<ResolvedSource>();
   // Options that belong to the source on screen (not the previous one still being replaced).
   const current = !options.loading && !options.error;
@@ -256,7 +229,7 @@ export function EquipmentGenerator({
     ...s,
     ui: emptyGeneratorUi(),
   });
-  const setUi = (change: (ui: GeneratorUi) => GeneratorUi) =>
+  const setUi = (change: (ui: BrowserState) => BrowserState) =>
     update((s) => ({ ...s, ui: change(s.ui) }));
   // The same query over the same frozen pool, ranked in another order. It never reads the form:
   // the criteria edited since Generate are not applied by changing the order.
@@ -276,177 +249,249 @@ export function EquipmentGenerator({
   return (
     <PopoverProvider scope="equipment-generator">
       <section
-        className="equipment-generator"
+        className="gen-workbench equipment-generator"
         aria-label={t("EquipmentGenerator")}
       >
-        <header className="builder-heading">
+        <header className="gx-heading">
           <div>
-            <span className="eyebrow">{t("egEyebrow")}</span>
             <h1>{t("EquipmentGenerator")}</h1>
-            <p className="muted">{t("egIntro")}</p>
           </div>
         </header>
-        <p className="notice">{t("egNotice")}</p>
-        <CandidateSourceSelect
-          domain="EQUIPMENT"
-          noun={t("coNounEquipment")}
-          value={session.source}
-          onChange={(source) => update((s) => ({ ...s, source }))}
-          onResolved={setResolved}
-        />
-        {options.error && (
-          <div role="alert" className="error">
-            {engineText(options.error)}{" "}
-            <button onClick={options.retry}>{t("retry")}</button>
-          </div>
-        )}
-        {!data && !options.error && <p role="status">{t("egLoading")}</p>}
         {data && (
-          <>
-            {current && (
-              <p className="muted" data-testid="pool-scope">
-                {tf("egPool", {
-                  source:
-                    session.source.type === "ALL"
-                      ? t("coWholeCatalogue")
-                      : sourceLabel(data.source.label),
-                  count: count(data.pool_size),
-                  space: count(data.search_space),
-                })}
-              </p>
-            )}
-            <CollapsibleSection
-              label={t("egCriteria")}
-              className="generator-criteria"
-              summary={tf(
-                session.criteria.length === 1
-                  ? "egCriterionCount"
-                  : "egCriteriaCount",
-                { count: session.criteria.length },
-              )}
-            >
-              <p className="muted">{t("egCriteriaHint")}</p>
-              <div className="drawer-fields">
-                <label htmlFor="generator-match">{t("sfMatchMode")}</label>
-                <select
-                  id="generator-match"
-                  value={session.match_mode}
-                  onChange={(e) =>
-                    update((s) => ({
-                      ...s,
-                      match_mode: e.target.value as MatchMode,
-                    }))
-                  }
-                >
-                  <option value="ALL">{t("sfMatchAll")}</option>
-                  <option value="ANY">{t("sfMatchAny")}</option>
-                </select>
+          <div className="gx-querybar">
+            <div className="gx-query-summary">
+              <div className="gx-chips">
+                <strong>
+                  {t(
+                    session.match_mode === "ALL" ? "sfMatchAll" : "sfMatchAny",
+                  )}
+                </strong>
+                {session.criteria.map((c) => (
+                  <span key={c.key}>
+                    {c.value !== ""
+                      ? chipText(semanticOptionsOf(data), {
+                          ...c,
+                          value: Number(c.value),
+                        })
+                      : displayLabel(
+                          statOf(semanticOptionsOf(data), c.stat_id)?.label ??
+                            c.stat_id,
+                        )}
+                  </span>
+                ))}
               </div>
-              <CriteriaEditor
-                options={semanticOptionsOf(data)}
-                criteria={session.criteria}
-                onChange={(criteria) => update((s) => ({ ...s, criteria }))}
-                maximumAction={(c) => {
-                  const stat = data.stats.find((s) => s.stat_id === c.stat_id);
-                  const kind =
-                    stat?.kinds.find((k) => k.id === c.kind) ?? stat?.kinds[0];
-                  if (!stat || !kind) return null;
-                  const objective = { stat_id: c.stat_id, kind_id: kind.id };
-                  const scope = {
-                    compositions: session.compositions.map(partsOf),
-                  };
-                  return (
-                    <StatMaximum
-                      key={JSON.stringify([
-                        objective,
-                        scope,
-                        data.pool_identity ?? data.pool_scope,
-                        session.source,
-                      ])}
-                      objective={objective}
-                      label={stat.label}
-                      kindLabel={kind.label}
-                      scopeLabel={`${data.source?.label ?? "All Equipment"} · ${session.compositions.every((s) => STANDARD_COMPOSITIONS.includes(s)) && session.compositions.length === 3 ? "Standard compositions" : `Selected compositions: ${session.compositions.join(" / ")}`}`}
-                      disabled={!sourceOk || !scope.compositions.length}
-                      calculate={() =>
-                        // The pool of the form at this moment, resolved by Rust.
-                        statMaximumApi.equipment(
-                          objective,
-                          scope,
-                          maximumPoolOf(session.source),
-                        )
-                      }
-                      builderDraft={builderDraft}
-                      onOpenInBuilder={onOpenInBuilder}
-                    />
+              <small>
+                {session.source.type === "ALL"
+                  ? t("coWholeCatalogue")
+                  : sourceLabel(data.source?.label ?? "")}{" "}
+                · {session.compositions.join(" / ")}
+                {session.sort.length > 0 && " · " + t("soTitle")}
+              </small>
+            </div>
+            <button
+              aria-expanded={editing}
+              onClick={() => setEditing(!editing)}
+            >
+              {editing
+                ? es
+                  ? "Cerrar filtros"
+                  : "Close filters"
+                : es
+                  ? "Editar filtros"
+                  : "Edit filters"}
+            </button>
+            <div className="generator-actions">
+              <button
+                type="button"
+                className="primary"
+                disabled={
+                  !valid ||
+                  tooMany ||
+                  session.compositions.length === 0 ||
+                  !sourceOk
+                }
+                onClick={() => {
+                  setEditing(false);
+                  void controller.start(
+                    toQuery(session),
+                    data.page_size,
+                    freshUi,
+                    session.source,
+                    toSortKeys(session.sort),
                   );
                 }}
-              />
-              {!valid && session.criteria.length > 0 && (
-                <p className="muted" role="status">
-                  {t("sfInvalid")}
-                </p>
-              )}
-              {tooMany && (
-                <p className="muted" role="status">
-                  {tf("egTooMany", { max: data.max_criteria })}
-                </p>
-              )}
-              <CompositionFilter
-                offered={data.compositions}
-                selected={session.compositions}
-                onChange={(compositions) =>
-                  update((s) => ({ ...s, compositions }))
-                }
-              />
-              <div className="generator-actions">
-                <button
-                  type="button"
-                  className="primary"
-                  disabled={
-                    !valid ||
-                    tooMany ||
-                    session.compositions.length === 0 ||
-                    !sourceOk
-                  }
-                  onClick={() =>
-                    controller.start(
-                      toQuery(session),
-                      data.page_size,
-                      freshUi,
-                      session.source,
-                      toSortKeys(session.sort),
-                    )
-                  }
-                >
-                  {t("egGenerate")}
-                </button>
-              </div>
-            </CollapsibleSection>
-            <SortOrder
-              stats={data.stats}
-              options={data.sort}
-              rows={session.sort}
-              onChange={(sort) => update((s) => ({ ...s, sort }))}
-              applied={search?.sort ?? []}
-              hasResults={!!search?.pool}
-              busy={!!search && busy(search)}
-              onApply={() => resort(toSortKeys(session.sort))}
-              onReset={() => {
-                update((s) => ({ ...s, sort: [] }));
-                if (search?.pool && search.sort.length) resort([]);
-              }}
-            />
-            <Results
-              options={data}
-              search={session.search}
-              controller={controller}
-              builderDraft={builderDraft}
-              onOpenInBuilder={onOpenInBuilder}
-              ui={session.ui}
-              setUi={setUi}
-            />
-          </>
+              >
+                {t("egGenerate")}
+              </button>
+            </div>
+          </div>
+        )}
+        <div className="gx-filterbody" hidden={!editing && !!data}>
+          {options.error && (
+            <div role="alert" className="error">
+              {engineText(options.error)}{" "}
+              <button onClick={options.retry}>{t("retry")}</button>
+            </div>
+          )}
+          {!data && !options.error && <p role="status">{t("egLoading")}</p>}
+
+          <GeneratorFilters
+            accessory={false}
+            count={session.criteria.length}
+            sortCount={session.sort.length}
+            criteria={
+              data && (
+                <>
+                  <div className="drawer-fields">
+                    <label htmlFor="generator-match">{t("sfMatchMode")}</label>
+                    <select
+                      id="generator-match"
+                      value={session.match_mode}
+                      onChange={(e) =>
+                        update((s) => ({
+                          ...s,
+                          match_mode: e.target.value as MatchMode,
+                        }))
+                      }
+                    >
+                      <option value="ALL">{t("sfMatchAll")}</option>
+                      <option value="ANY">{t("sfMatchAny")}</option>
+                    </select>
+                  </div>
+                  <CriteriaEditor
+                    options={semanticOptionsOf(data)}
+                    criteria={session.criteria}
+                    onChange={(criteria) => update((s) => ({ ...s, criteria }))}
+                    maximumAction={(c) => {
+                      const stat = data.stats.find(
+                        (s) => s.stat_id === c.stat_id,
+                      );
+                      const kind =
+                        stat?.kinds.find((k) => k.id === c.kind) ??
+                        stat?.kinds[0];
+                      if (!stat || !kind) return null;
+                      const objective = {
+                        stat_id: c.stat_id,
+                        kind_id: kind.id,
+                      };
+                      const scope = {
+                        compositions: session.compositions.map(partsOf),
+                      };
+                      return (
+                        <StatMaximum
+                          key={JSON.stringify([
+                            objective,
+                            scope,
+                            data.pool_identity ?? data.pool_scope,
+                            session.source,
+                          ])}
+                          objective={objective}
+                          label={stat.label}
+                          kindLabel={kind.label}
+                          scopeLabel={`${data.source?.label ?? "All Equipment"} · ${session.compositions.every((s) => STANDARD_COMPOSITIONS.includes(s)) && session.compositions.length === 3 ? "Standard compositions" : `Selected compositions: ${session.compositions.join(" / ")}`}`}
+                          disabled={!sourceOk || !scope.compositions.length}
+                          calculate={() =>
+                            // The pool of the form at this moment, resolved by Rust.
+                            statMaximumApi.equipment(
+                              objective,
+                              scope,
+                              maximumPoolOf(session.source),
+                            )
+                          }
+                          builderDraft={builderDraft}
+                          onOpenInBuilder={onOpenInBuilder}
+                        />
+                      );
+                    }}
+                  />
+                  {!valid && session.criteria.length > 0 && (
+                    <p className="muted" role="status">
+                      {t("sfInvalid")}
+                    </p>
+                  )}
+                  {tooMany && (
+                    <p className="muted" role="status">
+                      {tf("egTooMany", { max: data.max_criteria })}
+                    </p>
+                  )}
+
+                  <details className="gx-filterhelp">
+                    <summary>
+                      {es
+                        ? "Cómo se evalúan los criterios"
+                        : "How criteria work"}
+                    </summary>
+                    <p>{t("egCriteriaHint")}</p>
+                  </details>
+                </>
+              )
+            }
+            scope={
+              <>
+                <CandidateSourceSelect
+                  domain="EQUIPMENT"
+                  noun={t("coNounEquipment")}
+                  value={session.source}
+                  onChange={(source) => update((s) => ({ ...s, source }))}
+                  onResolved={setResolved}
+                />
+                {data && (
+                  <>
+                    <CompositionFilter
+                      offered={data.compositions}
+                      selected={session.compositions}
+                      onChange={(compositions) =>
+                        update((s) => ({ ...s, compositions }))
+                      }
+                    />
+
+                    {current && (
+                      <p className="muted" data-testid="pool-scope">
+                        {tf("egPool", {
+                          source:
+                            session.source.type === "ALL"
+                              ? t("coWholeCatalogue")
+                              : sourceLabel(data.source.label),
+                          count: count(data.pool_size),
+                          space: count(data.search_space),
+                        })}
+                      </p>
+                    )}
+                  </>
+                )}
+              </>
+            }
+            order={
+              data && (
+                <SortOrder
+                  inline
+                  stats={data.stats}
+                  options={data.sort}
+                  rows={session.sort}
+                  onChange={(sort) => update((s) => ({ ...s, sort }))}
+                  applied={search?.sort ?? []}
+                  hasResults={!!search?.pool}
+                  busy={!!search && busy(search)}
+                  onApply={() => resort(toSortKeys(session.sort))}
+                  onReset={() => {
+                    update((s) => ({ ...s, sort: [] }));
+                    if (search?.pool && search.sort.length) resort([]);
+                  }}
+                />
+              )
+            }
+          />
+        </div>
+        {data && (
+          <Results
+            options={data}
+            search={session.search}
+            controller={controller}
+            builderDraft={builderDraft}
+            onOpenInBuilder={onOpenInBuilder}
+            ui={session.ui}
+            setUi={setUi}
+          />
         )}
       </section>
     </PopoverProvider>
@@ -467,8 +512,16 @@ function Results({
   controller: EquipmentSearchController;
   builderDraft: EquipmentLoadout;
   onOpenInBuilder: (loadout: EquipmentLoadout) => void;
-} & UiProps) {
-  if (!search) return null;
+} & BrowserControls) {
+  const es = useLocale() === "es";
+  if (!search)
+    return (
+      <p className="gx-empty">
+        {es
+          ? "Elige los criterios y pulsa Generar combinaciones."
+          : "Choose your criteria and generate combinations."}
+      </p>
+    );
   const semantic = semanticOptionsOf(options);
   const visible = search.pages[search.page]?.combinations ?? [];
   const first = firstNumber(search);
@@ -480,7 +533,15 @@ function Results({
   );
   const headline = [
     ...search.query.criteria.map((c) => chipText(semantic, c)),
-  ].join(search.query.match_mode === "ALL" ? " AND " : " OR ");
+  ].join(
+    search.query.match_mode === "ALL"
+      ? es
+        ? " y "
+        : " and "
+      : es
+        ? " o "
+        : " or ",
+  );
   const compositions = search.query.compositions.length
     ? ` · ${search.query.compositions.map((c) => c.join(" + ")).join(", ")}`
     : "";
@@ -492,71 +553,96 @@ function Results({
       aria-label={t("egResults")}
       aria-busy={busy(search)}
     >
-      <h2>{t("egResults")}</h2>
-      <p className="muted">
-        {tf("egShowingFor", { query: headline })}
-        {compositions}
-      </p>
-      <FrozenPoolNote pool={search.pool} />
-      <p className="muted generator-levels">{t("egLevels")}</p>
-      <p className="muted generator-order" data-testid="combinations-order">
-        {search.sort.length
-          ? tf("soOrderCombinations", {
-              order: describeSort(
-                search.sort,
-                sortTargets(options.stats, options.sort.groups),
-              ),
-            })
-          : t("egOrderCombinations")}
-      </p>
-      <SearchSummary search={search} />
+      <div className="gx-applied">
+        <strong>
+          {count(search.total)} {es ? "combinaciones" : "combinations"}
+          {search.progress && search.progress.status !== "COMPLETE"
+            ? " · " + (es ? "parcial" : "partial")
+            : ""}
+        </strong>
+        <span>
+          {tf("egShowingFor", { query: headline })}
+          {compositions}
+        </span>
+      </div>
+      <details className="gx-method">
+        <summary>{es ? "Detalles de la búsqueda" : "Search details"}</summary>
+        <FrozenPoolNote pool={search.pool} />
+        <p className="muted generator-levels">{t("egLevels")}</p>
+        <p className="muted generator-order" data-testid="combinations-order">
+          {search.sort.length
+            ? tf("soOrderCombinations", {
+                order: describeSort(
+                  search.sort,
+                  sortTargets(options.stats, options.sort.groups),
+                ),
+              })
+            : t("egOrderCombinations")}
+        </p>
+        <SearchSummary search={search} />
+      </details>
       <SearchProgress search={search} controller={controller} />
-      <SearchNotices
-        search={search}
-        emptyNotice={
-          emptySlots.length
-            ? tf("egNoCandidates", { slots: emptySlots.join(", ") })
-            : null
+      <details
+        className="gx-notices"
+        open={
+          !!search.error ||
+          search.progress?.status === "INCOMPLETE" ||
+          search.progress?.status === "CANCELLED" ||
+          !visible.length
         }
-        onRetry={() =>
-          search.pages[1] && !search.progress
-            ? controller.go(search, search.requested)
-            : controller.start(
-                search.query,
-                search.pageSize,
-                (s) => ({
-                  ...s,
-                  ui: emptyGeneratorUi(),
-                }),
-                search.source,
-                search.sort,
-                search.pool?.frozen ?? search.intendedPool,
-              )
-        }
-      />
-      {pager}
-      <SearchPoolContext.Provider value={search.pool?.frozen}>
-        <SearchSortContext.Provider value={search.sort}>
-          <ol className="generated-list" start={first}>
-            {visible.map((combination, index) => (
-              <CombinationCard
-                key={combination.id}
-                combination={combination}
-                query={search.query}
-                number={first + index}
-                pageSize={VARIANTS_PAGE_SIZE}
-                options={semantic}
-                builderDraft={builderDraft}
-                onOpenInBuilder={onOpenInBuilder}
-                ordered={search.sort.length > 0}
-                ui={ui}
-                setUi={setUi}
-              />
-            ))}
-          </ol>
-        </SearchSortContext.Provider>
-      </SearchPoolContext.Provider>
-      {pager}
+      >
+        <summary>{es ? "Estado y avisos" : "Status and notices"}</summary>
+        <SearchNotices
+          search={search}
+          emptyNotice={
+            emptySlots.length
+              ? tf("egNoCandidates", { slots: emptySlots.join(", ") })
+              : null
+          }
+          onRetry={() =>
+            search.pages[1] && !search.progress
+              ? controller.go(search, search.requested)
+              : controller.start(
+                  search.query,
+                  search.pageSize,
+                  (s) => ({
+                    ...s,
+                    ui: emptyGeneratorUi(),
+                  }),
+                  search.source,
+                  search.sort,
+                  search.pool?.frozen ?? search.intendedPool,
+                )
+          }
+        />
+      </details>
+      {search.pool && (
+        <GeneratorBrowser
+          key={search.generation + "-" + search.page}
+          items={visible}
+          first={first}
+          pager={pager}
+          ui={ui}
+          setUi={setUi}
+          load={(i, p, page, limit) =>
+            equipmentGeneratorApi.variants({
+              query: search.query,
+              sort: search.sort,
+              pool: search.pool!.frozen,
+              profile: visible[i].profiles[p].key,
+              page,
+              limit,
+            })
+          }
+          onUse={(v) =>
+            onOpenInBuilder(copyLoadout((v as GeneratedLoadout).loadout))
+          }
+          needsConfirm={(v) =>
+            occupiedCount(builderDraft) > 0 &&
+            !sameSelections(builderDraft, (v as GeneratedLoadout).loadout)
+          }
+        />
+      )}
     </section>
   );
 }
@@ -575,646 +661,5 @@ function FrozenPoolNote({ pool }: { pool?: ResolvedPool }) {
         })}`}
       {info.kind === "COLLECTION" && ` · ${t("coFrozenNote")}`}
     </p>
-  );
-}
-
-/**
- * One page of the concrete variants of a stage profile, asked to Rust for exactly that page (the
- * profile's key, the page number and the page size); nothing accumulates. While another page is
- * on its way the previous one stays on screen.
- */
-function useVariantsPage(
-  profile: StageProfile,
-  query: GeneratorQuery,
-  size: number,
-  page: number,
-  enabled: boolean,
-) {
-  const [state, setState] = useState<{
-    data?: VariantsPage;
-    status: "idle" | "loading" | "failed";
-    error?: UiText;
-  }>({ status: "idle" });
-  const [attempt, setAttempt] = useState(0);
-  // The pool the search froze and the order it was ranked by: variants never leave either.
-  const pool = useSearchPool();
-  const sort = useSearchSort();
-  useEffect(() => {
-    if (!enabled || !pool) return;
-    let current = true;
-    setState((s) => ({ ...s, status: "loading", error: undefined }));
-    equipmentGeneratorApi
-      .variants({ query, sort, pool, profile: profile.key, page, limit: size })
-      .then((data) => {
-        if (current) setState({ data, status: "idle" });
-      })
-      .catch((error) => {
-        if (current)
-          setState((s) => ({
-            ...s,
-            status: "failed",
-            error: () => errorMessage(error),
-          }));
-      });
-    return () => {
-      current = false;
-    };
-  }, [profile.key, query, sort, pool, page, size, enabled, attempt]);
-  return {
-    ...state,
-    error: state.error === undefined ? undefined : resolveUiText(state.error),
-    retry: () => setAttempt((n) => n + 1),
-  };
-}
-
-/** Presentation size only; Rust's VariantIndex and API defaults are unchanged. */
-export const VARIANTS_PAGE_SIZE = 4;
-
-/** What the view remembers about what is open, so that leaving it and coming back keeps it. */
-interface UiProps {
-  ui: GeneratorUi;
-  setUi: (change: (ui: GeneratorUi) => GeneratorUi) => void;
-}
-
-/**
- * A structural combination: which sets and how many pieces each, with how many stage profiles and
- * concrete variants it holds. The stage profiles open on request.
- */
-function CombinationCard({
-  combination,
-  query,
-  number,
-  pageSize,
-  options,
-  builderDraft,
-  onOpenInBuilder,
-  ordered,
-  ui,
-  setUi,
-}: {
-  combination: GeneratedCombination;
-  query: GeneratorQuery;
-  number: number;
-  pageSize: number;
-  options: SemanticOptions;
-  builderDraft: EquipmentLoadout;
-  onOpenInBuilder: (loadout: EquipmentLoadout) => void;
-  /** The results were ranked by an order of the user's, not the default one. */
-  ordered: boolean;
-} & UiProps) {
-  const state = ui.combinations[combination.id] ?? {
-    open: false,
-    profile: 1,
-  };
-  const change = (next: Partial<typeof state>) =>
-    setUi((u) => ({
-      ...u,
-      combinations: {
-        ...u.combinations,
-        [combination.id]: { ...state, ...next },
-      },
-    }));
-  const profiles = combination.profiles;
-  const selected = profiles[state.profile - 1];
-  const profileNav = (
-    <div
-      className="variants-pages inspector-nav"
-      role="navigation"
-      aria-label={t("agProfileNavigation")}
-    >
-      <button
-        type="button"
-        disabled={state.profile <= 1}
-        onClick={() => change({ profile: state.profile - 1 })}
-      >
-        {t("agPreviousProfile")}
-      </button>
-      <span className="page-indicator" aria-live="polite">
-        {tf(combination.complete ? "agProfileOf" : "agProfileOfMin", {
-          position: count(state.profile),
-          total: count(profiles.length),
-        })}
-      </span>
-      <button
-        type="button"
-        disabled={state.profile >= profiles.length}
-        onClick={() => change({ profile: state.profile + 1 })}
-      >
-        {t("agNextProfile")}
-      </button>
-    </div>
-  );
-  return (
-    <li
-      className="generated-card combination-card"
-      aria-label={tf("egLoadoutTitle", { n: number })}
-    >
-      <header>
-        <h3>
-          {tf("egLoadoutTitle", { n: number })}{" "}
-          <span className="tag composition">
-            {combination.composition_label}
-          </span>
-        </h3>
-        <p
-          className={
-            state.open ? "compact-structure muted" : "combination-sets"
-          }
-          data-testid={state.open ? "compact-structure" : undefined}
-        >
-          {combination.sets
-            .map((s) => `${s.set_name} ×${s.pieces}`)
-            .join(" · ")}
-        </p>
-        {!state.open && profiles[0] && (
-          <div
-            className="combination-criteria"
-            role="group"
-            aria-label={t("agFirstProfileCriteria")}
-            data-testid="first-profile-criteria"
-          >
-            <h4>{t("agFirstProfileCriteria")}</h4>
-            <ul className="generated-criteria">
-              {profiles[0].representative.criteria.map((c, i) => (
-                <li key={i} className={c.matched ? "matched" : "unmatched"}>
-                  <span>
-                    {displayLabel(c.stat_label)}
-                    {(statOf(options, c.stat_id)?.kinds.length ?? 0) > 1 &&
-                      c.kind_label && (
-                        <small className="muted"> · {c.kind_label}</small>
-                      )}
-                  </span>
-                  <strong>{c.calculated_text ?? t("egNoContribution")}</strong>
-                  <span className="muted">
-                    {SYMBOL[c.comparator]} {c.required_text}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <SortValues values={profiles[0].representative.sort_values} />
-          </div>
-        )}
-        <p
-          className="muted combination-counts"
-          data-testid="combination-counts"
-        >
-          {upper(profilesText(combination.profile_count, combination.complete))}
-          {" · "}
-          {variantsText(combination.variant_count, combination.complete)}
-        </p>
-      </header>
-      <button
-        type="button"
-        aria-expanded={state.open}
-        onClick={() => change({ open: !state.open })}
-      >
-        {state.open ? t("egHideProfiles") : t("egShowProfiles")}
-      </button>
-      {state.open && (
-        <section className="stage-profiles" aria-label={t("egProfilesTitle")}>
-          <p className="muted">{t("egProfilesHint")}</p>
-          <p className="muted" data-testid="profiles-order">
-            {t(ordered ? "soProfilesOrder" : "egProfilesOrder")}
-          </p>
-          {selected && (
-            <>
-              {profileNav}
-              <ol className="profile-list" start={state.profile}>
-                <ProfileRow
-                  key={selected.id}
-                  profile={selected}
-                  number={state.profile}
-                  query={query}
-                  pageSize={pageSize}
-                  options={options}
-                  builderDraft={builderDraft}
-                  onOpenInBuilder={onOpenInBuilder}
-                  ui={ui}
-                  setUi={setUi}
-                />
-              </ol>
-              {profileNav}
-            </>
-          )}
-        </section>
-      )}
-    </li>
-  );
-}
-
-/**
- * One stage profile: what makes it different (the bonuses that are really active at their
- * effective stage and the totals of the criteria, both decided by Rust) and, on request, its
- * concrete variants, one page at a time in the order Rust lists them.
- */
-function ProfileRow({
-  profile,
-  number,
-  query,
-  pageSize,
-  options,
-  builderDraft,
-  onOpenInBuilder,
-  ui,
-  setUi,
-}: {
-  profile: StageProfile;
-  number: number;
-  query: GeneratorQuery;
-  /** Concrete variants per page. */
-  pageSize: number;
-  options: SemanticOptions;
-  builderDraft: EquipmentLoadout;
-  onOpenInBuilder: (loadout: EquipmentLoadout) => void;
-} & UiProps) {
-  const representative = profile.representative;
-  const summary = profile.variants;
-  const single = summary.complete && summary.count === 1;
-  const state = ui.profiles[profile.id] ?? { open: single, page: 1 };
-  const change = (next: Partial<typeof state>) =>
-    setUi((u) => ({
-      ...u,
-      profiles: { ...u.profiles, [profile.id]: { ...state, ...next } },
-    }));
-  const variants = useVariantsPage(
-    profile,
-    query,
-    pageSize,
-    state.page,
-    state.open && !single,
-  );
-  const data = single
-    ? {
-        variants: [representative],
-        total: 1,
-        complete: true,
-        page: 1,
-        page_count: 1,
-        from: 1,
-        to: 1,
-      }
-    : variants.data;
-  // A page that no longer exists (the total changed) falls back to the last one.
-  useEffect(() => {
-    if (
-      data &&
-      state.page > 1 &&
-      data.variants.length === 0 &&
-      data.page_count > 0 &&
-      state.page > data.page_count
-    )
-      change({ page: data.page_count });
-  });
-  const [dialog, setDialog] = useState<{
-    kind: "save" | "replace";
-    variant: GeneratedLoadout;
-    n: number;
-  }>();
-  const [busy, setBusy] = useState(false);
-  const [dialogError, setDialogError] = useUiTextState();
-  const [notice, setNotice] = useUiTextState();
-  const restore = useRef<HTMLElement | null>(null);
-  const close = () => {
-    setDialog(undefined);
-    setDialogError("");
-  };
-  const open = (variant: GeneratedLoadout) => {
-    onOpenInBuilder(copyLoadout(variant.loadout));
-    close();
-  };
-  async function save(name: string) {
-    if (!dialog) return;
-    setBusy(true);
-    try {
-      const saved = await savedEquipmentApi.create(
-        name,
-        dialog.variant.loadout,
-      );
-      setNotice(() => tf("egSavedNotice", { name: saved.name }));
-      close();
-    } catch (error) {
-      setDialogError(() => errorMessage(error));
-    } finally {
-      setBusy(false);
-    }
-  }
-  return (
-    <li
-      className="stage-profile"
-      aria-label={tf("egProfileTitle", { n: number })}
-    >
-      <header>
-        <h4>{tf("egProfileTitle", { n: number })}</h4>
-        <span className="tag" data-testid="profile-variants">
-          {variantsText(summary.count, summary.complete)}
-        </span>
-      </header>
-      <div className="generated-details">
-        <h5>{t("egProfileBonuses")}</h5>
-        {representative.bonuses.length ? (
-          <ul className="generated-bonuses">
-            {representative.bonuses.map((b) => (
-              <li key={`${b.set_id}/${b.threshold}`}>
-                {tf("egBonusChip", {
-                  set: b.set_name,
-                  threshold: b.threshold,
-                  stage: b.text.stage,
-                })}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="muted">{t("egNoBonuses")}</p>
-        )}
-        <h5>{t("egTotals")}</h5>
-        <ul className="generated-criteria">
-          {representative.criteria.map((c, i) => (
-            <li key={i} className={c.matched ? "matched" : "unmatched"}>
-              <span>
-                {displayLabel(c.stat_label)}
-                {(statOf(options, c.stat_id)?.kinds.length ?? 0) > 1 &&
-                  c.kind_label && (
-                    <small className="muted"> · {c.kind_label}</small>
-                  )}
-              </span>
-              <strong>{c.calculated_text ?? t("egNoContribution")}</strong>
-              <span className="muted">
-                {SYMBOL[c.comparator]} {c.required_text}
-              </span>
-              {c.contributions.length > 0 && (
-                <details>
-                  <summary>
-                    {tf("egContributions", { count: c.contributions.length })}
-                  </summary>
-                  <ul>
-                    {c.contributions.map((p, j) => (
-                      <li key={j}>
-                        {contributionLabel(p.label)}{" "}
-                        <span className="tag">
-                          {displayLabel(p.stage_label)}
-                        </span>{" "}
-                        {p.value}
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-            </li>
-          ))}
-        </ul>
-        <SortValues values={representative.sort_values} />
-        {summary.has_tradeoffs && <p className="muted">{t("egTradeoffs")}</p>}
-      </div>
-      <button
-        type="button"
-        aria-expanded={state.open}
-        onClick={() => change({ open: !state.open })}
-      >
-        {state.open ? t("egHideVariants") : t("egShowVariants")}
-      </button>
-      {state.open && (
-        <section
-          className="generated-variants"
-          aria-label={t("egVariantsTitle")}
-          aria-busy={variants.status === "loading"}
-        >
-          <p className="muted">{t("egVariantsHint")}</p>
-          <p className="muted">{t("egVariantsOrder")}</p>
-          {variants.status === "loading" && !data && (
-            <p role="status">{t("egVariantsLoading")}</p>
-          )}
-          {variants.error && (
-            <div role="alert" className="error">
-              {engineText(variants.error)}{" "}
-              <button type="button" onClick={variants.retry}>
-                {t("retry")}
-              </button>
-            </div>
-          )}
-          {data && data.total > 0 && data.variants.length > 0 && (
-            <p className="variants-range" data-testid="variants-range">
-              {tf(
-                data.complete ? "egVariantsShowing" : "egVariantsShowingMin",
-                {
-                  from: count(data.from),
-                  to: count(data.to),
-                  total: count(data.total),
-                },
-              )}
-            </p>
-          )}
-          {data && (
-            <ol className="variant-list">
-              {data.variants.map((variant, index) => (
-                <VariantCard
-                  key={variant.key}
-                  variant={variant}
-                  number={data.from + index}
-                  onOpen={(e) => {
-                    restore.current = e.currentTarget;
-                    // A different loadout already in the builder is confirmed before it is replaced.
-                    if (
-                      occupiedCount(builderDraft) === 0 ||
-                      sameSelections(builderDraft, variant.loadout)
-                    )
-                      open(variant);
-                    else
-                      setDialog({
-                        kind: "replace",
-                        variant,
-                        n: data.from + index,
-                      });
-                  }}
-                  onSave={(e) => {
-                    restore.current = e.currentTarget;
-                    setDialog({
-                      kind: "save",
-                      variant,
-                      n: data.from + index,
-                    });
-                  }}
-                />
-              ))}
-            </ol>
-          )}
-          {data && data.page_count > 1 && (
-            <PageNav
-              page={data.page}
-              pages={data.page_count}
-              exact={data.complete}
-              onPage={(page) => change({ page })}
-            />
-          )}
-          {notice && (
-            <span role="status" className="generated-notice">
-              {notice}
-            </span>
-          )}
-        </section>
-      )}
-      {dialog?.kind === "save" && (
-        <NameDialog
-          title={t("svSaveTitle")}
-          intro={tf("svSaveIntro", { count: 6 })}
-          initial=""
-          confirm={t("svSave")}
-          busy={busy}
-          error={dialogError}
-          restore={restore}
-          onCancel={close}
-          onSubmit={save}
-        />
-      )}
-      {dialog?.kind === "replace" && (
-        <ConfirmDialog
-          title={t("egReplaceTitle")}
-          body={t("egReplaceBody")}
-          confirm={t("egReplace")}
-          busy={false}
-          error=""
-          restore={restore}
-          onCancel={close}
-          onConfirm={() => open(dialog.variant)}
-        />
-      )}
-    </li>
-  );
-}
-
-/** Previous / Next with the current page and the number of pages (never a button per page). */
-export function PageNav({
-  page,
-  pages,
-  exact,
-  onPage,
-}: {
-  page: number;
-  pages: number;
-  exact: boolean;
-  onPage: (page: number) => void;
-}) {
-  return (
-    <div
-      className="variants-pages"
-      role="navigation"
-      aria-label={t("egVariantPages")}
-    >
-      <button type="button" disabled={page <= 1} onClick={() => onPage(1)}>
-        {t("egFirstPage")}
-      </button>
-      <button
-        type="button"
-        disabled={page <= 1}
-        onClick={() => onPage(page - 1)}
-      >
-        {t("egPreviousPage")}
-      </button>
-      <span className="page-indicator" aria-current="page">
-        {tf(exact ? "egPageOf" : "egPageOfAtLeast", {
-          page: count(page),
-          pages: count(pages),
-        })}
-      </span>
-      <button
-        type="button"
-        disabled={page >= pages}
-        onClick={() => onPage(page + 1)}
-      >
-        {t("egNextPage")}
-      </button>
-      <button
-        type="button"
-        disabled={!exact || page >= pages}
-        onClick={() => onPage(pages)}
-      >
-        {t("egLastPage")}
-      </button>
-    </div>
-  );
-}
-
-/**
- * One concrete variant: its six exact pieces, each with the Equipment Builder's contextual
- * preview for THIS loadout (hover or focus to look, click to pin), and the actions that hand it to
- * the Equipment Builder or to Saved Loadouts. The preview content is what Rust resolved for this
- * variant; nothing about thresholds, stages or activation is decided here.
- */
-function VariantCard({
-  variant,
-  number,
-  onOpen,
-  onSave,
-}: {
-  variant: GeneratedLoadout;
-  /** Position in the whole listing, from 1. */
-  number: number;
-  onOpen: (e: MouseEvent<HTMLButtonElement>) => void;
-  onSave: (e: MouseEvent<HTMLButtonElement>) => void;
-}) {
-  return (
-    <li className="variant" aria-label={tf("egVariantNumber", { n: number })}>
-      <header>
-        <h5>{tf("egVariantNumber", { n: number })}</h5>
-        <div className="generated-actions">
-          <CompareButton
-            recipe={{ type: "EQUIPMENT_BUILD", loadout: variant.loadout }}
-            name={tf("egVariantNumber", { n: number })}
-            origin="GENERATOR"
-          />
-          <button
-            type="button"
-            aria-label={tf("egOpenVariant", { n: number })}
-            onClick={onOpen}
-          >
-            {t("egOpen")}
-          </button>
-          <button
-            type="button"
-            aria-label={tf("egSaveVariant", { n: number })}
-            onClick={onSave}
-          >
-            {t("egSaveAs")}
-          </button>
-        </div>
-      </header>
-      <ul className="generated-slots">
-        {variant.slots.map((piece) => {
-          const title = `${piece.set_name} ${piece.name}`;
-          const image = (
-            <Media id={piece.asset_id} name={title} className="piece-image" />
-          );
-          return (
-            <li key={`${piece.set_id}|${piece.piece_id}`}>
-              <DetailsPopover
-                label={tf("egPieceLabel", { n: number, title })}
-                className="preview-trigger"
-                panelClassName="builder-preview"
-                panelSize={{ width: 440, height: 480 }}
-                content={
-                  <LoadoutPreview
-                    preview={variant.previews.find(
-                      (p) => p.slot === piece.slot,
-                    )}
-                    current={{
-                      piece_id: piece.piece_id,
-                      stage: piece.stage,
-                      title,
-                    }}
-                  />
-                }
-              >
-                {image}
-              </DetailsPopover>
-              <span className="generated-slot-text">
-                <b>{piece.name}</b>
-                <small>
-                  {piece.set_name} · <span className="tag">{piece.stage}</span>
-                </small>
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-    </li>
   );
 }

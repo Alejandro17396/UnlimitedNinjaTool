@@ -17,6 +17,53 @@ import { ItemDetailsPopover } from "./ItemDetailsPopover";
 import { BonusText } from "./ItemDetailsPopover";
 import { PlayerDetail } from "./PlayerDetail";
 import type { Bonus, Detail, EffectRow } from "./api";
+import { metrics, narrative } from "./set-library/bonuses";
+
+it("sums full-set thresholds with provenance and keeps flat, capped and conditional effects separate", () => {
+  const attack = {
+    ...row,
+    effect: "Attack",
+    permanent_stat: { stat_id: "stat:attack", value: 20, percent: true },
+  };
+  const six = {
+    ...attack,
+    permanent_stat: { ...attack.permanent_stat, value: 21 },
+  };
+  const result = metrics([
+    { ...bonus, rows: [attack] },
+    {
+      ...bonus,
+      heading: "6-piece bonus",
+      rows: [
+        six,
+        {
+          ...six,
+          operation: "Add Flat",
+          permanent_stat: { ...six.permanent_stat, percent: false },
+        },
+        { ...six, cap: "Can Exceed Cap" },
+        { ...six, trigger: "On Skill", permanent_stat: undefined },
+      ],
+    },
+  ]);
+  expect([...result.values()].map((m) => m.value)).toEqual([41, 21, 21]);
+  expect([...result.values()][0].parts).toEqual(
+    new Map([
+      ["2-piece bonus", 20],
+      ["6-piece bonus", 21],
+    ]),
+  );
+  expect(
+    narrative(
+      {
+        ...bonus,
+        rows: [attack],
+        source_text: "Attack +20%. After a skill, gains Strong State.",
+      },
+      false,
+    ),
+  ).toBe("After a skill, gains Strong State.");
+});
 it("renders source-only bonuses without a stray zero or empty evidence disclosure", () => {
   const { container } = render(
     <BonusText
@@ -41,6 +88,7 @@ vi.mock("@tauri-apps/api/core", () => ({
 const row: EffectRow = {
   id: "effect:1",
   effect: "Damage Rate",
+  permanent_stat: { stat_id: "stat:damage_rate", value: 20, percent: true },
   value: "+20%",
   target: "Self",
   source: "2-piece bonus",
@@ -163,8 +211,10 @@ it("switches stats, originals and structured effects together while retaining Te
   render(<App />);
   await user.click(screen.getByRole("button", { name: /Equipment$/ }));
   await user.click(await screen.findByRole("button", { name: /Yin-Yang/ }));
-  expect(await screen.findByText("78500")).toBeInTheDocument();
-  expect(screen.getByText(bonus.source_text!)).toBeInTheDocument();
+  await user.click(await screen.findByRole("button", { name: "Piece stats" }));
+  expect(within(screen.getByRole("dialog")).getByText("78500")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Close" }));
+  expect(screen.getByRole("heading", { name: "2-piece bonus" })).toBeVisible();
   await user.click(screen.getByRole("button", { name: /Kunai/ }));
   let context = within(screen.getByRole("region", { name: /Kunai/ }));
   expect(context.getByText("BASE")).toBeInTheDocument();
@@ -177,14 +227,19 @@ it("switches stats, originals and structured effects together while retaining Te
   ).not.toBeInTheDocument();
   context = within(screen.getByRole("region", { name: "Set Details" }));
   expect(context.getByText(bonus.source_text!)).toBeInTheDocument();
-  expect(screen.queryByRole("option", { name: "R1" })).not.toBeInTheDocument();
-  await user.selectOptions(
-    screen.getByRole("combobox", { name: "Variant" }),
-    "R2",
-  );
-  expect(screen.getByText("86500")).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "R1" })).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "R2" }));
+  await user.click(screen.getByRole("button", { name: "Piece stats" }));
+  expect(
+    screen.getByRole("dialog").querySelector("td.set-active-stage"),
+  ).toHaveTextContent("86500");
+  await user.click(screen.getByRole("button", { name: "Close" }));
   expect(screen.queryByText("78500")).not.toBeInTheDocument();
-  expect(screen.getByText("R2 original wording")).toBeInTheDocument();
+  expect(
+    screen
+      .getAllByText("R2 original wording")
+      .some((el) => el.className === "set-passage"),
+  ).toBe(true);
   expect(
     screen.queryByRole("region", { name: "Set Details" }),
   ).not.toBeInTheDocument();
@@ -197,10 +252,7 @@ it("switches stats, originals and structured effects together while retaining Te
   await user.keyboard("{Escape}");
   await user.click(screen.getByRole("tab", { name: "Structured Effects" }));
   expect(screen.getByRole("cell", { name: "+30%" })).toBeInTheDocument();
-  await user.selectOptions(
-    screen.getByRole("combobox", { name: "Variant" }),
-    "BASE",
-  );
+  await user.click(screen.getByRole("button", { name: "Base" }));
   expect(screen.getByRole("cell", { name: "+20%" })).toBeInTheDocument();
   expect(screen.getByRole("cell", { name: "Self" })).toBeInTheDocument();
   await user.click(screen.getByRole("tab", { name: /Technical/ }));
@@ -257,22 +309,23 @@ it("shows stage-level editorial corrections only for the variant that has them",
   render(<App />);
   await user.click(screen.getByRole("button", { name: /Accessories$/ }));
   await user.click(await screen.findByRole("button", { name: /Izanami/ }));
-  expect(await screen.findByText("78500")).toBeInTheDocument();
+  await user.click(await screen.findByRole("button", { name: "Piece stats" }));
+  expect(within(screen.getByRole("dialog")).getByText("78500")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Close" }));
   expect(screen.queryByText("Editorial notes")).not.toBeInTheDocument();
-  await user.selectOptions(
-    screen.getByRole("combobox", { name: "Variant" }),
-    "R1",
-  );
+  await user.click(screen.getByRole("button", { name: "R1" }));
   const notes = within(screen.getByRole("region", { name: "Editorial notes" }));
+  await user.click(notes.getByText("Editorial notes"));
   expect(
     notes.getByText(/keeps the BASE piece stats by mistake/),
   ).toBeVisible();
   expect(notes.getByText(/User verified in game/)).toBeInTheDocument();
-  expect(screen.getByText("69500")).toBeInTheDocument();
-  await user.selectOptions(
-    screen.getByRole("combobox", { name: "Variant" }),
-    "BASE",
-  );
+  await user.click(screen.getByRole("button", { name: "Piece stats" }));
+  expect(
+    screen.getByRole("dialog").querySelector("td.set-active-stage"),
+  ).toHaveTextContent("69500");
+  await user.click(screen.getByRole("button", { name: "Close" }));
+  await user.click(screen.getByRole("button", { name: "Base" }));
   expect(screen.queryByText("Editorial notes")).not.toBeInTheDocument();
 });
 it("structured effects keep per-target and per-activation chance distinct", async () => {

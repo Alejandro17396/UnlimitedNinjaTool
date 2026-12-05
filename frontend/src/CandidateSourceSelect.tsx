@@ -45,7 +45,9 @@ export function CandidateSourceSelect({
   value,
   onChange,
   onResolved,
+  compactCount,
 }: {
+  compactCount?: number | null;
   domain: CollectionDomain;
   /** `Equipment`, `Accessories`, `Ninjas`: names the `All` option. */
   noun: string;
@@ -171,7 +173,14 @@ export function CandidateSourceSelect({
           </button>
         </div>
       )}
-      {info && (
+      {compactCount !== undefined && (
+        <small className="nx-source-count">
+          {compactCount === null
+            ? "…"
+            : tf("coSourceCandidates", { count: compactCount })}
+        </small>
+      )}
+      {info && compactCount === undefined && (
         <p className="muted source-note" data-testid="source-summary">
           {tf("coSourceUsable", {
             usable: info.members_usable,

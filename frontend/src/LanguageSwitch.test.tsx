@@ -97,10 +97,13 @@ it("updates existing table headers while retaining the original game prose and t
   await user.click(await screen.findByRole("button", { name: /Entry 01/ }));
   await screen.findByText("Sun Organ");
   await user.click(screen.getByRole("button", { name: "Español" }));
+  await user.click(screen.getByRole("button", { name: "Traducción fiel" }));
   const originalParagraph = document.querySelector("p.original-text");
   expect(originalParagraph).toHaveTextContent(originalText);
   expect(originalParagraph).toHaveAttribute("lang", "en");
+  await user.click(screen.getByRole("button", { name: "Estadísticas" }));
   expect(screen.getByText("Agilidad")).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Cerrar" }));
   await user.click(screen.getByRole("tab", { name: "Efectos estructurados" }));
   expect(
     screen.getByRole("columnheader", { name: "Estadística / Efecto" }),

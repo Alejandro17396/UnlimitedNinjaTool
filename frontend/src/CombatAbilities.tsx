@@ -1,109 +1,127 @@
 import { useState } from "react";
 import { api } from "./api";
-import { t, useLocale } from "./i18n";
-import { displayLabel } from "./i18n/presentation";
+import { t } from "./i18n";
 import { mainSkill } from "./mainSkills";
 import { mainTalent } from "./mainBuild";
-import { ProseSections } from "./PlayerDetail";
+import { SourcePassage } from "./ninja-library/NinjaLibraryOverview";
+import { readAbilities, type AbilityKind } from "./ninja-library/reading";
 import { StatusText } from "./StatusHelp";
 import { useEvaluation } from "./useEvaluation";
 
 interface Props {
   characterId: string;
-  awakeningStage: string;
-  isMain: boolean;
+  isMain?: boolean;
+  previewStage?: string;
   talent?: string | null;
   skill?: string | null;
 }
 
+function kindLabel(kind: AbilityKind) {
+  return t(
+    kind === "Talent"
+      ? "cmpTalent"
+      : kind === "Skill"
+        ? "cmpSkill"
+        : "cmpNormal",
+  );
+}
+
 export function CombatAbilities({
   characterId,
-  awakeningStage,
   isMain,
+  previewStage,
   talent,
   skill,
 }: Props) {
-  const es = useLocale() === "es";
-  const [selected, setIndex] = useState<number>();
+  const [selected, select] = useState<number>();
   const detail = useEvaluation(isMain ? undefined : characterId, (id) =>
     api.detail("Ninjas", id),
   );
-  if (isMain) {
-    const selected = mainTalent(talent);
-    const active = mainSkill(skill);
-    return (
-      <div className="combat-abilities">
-        <strong>{displayLabel("Talent")}</strong>
-        {selected ? (
-          <section>
-            <h4>{selected.name}</h4>
-            <p lang="en">
-              <StatusText heading={selected.name} text={selected.description} />
-            </p>
-          </section>
-        ) : (
-          <p>{t("fbMainNote")}</p>
-        )}
-        <strong>{displayLabel("Skill")}</strong>
-        {active ? (
-          <section>
-            <h4>{active.name}</h4>
-            <p lang="en">
-              <StatusText heading={active.name} text={active.description} />
-            </p>
-          </section>
-        ) : (
-          <p>{t("battleNoMainSkill")}</p>
-        )}
-      </div>
-    );
-  }
   if (detail.error)
     return (
       <p role="alert">
         {detail.error} <button onClick={detail.retry}>{t("retry")}</button>
       </p>
     );
-  if (detail.pending || !detail.result)
+  if (!isMain && (detail.pending || !detail.result))
     return <p role="status">{t("loadingDetail")}</p>;
-  const entries = detail.result.player.prose;
+
+  const abilities = readAbilities(
+    detail.result?.player.prose ?? [],
+    characterId,
+  );
+  const sections = isMain
+    ? (
+        [
+          ["Talent", mainTalent(talent)],
+          ["Skill", mainSkill(skill)],
+        ] as const
+      ).map(([kind, entry]) => ({
+        label: kindLabel(kind),
+        title: entry?.name,
+        stage: undefined,
+        content: entry ? (
+          <p lang="en">
+            <StatusText heading={entry.name} text={entry.description} />
+          </p>
+        ) : (
+          <p>{t(kind === "Talent" ? "fbMainNote" : "battleNoMainSkill")}</p>
+        ),
+      }))
+    : (["Talent", "Skill", "Normal Attack"] as const)
+        .flatMap((kind) => {
+          const matches = abilities.filter((a) => a.kind === kind);
+          return matches.map((ability, i) => ({
+            label: kindLabel(kind) + (matches.length > 1 ? " " + (i + 1) : ""),
+            ability,
+          }));
+        })
+        .flatMap(({ label, ability }) => [
+          {
+            label,
+            title: ability.title,
+            stage: undefined,
+            prose: ability.prose,
+          },
+          ...ability.awakenings.map((prose) => ({
+            label: label + " · " + (prose.awakening_stage ?? t("nbAwakening")),
+            title: prose.name.split(" · ").slice(1).join(" · ") || prose.name,
+            stage: prose.awakening_stage,
+            prose,
+          })),
+        ])
+        .sort((a, b) => Number(!!a.stage) - Number(!!b.stage))
+        .map(({ prose, title, ...entry }) => ({
+          ...entry,
+          title:
+            prose.original?.text.split(/\r?\n/, 1)[0].trim() === title
+              ? undefined
+              : title,
+          content: <SourcePassage prose={prose} />,
+        }));
   const index =
     selected ??
     Math.max(
       0,
-      entries.findIndex(
-        (p) =>
-          p.awakening_stage === awakeningStage &&
-          p.heading === "Talent Awakening",
-      ),
+      sections.findIndex((s) => s.stage === previewStage),
     );
-  const entry = entries[index] ?? entries[0];
-  const activeStage = awakeningStage === "BASE" ? "Base" : awakeningStage;
+  const entry = sections[index];
   if (!entry) return <p>{t("originalMissing")}</p>;
   return (
     <div className="combat-abilities">
-      <strong>
-        {es ? "Despertar en combate" : "Combat awakening"} · {activeStage}
-      </strong>
-      {entries.length > 1 && (
-        <select
-          aria-label={t("battleReadAbility")}
-          value={index}
-          onChange={(event) => setIndex(Number(event.currentTarget.value))}
-        >
-          {entries.map((item, i) => (
-            <option key={i} value={i}>
-              {displayLabel(item.heading)} · {item.name}
-              {item.awakening_stage === awakeningStage
-                ? es
-                  ? " · Etapa elegida"
-                  : " · Selected stage"
-                : ""}
-            </option>
-          ))}
-        </select>
-      )}
-      <ProseSections prose={[entry]} />
+      <div
+        className="combat-ability-buttons"
+        role="group"
+        aria-label={t("battleReadAbility")}
+      >
+        {sections.map((s, i) => (
+          <button key={i} aria-pressed={i === index} onClick={() => select(i)}>
+            {s.label}
+          </button>
+        ))}
+      </div>
+      {entry.title && <h4>{entry.title}</h4>}
+      {entry.content}
     </div>
   );
 }

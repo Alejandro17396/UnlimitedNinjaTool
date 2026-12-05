@@ -206,8 +206,10 @@ const concrete: ConcretePage = {
   presentation: [concretePresentation(build)],
 };
 const opened = vi.fn();
-function Harness() {
-  const [s, update] = useState(emptyNinjaGeneratorSession);
+function Harness({ detailedView = true }: { detailedView?: boolean } = {}) {
+  const [s, update] = useState<ReturnType<typeof emptyNinjaGeneratorSession>>(
+    () => ({ ...emptyNinjaGeneratorSession(), detailedView }),
+  );
   const c = useNinjaGenerator(update);
   const [view, setView] = useState("generator");
   return view === "generator" ? (
@@ -777,7 +779,12 @@ it("ignores late query and page answers after replacement/navigation", async () 
     )
     .mockResolvedValueOnce({ ...response, session_id: "new" });
   const { result } = renderHook(() => {
-    const [s, update] = useState(emptyNinjaGeneratorSession);
+    const [s, update] = useState(
+      () =>
+        ({ ...emptyNinjaGeneratorSession(), detailedView: true }) as ReturnType<
+          typeof emptyNinjaGeneratorSession
+        >,
+    );
     return { s, c: useNinjaGenerator(update) };
   });
   const q = {
@@ -858,6 +865,9 @@ it("App atomically copies the exact ManualNinjaBuild and retains the Generator s
   render(<App />);
   await user.click(screen.getByRole("button", { name: "Ninja Generator" }));
   await user.click(
+    await screen.findByRole("button", { name: "Detailed view" }),
+  );
+  await user.click(
     await screen.findByRole("button", { name: "Generate complete builds" }),
   );
   await user.click(
@@ -906,7 +916,12 @@ it("ignores an old inspector response after a query replaces the Ninja pool", as
       }),
   );
   const { result } = renderHook(() => {
-    const [s, update] = useState(emptyNinjaGeneratorSession);
+    const [s, update] = useState(
+      () =>
+        ({ ...emptyNinjaGeneratorSession(), detailedView: true }) as ReturnType<
+          typeof emptyNinjaGeneratorSession
+        >,
+    );
     return { s, c: useNinjaGenerator(update) };
   });
   const q = {
@@ -1425,7 +1440,12 @@ function GeneratorWithDraft({
 }: {
   onOpen: (b: NinjaBuildDraft) => void;
 }) {
-  const [s, update] = useState(emptyNinjaGeneratorSession);
+  const [s, update] = useState(
+    () =>
+      ({ ...emptyNinjaGeneratorSession(), detailedView: true }) as ReturnType<
+        typeof emptyNinjaGeneratorSession
+      >,
+  );
   const c = useNinjaGenerator(update);
   return (
     <NinjaGenerator
@@ -2079,4 +2099,100 @@ it("exposes context failure reasons for a ninja that has no certified families t
   expect(
     screen.queryByRole("button", { name: "View families" }),
   ).not.toBeInTheDocument();
+});
+
+it("jumps by exact rank and expands the native contributions of the selected build", async () => {
+  const user = userEvent.setup();
+  const last = "9007199254741103";
+  vi.mocked(ninjaGeneratorApi.profiles).mockImplementation(
+    async (_sid, _fid, offset) => ({
+      ...profiles,
+      offset,
+      count: exact("1792"),
+      has_more: offset + 5 < 1792,
+      items: Array.from({ length: Math.min(5, 1792 - offset) }, (_, i) => ({
+        ...profiles.items[0],
+        id: offset + i,
+        concrete_count: last,
+      })),
+    }),
+  );
+  vi.mocked(ninjaGeneratorApi.concrete).mockImplementation(
+    async (_s, _f, _p, offset) => ({
+      ...concrete,
+      offset,
+      count: exact(last),
+      items: Array.from({ length: 6 }, () => build),
+      presentation: Array.from({ length: 6 }, () =>
+        concretePresentation(build),
+      ),
+    }),
+  );
+  const base = {
+    stat: "CC Resistance",
+    operation: "ADD_PERCENT_POINTS",
+    stacking: "ADDITIVE",
+    cap: "",
+    id: "0",
+    source: "",
+    value: "+220%",
+  };
+  vi.mocked(ninjaGeneratorApi.inspect).mockImplementation(
+    async (_s, _f, _p, rank) =>
+      ({
+        summary: [base],
+        ledger: [
+          { ...base, source: "Talent", value: "+175%" },
+          { ...base, source: "Set " + rank, value: "+45%" },
+        ],
+        raw: {
+          summary: [
+            { stat_id: "stat:control_resistance", ledger_indices: [0, 1] },
+          ],
+        },
+      }) as NinjaBuild,
+  );
+  render(<Harness detailedView={false} />);
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  await screen.findByRole("button", { name: "Go to last · Bonus profile" });
+  const profileField = await screen.findByRole("textbox", {
+    name: "Go to · Bonus profile",
+  });
+  await user.clear(profileField);
+  await user.type(profileField, "1700{Enter}");
+  await waitFor(() =>
+    expect(ninjaGeneratorApi.profiles).toHaveBeenCalledWith("s1", 0, 1695),
+  );
+  const variant = await screen.findByRole("textbox", {
+    name: "Go to · Variant",
+  });
+  await waitFor(() =>
+    expect(
+      screen.getByRole("button", { name: "Go to last · Variant" }),
+    ).toBeEnabled(),
+  );
+  await user.clear(variant);
+  await user.type(variant, last + "{Enter}");
+  await waitFor(() =>
+    expect(ninjaGeneratorApi.inspect).toHaveBeenCalledWith(
+      "s1",
+      0,
+      1699,
+      "9007199254741102",
+    ),
+  );
+  await user.click(screen.getByRole("button", { name: "All stats" }));
+  await user.click(
+    await screen.findByText("CC Resistance", { selector: "summary span" }),
+  );
+  expect(screen.getByText("Set 9007199254741102")).toBeVisible();
+  expect(screen.getByText("+175%")).toBeVisible();
+  expect(screen.getByText("+45%")).toBeVisible();
+  const current = screen.getByRole("textbox", { name: "Go to · Variant" });
+  await user.clear(current);
+  await user.type(current, "0{Enter}");
+  expect(current).toHaveAttribute("aria-invalid", "true");
+  expect(ninjaGeneratorApi.start).toHaveBeenCalledTimes(1);
 });

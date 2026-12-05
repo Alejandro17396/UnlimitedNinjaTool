@@ -132,7 +132,7 @@ export function NinjaBuilder({
   return (
     <PopoverProvider scope="ninja-builder">
       <section
-        className="equipment-builder ninja-builder"
+        className="equipment-builder ninja-builder wb-builder"
         aria-label={t("NinjaBuilder")}
       >
         <header className="builder-heading">
@@ -144,24 +144,17 @@ export function NinjaBuilder({
               recipe={draft ? { type: "NINJA_BUILD", build: draft } : undefined}
             />
           </div>
+
+          <div className="ninja-toolbar">
+            <SavedNinjaControls
+              api={savedNinjaApi}
+              build={draft}
+              savedId={session.savedId}
+              onSaved={(savedId) => update((s) => ({ ...s, savedId }))}
+              onLoad={loadBuild}
+            />
+          </div>
         </header>
-        <p className="notice">{t("nbNotice")}</p>
-        <div className="ninja-toolbar">
-          <SavedNinjaControls
-            api={savedNinjaApi}
-            build={draft}
-            savedId={session.savedId}
-            onSaved={(savedId) => update((s) => ({ ...s, savedId }))}
-            onLoad={loadBuild}
-          />
-        </div>
-        {ninja && (
-          <PvpEditor
-            key={ninja.character_id}
-            value={session.pvp}
-            onChange={(pvp) => update((s) => ({ ...s, pvp }))}
-          />
-        )}
         {!ninja ? (
           <section className="ninja-empty" aria-label={t("nbNoNinja")}>
             <span className="seal" aria-hidden="true">
@@ -205,6 +198,13 @@ export function NinjaBuilder({
             detailsRef={detailsRef}
             onChange={() => setSelecting(true)}
             onDetails={() => setInspecting(true)}
+          />
+        )}
+        {ninja && (
+          <PvpEditor
+            key={ninja.character_id}
+            value={session.pvp}
+            onChange={(pvp) => update((s) => ({ ...s, pvp }))}
           />
         )}
         {selecting && (

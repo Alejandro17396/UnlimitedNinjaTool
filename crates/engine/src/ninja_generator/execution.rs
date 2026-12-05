@@ -242,6 +242,13 @@ impl Execution {
             statistics: search.statistics.clone(),
         });
     }
+    /// Deliver the first family of a newly matched identity even when a cache hit
+    /// leaves enough operations in this batch to finish the rest of the search.
+    pub(crate) fn publish_discovery(&self, work: &Work) -> Result<()> {
+        self.0.borrow_mut().remaining = 0;
+        self.step(Some(work))
+    }
+
     pub(crate) fn step(&self, work: Option<&Work>) -> Result<()> {
         let mut e = self.0.borrow_mut();
         if let Some(work) = work {

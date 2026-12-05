@@ -831,7 +831,10 @@ async function start(
 ) {
   render(<Harness initial={initial} />);
   if (!initial?.ninja) await pick(user, ninja);
+  await user.click(await screen.findByText("Detailed results"));
   await screen.findByRole("region", { name: "Equipment Library" });
+  if (screen.queryByRole("button", { name: "Browse by piece" }))
+    await user.click(screen.getByRole("button", { name: "Browse by piece" }));
   await screen.findByRole("region", { name: "Current Loadout" });
   await screen.findByRole("tab", { name: /^Overview/ });
 }
@@ -1118,6 +1121,8 @@ describe("the two editors", () => {
     await user.click(tab(/^Accessories/));
     expect(tab(/^Accessories/)).toHaveAttribute("aria-selected", "true");
     await screen.findByRole("region", { name: "Accessory Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     // Only the active editor is visible: the Equipment one is hidden, not gone.
     expect(
       screen.queryByRole("region", { name: "Equipment Library" }),
@@ -1152,6 +1157,8 @@ describe("the two editors", () => {
     await user.click(tab(/^Equipment/));
     await user.click(tab(/^Accessories/));
     await screen.findByRole("region", { name: "Accessory Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     expect(calls("evaluate_ninja_build")).toHaveLength(before);
     expect(session().tab).toBe("accessories");
   });
@@ -1172,6 +1179,8 @@ describe("the two editors", () => {
     await waitFor(() => expect(lastBuild().equipment.weapon?.stage).toBe("R2"));
     await user.click(tab(/^Accessories/));
     await screen.findByRole("region", { name: "Accessory Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     await add(user, "Accessory Library", "Senju Headband");
     // The only recorded stage is added directly, without a chooser.
     await waitFor(() =>
@@ -1209,6 +1218,8 @@ describe("editor state that belongs to a tab", () => {
     expect(calls("filter_equipment_sets")).toHaveLength(1);
     await user.click(tab(/^Accessories/));
     await screen.findByRole("region", { name: "Accessory Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     await user.click(tab(/^Equipment/));
     // The same filters, the same answer: nothing was asked again.
     expect(
@@ -1236,6 +1247,8 @@ describe("editor state that belongs to a tab", () => {
     ).toBeInTheDocument();
     await user.click(tab(/^Accessories/));
     await screen.findByRole("region", { name: "Accessory Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     await user.click(tab(/^Equipment/));
     expect(
       within(library("Equipment Library")).getByText("Page 2 of 2"),
@@ -1367,6 +1380,8 @@ describe("Saved Loadouts", () => {
     // Some Accessories first: they must survive.
     await user.click(tab(/^Accessories/));
     await screen.findByRole("region", { name: "Accessory Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     await add(user, "Accessory Library", "Senju Ring");
     await waitFor(() => expect(session().accessories.ring).not.toBeNull());
     const accessories = session().accessories;
@@ -1412,6 +1427,8 @@ describe("Saved Loadouts", () => {
     const equipment = session().equipment;
     await user.click(tab(/^Accessories/));
     await screen.findByRole("region", { name: "Accessory Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     await user.click(screen.getByRole("button", { name: "Saved loadouts" }));
     const drawer = await screen.findByRole("dialog", {
       name: "Saved Accessory Loadouts",
@@ -1450,6 +1467,8 @@ describe("Saved Loadouts", () => {
     // Accessories tab: the same, with its own loadout.
     await user.click(tab(/^Accessories/));
     await screen.findByRole("region", { name: "Accessory Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     await add(user, "Accessory Library", "Senju Ring");
     await waitFor(() => expect(session().accessories.ring).not.toBeNull());
     await user.click(screen.getByRole("button", { name: "Save current" }));
@@ -1482,6 +1501,8 @@ describe("the composed result", () => {
     await equip(user, "Yin-Yang Scroll");
     await user.click(tab(/^Accessories/));
     await screen.findByRole("region", { name: "Accessory Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     await add(user, "Accessory Library", "Senju Headband");
     await waitFor(() => expect(session().accessories.headband).not.toBeNull());
     await waitFor(() => expect(session().equipment.weapon).not.toBeNull());
@@ -1671,11 +1692,15 @@ describe("the session draft", () => {
     ).toBeInTheDocument();
     await pick(user, "Natsu Dragneel");
     await screen.findByRole("region", { name: "Equipment Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     await user.selectOptions(screen.getByLabelText("Nature"), "FIRE");
     await user.selectOptions(screen.getByLabelText("Awakening"), "AW1");
     await equip(user, "Yin-Yang Armor");
     await user.click(tab(/^Accessories/));
     await screen.findByRole("region", { name: "Accessory Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     await navigate(user, /Ninjas/);
     await screen.findByRole("searchbox");
     expect(screen.queryByRole("heading", { name: "Ninja Builder" })).toBeNull();
@@ -1700,12 +1725,18 @@ describe("the session draft", () => {
     );
     await pick(user, "Natsu Dragneel");
     await screen.findByRole("region", { name: "Equipment Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     await equip(user, "Yin-Yang Armor");
     await waitFor(() => expect(tab(/^Equipment/)).toHaveTextContent("1/6"));
     // The standalone Equipment Builder has its own, empty, draft...
     await user.click(
       within(builders()).getByRole("button", { name: "Equipment Builder" }),
     );
+    await user.click(
+      await screen.findByRole("button", { name: "Browse by piece" }),
+    );
+    await user.click(await screen.findByText("Detailed results"));
     await screen.findByText("0 / 6 equipped · Incomplete loadout");
     await equip(user, "Yin-Yang Belt");
     await screen
@@ -1716,6 +1747,8 @@ describe("the session draft", () => {
       within(builders()).getByRole("button", { name: "Ninja Builder" }),
     );
     await screen.findByRole("region", { name: "Equipment Library" });
+    if (screen.queryByRole("button", { name: "Browse by piece" }))
+      await user.click(screen.getByRole("button", { name: "Browse by piece" }));
     expect(tab(/^Equipment/)).toHaveTextContent("1/6");
     expect(lastBuild().equipment.belt).toBeNull();
     expect(lastBuild().equipment.armor).not.toBeNull();

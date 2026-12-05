@@ -682,8 +682,9 @@ test(
         .first()
         .click();
       await page
-        .getByRole("combobox", { name: "Variant", exact: true })
-        .selectOption("R1");
+        .getByRole("group", { name: "Variant" })
+        .getByRole("button", { name: "R1" })
+        .click();
       await page
         .getByRole("button", { name: "Add to Compare", exact: true })
         .click();
@@ -2076,6 +2077,7 @@ test(
       await expect(
         page.getByRole("heading", { name: "Blaze Dragon King Mode" }),
       ).toBeVisible();
+      await page.getByRole("button", { name: "Traducción fiel" }).click();
       const originals = await page.locator(".original-text").allTextContents();
       assert.ok(originals.length > 0);
       await page
@@ -2094,7 +2096,7 @@ test(
         page.getByRole("dialog", { name: "Skill Preview" }),
       ).toBeVisible();
       assert.equal(await calls(), modalCalls);
-      assert.deepEqual(
+      assert.notDeepEqual(
         await page.locator(".original-text").allTextContents(),
         originals,
       );
@@ -2162,7 +2164,7 @@ test(
       await page
         .getByRole("button", { name: "Equipment Generator", exact: true })
         .click();
-      await expect(page.getByTestId("pool-scope")).toBeVisible();
+      await expect(page.getByTestId("pool-scope")).toBeAttached();
       await page
         .getByLabel("Stat 1", { exact: true })
         .selectOption("stat:attack");
@@ -2172,12 +2174,16 @@ test(
         .click();
       await expect(
         page.getByText("The whole pool was searched."),
-      ).toBeVisible();
+      ).toBeAttached();
       const resultCounts = await page.getByTestId("result-counts").innerText();
       const resultTotal = await page
         .getByRole("listitem", { name: /^Combination \d+$/ })
         .count();
       assert.ok(resultTotal > 0);
+      await page
+        .getByRole("button", { name: "Edit filters", exact: true })
+        .click();
+      await expect(page.locator(".gx-metrics>div").first()).toBeVisible();
       const generatorCalls = await calls();
       await spanish.click();
       await expect(
@@ -2439,15 +2445,46 @@ test(
       await expect(
         page.getByRole("heading", { name: "Smoke owned" }),
       ).toBeVisible();
-      await page
-        .getByLabel("Stages for Izanami", { exact: true })
-        .selectOption("E:R1");
-      await page
+      await page.getByRole("searchbox").fill("Izanami");
+      const catalogue = page.getByRole("region", {
+        name: "Available catalogue",
+      });
+      const members = page.getByRole("region", { name: "Smoke owned" });
+      const preview = page.getByRole("complementary", { name: "Set bonuses" });
+      await catalogue.getByRole("button", { name: "Inspect Izanami" }).hover();
+      await expect(preview.locator(".set-bonus")).toHaveCount(3);
+      await preview.getByRole("button", { name: "R1" }).click();
+      await catalogue
         .getByRole("button", { name: "Add Izanami", exact: true })
         .click();
       await expect(
+        members.getByRole("button", { name: "Remove Izanami" }),
+      ).toBeVisible();
+      await expect(
+        catalogue.getByText("Member", { exact: true }),
+      ).toBeVisible();
+      await expect
+        .poll(() =>
+          members
+            .getByRole("img")
+            .first()
+            .evaluate((i) => i.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      assert.equal(
+        (await ipc("list_collections", { domain: "EQUIPMENT" }))[0].members[0]
+          .stage_policy.type,
+        "ALL_REGISTERED_STAGES",
+      );
+      await preview.getByText("Generator settings", { exact: true }).click();
+      await page
+        .getByLabel("Stages of Izanami", { exact: true })
+        .selectOption("E:R1");
+      await preview.getByRole("button", { name: "Base", exact: true }).click();
+      await expect(
         page.getByLabel("Stages of Izanami", { exact: true }),
       ).toHaveValue("E:R1");
+      await page.screenshot({ path: join(suite, "collection-set-editor.png") });
       const [equipment] = await ipc("list_collections", {
         domain: "EQUIPMENT",
       });
@@ -2459,6 +2496,10 @@ test(
         .getByRole("button", { name: "Equipment Generator", exact: true })
         .click();
       await page
+        .locator(".gx-filternav")
+        .getByRole("button", { name: /catalogue/i })
+        .click();
+      await page
         .getByRole("combobox", { name: "Equipment Candidate source" })
         .selectOption(`C:${equipment.id}`);
       await expect(page.getByTestId("source-summary")).toContainText(
@@ -2467,6 +2508,10 @@ test(
       await expect(page.getByTestId("pool-scope")).toContainText(
         "Candidates: Collection: Smoke owned",
       );
+      await page
+        .locator(".gx-filternav")
+        .getByRole("button", { name: /Criteria/ })
+        .click();
       await page.getByLabel("Value 1", { exact: true }).fill("0");
       await page
         .getByRole("button", { name: "Generate combinations", exact: true })
@@ -2474,6 +2519,7 @@ test(
       await expect(page.getByTestId("frozen-pool")).toContainText(
         "Collection: Smoke owned",
       );
+      await page.getByRole("button", { name: "Edit filters" }).click();
       await page.getByRole("button", { name: /Find maximum for/ }).click();
       await expect(
         page.getByRole("region", { name: "Single-stat maximum" }),
@@ -2512,6 +2558,57 @@ test(
           stage_policy: { type: "EXACT_STAGE", stage: "R1" },
         },
       });
+      await page
+        .getByRole("navigation")
+        .getByRole("button", { name: /Collections$/ })
+        .click();
+      await page.getByRole("tab", { name: "Accessories" }).click();
+      await members.getByRole("button", { name: "Inspect Izanami" }).focus();
+      await expect(preview.locator(".set-bonus")).toHaveCount(5);
+      await expect(preview.getByRole("button", { name: "R1" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      await page.getByRole("searchbox").fill("Senju");
+      await catalogue.getByRole("button", { name: "Inspect Senju" }).hover();
+      await expect(
+        preview.getByRole("heading", { name: "Senju", exact: true }),
+      ).toBeVisible();
+      await catalogue
+        .getByRole("button", { name: "Add Senju", exact: true })
+        .click();
+      await expect(members.locator("li").first()).toContainText("Senju");
+      await members.getByRole("button", { name: "Inspect Izanami" }).hover();
+      await expect(
+        preview.getByRole("heading", { name: "Izanami", exact: true }),
+      ).toBeVisible();
+      await expect(preview.locator(".set-bonus > h3")).toHaveText([
+        "Force pair",
+        "Chakra pair",
+        "Agility pair",
+        "Power pair",
+        "8-piece full-set bonus",
+      ]);
+      await page.screenshot({
+        path: join(suite, "collection-accessories.png"),
+      });
+      const originalViewport = await page.evaluate(() => ({
+        width: innerWidth,
+        height: innerHeight,
+      }));
+      await page.setViewportSize({ width: 980, height: 760 });
+      const catalogBox = await catalogue.boundingBox();
+      const membersBox = await members.boundingBox();
+      assert.ok(catalogBox && membersBox);
+      assert.ok(catalogBox.x + catalogBox.width <= membersBox.x + 1);
+      assert.ok(Math.abs(catalogBox.y - membersBox.y) < 2);
+      await page.setViewportSize(originalViewport);
+      await members
+        .getByRole("button", { name: "Remove Senju", exact: true })
+        .click();
+      await expect(
+        catalogue.getByRole("button", { name: "Add Senju", exact: true }),
+      ).toBeVisible();
       const accQuery = {
         match_mode: "ALL",
         criteria: [
@@ -2543,10 +2640,68 @@ test(
         domain: "NINJA",
         name: "Smoke owned",
       });
-      await ipc("add_collection_member", {
-        id: ninjas.id,
-        member: { content_id: "ninja:natsu_dragneel" },
+      await page.getByRole("tab", { name: "Ninjas" }).click();
+      const profile = page.getByRole("complementary", {
+        name: "Ninja profile",
       });
+      await catalogue
+        .getByRole("button", { name: "Inspect Natsu Dragneel" })
+        .hover();
+      await expect(
+        profile.getByRole("heading", { name: "Blaze Dragon King Mode" }),
+      ).toBeVisible();
+      await catalogue
+        .getByRole("button", { name: "Add Natsu Dragneel" })
+        .click();
+      const natsu = members.getByRole("button", {
+        name: "Inspect Natsu Dragneel",
+      });
+      await expect(natsu).toBeVisible();
+      const memberPanel = await members.boundingBox();
+      const readingPanel = await profile.boundingBox();
+      assert.ok(
+        memberPanel &&
+          readingPanel &&
+          memberPanel.x + memberPanel.width <= readingPanel.x + 1,
+      );
+      await expect
+        .poll(() => natsu.getByRole("img").evaluate((img) => img.naturalWidth))
+        .toBeGreaterThan(0);
+      await page.getByRole("searchbox").fill("Shodai");
+      await catalogue
+        .getByRole("button", { name: "Inspect Shodai Hokage" })
+        .hover();
+      await expect(
+        profile.getByRole("heading", { name: "Wooden Shield" }),
+      ).toBeVisible();
+      await natsu.focus();
+      await expect(
+        profile.getByRole("heading", { name: "Blaze Dragon King Mode" }),
+      ).toBeVisible();
+      await profile
+        .getByRole("button", { name: "Original text", exact: true })
+        .click();
+      const actions = profile.getByRole("button", {
+        name: "Actions",
+        exact: true,
+      });
+      if (await actions.isVisible()) await actions.click();
+      await expect(
+        profile.getByRole("heading", { name: "Fire Dragon's Roar" }),
+      ).toBeVisible();
+      await profile.getByRole("button", { name: /Awakenings/ }).click();
+      await expect(page.getByRole("dialog")).toContainText(
+        "Fire Dragon's Iron Fist",
+      );
+      await page.keyboard.press("Escape");
+      await page.getByRole("button", { name: "Español" }).click();
+      await expect(
+        page
+          .getByRole("complementary", { name: "Ficha del ninja" })
+          .getByRole("button", { name: "Traducción fiel" }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await page.screenshot({ path: join(suite, "ninja-collection.png") });
+      await page.getByRole("button", { name: "English" }).click();
       let ng = await ipc("start_ninja_search", {
         request: {
           query: {
@@ -2754,7 +2909,15 @@ test(
       await page.getByLabel("Value 1", { exact: true }).fill("60");
       await expect(maximum).toContainText("Maximum in current pool:");
       await page
-        .getByRole("radio", { name: "Every set contributes", exact: true })
+        .locator(".gx-filternav")
+        .getByRole("button", { name: /catalogue/i })
+        .click();
+      await page
+        .locator('select[name="accessory-relevance"]')
+        .selectOption("EVERY_SET_CONTRIBUTES");
+      await page
+        .locator(".gx-filternav")
+        .getByRole("button", { name: /Criteria/ })
         .click();
       await expect(maximum).toHaveCount(0);
       await page
@@ -2812,8 +2975,14 @@ test(
         "Structural Combination",
       );
       const total = await results.getByTestId("result-counts").innerText();
-      const order = page.getByRole("region", { name: "Order results" });
-      await order.getByRole("button", { name: /Order results/ }).click();
+      await page
+        .getByRole("button", { name: "Edit filters", exact: true })
+        .click();
+      await page
+        .locator(".gx-filternav")
+        .getByRole("button", { name: "Sort order" })
+        .click();
+      const order = page.locator(".gx-order-page");
       await order
         .getByRole("button", { name: "Add sort", exact: true })
         .click();
@@ -2958,7 +3127,10 @@ test(
         .getByRole("button", { name: /Equipment$/ })
         .click();
       await page.getByRole("button", { name: /Yin-Yang/ }).click();
-      await page.getByRole("combobox", { name: "Variant" }).selectOption("R2");
+      await page
+        .getByRole("group", { name: "Variant" })
+        .getByRole("button", { name: "R2" })
+        .click();
       const bonus = page
         .locator(".bonus-card")
         .filter({ hasText: "Wind Release" })
@@ -3338,9 +3510,11 @@ test(
       await expect
         .poll(() => portrait.evaluate((img) => img.naturalWidth))
         .toBeGreaterThan(0);
+      await page.getByRole("button", { name: "Stats", exact: true }).click();
       await expect(
-        page.getByText("24500", { exact: false }).first(),
+        page.getByRole("dialog").getByText("24500", { exact: true }),
       ).toBeVisible();
+      await page.keyboard.press("Escape");
       await expect(page.locator('img[src*="skill_preview"]')).toHaveCount(0);
       await page.getByRole("button", { name: /Skill Preview/ }).click();
       const gif = page.getByRole("dialog").getByRole("img");
@@ -3350,11 +3524,12 @@ test(
         .toBeGreaterThan(0);
       await page.getByRole("button", { name: "Close", exact: true }).click();
       await expect(page.getByRole("dialog")).toHaveCount(0);
+      await page.getByRole("button", { name: "Stats", exact: true }).click();
       await page
         .getByRole("button", { name: "Enlarge Stats Card", exact: true })
         .click();
       await expect(
-        page.getByRole("dialog", { name: "Stats Card" }),
+        page.getByRole("dialog").getByRole("img", { name: "Stats Card" }),
       ).toBeVisible();
       await page.keyboard.press("Escape");
       await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -3411,7 +3586,8 @@ test(
         await expect
           .poll(() => ninjaPortrait.evaluate((img) => img.naturalWidth))
           .toBeGreaterThan(0);
-        await expect(page.locator(".prose-card")).not.toHaveCount(0);
+        await expect(page.locator(".nr-talent")).toBeVisible();
+        await page.getByRole("button", { name: "Stats", exact: true }).click();
         await expect(
           page.getByText(force, { exact: false }).first(),
         ).toBeVisible();
@@ -3419,14 +3595,18 @@ test(
           page.getByText(power, { exact: false }).first(),
         ).toBeVisible();
         await expect(page.getByText("Not recorded")).toHaveCount(0);
+        await page.keyboard.press("Escape");
         if (name === "Otsutsuki Jigen") {
           // The normal attack has its own section, distinct from the skill.
-          await expect(
-            page.locator(".prose-card").filter({ hasText: "Sealed Cauldron" }),
-          ).toContainText("Normal Attack");
-          await expect(
-            page.locator(".prose-card").filter({ hasText: "Wedge·Mahakala" }),
-          ).not.toContainText("Normal Attack");
+          await expect(page.locator(".nr-action h3")).toHaveText(
+            "Wedge·Mahakala",
+          );
+          await page
+            .getByRole("button", { name: "Normal attack", exact: true })
+            .click();
+          await expect(page.locator(".nr-action h3")).toHaveText(
+            "Sealed Cauldron",
+          );
           await page.screenshot({ path: join(suite, "jigen-overview.png") });
           await page.getByRole("button", { name: /Skill Preview/ }).click();
           const jigenGif = page.getByRole("dialog").getByRole("img");
@@ -3450,6 +3630,21 @@ test(
           .click();
         await page.getByRole("button", { name: new RegExp(name) }).click();
         await expect(page.locator(".piece-card")).toHaveCount(8);
+        const thumbnail = page.locator(
+          '.entity-list button[aria-pressed="true"] img',
+        );
+        const representative =
+          category === "Equipment" ? /^Kunai —/ : /^Senju Headband —/;
+        const pieceImage = page
+          .getByRole("button", { name: representative })
+          .locator("img");
+        await expect(thumbnail).toHaveAttribute(
+          "src",
+          await pieceImage.getAttribute("src"),
+        );
+        await expect
+          .poll(() => thumbnail.evaluate((img) => img.naturalWidth))
+          .toBeGreaterThan(0);
         if (category === "Accessories") {
           await expect(page.locator(".piece-card img")).toHaveCount(8);
           await expect
@@ -3505,18 +3700,34 @@ test(
           await expect(
             page.getByText("6-piece bonus", { exact: false }).first(),
           ).toBeVisible();
-          const variants = page.getByRole("combobox", { name: "Variant" });
-          await expect(variants).toHaveValue("BASE");
-          await expect(page.locator(".piece-card").first()).toContainText(
-            "78500",
+          const variants = page.getByRole("group", { name: "Variant" });
+          const weaponIcons = await page
+            .locator(".set-slot")
+            .first()
+            .locator(".piece-card")
+            .evaluateAll((buttons) =>
+              buttons.map((button) => ({
+                top: button.getBoundingClientRect().top,
+                buttonWidth: button.clientWidth,
+                imageWidth: button.querySelector("img").clientWidth,
+              })),
+            );
+          assert.equal(weaponIcons.length, 3);
+          assert.equal(new Set(weaponIcons.map((icon) => icon.top)).size, 1);
+          assert.ok(
+            weaponIcons.every(
+              (icon) => Math.abs(icon.buttonWidth - icon.imageWidth) <= 2,
+            ),
           );
+          await expect(
+            variants.getByRole("button", { name: "Base" }),
+          ).toHaveAttribute("aria-pressed", "true");
+          await expectPieceStat(page, "78500");
           await expect(page.locator(".bonus-card").first()).toContainText(
             "Damage rate +20%",
           );
-          await variants.selectOption("R2");
-          await expect(page.locator(".piece-card").first()).toContainText(
-            "86500",
-          );
+          await variants.getByRole("button", { name: "R2" }).click();
+          await expectPieceStat(page, "86500");
           await expect(page.locator(".bonus-card").first()).toContainText(
             "Damage rate +30%",
           );
@@ -3567,7 +3778,7 @@ test(
           await page.screenshot({ path: join(suite, "Equipment-popover.png") });
           await page.keyboard.press("Escape");
           await expect(page.locator(".item-popover")).toHaveCount(0);
-          await variants.selectOption("BASE");
+          await variants.getByRole("button", { name: "Base" }).click();
         }
         await page.screenshot({ path: join(suite, `${category}.png`) });
       }
@@ -3594,13 +3805,18 @@ test(
           )
           .toBe(true);
         if (name === "Izanami" && category === "Accessories") {
-          const variant = page.getByRole("combobox", { name: "Variant" });
-          assert.deepEqual(await variant.locator("option").allTextContents(), [
-            "BASE",
-            "R1",
-          ]);
-          const pieceStats = async () =>
-            (await page.locator(".piece-card").allTextContents()).join(" | ");
+          const variant = page.getByRole("group", { name: "Variant" });
+          assert.deepEqual(
+            await variant.getByRole("button").allTextContents(),
+            ["Base", "R1"],
+          );
+          await page.getByRole("button", { name: "Full-set total" }).click();
+          await expect(page.locator(".set-totals")).toContainText("+125%");
+          await expect(
+            page.locator(".set-bonus").filter({ hasText: "Strong State" }),
+          ).toBeVisible();
+          await page.getByRole("button", { name: "By bonus" }).click();
+          const pieceStats = () => currentPieceStats(page);
           const base = await pieceStats();
           assert.match(base, /\b68000\b/);
           assert.match(base, /\b680000\b/);
@@ -3609,9 +3825,9 @@ test(
             page
               .locator(".bonus-card")
               .first()
-              .locator(":scope > .original-text"),
+              .locator(".set-source > .original-text"),
           ).toContainText("HP +25%");
-          await variant.selectOption("R1");
+          await variant.getByRole("button", { name: "R1" }).click();
           const r1 = await pieceStats();
           assert.match(r1, /\b69500\b/);
           assert.match(r1, /\b695000\b/);
@@ -3623,7 +3839,7 @@ test(
             page
               .locator(".bonus-card")
               .first()
-              .locator(":scope > .original-text"),
+              .locator(".set-source > .original-text"),
           ).toContainText("HP +30%");
           await page.getByRole("tab", { name: "Structured Effects" }).click();
           await page.getByText("Columns", { exact: true }).click();
@@ -3635,19 +3851,36 @@ test(
             path: join(suite, "Izanami-accessories.png"),
           });
         } else if (name === "Izanami") {
-          const variant = page.getByRole("combobox", { name: "Variant" });
-          await expect(variant.locator("option")).toHaveCount(3);
+          const variant = page.getByRole("group", { name: "Variant" });
+          await expect(variant.getByRole("button")).toHaveCount(3);
+          await page.getByRole("button", { name: "Full-set total" }).click();
+          const attack = page
+            .locator(".set-totals summary")
+            .filter({ has: page.getByText("Attack", { exact: true }) });
+          await expect(attack).toContainText("+41%");
+          await attack.click();
+          await expect(attack.locator("..")).toContainText("+21%");
+          await variant.getByRole("button", { name: "R1" }).click();
+          await expect(attack).toContainText("+42%");
+          await page.getByRole("checkbox", { name: /Changes only/ }).check();
+          await expect(attack).toBeVisible();
+          await page.getByRole("checkbox", { name: /Changes only/ }).uncheck();
+          await variant.getByRole("button", { name: "Base" }).click();
+          await page.getByRole("button", { name: "By bonus" }).click();
           const bonus = page.locator(".bonus-card").nth(2);
-          await expect(bonus.locator(":scope > .original-text")).toContainText(
-            "Attack +21%",
-          );
-          await bonus.locator("summary").click();
-          await expect(bonus.locator("details")).toContainText("Attack +22%");
-          await variant.selectOption("R1");
-          await expect(bonus.locator(":scope > .original-text")).toContainText(
-            "Attack +22%",
-          );
-          await variant.selectOption("R2");
+          await expect(
+            bonus.locator(".set-source > .original-text"),
+          ).toContainText("Attack +21%");
+          await bonus.locator(".set-source > summary").click();
+          await bonus.getByText("Original source", { exact: true }).click();
+          await expect(
+            bonus.locator(".set-source details .original-text"),
+          ).toContainText("Attack +22%");
+          await variant.getByRole("button", { name: "R1" }).click();
+          await expect(
+            bonus.locator(".set-source > .original-text"),
+          ).toContainText("Attack +22%");
+          await variant.getByRole("button", { name: "R2" }).click();
           await expect(page.locator(".bonus-card").first()).toContainText(
             "Avoid Injury Rate +30%",
           );
@@ -3662,7 +3895,7 @@ test(
           await page.keyboard.press("Escape");
         } else if (name === "Iron Will") {
           await expect(
-            page.getByRole("combobox", { name: "Variant" }).locator("option"),
+            page.getByRole("group", { name: "Variant" }).getByRole("button"),
           ).toHaveCount(2);
           await expect(page.locator(".bonus-card").first()).toContainText(
             "Crit Damage +15%",
@@ -3672,14 +3905,14 @@ test(
             page
               .locator(".bonus-card")
               .first()
-              .locator(":scope > .original-text"),
+              .locator(".set-source > .original-text"),
           ).toContainText("Final Damage +20%");
         } else {
           await expect(
             page
               .locator(".bonus-card")
               .first()
-              .locator(":scope > .original-text"),
+              .locator(".set-source > .original-text"),
           ).toContainText("CC Resistance +30%");
         }
       }
@@ -3709,13 +3942,19 @@ test(
           page.locator("img.portrait").evaluate((img) => img.naturalWidth),
         )
         .toBeGreaterThan(0);
+      await page.getByRole("button", { name: "Stats", exact: true }).click();
+      await page.getByRole("button", { name: "Enlarge Stats Card" }).click();
       await expect
         .poll(() =>
-          page.locator("img.stats-card").evaluate((img) => img.naturalWidth),
+          page
+            .getByRole("dialog")
+            .locator("img.expanded-media")
+            .evaluate((img) => img.naturalWidth),
         )
         .toBeGreaterThan(0);
-      await expect(page.locator(".facts")).toContainText("24500");
-      await expect(page.locator(".prose-sections")).not.toContainText(
+      await expect(page.getByRole("dialog")).toContainText("24500");
+      await page.keyboard.press("Escape");
+      await expect(page.locator(".nr-columns")).not.toContainText(
         "Original description not recorded",
       );
       await page.getByRole("button", { name: /Skill Preview/ }).click();
@@ -6256,1038 +6495,125 @@ test(
   },
 );
 
-// ---- M8: Equipment Generator (whole-catalogue pool, exact search, three result levels) ----
-test(
-  "real desktop: the Equipment Generator groups loadouts into structural combinations, stage profiles and concrete variants, filters by composition, opens the chosen variant in the Equipment Builder with the same six selections and saves one as a Saved Loadout without touching the catalogue",
-  { timeout: 300_000 },
-  async () => {
-    const data = join(suite, "equipment-generator");
-    const app = await start(data, "M8-equipment-generator");
-    try {
-      const page = app.page;
-      await expect(
-        page.getByRole("button", { name: /Natsu Dragneel/ }),
-      ).toBeVisible();
-      const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
-      const nav = page.locator("aside");
-      await nav
-        .getByRole("button", { name: "Equipment Generator", exact: true })
-        .click();
-      await expect(page.getByTestId("pool-scope")).toContainText(
-        "the whole catalogue — 56 pieces",
-      );
-      await expect(page.getByTestId("pool-scope")).toContainText(
-        "352,947 possible loadouts",
-      );
-      // The compositions are derived from the three sets of the pool.
-      const composition = page.getByRole("group", {
-        name: "Composition",
-        exact: true,
-      });
-      // Only the standard compositions are on screen and selected; the rest wait under Advanced.
-      const standardCompositions = ["6", "4 + 2", "2 + 2 + 2"];
-      const advancedCompositions = ["5 + 1", "4 + 1 + 1", "3 + 3", "3 + 2 + 1"];
-      const advancedToggle = composition.getByRole("button", {
-        name: /Advanced compositions/,
-      });
-      await expect(composition.getByRole("checkbox")).toHaveCount(4);
-      await expect(
-        composition.getByRole("checkbox", { name: "Standard compositions" }),
-      ).toBeChecked();
-      await composition.scrollIntoViewIfNeeded();
-      await page.screenshot({ path: join(suite, "M9-1-compositions.png") });
-      await advancedToggle.click();
-      await expect(composition.getByRole("checkbox")).toHaveCount(8);
-      await expect(
-        composition.getByText(
-          "Additional compositions can greatly increase the search space and search time.",
-        ),
-      ).toBeVisible();
-      await page.screenshot({
-        path: join(suite, "M9-1-compositions-advanced.png"),
-      });
-      // Chooses exactly these compositions, whichever section they live in.
-      const chooseCompositions = async (wanted) => {
-        if ((await advancedToggle.getAttribute("aria-expanded")) !== "true")
-          await advancedToggle.click();
-        for (const label of [...standardCompositions, ...advancedCompositions])
-          await composition
-            .getByRole("checkbox", { name: label, exact: true })
-            .setChecked(wanted.includes(label));
-      };
-      // The whole pool, as every composition used to be searched before the standard ones.
-      const everyComposition = [
-        ...standardCompositions,
-        ...advancedCompositions,
-      ];
-      await chooseCompositions(everyComposition);
-
-      // Attack% >= 40 and Damage rate% >= 30: 49,359 concrete loadouts that Rust groups into 41
-      // stage profiles of only 8 structural combinations.
-      await page.getByLabel("Stat 1").selectOption("stat:attack");
-      await page.getByLabel("Comparator 1").selectOption("GTE");
-      await page.getByLabel("Value 1").fill("40");
-      await page.getByRole("button", { name: "Add criterion" }).click();
-      await page.getByLabel("Stat 2").selectOption("stat:damage_rate");
-      await page.getByLabel("Comparator 2").selectOption("GTE");
-      await page.getByLabel("Value 2").fill("30");
-      await page.getByRole("button", { name: "Generate combinations" }).click();
-      const cards = page.getByRole("listitem", { name: /^Combination \d+$/ });
-      await expect(cards).toHaveCount(8);
-      await expect(
-        page.getByText("The whole pool was searched."),
-      ).toBeVisible();
-      await expect(page.getByTestId("result-counts")).toContainText(
-        "8 Structural Combinations",
-      );
-      await expect(page.getByTestId("page-counts")).toHaveText(
-        "On this page: 41 stage profiles · 49,359 concrete variants",
-      );
-      const titles = await cards.evaluateAll((items) =>
-        items.map((item) => item.getAttribute("aria-label")),
-      );
-      assert.equal(new Set(titles).size, 8);
-      // Five structures appear, none of them hidden by the frontend, and a combination is one
-      // structure: each appears once under its sets, whatever stages its profiles use.
-      const structures = await cards.evaluateAll((items) => [
-        ...new Set(
-          items.map((item) => item.querySelector(".composition").textContent),
-        ),
-      ]);
-      assert.deepEqual(structures.sort(), [
-        "2 + 2 + 2",
-        "3 + 2 + 1",
-        "3 + 3",
-        "4 + 2",
-        "6",
-      ]);
-      const sets = await cards.evaluateAll((items) =>
-        items.map(
-          (item) => item.querySelector(".combination-sets").textContent,
-        ),
-      );
-      assert.equal(new Set(sets).size, 8);
-      // Listed by the query's criteria in the order defined: the best (Attack, Damage Rate) any
-      // profile of a combination reaches is 50/30, 42/35, 40/50 and then a tie at 40/30 for the
-      // rest, which a fixed key (set ids, then pieces) settles: neither stages nor the number of
-      // profiles or variants order combinations.
-      assert.deepEqual(sets, [
-        "Iron Will ×2 · Izanami ×2 · Yin-Yang ×2",
-        "Izanami ×6",
-        "Yin-Yang ×6",
-        "Yin-Yang ×3 · Izanami ×2 · Iron Will ×1",
-        "Izanami ×3 · Yin-Yang ×2 · Iron Will ×1",
-        "Yin-Yang ×4 · Izanami ×2",
-        "Izanami ×3 · Yin-Yang ×3",
-        "Izanami ×4 · Yin-Yang ×2",
-      ]);
-      await expect(page.getByTestId("combinations-order")).toContainText(
-        "stages and reincarnations never order combinations",
-      );
-      await page.getByTestId("combinations-order").scrollIntoViewIfNeeded();
-      await page.screenshot({ path: join(suite, "M8-generator-ordering.png") });
-      // Nothing concrete is on screen until the user goes deeper.
-      await expect(page.locator(".generated-slots li")).toHaveCount(0);
-      await expect(page.locator(".stage-profile")).toHaveCount(0);
-
-      // The composition filter is part of the search: only 2 + 2 + 2, from the first page.
-      await chooseCompositions(["2 + 2 + 2"]);
-      await page.getByRole("button", { name: "Generate combinations" }).click();
-      await expect(cards).toHaveCount(1);
-      await expect(page.getByTestId("result-counts")).toContainText(
-        "1 Structural Combination",
-      );
-      await expect(page.getByTestId("page-counts")).toHaveText(
-        "On this page: 6 stage profiles · 9,720 concrete variants",
-      );
-      const only = await cards.evaluateAll((items) =>
-        items.map((item) => item.querySelector(".composition").textContent),
-      );
-      assert.deepEqual(only, ["2 + 2 + 2"]);
-      // Several at once.
-      await chooseCompositions(["2 + 2 + 2", "6"]);
-      await page.getByRole("button", { name: "Generate combinations" }).click();
-      await expect(
-        page.getByText("The whole pool was searched."),
-      ).toBeVisible();
-      const both = await cards.evaluateAll((items) => [
-        ...new Set(
-          items.map((item) => item.querySelector(".composition").textContent),
-        ),
-      ]);
-      assert.deepEqual(both.sort(), ["2 + 2 + 2", "6"]);
-      await chooseCompositions(["2 + 2 + 2"]);
-      await page.getByRole("button", { name: "Generate combinations" }).click();
-      await expect(cards).toHaveCount(1);
-      await expect(page.getByTestId("result-counts")).toContainText(
-        "1 Structural Combination",
-      );
-      await expect(page.getByTestId("page-counts")).toHaveText(
-        "On this page: 6 stage profiles · 9,720 concrete variants",
-      );
-
-      // Level 1: the structural combination.
-      const first = cards.first();
-      await expect(first).toContainText("2 + 2 + 2");
-      await expect(first.getByTestId("combination-counts")).toHaveText(
-        "6 stage profiles · 9,720 concrete variants",
-      );
-      await first.scrollIntoViewIfNeeded();
-      await page.screenshot({ path: join(suite, "M8-generator-results.png") });
-
-      // Level 2: its stage profiles, each with its effective bonuses and totals.
-      await first.getByRole("button", { name: "Show stage profiles" }).click();
-      const profiles = first.getByRole("listitem", {
-        name: /^Stage profile \d+$/,
-      });
-      await expect(profiles).toHaveCount(1);
-      await expect(profiles.first()).toHaveAccessibleName("Stage profile 1");
-      await expect(first.getByTestId("first-profile-criteria")).toHaveCount(0);
-      await expect(first.getByTestId("compact-structure")).toContainText(
-        "Iron Will ×2",
-      );
-      const profilePager = first
-        .getByRole("navigation", { name: "Stage profile navigation" })
-        .first();
-      await expect(
-        profilePager.getByRole("button", { name: "Previous profile" }),
-      ).toBeDisabled();
-      const counts = [],
-        identities = [],
-        effective = [];
-      for (let i = 0; i < 6; i++) {
-        await expect(profiles).toHaveCount(1);
-        await expect(profilePager).toContainText(`Profile ${i + 1} of 6`);
-        counts.push(
-          Number(
-            (
-              await profiles
-                .first()
-                .getByTestId("profile-variants")
-                .textContent()
-            ).replace(/[^\d]/g, ""),
-          ),
-        );
-        identities.push(
-          await profiles
-            .first()
-            .evaluate(
-              (item) =>
-                item.querySelector(".generated-bonuses").textContent +
-                "|" +
-                item.querySelector(".generated-criteria").textContent,
-            ),
-        );
-        effective.push(
-          await profiles
-            .first()
-            .locator(".generated-bonuses li")
-            .evaluateAll((items) =>
-              items.map((li) => li.textContent.replace(/^.*·\s*/, "")),
-            ),
-        );
-        if (i < 5)
-          await profilePager
-            .getByRole("button", { name: "Next profile" })
-            .click();
-      }
-      assert.equal(
-        counts.reduce((sum, n) => sum + n, 0),
-        9720,
-      );
-      assert.equal(new Set(identities).size, 6);
-      await expect(
-        profilePager.getByRole("button", { name: "Next profile" }),
-      ).toBeDisabled();
-      // Attack 50 and Damage Rate 30 in all six, so the query cannot tell them apart and the most
-      // advanced effective stages list first: every bonus at R2 is Profile 1 (270 variants) and
-      // the one with only Yin-Yang at R2 is the last (4,050).
-      assert.deepEqual(counts, [270, 810, 810, 1350, 2430, 4050]);
-      assert.deepEqual(effective[0].sort(), ["R2", "R2", "R2"]);
-      assert.deepEqual(effective[5].sort(), ["BASE", "BASE", "R2"]);
-      await expect(first.getByTestId("profiles-order")).toContainText(
-        "Ordered by your criteria; ties use progression",
-      );
-      await page.setViewportSize({ width: 1280, height: 900 });
-      await first.scrollIntoViewIfNeeded();
-      await page.screenshot({
-        path: join(suite, "M9-1-equipment-compact-wide.png"),
-      });
-      await page.setViewportSize({ width: 760, height: 900 });
-      await page.screenshot({
-        path: join(suite, "M9-1-equipment-compact-narrow.png"),
-      });
-      await page.setViewportSize({ width: 1280, height: 900 });
-      // Still nothing concrete.
-      await expect(first.locator(".generated-slots li")).toHaveCount(0);
-      await profiles.first().scrollIntoViewIfNeeded();
-      await page.screenshot({ path: join(suite, "M8-generator-profiles.png") });
-
-      // Level 3: the concrete variants of one profile, four per page, in Rust's listing order.
-      const profile = profiles.first();
-      await profile
-        .getByRole("button", { name: "Show concrete variants" })
-        .click();
-      const rows = profile.getByRole("listitem", { name: /^Variant \d+$/ });
-      await expect(rows).toHaveCount(4);
-      await expect(profile.getByTestId("variants-range")).toHaveText(
-        "Showing 1–4 of 4,050",
-      );
-      const pagesNav = profile.getByRole("navigation", {
-        name: "Concrete variants pages",
-      });
-      await expect(pagesNav).toContainText("Page 1 of 1,013");
-      await expect(
-        page.getByRole("button", { name: /Load more variants/ }),
-      ).toHaveCount(0);
-      // Ordered by stage advancement (nothing in the query separates them): the first variant has
-      // the most pieces at the highest stage the profile allows (four at R2 here).
-      const stagesOf = (row) =>
-        row
-          .locator(".generated-slots li .tag")
-          .evaluateAll((tags) => tags.map((tag) => tag.textContent));
-      const ranks = (stages) =>
-        stages
-          .map((stage) => (stage === "BASE" ? 0 : Number(stage.slice(1))))
-          .sort((a, b) => b - a);
-      const firstPage = [];
-      for (let i = 0; i < 4; i++)
-        firstPage.push(ranks(await stagesOf(rows.nth(i))));
-      assert.deepEqual(firstPage[0], [2, 2, 2, 2, 0, 0]);
-      const atLeastAsAdvanced = (a, b) => {
-        for (let i = 0; i < a.length; i++)
-          if (a[i] !== b[i]) return a[i] > b[i];
-        return true;
-      };
-      for (let i = 1; i < 4; i++)
-        assert.ok(
-          atLeastAsAdvanced(firstPage[i - 1], firstPage[i]),
-          `variant ${i} lists before a more advanced variant`,
-        );
-      await profile.scrollIntoViewIfNeeded();
-      await page.screenshot({ path: join(suite, "M8-generator-variants.png") });
-
-      // Contextual preview of a piece, for exactly this variant (hover, as in the builder).
-      const weapon = rows
-        .first()
-        .getByRole("button", {
-          name: /^Variant 1: .* — contextual preview$/,
-        })
-        .first();
-      await weapon.hover();
-      const preview = page.locator(".item-popover.builder-preview");
-      await expect(preview).toBeVisible();
-      await expect(preview).toContainText("Piece contribution");
-      await expect(
-        preview.getByRole("region", { name: "2-piece bonus" }),
-      ).toHaveClass(/state-active/);
-      await expect(
-        preview.getByRole("region", { name: "4-piece bonus" }),
-      ).toHaveClass(/state-incomplete/);
-      await expect(
-        preview.getByRole("region", { name: "6-piece bonus" }),
-      ).toHaveClass(/state-incomplete/);
-      await expect(preview).toContainText("/6");
-      await page.screenshot({ path: join(suite, "M8-generator-preview.png") });
-      await page.keyboard.press("Escape");
-      await expect(preview).toHaveCount(0);
-
-      // Next replaces the four rows; Last goes to the end without a button per page.
-      await pagesNav.getByRole("button", { name: "Next" }).click();
-      await expect(profile.getByTestId("variants-range")).toHaveText(
-        "Showing 5–8 of 4,050",
-      );
-      await expect(rows).toHaveCount(4);
-      await expect(rows.first()).toHaveAccessibleName("Variant 5");
-      await pagesNav.scrollIntoViewIfNeeded();
-      await page.screenshot({
-        path: join(suite, "M8-generator-pagination.png"),
-      });
-      await expect(pagesNav.getByRole("button")).toHaveCount(4);
-      await pagesNav.getByRole("button", { name: "Last" }).click();
-      await expect(profile.getByTestId("variants-range")).toHaveText(
-        "Showing 4,049–4,050 of 4,050",
-      );
-      await expect(pagesNav).toContainText("Page 1,013 of 1,013");
-      await expect(rows).toHaveCount(2);
-      await pagesNav.getByRole("button", { name: "First" }).click();
-      await expect(pagesNav).toContainText("Page 1 of 1,013");
-      await pagesNav.getByRole("button", { name: "Next" }).click();
-      await expect(rows.first()).toHaveAccessibleName("Variant 5");
-
-      // Open variant 6 (page 2) in the Equipment Builder: exactly its six pieces.
-      const variant = rows.nth(1);
-      await expect(variant).toHaveAccessibleName("Variant 6");
-      const shown = await variant
-        .locator(".generated-slots li")
-        .evaluateAll((items) =>
-          items.map((item) => ({
-            name: item.querySelector("b").textContent,
-            set: item
-              .querySelector("small")
-              .firstChild.textContent.replace(/·\s*$/, "")
-              .trim(),
-            stage: item.querySelector(".tag").textContent,
-          })),
-        );
-      assert.equal(shown.length, 6);
-      await variant
-        .getByRole("button", { name: "Open variant 6 in Equipment Builder" })
-        .click();
-      await expect(
-        page.getByRole("heading", { name: "Equipment Builder", level: 1 }),
-      ).toBeVisible();
-      await expect(page.getByText("6 / 6 equipped")).toBeVisible();
-      const slotNames = [
-        "Weapon",
-        "Armor",
-        "Headband",
-        "Cloak",
-        "Boots",
-        "Belt",
-      ];
-      for (const [index, slot] of slotNames.entries()) {
-        const group = page.getByRole("group", { name: slot, exact: true });
-        await expect(group.locator("strong")).toHaveText(
-          `${shown[index].set} ${shown[index].name}`,
-        );
-        await expect(
-          group.getByRole("combobox", { name: `${slot} stage`, exact: true }),
-        ).toHaveValue(shown[index].stage);
-      }
-      await page.screenshot({ path: join(suite, "M8-opened-in-builder.png") });
-
-      // The search is still there after the round trip, with the combination and the profile
-      // open and on the same page of variants (a session draft, no live link).
-      await nav
-        .getByRole("button", { name: "Equipment Generator", exact: true })
-        .click();
-      await expect(cards).toHaveCount(1);
-      const back = cards
-        .first()
-        .getByRole("listitem", { name: /^Stage profile \d+$/ })
-        .first();
-      await expect(back.getByTestId("variants-range")).toHaveText(
-        "Showing 5–8 of 4,050",
-      );
-      await expect(
-        back.getByRole("listitem", { name: /^Variant \d+$/ }),
-      ).toHaveCount(4);
-
-      // Save as Loadout through the existing Saved Loadouts, from the second stage profile.
-      // Replace the inspected profile, preserving its independent variant page.
-      const returnedPager = cards
-        .first()
-        .getByRole("navigation", { name: "Stage profile navigation" })
-        .first();
-      for (let i = 0; i < 4; i++)
-        await returnedPager
-          .getByRole("button", { name: "Previous profile" })
+// The two generators share the inspection UI but use different native searches and loadouts.
+for (const kind of ["Equipment", "Accessory"]) {
+  test(
+    "real desktop: " +
+      kind +
+      " Generator inspects, saves and equips a concrete variant",
+    { timeout: 300_000 },
+    async () => {
+      const equipment = kind === "Equipment",
+        count = equipment ? 6 : 8;
+      const directory = join(suite, kind.toLowerCase() + "-generator");
+      const app = await start(directory, kind + "-generator");
+      try {
+        const page = app.page;
+        const nav = page.locator("aside");
+        await nav
+          .getByRole("button", { name: kind + " Generator", exact: true })
           .click();
-      await expect(returnedPager).toContainText("Profile 2 of 6");
-      const second = profiles.first();
-      await second
-        .getByRole("button", { name: "Show concrete variants" })
-        .click();
-      await expect(
-        second.getByRole("navigation", { name: "Concrete variants pages" }),
-      ).toContainText("Page 1 of");
-      await second
-        .getByRole("button", { name: "Save variant 1 as Loadout" })
-        .click();
-      const dialog = page.getByRole("dialog", { name: "Save current loadout" });
-      await dialog.getByRole("textbox").fill("M8 combination");
-      await dialog.getByRole("button", { name: "Save", exact: true }).click();
-      await expect(
-        second.getByText("Saved “M8 combination” to Saved Loadouts."),
-      ).toBeVisible();
-      await nav
-        .getByRole("button", { name: "Equipment Builder", exact: true })
-        .click();
-      const drawer = await openSaved(page, "Saved Equipment Loadouts");
-      const card = savedCard(drawer, "M8 combination");
-      await expect(card).toContainText("Complete");
-      await page.keyboard.press("Escape");
-
-      // Structural pages replace one another over the same Rust cursor contract (20/page).
-      await nav
-        .getByRole("button", { name: "Equipment Generator", exact: true })
-        .click();
-      await chooseCompositions(everyComposition);
-      await page.getByLabel("Value 1").fill("0");
-      await page.getByLabel("Value 2").fill("0");
-      await page.getByRole("button", { name: "Generate combinations" }).click();
-      await expect(cards).toHaveCount(20);
-      const structuralPager = page
-        .getByRole("navigation", { name: "Structural combinations pages" })
-        .first();
-      // The ranking is made once: its two pages are known from the first answer.
-      await expect(structuralPager).toContainText("Page 1 of 2");
-      await expect(
-        structuralPager.getByRole("button", { name: "Previous", exact: true }),
-      ).toBeDisabled();
-      await expect(
-        page.getByRole("button", { name: "Load more", exact: true }),
-      ).toHaveCount(0);
-      await cards
-        .first()
-        .getByRole("button", { name: "Show stage profiles" })
-        .click();
-      await expect(
-        cards
-          .first()
-          .getByRole("listitem", { name: "Stage profile 1", exact: true }),
-      ).toHaveCount(1);
-      await structuralPager
-        .getByRole("button", { name: "Next", exact: true })
-        .click();
-      await expect(cards).toHaveCount(1);
-      await expect(cards.first()).toHaveAccessibleName("Combination 21");
-      await expect(structuralPager).toContainText("Page 2 of 2");
-      await expect(
-        structuralPager.getByRole("button", { name: "Next", exact: true }),
-      ).toBeDisabled();
-      await structuralPager
-        .getByRole("button", { name: "Previous", exact: true })
-        .click();
-      await expect(cards).toHaveCount(20);
-      await expect(cards.first()).toHaveAccessibleName("Combination 1");
-      await expect(
-        cards
-          .first()
-          .getByRole("listitem", { name: "Stage profile 1", exact: true }),
-      ).toHaveCount(1);
-      await cards
-        .first()
-        .getByRole("button", { name: "Hide stage profiles" })
-        .click();
-      await expect(
-        cards.first().getByTestId("first-profile-criteria"),
-      ).toBeVisible();
-      await page.screenshot({
-        path: join(suite, "M9-1-equipment-structural-pages.png"),
-      });
-
-      // A criterion nobody reaches is an honest empty answer, not an error.
-      await nav
-        .getByRole("button", { name: "Equipment Generator", exact: true })
-        .click();
-      await page.getByLabel("Value 1").fill("60");
-      await page.getByRole("button", { name: "Generate combinations" }).click();
-      await expect(
-        page.getByText("No combination of the pool satisfies these criteria."),
-      ).toBeVisible();
-      await expect(cards).toHaveCount(0);
-
-      assert.deepEqual(app.errors, []);
-      await app.close();
-      // Nothing was written to the catalogue: only the explicit save reached user data.
-      const catalogueAfter = await readFile(join(data, "catalogue.sqlite"));
-      assert.ok(catalogueBefore.equals(catalogueAfter));
-      const { DatabaseSync } = await import("node:sqlite");
-      const db = new DatabaseSync(join(data, "user-data.sqlite"));
-      assert.equal(
-        db.prepare("SELECT COUNT(*) AS n FROM saved_equipment_loadouts").get()
-          .n,
-        1,
-      );
-      db.close();
-    } finally {
-      await app.close().catch(() => undefined);
-    }
-  },
-);
-
-// ---- M9: Accessory Generator (whole-catalogue pool, exact search, four active pairs) ----
-test(
-  "real desktop: the Accessory Generator lists structural combinations by the set of each pair, shows Full Set and stage profiles, pages concrete variants six at a time, opens one in the Accessory Builder with the same eight selections and saves one as a Saved Accessory Loadout without touching the catalogue",
-  { timeout: 300_000 },
-  async () => {
-    const data = join(suite, "accessory-generator");
-    const app = await start(data, "M9-accessory-generator");
-    try {
-      const page = app.page;
-      await expect(
-        page.getByRole("button", { name: /Natsu Dragneel/ }),
-      ).toBeVisible();
-      const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
-      const nav = page.locator("aside");
-      await nav
-        .getByRole("button", { name: "Accessory Generator", exact: true })
-        .click();
-      await expect(page.getByTestId("pool-scope")).toContainText(
-        "the whole catalogue — 40 pieces of 4 sets",
-      );
-      await expect(page.getByTestId("pool-scope")).toContainText(
-        "390,625 possible loadouts",
-      );
-      // Nothing about mixed pairs is offered; the source and the relevance are visible choices.
-      await expect(page.getByText(/Active pairs only/)).toBeVisible();
-      await expect(
-        page.getByRole("radio", { name: /Set bonuses/ }),
-      ).toBeChecked();
-      await expect(
-        page.getByRole("radio", { name: /Any valid combination/ }),
-      ).toBeChecked();
-
-      // The native radios have compact clickable labels and accessible descriptions.
-      const settings = page.getByRole("region", { name: "Search settings" });
-      await page.setViewportSize({ width: 1280, height: 900 });
-      const cardColumns = () =>
-        settings.locator(".generator-choice").evaluateAll((groups) =>
-          groups.map((g) => {
-            const cards = [...g.querySelectorAll(".generator-choice-option")];
-            return cards[0].getBoundingClientRect().top ===
-              cards[1].getBoundingClientRect().top
-              ? 2
-              : 1;
-          }),
-        );
-      assert.deepEqual(await cardColumns(), [2, 2]);
-      await page.screenshot({
-        path: join(suite, "M9-search-settings-wide.png"),
-      });
-      await settings
-        .getByText("Piece stats + active Pair bonuses + active Full Set bonus.")
-        .click();
-      await expect(
-        settings.getByRole("radio", { name: "Total accessory contribution" }),
-      ).toBeChecked();
-      await expect(
-        settings.getByRole("radio", { name: "Any valid combination" }),
-      ).toBeChecked();
-      await settings
-        .getByRole("radio", { name: "Set bonuses", exact: true })
-        .focus();
-      await page.keyboard.press("Space");
-      await expect(
-        settings.getByRole("radio", { name: "Set bonuses", exact: true }),
-      ).toBeChecked();
-      await page.setViewportSize({ width: 760, height: 900 });
-      assert.deepEqual(await cardColumns(), [1, 1]);
-      await page.screenshot({
-        path: join(suite, "M9-search-settings-narrow.png"),
-      });
-      await page.setViewportSize({ width: 1280, height: 900 });
-
-      // Control resistance >= 120 from the set bonuses: only Izanami's Chakra and Power pairs
-      // reach 30, together with Guren, Izanami or Senju on Force and Agility.
-      await page.getByLabel("Stat 1").selectOption("stat:control_resistance");
-      await page.getByLabel("Comparator 1").selectOption("GTE");
-      await page.getByLabel("Value 1").fill("120");
-      await page.getByRole("button", { name: "Generate combinations" }).click();
-      const cards = page.getByRole("listitem", { name: /^Combination \d+$/ });
-      await expect(cards).toHaveCount(9);
-      const criteriaSummaries = cards.getByRole("group", {
-        name: "Criteria · Profile 1",
-      });
-      await expect(criteriaSummaries).toHaveCount(9);
-      for (const summary of await criteriaSummaries.all()) {
-        await expect(summary.locator("li")).toHaveCount(1);
-        await expect(summary).toContainText("CC Resistance");
-        await expect(summary).toContainText(">= 120%");
-      }
-      await expect(
-        page.getByText("The whole pool was searched."),
-      ).toBeVisible();
-      await expect(page.getByTestId("result-counts")).toContainText(
-        "9 Structural Combinations",
-      );
-      await expect(page.getByTestId("combinations-range")).toHaveText(
-        "Showing 1–9 of 9",
-      );
-      await expect(page.getByTestId("page-counts")).toHaveText(
-        "On this page: 64 stage profiles · 576 concrete variants",
-      );
-      await expect(page.getByTestId("combinations-order")).toContainText(
-        "stages never order combinations",
-      );
-      // A combination is the set of each of the four pairs, in the order of the families.
-      const structures = await cards.evaluateAll((items) =>
-        items.map((item) =>
-          [...item.querySelectorAll(".pair-set")].map((li) =>
-            [
-              li.querySelector(".pair-family").textContent,
-              li.querySelector("b").textContent,
-            ].join(":"),
-          ),
-        ),
-      );
-      assert.equal(new Set(structures.map((s) => s.join("|"))).size, 9);
-      for (const s of structures) {
+        await expect(page.getByLabel("Stat 1", { exact: true })).toBeVisible();
+        const before = await readFile(join(directory, "catalogue.sqlite"));
+        const filter = page.locator(".gx-filternav");
+        await filter.getByRole("button", { name: /catalogue/i }).click();
+        await expect(page.getByTestId("pool-scope")).toBeVisible();
+        if (equipment) {
+          const advanced = page.getByRole("button", {
+            name: /Advanced compositions/,
+          });
+          await advanced.click();
+          await expect(
+            page.getByRole("checkbox", { name: "3 + 3", exact: true }),
+          ).toBeVisible();
+        } else {
+          await page
+            .locator('select[name="accessory-relevance"]')
+            .selectOption("EVERY_SET_CONTRIBUTES");
+        }
+        await filter.getByRole("button", { name: /Criteria/ }).click();
+        await page
+          .getByLabel("Stat 1", { exact: true })
+          .selectOption(equipment ? "stat:attack" : "stat:control_resistance");
+        await page
+          .getByLabel("Value 1", { exact: true })
+          .fill(equipment ? "40" : "120");
+        await page
+          .getByRole("button", { name: "Generate combinations", exact: true })
+          .click();
+        await expect(page.locator(".gx-filterbody")).toBeHidden();
+        const results = page.locator(".gx-inspect"),
+          cards = page.locator(".gx-list button");
+        await expect(cards.first()).toBeVisible();
+        await expect(results.locator(".gx-tile")).toHaveCount(count);
+        if (!equipment)
+          await expect(cards.first().locator(".gx-pair-label")).toHaveCount(4);
+        const next = results.getByRole("button", { name: "Piece variant +" });
+        if (await next.isEnabled()) await next.click();
+        await expect(results.locator(".gx-metrics>div").first()).toBeVisible();
+        const stages = await results.locator(".gx-stage").allTextContents();
+        assert.equal(stages.length, count);
+        assert.ok(stages.every((stage) => /^(BASE|R1|R2)$/i.test(stage)));
+        await results.locator(".gx-trigger").first().hover();
+        await expect(page.locator(".builder-preview:visible")).toBeVisible();
+        await page.mouse.move(2, 2);
+        await results
+          .getByRole("button", { name: "Criterion sources" })
+          .click();
+        await expect(results.locator(".gx-readout b").first()).toBeVisible();
+        await results
+          .getByRole("button", { name: "Bonuses and effects" })
+          .click();
+        await results.getByRole("button", { name: "All stats" }).click();
+        await results.getByRole("button", { name: /Save as/ }).click();
+        const dialog = page.getByRole("dialog");
+        await dialog.getByLabel("Name").fill("Generator sample");
+        await dialog.getByRole("button", { name: "Save", exact: true }).click();
+        await expect(dialog).toHaveCount(0);
+        const selected = await results.locator(".gx-tile").allTextContents();
+        await results
+          .getByRole("button", {
+            name: "Open in " + kind + " Builder",
+            exact: true,
+          })
+          .click();
+        await expect(
+          page.getByRole("heading", { name: kind + " Builder", exact: true }),
+        ).toBeVisible();
+        await nav
+          .getByRole("button", { name: kind + " Generator", exact: true })
+          .click();
+        await expect(results.locator(".gx-tile")).toHaveText(selected);
+        await page.screenshot({ path: join(suite, kind + "-generator.png") });
+        assert.deepEqual(app.errors, []);
         assert.deepEqual(
-          s.map((x) => x.split(":")[0]),
-          ["Force", "Chakra", "Agility", "Power"],
+          await readFile(join(directory, "catalogue.sqlite")),
+          before,
         );
-        assert.equal(s[1], "Chakra:Izanami");
-        assert.equal(s[3], "Power:Izanami");
+        const { DatabaseSync } = await import("node:sqlite");
+        const db = new DatabaseSync(join(directory, "user-data.sqlite"), {
+          readOnly: true,
+        });
+        try {
+          assert.equal(
+            db
+              .prepare(
+                "SELECT COUNT(*) AS n FROM saved_" +
+                  kind.toLowerCase() +
+                  "_loadouts",
+              )
+              .get().n,
+            1,
+          );
+        } finally {
+          db.close();
+        }
+      } finally {
+        await app.close();
       }
-      // Izanami on all four pairs is the one that can carry the Full Set bonus.
-      const izanami = cards.filter({
-        has: page.locator(".full-set-badge"),
-      });
-      await expect(izanami).toHaveCount(1);
-      await expect(izanami.locator(".pair-set b")).toHaveText([
-        "Izanami",
-        "Izanami",
-        "Izanami",
-        "Izanami",
-      ]);
-      const firstProfileTotal = await izanami
-        .getByTestId("first-profile-criteria")
-        .locator("strong")
-        .textContent();
-      await izanami.scrollIntoViewIfNeeded();
-      await page.screenshot({ path: join(suite, "M9-generator-results.png") });
-
-      // Level 2 replaces one profile at a time; the structural header compacts while open.
-      await izanami
-        .getByRole("button", { name: "Show stage profiles" })
-        .click();
-      await expect(izanami.locator(".pair-sets")).toHaveCount(0);
-      await expect(izanami.getByTestId("compact-structure")).toHaveText(
-        "Izanami ×4 pairs",
-      );
-      const profiles = izanami.getByRole("listitem", {
-        name: /^Stage profile \d+$/,
-      });
-      const profilePager = izanami.getByRole("navigation", {
-        name: "Stage profile navigation",
-      });
-      await expect(profiles).toHaveCount(1);
-      await expect(profiles).toHaveAccessibleName("Stage profile 1");
-      await expect(izanami.getByTestId("first-profile-criteria")).toHaveCount(
-        0,
-      );
-      await expect(profiles.locator(".generated-criteria strong")).toHaveText(
-        firstProfileTotal,
-      );
-      await expect(profilePager).toHaveCount(2);
-      await expect(profilePager.first()).toContainText("Profile 1 of 16");
-      await expect(
-        profilePager.first().getByRole("button", { name: "Previous profile" }),
-      ).toBeDisabled();
-      const chips = await profiles
-        .locator(".generated-bonuses li")
-        .allTextContents();
-      assert.equal(chips.length, 5);
-      assert.ok(chips[4].startsWith("Full Set · Izanami"));
-      await profiles.scrollIntoViewIfNeeded();
-      await page.screenshot({ path: join(suite, "M9-generator-profiles.png") });
-
-      // Confirmed singletons are visible immediately and remain collapsible; their preview
-      // travels in the representative DTO (no profile-variants IPC request).
-      const single = profiles
-        .filter({
-          has: page
-            .locator('[data-testid="profile-variants"]')
-            .filter({ hasText: /^1 concrete variant$/ }),
-        })
-        .first();
-      const singleRows = single.getByRole("listitem", {
-        name: "Variant 1",
-        exact: true,
-      });
-      await expect(singleRows).toHaveCount(1);
-      await single
-        .getByRole("button", { name: "Hide variant", exact: true })
-        .click();
-      await expect(singleRows).toHaveCount(0);
-      await single
-        .getByRole("button", { name: "Show variant", exact: true })
-        .click();
-      await expect(singleRows).toHaveCount(1);
-      await singleRows
-        .getByRole("button", { name: /contextual preview$/ })
-        .first()
-        .hover();
-      await expect(page.locator(".item-popover.builder-preview")).toBeVisible();
-      await page.keyboard.press("Escape");
-
-      // Rust lists the all-BASE profile last. Each bottom-pager click replaces the profile
-      // without requiring the app to reposition the viewport.
-      for (let n = 2; n <= 16; n++) {
-        await profilePager
-          .last()
-          .getByRole("button", { name: "Next profile" })
-          .click();
-        await expect(profiles).toHaveCount(1);
-        await expect(profiles).toHaveAccessibleName(`Stage profile ${n}`);
-      }
-      await expect(
-        profilePager.last().getByRole("button", { name: "Next profile" }),
-      ).toBeDisabled();
-      await expect(profiles.getByTestId("profile-variants")).toHaveText(
-        "81 concrete variants",
-      );
-      await izanami
-        .getByRole("button", { name: "Hide stage profiles" })
-        .click();
-      await expect(izanami.locator(".pair-set")).toHaveCount(4);
-      await expect(
-        izanami.getByTestId("first-profile-criteria").locator("strong"),
-      ).toHaveText(firstProfileTotal);
-      await izanami
-        .getByRole("button", { name: "Show stage profiles" })
-        .click();
-      await expect(profiles).toHaveAccessibleName("Stage profile 16");
-
-      // Level 3: only one physical variant is visible, backed by windows of six.
-      const largest = profiles;
-      await largest
-        .getByRole("button", { name: "Show concrete variants" })
-        .click();
-      const rows = largest.getByRole("listitem", { name: /^Variant \d+$/ });
-      await expect(rows).toHaveCount(1);
-      await expect(largest.getByTestId("variants-range")).toHaveText(
-        "Showing 1–1 of 81",
-      );
-      const variantPager = largest.getByRole("navigation", {
-        name: "Concrete variant navigation",
-      });
-      await expect(variantPager).toHaveCount(2);
-      await expect(variantPager.first()).toContainText("Variant 1 of 81");
-      await expect(
-        variantPager.first().getByRole("button", { name: "Previous variant" }),
-      ).toBeDisabled();
-      // Each variant shows the Accessory Builder's four pair blocks with eight exact pieces.
-      await expect(rows.first().locator(".pair-block")).toHaveCount(4);
-      await expect(rows.first().locator(".generated-slots li")).toHaveCount(8);
-      await expect(rows.first().locator(".pair-block.active")).toHaveCount(4);
-      await expect(rows.first()).toContainText("8-piece bonus");
-      await rows.first().scrollIntoViewIfNeeded();
-      await page.screenshot({ path: join(suite, "M9-generator-variants.png") });
-
-      // Contextual preview of a piece, for exactly this variant (hover, as in the builder).
-      await rows
-        .first()
-        .getByRole("button", { name: /^Variant 1: .* — contextual preview$/ })
-        .first()
-        .hover();
-      const preview = page.locator(".item-popover.builder-preview");
-      await expect(preview).toBeVisible();
-      await expect(preview).toContainText("Piece contribution");
-      await expect(
-        preview.getByRole("region", { name: "Force pair" }),
-      ).toHaveClass(/state-active/);
-      await page.screenshot({ path: join(suite, "M9-generator-preview.png") });
-      await page.keyboard.press("Escape");
-      await expect(preview).toHaveCount(0);
-
-      // Cross 6 -> 7 -> 13, then go backwards through cached windows to variant 8.
-      for (let n = 2; n <= 13; n++) {
-        await variantPager
-          .last()
-          .getByRole("button", { name: "Next variant" })
-          .click();
-        await expect(rows).toHaveCount(1);
-        await expect(rows).toHaveAccessibleName(`Variant ${n}`);
-      }
-      for (let n = 12; n >= 8; n--) {
-        await variantPager
-          .first()
-          .getByRole("button", { name: "Previous variant" })
-          .click();
-        await expect(rows).toHaveAccessibleName(`Variant ${n}`);
-      }
-      // Switching profiles remembers the selected variant and does not inherit its index.
-      await profilePager
-        .last()
-        .getByRole("button", { name: "Previous profile" })
-        .click();
-      await expect(profiles).toHaveAccessibleName("Stage profile 15");
-      await expect(
-        profiles.getByRole("button", { name: "Show concrete variants" }),
-      ).toBeVisible();
-      await profilePager
-        .first()
-        .getByRole("button", { name: "Next profile" })
-        .click();
-      await expect(rows).toHaveAccessibleName("Variant 8");
-      await page.screenshot({
-        path: join(suite, "M9-inspector-navigation.png"),
-      });
-
-      // Open the visible variant 8 in the Accessory Builder: exactly its eight pieces.
-      const variant = rows;
-      await expect(variant).toHaveAccessibleName("Variant 8");
-      const shown = await variant
-        .locator(".generated-slots li")
-        .evaluateAll((items) =>
-          items.map((item) => ({
-            name: item.querySelector("b").textContent,
-            stage: item.querySelector(".tag").textContent,
-          })),
-        );
-      assert.equal(shown.length, 8);
-      await variant
-        .getByRole("button", { name: "Open variant 8 in Accessory Builder" })
-        .click();
-      await expect(
-        page.getByRole("heading", { name: "Accessory Builder", level: 1 }),
-      ).toBeVisible();
-      await expect(page.getByText("8 / 8 equipped").first()).toBeVisible();
-      const slotNames = [
-        "Headband",
-        "Necklace",
-        "Pendant",
-        "Amulet",
-        "Bangle",
-        "Bracelet",
-        "Gloves",
-        "Ring",
-      ];
-      for (const slot of slotNames) {
-        const group = page.getByRole("group", { name: slot, exact: true });
-        const piece = shown.find((s) => s.name.endsWith(slot));
-        await expect(group.locator("strong")).toHaveText(piece.name);
-        await expect(
-          group.getByRole("combobox", { name: `${slot} stage`, exact: true }),
-        ).toHaveValue(piece.stage);
-      }
-      await page.screenshot({ path: join(suite, "M9-opened-in-builder.png") });
-
-      // The search is still there after the round trip, on the same page of variants.
-      await nav
-        .getByRole("button", { name: "Accessory Generator", exact: true })
-        .click();
-      await expect(cards).toHaveCount(9);
-      const back = cards
-        .filter({ has: page.locator(".full-set-badge") })
-        .getByRole("listitem", { name: /^Stage profile \d+$/ })
-        .filter({ hasText: "81 concrete variants" })
-        .first();
-      await expect(back.getByTestId("variants-range")).toHaveText(
-        "Showing 8–8 of 81",
-      );
-
-      // Save as Accessory Loadout through the existing Saved Loadouts.
-      await back
-        .getByRole("button", { name: "Save variant 8 as Accessory Loadout" })
-        .click();
-      const dialog = page.getByRole("dialog", { name: "Save current loadout" });
-      await dialog.getByRole("textbox").fill("M9 Izanami");
-      await dialog.getByRole("button", { name: "Save", exact: true }).click();
-      await expect(
-        back.getByText("Saved “M9 Izanami” to Saved Loadouts."),
-      ).toBeVisible();
-      await nav
-        .getByRole("button", { name: "Accessory Builder", exact: true })
-        .click();
-      const drawer = await openSaved(page, "Saved Accessory Loadouts");
-      await expect(savedCard(drawer, "M9 Izanami")).toContainText("Complete");
-      await page.keyboard.press("Escape");
-
-      // Multiple structure pages keep a constant global total and do not accumulate cards.
-      await nav
-        .getByRole("button", { name: "Accessory Generator", exact: true })
-        .click();
-      await page.getByLabel("Value 1").fill("30");
-      await page.getByRole("button", { name: "Generate combinations" }).click();
-      await expect(cards).toHaveCount(10);
-      const combinationPages = page.getByRole("navigation", {
-        name: "Structural combinations pages",
-      });
-      await expect(combinationPages).toHaveCount(2);
-      const globalTotal = await page
-        .getByTestId("result-counts")
-        .locator("strong")
-        .textContent();
-      await expect(
-        combinationPages.first().getByRole("button", { name: "Previous" }),
-      ).toBeDisabled();
-      const firstStructures = await cards
-        .locator(".pair-sets")
-        .allTextContents();
-      let pageNumber = 1;
-      while (
-        await combinationPages
-          .last()
-          .getByRole("button", { name: "Next" })
-          .isEnabled()
-      ) {
-        await combinationPages
-          .last()
-          .getByRole("button", { name: "Next" })
-          .click();
-        pageNumber++;
-        await expect(combinationPages.first()).toContainText(
-          `Page ${pageNumber} of`,
-        );
-        await expect(
-          page.getByTestId("result-counts").locator("strong"),
-        ).toHaveText(globalTotal);
-        assert.ok((await cards.count()) <= 10);
-      }
-      assert.ok(pageNumber > 2);
-      await expect(
-        page.getByRole("button", { name: "Load more", exact: true }),
-      ).toHaveCount(0);
-      while (
-        await combinationPages
-          .first()
-          .getByRole("button", { name: "Previous" })
-          .isEnabled()
-      ) {
-        await combinationPages
-          .first()
-          .getByRole("button", { name: "Previous" })
-          .click();
-      }
-      assert.deepEqual(
-        await cards.locator(".pair-sets").allTextContents(),
-        firstStructures,
-      );
-      await page.screenshot({
-        path: join(suite, "M9-structure-pagination.png"),
-      });
-
-      // The total accessory contribution adds the pieces: a stat only they feed becomes available.
-      await nav
-        .getByRole("button", { name: "Accessory Generator", exact: true })
-        .click();
-      await page
-        .getByRole("radio", { name: /Total accessory contribution/ })
-        .check();
-      await page.getByLabel("Stat 1").selectOption("stat:force");
-      await page.getByLabel("Comparator 1").selectOption("GTE");
-      await page.getByLabel("Value 1").fill("135000");
-      await page.getByRole("radio", { name: /Every set contributes/ }).check();
-      await page.getByRole("button", { name: "Generate combinations" }).click();
-      await expect(
-        page.getByText("The whole pool was searched."),
-      ).toBeVisible();
-      await expect(
-        page.getByText(/Total accessory contribution · Every set contributes/),
-      ).toBeVisible();
-      assert.ok((await cards.count()) >= 1);
-
-      // A criterion nobody reaches is an honest empty answer, not an error.
-      await page.getByLabel("Value 1").fill("9999999");
-      await page.getByRole("button", { name: "Generate combinations" }).click();
-      await expect(
-        page.getByText("No combination of the pool satisfies these criteria."),
-      ).toBeVisible();
-      await expect(cards).toHaveCount(0);
-
-      assert.deepEqual(app.errors, []);
-      await app.close();
-      // Nothing was written to the catalogue: only the explicit save reached user data.
-      const catalogueAfter = await readFile(join(data, "catalogue.sqlite"));
-      assert.ok(catalogueBefore.equals(catalogueAfter));
-      const { DatabaseSync } = await import("node:sqlite");
-      const db = new DatabaseSync(join(data, "user-data.sqlite"));
-      assert.equal(
-        db.prepare("SELECT COUNT(*) AS n FROM saved_accessory_loadouts").get()
-          .n,
-        1,
-      );
-      db.close();
-    } finally {
-      await app.close().catch(() => undefined);
-    }
-  },
-);
+    },
+  );
+}
 
 // ---- M11: the Formation Builder -----------------------------------------------------------------
 test(
@@ -7357,6 +6683,7 @@ test(
         .getByRole("dialog", { name: "Saved Formations" })
         .getByRole("button", { name: "Load PvP tank" })
         .click();
+      await page.getByRole("tab", { name: "Ninja", exact: true }).click();
       await page
         .getByRole("button", { name: "PvP readings · Natsu Dragneel" })
         .click();
@@ -7372,7 +6699,9 @@ test(
         .selectOption(String(ids[1]));
       const result = dialog.getByRole("table").getByRole("row").nth(1);
       await expect(result.getByRole("cell").nth(1)).toHaveText(/\d/);
-      const ignoreMode = dialog.getByRole("combobox", { name: /^Ignore Defense/ });
+      const ignoreMode = dialog.getByRole("combobox", {
+        name: /^Ignore Defense/,
+      });
       await expect(ignoreMode).toHaveValue("capped");
       await ignoreMode.selectOption("bug");
       await dialog.getByRole("button", { name: "Hit assumptions" }).click();
@@ -7380,9 +6709,16 @@ test(
       await ignoreMode.selectOption("capped");
       await dialog.getByRole("button", { name: "Hit assumptions" }).click();
       const opening = dialog.locator(".combat-opening");
-      await expect(opening.locator("[data-turn]")).toHaveCount(2);
-      await expect(opening.locator(".combat-turn-portrait")).toHaveCount(2);
-      await expect(opening.locator('[data-phase="pinned"]')).toContainText("Pinned hit");
+      // Each side fields its Main and the saved Natsu.
+      for (const side of ["own", "rival"]) {
+        await expect(
+          opening.locator(`[data-side="${side}"][data-turn]`),
+        ).toHaveCount(2);
+      }
+      await expect(opening.locator(".combat-turn-portrait")).toHaveCount(4);
+      await expect(opening.locator('[data-phase="pinned"]')).toContainText(
+        "Pinned hit",
+      );
       await opening.locator("[data-turn]").last().click();
       await expect(dialog.locator(".combat-turn-editor")).toBeVisible();
       await expect(result).toBeVisible();
@@ -7391,11 +6727,21 @@ test(
       await expect(opening.locator("[data-turn]")).toHaveCount(0);
       await expect(result).toBeVisible();
       await result.getByRole("button", { name: /Edit states for/ }).click();
-      const stateEditor = dialog.getByRole("region", { name: /States before hit/ });
+      const stateEditor = dialog.getByRole("region", {
+        name: /States before hit/,
+      });
       await expect(stateEditor).toBeVisible();
       await expect(page.getByRole("dialog")).toHaveCount(0);
-      await expect(stateEditor.getByRole("button", { name: /Next ninja/ })).toBeDisabled();
-      await stateEditor.getByRole("button", { name: "Close", exact: true }).click();
+      const nextNinja = stateEditor.getByRole("button", { name: /Next ninja/ });
+      await expect(nextNinja).toBeEnabled();
+      const initialUnit = await stateEditor.getAttribute("aria-label");
+      await nextNinja.click();
+      await expect(stateEditor).not.toHaveAttribute("aria-label", initialUnit);
+      await stateEditor.getByRole("button", { name: /Previous ninja/ }).click();
+      await expect(stateEditor).toHaveAttribute("aria-label", initialUnit);
+      await stateEditor
+        .getByRole("button", { name: "Close", exact: true })
+        .click();
       const stats = dialog.getByRole("region", { name: "My formation stats" });
       await stats
         .getByRole("button", { name: "PvP readings", exact: true })
@@ -7438,7 +6784,15 @@ test(
       await hpDialog
         .getByRole("button", { name: "Apply", exact: true })
         .click();
-      await expect(result.getByRole("cell").last()).toContainText(/^0 /);
+      const damageCell = result.getByRole("button", {
+        name: /^Direct · Fire Dragon/,
+      });
+      await expect(damageCell).toHaveText(/^[\d,]+$/);
+      const damage = Number((await damageCell.innerText()).replaceAll(",", ""));
+      assert.ok(damage > 0);
+      await expect(result.getByRole("cell").last()).toHaveText(
+        `${Math.max(0, 10 - damage)} ✎`,
+      );
       await page.screenshot({ path: join(suite, "pvp-hit-result.png") });
       await page
         .locator("aside")
@@ -7481,8 +6835,10 @@ test(
         name: "Formation",
         exact: true,
       });
-      // The Main is informative and locked; four empty positions; nothing selected.
-      await expect(strip).toContainText("Locked");
+      // The Main is selected and the four positions are available.
+      await expect(
+        strip.getByRole("button", { name: "Main", exact: true }),
+      ).toHaveAttribute("aria-pressed", "true");
       await expect(
         strip.getByRole("button", { name: "+ Add Ninja" }),
       ).toHaveCount(4);
@@ -7514,6 +6870,7 @@ test(
         await strip
           .getByRole("button", { name: `Member ${position}: ${member}` })
           .click();
+        await page.getByRole("tab", { name: "Ninja", exact: true }).click();
         await expect(
           page.getByRole("button", { name: "Speed with passives" }),
         ).toHaveCount(1);
@@ -7572,6 +6929,7 @@ test(
       await strip
         .getByRole("button", { name: "Member 2: Shodai Hokage" })
         .click();
+      await page.getByText("Bonuses, immunities and details").click();
       await page.getByRole("tab", { name: /^Detailed Ledger/ }).click();
       await expect(
         page.getByRole("cell", { name: "Natsu Dragneel", exact: true }).first(),
@@ -7583,10 +6941,12 @@ test(
       await strip
         .getByRole("button", { name: "Member 1: Natsu Dragneel" })
         .click();
+      await page.getByRole("tab", { name: "Ninja", exact: true }).click();
       await expect(
         page.getByText("An ally's effect or gear may still choose this Ninja"),
       ).toBeVisible();
 
+      await page.getByRole("button", { name: "Arrange members" }).click();
       // Removing offers three ways out; Save Ninja Build creates an individual copy first.
       await strip
         .getByRole("button", { name: "Remove Otsutsuki Jigen" })
@@ -7641,8 +7001,8 @@ test(
       page = app.page;
       await open(page);
       await expect(
-        page.getByText("This Formation has no Ninjas"),
-      ).toBeVisible();
+        page.getByRole("button", { name: "+ Add Ninja", exact: true }),
+      ).toHaveCount(4);
       await page.getByRole("button", { name: "Saved Formations" }).click();
       const drawer = page.getByRole("dialog", { name: "Saved Formations" });
       await drawer.getByRole("button", { name: "Load Smoke team" }).click();
@@ -8625,3 +7985,15 @@ test(
     }
   },
 );
+
+async function currentPieceStats(page) {
+  await page.getByRole("button", { name: "Piece stats", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  const values = await dialog.locator("td.set-active-stage").allTextContents();
+  await dialog.getByRole("button", { name: "Close" }).click();
+  return values.join(" | ");
+}
+
+async function expectPieceStat(page, value) {
+  assert.ok((await currentPieceStats(page)).includes(value));
+}

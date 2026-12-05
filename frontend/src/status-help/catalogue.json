@@ -1482,7 +1482,7 @@
       "category": "Crowd control",
       "description": "Prevents the affected ninja from acting or moving and removes 30% of its current HP at the start of its turn. This HP loss is not Attack-based damage.",
       "removal": "Cannot be cleansed.",
-      "aliases": ["Poisonous Wind"],
+      "aliases": ["Poisonous Wind", "Poison Wind"],
       "recognition": "named",
       "icon": "poisonous-wind-documented-1074327569115123713.png",
       "iconVariants": [

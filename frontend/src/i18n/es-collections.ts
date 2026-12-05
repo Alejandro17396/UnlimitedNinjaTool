@@ -1,4 +1,13 @@
 export const collections = {
+  coNinjaProfile: "Ficha del ninja",
+  coInspectNinja: "Ver ficha de {name}",
+  coSelectNinja: "Selecciona un ninja para leer su talento y sus habilidades.",
+  coCollection: "Colección",
+  coSetBonuses: "Bonos del conjunto",
+  coBonusPreview: "Vista previa",
+  coGeneratorSettings: "Uso en generadores",
+  coInspectSet: "Ver bonos de {name}",
+  coSelectPreview: "Selecciona un conjunto para ver sus bonos.",
   Collections: "Colecciones",
   coEyebrow: "BIBLIOTECA / CANDIDATOS DE GENERACIÓN",
   coIntro:

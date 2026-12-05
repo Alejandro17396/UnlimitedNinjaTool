@@ -177,7 +177,9 @@ export function SortOrder({
   onApply,
   onReset,
   note,
+  inline = false,
 }: {
+  inline?: boolean;
   stats: SemanticStat[];
   options: SortOptions;
   rows: DraftSort[];
@@ -208,13 +210,8 @@ export function SortOrder({
   const summary = applied.length
     ? describeSort(applied, targets)
     : t("soDefault");
-  return (
-    <CollapsibleSection
-      label={t("soTitle")}
-      className="sort-order"
-      summary={summary}
-      defaultExpanded={false}
-    >
+  const controls = (
+    <>
       <p className="muted">{t("soHint")}</p>
       <ol className="sort-list">
         {rows.map((r, index) => {
@@ -337,6 +334,18 @@ export function SortOrder({
           {note ?? t("soProfilesNote")}
         </p>
       )}
+    </>
+  );
+  return inline ? (
+    controls
+  ) : (
+    <CollapsibleSection
+      label={t("soTitle")}
+      className="sort-order"
+      summary={summary}
+      defaultExpanded={false}
+    >
+      {controls}
     </CollapsibleSection>
   );
 }

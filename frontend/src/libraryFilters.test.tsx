@@ -620,7 +620,7 @@ describe("Collections candidates", () => {
   }
   async function openCurrent(user: User) {
     await user.click(screen.getByRole("tab", { name: "Equipment" }));
-    await user.click(await screen.findByRole("button", { name: /Current/ }));
+    await screen.findByRole("option", { name: "Current" });
     await screen.findByRole("button", { name: "Add Iron Will" });
   }
 
@@ -696,7 +696,7 @@ describe("Collections candidates", () => {
     };
     const user = userEvent.setup();
     render(<Harness />);
-    await user.click(await screen.findByRole("button", { name: /Tank/ }));
+    await screen.findByRole("region", { name: "Tank" });
     await screen.findByRole("button", { name: "Add Natsu Dragneel" });
     await user.selectOptions(screen.getByLabelText("Role"), "SUPPORT");
     expect(

@@ -293,9 +293,14 @@ export const ninjaGeneratorApi = {
     invoke<BuildFamily[]>("get_ninja_families", {
       request: { session_id, ninja_id, offset, limit: 10 },
     }),
-  profiles: (session_id: string, family_id: number, offset: number) =>
+  profiles: (
+    session_id: string,
+    family_id: number,
+    offset: number,
+    limit = 5,
+  ) =>
     invoke<ProfilePage>("get_ninja_profiles", {
-      request: { session_id, family_id, offset, limit: 5 },
+      request: { session_id, family_id, offset, limit },
     }),
   concrete: (
     session_id: string,

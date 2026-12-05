@@ -152,6 +152,10 @@ it("equips every compatible slot from a filtered set in one change", async () =>
 });
 async function ready() {
   await screen.findByRole("region", { name: "Equipment Library" });
+  const browse = screen.queryByRole("button", { name: "Browse by piece" });
+  if (browse) await userEvent.click(browse);
+  const details = await screen.findByText("Detailed results");
+  if (!details.closest("details")?.open) await userEvent.click(details);
   await screen.findByText(/\d \/ 6 equipped · /);
 }
 const library = () => screen.getByRole("region", { name: "Equipment Library" });
@@ -552,6 +556,9 @@ it("ignores late results after editing and exposes evaluation errors with retry"
   });
   render(<Harness />);
   await screen.findByRole("region", { name: "Equipment Library" });
+  await user.click(
+    await screen.findByRole("button", { name: "Browse by piece" }),
+  );
   await addWithStage(user, "Izanami Kunai", "R2");
   expect(await screen.findByRole("alert")).toHaveTextContent(
     "Unavailable variant",
@@ -559,6 +566,7 @@ it("ignores late results after editing and exposes evaluation errors with retry"
   await act(async () => resolveOld({ ...empty, complete: true }));
   expect(screen.queryByText(/Complete loadout/)).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Retry" }));
+  await user.click(await screen.findByText("Detailed results"));
   await screen.findByText(/0 \/ 6 equipped · /);
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
@@ -702,4 +710,30 @@ it("expands a Static Summary row into exactly the ledger contributions Rust aggr
   expect(
     within(panel(/Detailed Ledger/)).getByText("Izanami BASE Belt"),
   ).toBeInTheDocument();
+});
+
+it("equips the chosen stage and weapon from the compact set catalogue in one edit", async () => {
+  const user = userEvent.setup();
+  render(<Harness />);
+  const catalogue = await screen.findByRole("region", {
+    name: "Equipment Library",
+  });
+  await user.type(within(catalogue).getByRole("searchbox"), "Izanami");
+  expect(catalogue.querySelectorAll(".wb-piece")).toHaveLength(8);
+  await user.click(within(catalogue).getByRole("button", { name: "R2" }));
+  const weapon = within(catalogue).getByRole("combobox", { name: "Weapon" });
+  const scroll = within(weapon).getByRole("option", {
+    name: "Scroll",
+  }) as HTMLOptionElement;
+  await user.selectOptions(weapon, scroll.value);
+  await user.click(
+    within(catalogue).getByRole("button", { name: "Equip full set" }),
+  );
+  await waitFor(() =>
+    expect(lastLoadout().weapon?.piece_id).toBe(scroll.value),
+  );
+  expect(
+    Object.values(lastLoadout()).filter((p) => p?.stage === "R2"),
+  ).toHaveLength(6);
+  expect(within(loadoutPanel()).getByText("Izanami Scroll")).toBeVisible();
 });

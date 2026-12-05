@@ -126,12 +126,11 @@ pub fn list_catalogue_snapshot(snapshot: &CatalogueSnapshot, kind: ContentKind) 
                 _ => None,
             };
             Some(SummaryDto {
-                portrait_id: snapshot
-                    .assets
-                    .entity_assets
-                    .iter()
-                    .find(|r| r.entity_id.0 == e.id.0 && r.role == AssetRole::Portrait)
-                    .map(|r| r.asset_id.as_str().into()),
+                portrait_id: match content {
+                    Content::NinjaDefinition(n) => crate::ninja_build::portrait_of(snapshot, &n.id),
+                    Content::EquipmentSetDefinition(set) => equipment_thumbnail(snapshot, set),
+                    Content::AccessorySetDefinition(set) => accessory_thumbnail(snapshot, set),
+                },
                 role: ninja.map(|n| crate::presentation::label(&format!("{:?}", n.role))),
                 combat_type: ninja.and_then(|n| {
                     n.combat_type
@@ -159,6 +158,45 @@ pub fn list_catalogue_snapshot(snapshot: &CatalogueSnapshot, kind: ContentKind) 
         .collect();
     result.sort_by(|a, b| a.name.cmp(&b.name).then(a.id.cmp(&b.id)));
     result
+}
+
+pub(crate) fn equipment_thumbnail(
+    snapshot: &CatalogueSnapshot,
+    set: &EquipmentSetDefinition,
+) -> Option<String> {
+    set_thumbnail(
+        snapshot,
+        set.pieces
+            .iter()
+            .find(|p| p.weapon_kind == Some(WeaponKind::Kunai))
+            .map(|p| &p.id),
+        set.pieces.iter().map(|p| &p.id),
+    )
+}
+
+pub(crate) fn accessory_thumbnail(
+    snapshot: &CatalogueSnapshot,
+    set: &AccessorySetDefinition,
+) -> Option<String> {
+    set_thumbnail(
+        snapshot,
+        set.pieces
+            .iter()
+            .find(|p| p.slot == AccessorySlot::Headband)
+            .map(|p| &p.id),
+        set.pieces.iter().map(|p| &p.id),
+    )
+}
+
+fn set_thumbnail<'a>(
+    snapshot: &CatalogueSnapshot,
+    preferred: Option<&PieceId>,
+    pieces: impl Iterator<Item = &'a PieceId>,
+) -> Option<String> {
+    let image = |piece: &PieceId| asset_for(snapshot, &piece.0, AssetRole::ItemImage);
+    preferred
+        .and_then(image)
+        .or_else(|| pieces.filter(|p| Some(*p) != preferred).find_map(image))
 }
 pub fn catalogue_detail(
     repository: &impl CatalogueRepository,
