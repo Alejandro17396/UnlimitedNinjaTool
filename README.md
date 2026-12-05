@@ -31,6 +31,10 @@ El ejecutable queda en `target/release/unlimited-ninja-desktop.exe`. Para llevar
 
 ## Compilaciones de escritorio
 
+Los cambios de escritorio se diseñan para Windows y macOS desde el inicio. La
+[guía de desarrollo](docs/07-development-workflow.md#desktop-compatibility) recoge
+qué mantener en común y qué verificar en cada plataforma.
+
 El workflow [Desktop builds](.github/workflows/desktop-builds.yml) genera un ZIP portátil para Windows x64 y un DMG universal para Mac Intel y Apple Silicon a partir del mismo catálogo versionado. Los archivos y sus sumas SHA-256 se descargan desde **Artifacts** de la ejecución en GitHub Actions. El workflow se ejecuta en cambios de `main` y etiquetas `v*`; también se puede lanzar desde **Actions** una vez incorporado a la rama principal.
 
 En Windows, `pwsh -File tools/package-windows-trial.ps1 -BundledCatalogue` empaqueta el ejecutable optimizado con el catálogo completo después de `npm run tauri -- build --no-bundle`.
